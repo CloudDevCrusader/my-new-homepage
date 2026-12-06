@@ -4,6 +4,7 @@ import type { FormSubmitEvent } from '#ui/types'
 
 const { profile } = useAppConfig()
 const { t } = useI18n()
+const toast = useToast()
 
 const isResendEnabled = useRuntimeConfig().public.resend
 
@@ -39,10 +40,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       fullname: '',
       subject: '',
     }
-    toast.success(t('contact.success'))
+    toast.add({ title: t('contact.success'), color: 'success' })
   }
   catch {
-    toast.error(t('contact.error'))
+    toast.add({ title: t('contact.error'), color: 'error' })
   }
   loading.value = false
 }

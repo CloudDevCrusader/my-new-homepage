@@ -4,22 +4,23 @@ import type { H3Event } from 'h3'
 const resend = new Resend(process.env.NUXT_PRIVATE_RESEND_API_KEY)
 
 export default defineEventHandler(async (event: H3Event) => {
+  const config = useRuntimeConfig(event)
   try {
     const body = (await readBody(event))
     const { email, subject, message, phone, fullname } = body
     return await resend.emails.send({
-      from: 'HR Folio <contact@hrcd.fr>',
-      to: ['contact@hrcd.fr'],
-      subject: 'Nouveau message de HR Folio',
+      from: config.contactFrom,
+      to: [config.contactTo],
+      subject: 'New message from markuswagner.cloud',
       html: `
-      <p>Un nouveau message a été envoyé depuis le formulaire de contact de HR Folio.</p>
-      <p>Voici les détails du message :</p>
+      <p>A new message was sent via the contact form on markuswagner.cloud.</p>
+      <p>Details:</p>
       <ul>
-        <li>Nom : ${fullname}</li>
-        <li>Email : ${email}</li>
-        <li>Téléphone : ${phone}</li>
-        <li>Sujet : ${subject}</li>
-        <li>Message : ${message}</li>
+        <li>Name: ${fullname}</li>
+        <li>Email: ${email}</li>
+        <li>Phone: ${phone}</li>
+        <li>Subject: ${subject}</li>
+        <li>Message: ${message}</li>
       </ul>
       `,
     })

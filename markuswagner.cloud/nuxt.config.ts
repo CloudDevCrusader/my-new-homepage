@@ -37,6 +37,9 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    // Override via NUXT_CONTACT_TO / NUXT_CONTACT_FROM
+    contactTo: 'jobsearch@markuswagner.cloud',
+    contactFrom: 'Markus Wagner <jobsearch@markuswagner.cloud>',
     public: {
       resend: !!process.env.NUXT_PRIVATE_RESEND_API_KEY,
     },

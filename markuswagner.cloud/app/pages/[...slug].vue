@@ -19,13 +19,14 @@ if (!page.value)
 const { profile } = useAppConfig()
 
 const { copy } = useClipboard()
+const toast = useToast()
 
 defineShortcuts({
   meta_o: {
     usingInput: true,
     handler: () => {
       copy(profile.email!)
-      toast.success(t('global.email_copied'))
+      toast.add({ title: t('global.email_copied'), color: 'success' })
     },
   },
 })

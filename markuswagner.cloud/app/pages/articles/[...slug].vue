@@ -17,10 +17,11 @@ if (!page.value)
   throw createError({ statusCode: 404, statusMessage: 'Page not found' })
 
 const { copy } = useClipboard()
+const toast = useToast()
 
 function copyArticleLink() {
   copy(`${window.location.origin}${route.fullPath}`)
-  toast.success(t('global.article_link_copied'))
+  toast.add({ title: t('global.article_link_copied'), color: 'success' })
 }
 
 defineShortcuts({
@@ -28,7 +29,7 @@ defineShortcuts({
     usingInput: true,
     handler: () => {
       copy(`${window.location.origin}${route.fullPath}`)
-      toast.success(t('global.article_link_copied'))
+      toast.add({ title: t('global.article_link_copied'), color: 'success' })
     },
   },
 })
