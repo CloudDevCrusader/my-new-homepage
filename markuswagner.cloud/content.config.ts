@@ -54,7 +54,7 @@ const importedCollections = Object.fromEntries(
         type: 'page',
         source: {
           include: `${locale}/${type}/*.md`,
-          prefix: `/imported/${type}`,
+          prefix: `/${type}`,
         },
         schema: collectionSchema,
       }),

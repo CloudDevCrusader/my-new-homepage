@@ -22,6 +22,11 @@ describe('content.config.ts collections', () => {
     expect(LOCALES.length * CONTENT_TYPES.length).toBeGreaterThan(0)
   })
 
+  it('uses a /${type} collection prefix and no /imported prefix (D-04)', () => {
+    expect(config).toContain('prefix: `/${type}`')
+    expect(config).not.toContain('/imported')
+  })
+
   it('excludes imported dirs from content_en/content_de and keeps the articles exclude', () => {
     expect(config).toContain('`${locale}/${type}/**`')
     for (const l of LOCALES) {
