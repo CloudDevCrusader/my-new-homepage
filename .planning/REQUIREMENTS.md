@@ -10,17 +10,17 @@
 - [x] **BASE-03**: Static generation (`nuxt generate`) deploys to Vercel
 
 ### Unified model
-- [ ] **MODEL-01**: One small shared Zod frontmatter schema module is used by both the importer and `content.config.ts`
-- [ ] **MODEL-02**: Only `id` and `title` are required in frontmatter; the page body is rendered as markdown
-- [ ] **MODEL-03**: Per-locale collections (`*_en`, `*_de`) are built from the same schema
+- [x] **MODEL-01**: One small shared Zod frontmatter schema module is used by both the importer and `content.config.ts`
+- [x] **MODEL-02**: Only `id` and `title` are required in frontmatter; the page body is rendered as markdown
+- [x] **MODEL-03**: Per-locale collections (`*_en`, `*_de`) are built from the same schema
 
 ### Importer
-- [ ] **IMPORT-01**: `pnpm import:notion` runs offline and writes committed output to `content/` and `public/notion/`
+- [x] **IMPORT-01**: `pnpm import:notion` runs offline and writes committed output to `content/` and `public/notion/`
 - [ ] **IMPORT-02**: Parses `Key: value` page headers, merges `*_all.csv` metadata, and handles BOM, NFC normalization, hash suffixes and URL-encoded asset paths
 - [ ] **IMPORT-03**: Placeholder pages (`Untitled`, `Project Title`) and orphan CSVs are dropped and reported
 - [ ] **IMPORT-04**: Extracts intro, skills, certifications and work experience from the root page where present
 - [ ] **IMPORT-05**: Contact details are published only through an explicit allowlist; the phone number is off by default
-- [ ] **IMPORT-06**: Vitest covers the parsers
+- [x] **IMPORT-06**: Vitest covers the parsers
 
 ### Content and sections
 - [ ] **SECT-01**: Intro & contact

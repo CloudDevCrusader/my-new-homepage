@@ -7,7 +7,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 ## Phases
 
 - [x] **Phase 1: De-template** - Strip Canvas branding and unused modules, switch fr to de, confirm static deploy (completed 2026-12-06)
-- [ ] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest
+- [x] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest (completed 2026-12-06)
 - [ ] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data
 - [ ] **Phase 4: EN vertical slice** - Render all six sections in English end to end
 - [ ] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure
@@ -42,11 +42,11 @@ Plans:
   3. `*_en` and `*_de` collections exist and are built from the same schema
   4. `pnpm import:notion` runs with no network and writes committed output to `content/` and `public/notion/`
   5. `pnpm test` runs vitest on the importer parsers
-**Plans**: 3 plans
+**Plans**: 3/3 plans complete
 Plans:
-- [ ] 02-01-PLAN.md — Gated install (tsx, vitest, gray-matter), shared Zod frontmatter schema + tests, `id` experiment
-- [ ] 02-02-PLAN.md — Offline importer (tracer + heading split + cleaning), deterministic writer, `import:notion`, committed output, idempotency
-- [ ] 02-03-PLAN.md — Loop-generated `*_en`/`*_de` collections + glob exclusions, minimal imported-page route, `pnpm generate` check
+- [x] 02-01-PLAN.md — Gated install (tsx, vitest, gray-matter), shared Zod frontmatter schema + tests, `id` experiment
+- [x] 02-02-PLAN.md — Offline importer (tracer + heading split + cleaning), deterministic writer, `import:notion`, committed output, idempotency
+- [x] 02-03-PLAN.md — Loop-generated `*_en`/`*_de` collections + glob exclusions, minimal imported-page route, `pnpm generate` check
 
 ### Phase 3: Parsing, assets, PII
 **Goal**: The importer turns the real Notion export into clean, validated records with working assets and no leaked contact data
@@ -102,7 +102,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. De-template | 4/4 | Complete    | 2026-12-06 |
-| 2. Model + importer skeleton | 0/TBD | Not started | - |
+| 2. Model + importer skeleton | 3/3 | Complete    | 2026-12-06 |
 | 3. Parsing, assets, PII | 0/TBD | Not started | - |
 | 4. EN vertical slice | 0/TBD | Not started | - |
 | 5. i18n | 0/TBD | Not started | - |
