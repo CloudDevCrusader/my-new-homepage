@@ -6,7 +6,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 
 ## Phases
 
-- [ ] **Phase 1: De-template** - Strip Canvas branding and unused modules, switch fr to de, confirm static deploy
+- [x] **Phase 1: De-template** - Strip Canvas branding and unused modules, switch fr to de, confirm static deploy (completed 2026-12-06)
 - [ ] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest
 - [ ] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data
 - [ ] **Phase 4: EN vertical slice** - Render all six sections in English end to end
@@ -24,12 +24,12 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
   2. The site builds and runs with `en` and `de` locales, and the `fr` locale and content are gone
   3. `nuxt generate` completes and produces a static output deployable to Vercel
   4. The site shows Markus Wagner naming and metadata, not template placeholders
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 Plans:
-- [ ] 01-01-PLAN.md — Remove modules (Quasar, content-island, Studio, vue-sonner), toasts to useToast, repoint Resend form, site URL, root route
-- [ ] 01-02-PLAN.md — fr→de swap (config, collections, types, content copy, German i18n)
-- [ ] 01-03-PLAN.md — Hugo identity replacement, text logo, LICENSE/Docker/CI cleanup, fix copilot-instructions
-- [ ] 01-04-PLAN.md — Verification: typecheck, lint, generate, leftover greps
+- [x] 01-01-PLAN.md — Remove modules (Quasar, content-island, Studio, vue-sonner), toasts to useToast, repoint Resend form, site URL, root route
+- [x] 01-02-PLAN.md — fr→de swap (config, collections, types, content copy, German i18n)
+- [x] 01-03-PLAN.md — Hugo identity replacement, text logo, LICENSE/Docker/CI cleanup, fix copilot-instructions
+- [x] 01-04-PLAN.md — Verification: typecheck, lint, generate, leftover greps
 **UI hint**: yes
 
 ### Phase 2: Model + importer skeleton
@@ -97,7 +97,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. De-template | 0/TBD | Not started | - |
+| 1. De-template | 4/4 | Complete    | 2026-12-06 |
 | 2. Model + importer skeleton | 0/TBD | Not started | - |
 | 3. Parsing, assets, PII | 0/TBD | Not started | - |
 | 4. EN vertical slice | 0/TBD | Not started | - |

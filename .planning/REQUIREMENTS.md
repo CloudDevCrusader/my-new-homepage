@@ -5,9 +5,9 @@
 ## v1 Requirements
 
 ### Site baseline
-- [ ] **BASE-01**: Strip Canvas template branding, Hugo Richard identity (sample projects/articles exempt), canvas.hrcd.fr URLs and unused modules (Quasar, content-island, Studio) from `markuswagner.cloud/`; Resend is kept
-- [ ] **BASE-02**: Replace the `fr` locale with `de`; site builds with `en` and `de`
-- [ ] **BASE-03**: Static generation (`nuxt generate`) deploys to Vercel
+- [x] **BASE-01**: Strip Canvas template branding, Hugo Richard identity (sample projects/articles exempt), canvas.hrcd.fr URLs and unused modules (Quasar, content-island, Studio) from `markuswagner.cloud/`; Resend is kept
+- [x] **BASE-02**: Replace the `fr` locale with `de`; site builds with `en` and `de`
+- [x] **BASE-03**: Static generation (`nuxt generate`) deploys to Vercel
 
 ### Unified model
 - [ ] **MODEL-01**: One shared Zod schema module is used by both the importer and `content.config.ts`
