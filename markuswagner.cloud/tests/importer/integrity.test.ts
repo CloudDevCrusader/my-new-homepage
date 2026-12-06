@@ -3,6 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
+import { formatReport } from '../../importer/report'
 import { runImport } from '../../importer/run'
 
 const INPUT = path.resolve(__dirname, '../../../notion-export')
@@ -76,5 +77,25 @@ describe('integrity (D-07)', () => {
   it('real export imports', () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'integrity-real-'))
     expect(() => runImport({ input: INPUT, out })).not.toThrow()
+  })
+})
+
+describe('import report (D-08)', () => {
+  const run = () => runImport({ input: INPUT, out: fs.mkdtempSync(path.join(os.tmpdir(), 'integrity-rep-')) })
+  it('lists placeholders and the Projects CSV orphan', () => {
+    const lines = formatReport(run())
+    expect(lines.some(l => /^dropped placeholder-page: Project Title/.test(l))).toBe(true)
+    expect(lines.some(l => /^dropped placeholder-page: Untitled/.test(l))).toBe(true)
+    expect(lines.some(l => /^dropped orphan-csv: Projects\b/.test(l))).toBe(true)
+    expect(lines.at(-1)).toBe('integrity: ok')
+  })
+  it('is deterministic and path-free', () => {
+    const a = formatReport(run())
+    expect(formatReport(run())).toEqual(a)
+    for (const l of a) {
+      expect(l).not.toContain(os.tmpdir())
+      expect(l).not.toMatch(/\/Users\/|notion-export\//)
+      expect(l).not.toMatch(/[0-9a-f]{32}/)
+    }
   })
 })

@@ -8,7 +8,7 @@ import { checkInternalLinks } from './links'
 import { parseCsv } from './csv'
 import { discoverCsvs, discoverProjects, discoverRoot } from './discover'
 import { mergeProject, normTitle, parseHeaderLines } from './merge'
-import { slug, stripNotionId } from './slug'
+import { nfc, slug, stripNotionId } from './slug'
 import { splitRoot } from './split'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
@@ -23,7 +23,7 @@ function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetC
         return registerAsset(ref, baseDir, ctx)
       }
       catch (e) {
-        throw new Error(`${label}: unresolved Images ref ${ref} (${(e as Error).message})`)
+        throw new Error(`${label}: unresolved Images ref ${ref} (${(e as Error).message})`, { cause: e })
       }
     }).join(', ')
   }
@@ -31,7 +31,16 @@ function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetC
 }
 
 export interface RunOptions { input: string, out: string }
-export interface RunResult { files: string[], assets: string[], skipped: string[], unmatchedCsvRows: string[] }
+export type DroppedKind = 'placeholder-page' | 'orphan-csv' | 'unmapped-heading' | 'unmatched-csv-row'
+export interface Dropped { kind: DroppedKind, name: string, detail: string }
+export interface RunResult {
+  files: string[]
+  assets: string[]
+  dropped: Dropped[]
+  skipped: string[] // legacy view derived from dropped
+  unmatchedCsvRows: string[]
+  pageCount: number
+}
 
 const PLACEHOLDER_TITLES = new Set(['project title', 'untitled'])
 
@@ -45,7 +54,11 @@ export function runImport(opts: RunOptions): RunResult {
   const pages: Array<Parameters<typeof writePage>[2]> = []
 
   // D-07/D-09: heading-based split of the root page.
-  const { chunks, skipped } = splitRoot(matter(fs.readFileSync(root.file, 'utf8')).content)
+  const { chunks, skipped: splitSkipped } = splitRoot(matter(fs.readFileSync(root.file, 'utf8')).content)
+  const dropped: Dropped[] = splitSkipped.map((t) => {
+    const m = /^(.*) \((.*)\)$/s.exec(t)
+    return { kind: 'unmapped-heading' as const, name: m?.[1] ?? t, detail: m?.[2] ?? '' }
+  })
   for (const c of chunks) {
     checkInternalLinks(c.body, root.exportDir, ctx, c.title)
     pages.push({
@@ -57,6 +70,9 @@ export function runImport(opts: RunOptions): RunResult {
 
   // CSV rows per kind, keyed by normalised title (D-05); duplicates throw.
   const csvRows = new Map<string, Map<string, Record<string, string>>>()
+  for (const f of discoverCsvs(root.assetDir).other) {
+    dropped.push({ kind: 'orphan-csv', name: stripNotionId(path.basename(f)), detail: 'orphan CSV, no pages' })
+  }
   const csvNames = new Map<string, string>()
   const matched = new Set<string>()
   for (const c of discoverCsvs(root.assetDir).all) {
@@ -79,7 +95,7 @@ export function runImport(opts: RunOptions): RunResult {
     const h1 = /^# (.+?)\s*$/m.exec(parsed.content)
     const title = (h1?.[1] ?? stripNotionId(path.basename(p.file, '.md'))).trim()
     if (PLACEHOLDER_TITLES.has(title.toLowerCase())) {
-      skipped.push(`${title} (placeholder project page, ${path.basename(path.dirname(p.file))})`)
+      dropped.push({ kind: 'placeholder-page', name: title, detail: `placeholder project page, ${nfc(path.basename(path.dirname(p.file)))}` })
       continue
     }
     const id = slug(title)
@@ -107,5 +123,7 @@ export function runImport(opts: RunOptions): RunResult {
   const files = pages.map(pg => writePage(opts.out, 'en', pg))
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
   const unmatchedCsvRows = [...csvNames].filter(([k]) => !matched.has(k)).map(([, n]) => n).sort()
-  return { files, assets: [...ctx.assets.keys()].sort(), skipped, unmatchedCsvRows }
+  for (const n of unmatchedCsvRows) dropped.push({ kind: 'unmatched-csv-row', name: n, detail: 'CSV row without page' })
+  const skipped = dropped.filter(d => d.kind !== 'unmatched-csv-row').map(d => `${d.name} (${d.detail})`)
+  return { files, assets: [...ctx.assets.keys()].sort(), dropped, skipped, unmatchedCsvRows, pageCount: pages.length }
 }
