@@ -42,7 +42,13 @@ Plans:
   3. `*_en` and `*_de` collections exist and are built from the same schema
   4. `pnpm import:notion` runs with no network and writes committed output to `content/` and `public/notion/`
   5. `pnpm test` runs vitest on the importer parsers
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 02-01-PLAN.md — Wave 0: gated dependency install (human-verify), vitest/tsconfig/scripts, `id` vs Nuxt Content experiment
+- [ ] 02-02-PLAN.md — Shared Zod schema module (`schemas/content-model.ts`) + tests
+- [ ] 02-03-PLAN.md — Per-locale `*_en`/`*_de` collections in `content.config.ts` + glob exclusions
+- [ ] 02-04-PLAN.md — Importer discovery, slug, experience + education parsers (real export, vitest)
+- [ ] 02-05-PLAN.md — Deterministic writer, `import:notion` CLI, committed output, idempotency + phase gate
 
 ### Phase 3: Parsing, assets, PII
 **Goal**: The importer turns the real Notion export into clean, validated records with working assets and no leaked contact data
