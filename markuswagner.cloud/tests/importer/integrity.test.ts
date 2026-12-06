@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
 import { runImport } from '../../importer/run'
 
@@ -19,6 +20,41 @@ function firstProject(input: string): string {
   const f = fs.readdirSync(cp).sort().find(e => e.endsWith('.md'))!
   return path.join(cp, f)
 }
+
+function walk(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])
+}
+
+describe('Images header and /notion/ URL existence (D-07)', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'integrity-img-'))
+  runImport({ input: INPUT, out })
+  it('Brother Truck Showcase images are sanitised /notion/ URLs and copied', () => {
+    const { data } = matter(fs.readFileSync(path.join(out, 'content/en/project/brother-truck-showcase.md'), 'utf8'))
+    expect(data.images).toHaveLength(2)
+    for (const u of data.images as string[]) {
+      expect(u).toMatch(/^\/notion\/[^\s]+$/)
+      expect(fs.existsSync(path.join(out, 'public', u))).toBe(true)
+    }
+  })
+  it('missing Images ref throws', () => {
+    const t = tmpCopy()
+    const f = firstProject(t.input)
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/^(# .+\n)/m, '$1\nImages: nope/missing.jpg\n'))
+    expect(() => runImport(t)).toThrow(/unresolved Images ref nope\/missing\.jpg/)
+  })
+  it('every /notion/ URL in generated markdown exists under public/notion', () => {
+    const files = walk(path.join(out, 'content/en')).filter(f => f.endsWith('.md'))
+    let count = 0
+    for (const f of files) {
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/\/notion\/[^\s)"'<>,]+/g)) {
+        count++
+        expect(fs.existsSync(path.join(out, 'public', m[0])), `${f}: ${m[0]}`).toBe(true)
+      }
+    }
+    expect(count).toBeGreaterThan(0)
+  })
+})
 
 describe('integrity (D-07)', () => {
   it('broken internal link throws naming page and ref', () => {

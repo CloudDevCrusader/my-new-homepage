@@ -25,6 +25,11 @@ function register(ref: string, pageDir: string, ctx: AssetCtx): string {
   return `/notion/${dest}`
 }
 
+/** Register one asset ref (any file) and return its /notion/ URL; throws when unresolved. */
+export function registerAsset(ref: string, pageDir: string, ctx: AssetCtx): string {
+  return register(ref, pageDir, ctx)
+}
+
 export function rewriteAssets(body: string, pageDir: string, ctx: AssetCtx): string {
   return body
     .replace(/(!\[[^\]]*\]\()([^)\s]+)(\))/g, (m, a: string, ref: string, c: string) =>

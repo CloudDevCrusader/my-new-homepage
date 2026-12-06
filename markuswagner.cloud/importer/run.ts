@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
-import { rewriteAssets, type AssetCtx } from './assets'
+import { registerAsset, rewriteAssets, type AssetCtx } from './assets'
 import { clean } from './clean'
 import { checkInternalLinks } from './links'
 import { parseCsv } from './csv'
@@ -12,6 +12,23 @@ import { slug, stripNotionId } from './slug'
 import { splitRoot } from './split'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
+
+/** Rewrite the comma-separated Images value to /notion/ URLs, resolving refs against baseDir. */
+function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetCtx, label: string): Record<string, string> {
+  const out = { ...row }
+  for (const k of Object.keys(out)) {
+    if (k.trim() !== 'Images' || !out[k]!.trim()) continue
+    out[k] = out[k]!.split(',').map(s => s.trim()).filter(Boolean).map((ref) => {
+      try {
+        return registerAsset(ref, baseDir, ctx)
+      }
+      catch (e) {
+        throw new Error(`${label}: unresolved Images ref ${ref} (${(e as Error).message})`)
+      }
+    }).join(', ')
+  }
+  return out
+}
 
 export interface RunOptions { input: string, out: string }
 export interface RunResult { files: string[], assets: string[], skipped: string[], unmatchedCsvRows: string[] }
@@ -71,11 +88,11 @@ export function runImport(opts: RunOptions): RunResult {
     const withoutH1 = parsed.content.replace(/^# .+\n?/m, '')
     const header = parseHeaderLines(withoutH1)
     let data: Record<string, unknown> = { id, title, type: 'project', kind: p.kind, order: order++ }
-    data = mergeProject(data, header.fields)
+    data = mergeProject(data, rewriteImages(header.fields, path.dirname(p.file), ctx, title))
     const rowKey = normTitle(title)
     const row = csvRows.get(p.kind)?.get(rowKey)
     if (row) {
-      data = mergeProject(data, row)
+      data = mergeProject(data, rewriteImages(row, root.exportDir, ctx, title))
       matched.add(`${p.kind}:${rowKey}`)
     }
     checkInternalLinks(header.rest, path.dirname(p.file), ctx, title)
