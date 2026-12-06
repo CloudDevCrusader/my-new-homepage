@@ -20,7 +20,7 @@ describe('normTitle', () => {
 
 describe('mergeProject / parseHeaderLines', () => {
   it('CSV overrides page header; empties never overwrite', () => {
-    const a = mergeProject({ id: 'x', title: 'X' }, { 'URL': 'http://old', 'Tags': 'a, b' })
+    const a = mergeProject({ id: 'x', title: 'X' }, { URL: 'http://old', Tags: 'a, b' })
     const b = mergeProject(a, { 'URL ': 'http://new', 'Tags': '' })
     expect(b.url).toBe('http://new')
     expect(b.tags).toEqual(['a', 'b'])

@@ -42,13 +42,11 @@ export function mergeProject(
     if (val !== undefined) fields[key] = val
   }
   // Fixed key order: existing keys first, then mapped keys in mapping order.
-  for (const [, key] of FIELD_MAP) {
-    if (key in fields) {
-      delete out[key]
-      out[key] = fields[key]
-    }
-  }
-  return out
+  const mapped = new Set(FIELD_MAP.map(([, k]) => k))
+  const result: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(out)) if (!(mapped.has(k) && k in fields)) result[k] = v
+  for (const [, key] of FIELD_MAP) if (key in fields) result[key] = fields[key]
+  return result
 }
 
 const HEADER_KEYS = new Set(FIELD_MAP.map(([k]) => k))

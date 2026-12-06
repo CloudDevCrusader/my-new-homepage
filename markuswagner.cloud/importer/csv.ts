@@ -6,35 +6,67 @@ export function parseCsv(input: string): Array<Record<string, string>> {
   let cell = ''
   let inQuotes = false
   let wasQuoted = false
-  const endCell = () => { row.push(cell); cell = ''; wasQuoted = false }
-  const endRow = () => {
+
+  function endCell(): void {
+    row.push(cell)
+    cell = ''
+    wasQuoted = false
+  }
+  function endRow(): void {
     endCell()
-    if (row.some(c => c.trim() !== '')) rows.push(row)
+    if (row.some(c => c.trim() !== '')) {
+      rows.push(row)
+    }
     row = []
   }
+
   for (let i = 0; i < text.length; i++) {
     const ch = text[i]!
     if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') { cell += '"'; i++ }
-        else inQuotes = false
+      if (ch !== '"') {
+        cell += ch
       }
-      else cell += ch
+      else if (text[i + 1] === '"') {
+        cell += '"'
+        i++
+      }
+      else {
+        inQuotes = false
+      }
     }
-    else if (ch === '"' && cell === '' && !wasQuoted) { inQuotes = true; wasQuoted = true }
-    else if (ch === ',') endCell()
-    else if (ch === '\r') { if (text[i + 1] === '\n') i++; endRow() }
-    else if (ch === '\n') endRow()
-    else cell += ch
+    else if (ch === '"' && cell === '' && !wasQuoted) {
+      inQuotes = true
+      wasQuoted = true
+    }
+    else if (ch === ',') {
+      endCell()
+    }
+    else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text[i + 1] === '\n') {
+        i++
+      }
+      endRow()
+    }
+    else {
+      cell += ch
+    }
   }
-  if (inQuotes) throw new Error('Unterminated quote in CSV')
-  if (cell !== '' || row.length > 0) endRow()
+  if (inQuotes) {
+    throw new Error('Unterminated quote in CSV')
+  }
+  if (cell !== '' || row.length > 0) {
+    endRow()
+  }
   const [header, ...body] = rows
-  if (!header) return []
+  if (!header) {
+    return []
+  }
   const keys = header.map(h => h.trim())
   return body.map((r) => {
     const o: Record<string, string> = {}
-    keys.forEach((k, i) => { o[k] = r[i] ?? '' })
+    keys.forEach((k, i) => {
+      o[k] = r[i] ?? ''
+    })
     return o
   })
 }
