@@ -58,7 +58,11 @@ Plans:
   3. `Untitled`/`Project Title` placeholders and orphan CSVs are dropped and listed in the import report
   4. Intro, skills, certifications and work experience are extracted from the root page where present
   5. Only allowlisted contact details appear in output, the phone number is absent by default, and a check fails if it appears
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 03-01-PLAN.md — CSV parser, merge into project frontmatter by normalized title, schema extension
+- [ ] 03-02-PLAN.md — Asset/link integrity (fail on unresolved), placeholder/orphan drops, deterministic import report
+- [ ] 03-03-PLAN.md — Profile page from intro, contact allowlist, PII test, strict idempotency gate
 
 ### Phase 4: EN vertical slice
 **Goal**: Visitors can read the full portfolio in English, generated from the import
