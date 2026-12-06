@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
-    "import:notion": "tsx importer/cli.ts"
+    "import:notion": "tsx importer/cli.ts",
+    "check:idempotent": "bash scripts/check-idempotent.sh"
   },
   "packageManager": "pnpm@11.29.0",
   "dependencies": {
