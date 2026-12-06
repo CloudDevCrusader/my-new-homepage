@@ -3,22 +3,17 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { rewriteAssets, type AssetCtx } from './assets'
-import { discoverRoot } from './discover'
-import { slug } from './slug'
+import { clean } from './clean'
+import { discoverProjects, discoverRoot } from './discover'
+import { slug, stripNotionId } from './slug'
+import { splitRoot } from './split'
+import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
 
 export interface RunOptions { input: string, out: string }
 export interface RunResult { files: string[], assets: string[], skipped: string[] }
 
-// TRACER (Task 1): whole "My personal experience" H1 chunk as ONE page.
-function extractExperience(text: string): string {
-  const lines = text.replace(/\r\n?/g, '\n').split('\n')
-  const start = lines.findIndex(l => /^# My personal experience\s*$/.test(l))
-  if (start < 0) throw new Error('Experience heading not found')
-  let end = lines.findIndex((l, i) => i > start && /^# /.test(l))
-  if (end < 0) end = lines.length
-  return lines.slice(start + 1, end).join('\n')
-}
+const PLACEHOLDER_TITLES = new Set(['project title', 'untitled'])
 
 export function runImport(opts: RunOptions): RunResult {
   const root = discoverRoot(opts.input)
@@ -27,14 +22,42 @@ export function runImport(opts: RunOptions): RunResult {
     assetDirName: path.basename(root.assetDir),
     assets: new Map(),
   }
-  const parsed = matter(fs.readFileSync(root.file, 'utf8'))
-  const body = rewriteAssets(extractExperience(parsed.content), root.exportDir, ctx)
-  resetGenerated(opts.out, 'en', ['experience'])
-  const files = [writePage(opts.out, 'en', {
-    type: 'experience',
-    data: { id: slug('My personal experience'), title: 'My personal experience', type: 'experience', order: 0 },
-    body,
-  })]
+  const pages: Array<Parameters<typeof writePage>[2]> = []
+
+  // D-07/D-09: heading-based split of the root page.
+  const { chunks, skipped } = splitRoot(matter(fs.readFileSync(root.file, 'utf8')).content)
+  for (const c of chunks) {
+    pages.push({
+      type: c.type,
+      data: { id: c.id, title: c.title, type: c.type, order: c.order },
+      body: clean(rewriteAssets(c.body, root.exportDir, ctx)),
+    })
+  }
+
+  // Notion subpages as project pages; CSVs are ignored (Phase 3).
+  const usedIds = new Set<string>()
+  let order = 0
+  for (const p of discoverProjects(root.assetDir)) {
+    const parsed = matter(fs.readFileSync(p.file, 'utf8'))
+    const h1 = /^# (.+?)\s*$/m.exec(parsed.content)
+    const title = (h1?.[1] ?? stripNotionId(path.basename(p.file, '.md'))).trim()
+    if (PLACEHOLDER_TITLES.has(title.toLowerCase())) {
+      skipped.push(`${title} (placeholder project page, ${path.basename(path.dirname(p.file))})`)
+      continue
+    }
+    const id = slug(title)
+    if (usedIds.has(id)) throw new Error(`Duplicate project id ${id}`)
+    usedIds.add(id)
+    const withoutH1 = parsed.content.replace(/^# .+\n?/m, '')
+    pages.push({
+      type: 'project',
+      data: { id, title, type: 'project', kind: p.kind, order: order++ },
+      body: clean(rewriteAssets(withoutH1, path.dirname(p.file), ctx)),
+    })
+  }
+
+  resetGenerated(opts.out, 'en', CONTENT_TYPES)
+  const files = pages.map(pg => writePage(opts.out, 'en', pg))
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
-  return { files, assets: [...ctx.assets.keys()].sort(), skipped: [] }
+  return { files, assets: [...ctx.assets.keys()].sort(), skipped }
 }
