@@ -24,7 +24,12 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
   2. The site builds and runs with `en` and `de` locales, and the `fr` locale and content are gone
   3. `nuxt generate` completes and produces a static output deployable to Vercel
   4. The site shows Markus Wagner naming and metadata, not template placeholders
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 01-01-PLAN.md — Remove modules (Quasar, content-island, Studio, vue-sonner), toasts to useToast, repoint Resend form, site URL, root route
+- [ ] 01-02-PLAN.md — fr→de swap (config, collections, types, content copy, German i18n)
+- [ ] 01-03-PLAN.md — Hugo identity replacement, text logo, LICENSE/Docker/CI cleanup, fix copilot-instructions
+- [ ] 01-04-PLAN.md — Verification: typecheck, lint, generate, leftover greps
 **UI hint**: yes
 
 ### Phase 2: Model + importer skeleton

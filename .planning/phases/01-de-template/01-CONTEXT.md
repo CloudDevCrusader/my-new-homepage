@@ -29,6 +29,14 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a clean Nuxt 4 site 
 ### Visual design
 - **D-06:** Keep the Canvas look. Only swap colors, logo and fonts.
 
+### Added during planning
+- **D-07:** Site URL is `https://markuswagner.cloud`.
+- **D-08:** Logo is a neutral text logo "Markus Wagner"; keep the primary color; refine later.
+- **D-09:** Keep the contact form and Resend (reverses the research recommendation to drop them). Resend stays a dependency; the form is repointed to Markus Wagner.
+- **D-10:** Remove the `LICENSE` file. (Note: the code is derived from Apache-2.0 Canvas; the owner accepted this.)
+- **D-11:** Remove Hugo's `analytics.hrcd.fr` script now; own analytics comes later.
+- **D-12:** Remove the `routeRules['/'] = { prerender: false }` workaround or add a root redirect so the static output resolves `/`.
+
 ### the agent's Discretion
 - Order of module removal, DE locale file layout, and how the DE nav labels are produced.
 
