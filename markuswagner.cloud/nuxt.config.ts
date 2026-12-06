@@ -5,22 +5,9 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
     '@nuxt/content',
-    'nuxt-studio',
     '@nuxt/image',
     '@nuxt/scripts',
-    'vue-sonner/nuxt',
-    '@content-island/nuxt',
-    'nuxt-quasar-ui',
   ],
-
-  imports: {
-    presets: [
-      {
-        from: 'vue-sonner',
-        imports: ['toast'],
-      },
-    ],
-  },
 
   devtools: {
     enabled: true,
@@ -29,7 +16,7 @@ export default defineNuxtConfig({
   css: ['~/assets/style/main.css'],
 
   site: {
-    url: 'https://canvas.hrcd.fr',
+    url: 'https://markuswagner.cloud',
     defaultLocale: 'en',
     indexable: true,
   },
@@ -37,13 +24,6 @@ export default defineNuxtConfig({
   colorMode: {
     preference: 'dark',
     fallback: 'dark',
-  },
-
-  content: {
-    preview: {
-      api: 'https://api.nuxt.studio',
-      dev: true,
-    },
   },
 
   mdc: {
@@ -62,11 +42,6 @@ export default defineNuxtConfig({
     },
   },
 
-  routeRules: {
-    // Needed to activate preview on Nuxt Studio
-    '/': { prerender: false },
-  },
-
   experimental: {
     viewTransition: true,
   },
@@ -74,9 +49,6 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-05',
 
   nitro: {
-    experimental: {
-      websocket: true,
-    },
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
@@ -126,16 +98,5 @@ export default defineNuxtConfig({
 
   ogImage: {
     zeroRuntime: true,
-  },
-
-  studio: {
-    route: '/admin',
-
-    repository: {
-      provider: 'github',
-      owner: 'HugoRCD',
-      repo: 'canvas',
-      branch: 'main',
-    },
   },
 })

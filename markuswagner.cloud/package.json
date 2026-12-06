@@ -1,10 +1,9 @@
 {
-  "name": "my-canvas",
-  "author": "HugoRCD",
+  "name": "markuswagner-cloud",
+  "author": "Markus Wagner",
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
-    "automd": "automd",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
@@ -17,7 +16,6 @@
   },
   "packageManager": "pnpm@11.29.0",
   "dependencies": {
-    "@content-island/nuxt": "0.2.2",
     "@nuxt/content": "^3.17.0",
     "@nuxt/devtools": "3.4.4",
     "@nuxt/image": "2.2.1",
@@ -25,23 +23,15 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/seo": "^3.4.0",
-    "@quasar/extras": "^2.1.0",
     "@vueuse/core": "14.4.0",
     "@vueuse/nuxt": "14.4.0",
-    "better-sqlite3": "^12.11.1",
     "nuxt": "4.7.0",
-    "nuxt-quasar-ui": "3.1.2",
-    "nuxt-studio": "1.8.2",
-    "quasar": "^2.36.0",
     "resend": "6.39.0",
-    "sitemap": "9.0.1",
     "ufo": "^1.6.4",
-    "vue-sonner": "2.0.9",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
-    "automd": "0.4.3",
     "eslint": "9.39.5"
   }
 }
