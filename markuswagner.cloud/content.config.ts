@@ -58,9 +58,9 @@ export const collections = {
     asSeoCollection({
       type: 'page',
       source: {
-        include: 'fr/**/*.md',
-        exclude: ['fr/articles/*.md'],
-        prefix: '/fr',
+        include: 'de/**/*.md',
+        exclude: ['de/articles/*.md'],
+        prefix: '/de',
       },
       schema: commonContentSchema,
     }),
@@ -79,8 +79,8 @@ export const collections = {
     asSeoCollection({
       type: 'page',
       source: {
-        include: 'fr/articles/*.md',
-        prefix: '/fr/articles',
+        include: 'de/articles/*.md',
+        prefix: '/de/articles',
       },
       schema: commonArticleSchema,
     }),
@@ -95,7 +95,7 @@ export const collections = {
   projects_fr: defineCollection(
     asSeoCollection({
       type: 'data',
-      source: 'fr/projects/*.json',
+      source: 'de/projects/*.json',
       schema: commonProjectSchema,
     }),
   ),
@@ -119,7 +119,7 @@ export const collections = {
   }),
   faq_fr: defineCollection({
     type: 'data',
-    source: 'fr/faq.json',
+    source: 'de/faq.json',
     schema: commonFaqSchema,
   }),
 }

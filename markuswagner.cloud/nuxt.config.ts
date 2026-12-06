@@ -55,7 +55,7 @@ export default defineNuxtConfig({
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
-      routes: ['/en', '/fr'],
+      routes: ['/en', '/de'],
     },
   },
 
@@ -74,7 +74,7 @@ export default defineNuxtConfig({
   i18n: {
     locales: [
       { code: 'en', name: 'English', language: 'en-US' },
-      { code: 'fr', name: 'French', language: 'fr-FR' },
+      { code: 'de', name: 'Deutsch', language: 'de-DE' },
     ],
     detectBrowserLanguage: {
       useCookie: true,
