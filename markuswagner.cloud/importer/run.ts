@@ -4,14 +4,16 @@ import path from 'node:path'
 import matter from 'gray-matter'
 import { rewriteAssets, type AssetCtx } from './assets'
 import { clean } from './clean'
-import { discoverProjects, discoverRoot } from './discover'
+import { parseCsv } from './csv'
+import { discoverCsvs, discoverProjects, discoverRoot } from './discover'
+import { mergeProject, normTitle, parseHeaderLines } from './merge'
 import { slug, stripNotionId } from './slug'
 import { splitRoot } from './split'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
 
 export interface RunOptions { input: string, out: string }
-export interface RunResult { files: string[], assets: string[], skipped: string[] }
+export interface RunResult { files: string[], assets: string[], skipped: string[], unmatchedCsvRows: string[] }
 
 const PLACEHOLDER_TITLES = new Set(['project title', 'untitled'])
 
@@ -34,7 +36,23 @@ export function runImport(opts: RunOptions): RunResult {
     })
   }
 
-  // Notion subpages as project pages; CSVs are ignored (Phase 3).
+  // CSV rows per kind, keyed by normalised title (D-05); duplicates throw.
+  const csvRows = new Map<string, Map<string, Record<string, string>>>()
+  const csvNames = new Map<string, string>()
+  const matched = new Set<string>()
+  for (const c of discoverCsvs(root.assetDir).all) {
+    const m = csvRows.get(c.kind) ?? new Map<string, Record<string, string>>()
+    for (const row of parseCsv(fs.readFileSync(c.file, 'utf8'))) {
+      const key = normTitle(row.Name ?? '')
+      if (!key) continue
+      if (m.has(key)) throw new Error(`Duplicate CSV row name "${row.Name}" in ${path.basename(c.file)}`)
+      m.set(key, row)
+      csvNames.set(`${c.kind}:${key}`, (row.Name ?? '').trim())
+    }
+    csvRows.set(c.kind, m)
+  }
+
+  // Notion subpages as project pages.
   const usedIds = new Set<string>()
   let order = 0
   for (const p of discoverProjects(root.assetDir)) {
@@ -49,15 +67,25 @@ export function runImport(opts: RunOptions): RunResult {
     if (usedIds.has(id)) throw new Error(`Duplicate project id ${id}`)
     usedIds.add(id)
     const withoutH1 = parsed.content.replace(/^# .+\n?/m, '')
+    const header = parseHeaderLines(withoutH1)
+    let data: Record<string, unknown> = { id, title, type: 'project', kind: p.kind, order: order++ }
+    data = mergeProject(data, header.fields)
+    const rowKey = normTitle(title)
+    const row = csvRows.get(p.kind)?.get(rowKey)
+    if (row) {
+      data = mergeProject(data, row)
+      matched.add(`${p.kind}:${rowKey}`)
+    }
     pages.push({
       type: 'project',
-      data: { id, title, type: 'project', kind: p.kind, order: order++ },
-      body: clean(rewriteAssets(withoutH1, path.dirname(p.file), ctx)),
+      data,
+      body: clean(rewriteAssets(header.rest, path.dirname(p.file), ctx)),
     })
   }
 
   resetGenerated(opts.out, 'en', CONTENT_TYPES)
   const files = pages.map(pg => writePage(opts.out, 'en', pg))
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
-  return { files, assets: [...ctx.assets.keys()].sort(), skipped }
+  const unmatchedCsvRows = [...csvNames].filter(([k]) => !matched.has(k)).map(([, n]) => n).sort()
+  return { files, assets: [...ctx.assets.keys()].sort(), skipped, unmatchedCsvRows }
 }

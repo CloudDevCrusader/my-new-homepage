@@ -12,6 +12,17 @@ export const frontmatterSchema = z.looseObject({
   title: z.string().nonempty(),
   type: z.string().optional(),
   order: z.number().optional(),
+  // Optional merged CSV columns (D-06).
+  kind: z.string().optional(),
+  date: z.string().optional(),
+  milestone: z.string().optional(),
+  participation: z.string().optional(),
+  description: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  technologies: z.array(z.string()).optional(),
+  url: z.string().optional(),
+  link: z.string().optional(),
+  images: z.array(z.string()).optional(),
 })
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>

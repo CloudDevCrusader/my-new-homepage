@@ -48,3 +48,23 @@ export function discoverProjects(assetDir: string): ProjectPage[] {
   }
   return out
 }
+
+export interface CsvDiscovery {
+  all: Array<{ file: string, kind: ProjectPage['kind'] }>
+  other: string[]
+}
+
+/** `*_all.csv` per project database (sorted) plus every other .csv for orphan reporting. */
+export function discoverCsvs(assetDir: string): CsvDiscovery {
+  const all: CsvDiscovery['all'] = []
+  const other: string[] = []
+  for (const name of fs.readdirSync(assetDir).sort()) {
+    if (!name.endsWith('.csv')) continue
+    const n = nfc(name)
+    const file = path.join(assetDir, name)
+    if (/_all\.csv$/i.test(n) && /^company projects/i.test(n)) all.push({ file, kind: 'company' })
+    else if (/_all\.csv$/i.test(n) && /^personal projects and articles/i.test(n)) all.push({ file, kind: 'personal' })
+    else other.push(file)
+  }
+  return { all, other }
+}
