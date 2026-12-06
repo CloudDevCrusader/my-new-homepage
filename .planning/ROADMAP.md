@@ -8,7 +8,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 
 - [x] **Phase 1: De-template** - Strip Canvas branding and unused modules, switch fr to de, confirm static deploy (completed 2026-12-06)
 - [x] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest (completed 2026-12-06)
-- [ ] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data
+- [x] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data (completed 2026-12-06)
 - [ ] **Phase 4: EN vertical slice** - Render all six sections in English end to end
 - [ ] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure
 - [ ] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist
@@ -58,11 +58,11 @@ Plans:
   3. `Untitled`/`Project Title` placeholders and orphan CSVs are dropped and listed in the import report
   4. Intro, skills, certifications and work experience are extracted from the root page where present
   5. Only allowlisted contact details appear in output, the phone number is absent by default, and a check fails if it appears
-**Plans**: 3 plans
+**Plans**: 3/3 plans complete
 Plans:
-- [ ] 03-01-PLAN.md — CSV parser, merge into project frontmatter by normalized title, schema extension
-- [ ] 03-02-PLAN.md — Asset/link integrity (fail on unresolved), placeholder/orphan drops, deterministic import report
-- [ ] 03-03-PLAN.md — Profile page from intro, contact allowlist, PII test, strict idempotency gate
+- [x] 03-01-PLAN.md — CSV parser, merge into project frontmatter by normalized title, schema extension
+- [x] 03-02-PLAN.md — Asset/link integrity (fail on unresolved), placeholder/orphan drops, deterministic import report
+- [x] 03-03-PLAN.md — Profile page from intro, contact allowlist, PII test, strict idempotency gate
 
 ### Phase 4: EN vertical slice
 **Goal**: Visitors can read the full portfolio in English, generated from the import
@@ -107,7 +107,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. De-template | 4/4 | Complete    | 2026-12-06 |
 | 2. Model + importer skeleton | 3/3 | Complete    | 2026-12-06 |
-| 3. Parsing, assets, PII | 0/TBD | Not started | - |
+| 3. Parsing, assets, PII | 3/3 | Complete    | 2026-12-06 |
 | 4. EN vertical slice | 0/TBD | Not started | - |
 | 5. i18n | 0/TBD | Not started | - |
 | 6. CV, legal, publish gate | 0/TBD | Not started | - |

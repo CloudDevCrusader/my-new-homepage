@@ -16,10 +16,10 @@
 
 ### Importer
 - [x] **IMPORT-01**: `pnpm import:notion` runs offline and writes committed output to `content/` and `public/notion/`
-- [ ] **IMPORT-02**: Parses `Key: value` page headers, merges `*_all.csv` metadata, and handles BOM, NFC normalization, hash suffixes and URL-encoded asset paths
-- [ ] **IMPORT-03**: Placeholder pages (`Untitled`, `Project Title`) and orphan CSVs are dropped and reported
-- [ ] **IMPORT-04**: Extracts intro, skills, certifications and work experience from the root page where present
-- [ ] **IMPORT-05**: Contact details are published only through an explicit allowlist; the phone number is off by default
+- [x] **IMPORT-02**: Parses `Key: value` page headers, merges `*_all.csv` metadata, and handles BOM, NFC normalization, hash suffixes and URL-encoded asset paths
+- [x] **IMPORT-03**: Placeholder pages (`Untitled`, `Project Title`) and orphan CSVs are dropped and reported
+- [x] **IMPORT-04**: Extracts intro, skills, certifications and work experience from the root page where present
+- [x] **IMPORT-05**: Contact details are published only through an explicit allowlist; the phone number is off by default
 - [x] **IMPORT-06**: Vitest covers the parsers
 
 ### Content and sections
