@@ -10,6 +10,7 @@ import { runImport } from '../../importer/run'
 import { clean } from '../../importer/clean'
 import { splitRoot } from '../../importer/split'
 import { GENERATED_MARKER } from '../../importer/write'
+import allowlist from '../../importer/contact-allowlist.json'
 
 const INPUT = path.resolve(__dirname, '../../../notion-export')
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'imp-'))
@@ -114,7 +115,9 @@ describe('idempotency, offline, schema, PII', () => {
   })
   it('contains no email or phone data', () => {
     for (const f of md()) {
-      const t = fs.readFileSync(f, 'utf8')
+      // Only the owner-committed allowlist values (email, LinkedIn) may appear (D-02/D-03).
+      let t = fs.readFileSync(f, 'utf8')
+      for (const e of allowlist) t = t.split(e.href).join(' ').split(e.value).join(' ')
       expect(t, f).not.toMatch(/[\w.+-]+@[a-z][\w-]*\.(?!(?:png|jpe?g|webp|gif|svg)\b)[a-z]{2,}/i) // '@2x.png' filenames are not emails
       expect(t, f).not.toMatch(/mailto:|tel:|\+49|\b0049\d/)
       expect(t, f).not.toMatch(/\(\+?\d{2}\)\s*-?\s*\d{3}/)
