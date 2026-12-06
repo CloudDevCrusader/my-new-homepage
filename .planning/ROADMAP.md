@@ -74,7 +74,13 @@ Plans:
   3. Company projects and personal projects/articles each have a list and detail pages with working images
   4. Certifications are listed
   5. A second import run produces no diff in `content/`
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 04-01-PLAN.md — Importer: split experience into per-role entries, role schema fields, drop external images, regenerate (wave 1)
+- [ ] 04-02-PLAN.md — Routes/collections: /works and /writing lists + detail pages, remove /imported (wave 2)
+- [ ] 04-03-PLAN.md — Experience timeline page, certifications/education on About (wave 3)
+- [ ] 04-04-PLAN.md — Home: intro + contact, skills, experience teaser, featured projects (wave 3)
+- [ ] 04-05-PLAN.md — Canvas sample removal + final verification gate (wave 4)
 **UI hint**: yes
 
 ### Phase 5: i18n
