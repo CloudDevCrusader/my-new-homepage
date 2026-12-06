@@ -11,6 +11,7 @@ import { mergeProject, normTitle, parseHeaderLines } from './merge'
 import { nfc, slug, stripNotionId } from './slug'
 import { extractProfile, type ContactEntry } from './profile'
 import { splitRoot } from './split'
+import { splitExperience } from './experience'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
 
@@ -67,6 +68,13 @@ export function runImport(opts: RunOptions): RunResult {
   })
   for (const c of chunks) {
     checkInternalLinks(c.body, root.exportDir, ctx, c.title)
+    if (c.type === 'experience') {
+      const rewritten = rewriteAssets(c.body, root.exportDir, ctx)
+      for (const r of splitExperience(rewritten)) {
+        pages.push({ type: 'experience', data: r.data, body: clean(r.body) })
+      }
+      continue
+    }
     pages.push({
       type: c.type,
       data: { id: c.id, title: c.title, type: c.type, order: c.order },

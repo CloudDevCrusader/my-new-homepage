@@ -23,6 +23,12 @@ export const frontmatterSchema = z.looseObject({
   url: z.string().optional(),
   link: z.string().optional(),
   images: z.array(z.string()).optional(),
+  // Experience role fields (Phase 4, D-02); `kind` is reused for freelance/part-time.
+  from: z.string().optional(),
+  to: z.string().optional(),
+  company: z.string().optional(),
+  position: z.string().optional(),
+  logo: z.string().optional(),
   // Allowlisted contact entries (profile page only, D-02).
   contact: z.array(z.object({
     type: z.enum(['email', 'linkedin', 'phone']),
