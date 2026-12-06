@@ -54,11 +54,13 @@
 - Publishing confidential client details
 
 ## Traceability
-| Phase | Requirements |
-|---|---|
-| 1 De-template | BASE-01..03 |
-| 2 Model + importer skeleton | MODEL-01..03, IMPORT-01, IMPORT-06 |
-| 3 Parsing, assets, PII | IMPORT-02..05 |
-| 4 EN vertical slice | SECT-01..06 |
-| 5 i18n | I18N-01..03 |
-| 6 CV, legal, publish gate | CV-01..02, LEGAL-01..02 |
+| Requirement | Phase | Status |
+|---|---|---|
+| BASE-01, BASE-02, BASE-03 | Phase 1: De-template | Pending |
+| MODEL-01, MODEL-02, MODEL-03, IMPORT-01, IMPORT-06 | Phase 2: Model + importer skeleton | Pending |
+| IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05 | Phase 3: Parsing, assets, PII | Pending |
+| SECT-01, SECT-02, SECT-03, SECT-04, SECT-05, SECT-06 | Phase 4: EN vertical slice | Pending |
+| I18N-01, I18N-02, I18N-03 | Phase 5: i18n | Pending |
+| CV-01, CV-02, LEGAL-01, LEGAL-02 | Phase 6: CV, legal, publish gate | Pending |
+
+Coverage: 25/25 v1 requirements mapped, no orphans.

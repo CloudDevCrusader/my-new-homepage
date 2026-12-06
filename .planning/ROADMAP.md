@@ -1,0 +1,100 @@
+# Roadmap: Markus Wagner Portfolio (markuswagner.cloud)
+
+## Overview
+
+Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) portfolio generated from `notion-export/`. The order is: strip the template, fix the model and importer skeleton, parse the messy data safely, ship an EN vertical slice, add German, then add the CV, legal pages and publish gate.
+
+## Phases
+
+- [ ] **Phase 1: De-template** - Strip Canvas branding and unused modules, switch fr to de, confirm static deploy
+- [ ] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest
+- [ ] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data
+- [ ] **Phase 4: EN vertical slice** - Render all six sections in English end to end
+- [ ] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure
+- [ ] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist
+
+## Phase Details
+
+### Phase 1: De-template
+**Goal**: `markuswagner.cloud/` is a clean Nuxt 4 site with Markus Wagner identity, `en`/`de` locales and no Canvas leftovers
+**Depends on**: Nothing (first phase)
+**Requirements**: BASE-01, BASE-02, BASE-03
+**Success Criteria** (what must be TRUE):
+  1. No Hugo Richard content, canvas.hrcd.fr URLs, Quasar, content-island, Studio or Resend remain in the source or dependencies
+  2. The site builds and runs with `en` and `de` locales, and the `fr` locale and content are gone
+  3. `nuxt generate` completes and produces a static output deployable to Vercel
+  4. The site shows Markus Wagner naming and metadata, not template placeholders
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 2: Model + importer skeleton
+**Goal**: One schema defines the content model for both the importer and Nuxt Content, and `pnpm import:notion` runs offline end to end on fixtures
+**Depends on**: Phase 1
+**Requirements**: MODEL-01, MODEL-02, MODEL-03, IMPORT-01, IMPORT-06
+**Success Criteria** (what must be TRUE):
+  1. The importer and `content.config.ts` import the same Zod schema module
+  2. A record with only `id` and `title` validates, and sparse real Notion data does not fail the build
+  3. `*_en` and `*_de` collections exist and are built from the same schema
+  4. `pnpm import:notion` runs with no network and writes committed output to `content/` and `public/notion/`
+  5. `pnpm test` runs vitest on the importer parsers
+**Plans**: TBD
+
+### Phase 3: Parsing, assets, PII
+**Goal**: The importer turns the real Notion export into clean, validated records with working assets and no leaked contact data
+**Depends on**: Phase 2
+**Requirements**: IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05
+**Success Criteria** (what must be TRUE):
+  1. Page `Key: value` headers and `*_all.csv` metadata merge into single records, despite BOMs, NFC/NFD names, hash suffixes and URL-encoded paths
+  2. Every asset referenced in imported content resolves under `public/notion/`, and unresolved links fail the import
+  3. `Untitled`/`Project Title` placeholders and orphan CSVs are dropped and listed in the import report
+  4. Intro, skills, certifications and work experience are extracted from the root page where present
+  5. Only allowlisted contact details appear in output, the phone number is absent by default, and a check fails if it appears
+**Plans**: TBD
+
+### Phase 4: EN vertical slice
+**Goal**: Visitors can read the full portfolio in English, generated from the import
+**Depends on**: Phase 3
+**Requirements**: SECT-01, SECT-02, SECT-03, SECT-04, SECT-05, SECT-06
+**Success Criteria** (what must be TRUE):
+  1. `pnpm import:notion && pnpm dev` shows a home page with intro and contact, and skills
+  2. A work experience timeline is visible
+  3. Company projects and personal projects/articles each have a list and detail pages with working images
+  4. Certifications are listed
+  5. A second import run produces no diff in `content/`
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 5: i18n
+**Goal**: German routes work with correct fallback behaviour, ready for DE text to be added later
+**Depends on**: Phase 4
+**Requirements**: I18N-01, I18N-02, I18N-03
+**Success Criteria** (what must be TRUE):
+  1. Every `/de` page renders, using EN content where no DE text exists, and a fallback report lists those pages
+  2. A language switcher moves between equivalent pages, and `hreflang` tags are present
+  3. Fallback DE pages carry `noindex`
+  4. A hand-edited DE override file replaces fields of the EN record and survives a re-import
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 6: CV, legal, publish gate
+**Goal**: The site is safe and legally ready to publish, with a printable CV in each language
+**Depends on**: Phase 5
+**Requirements**: CV-01, CV-02, LEGAL-01, LEGAL-02
+**Success Criteria** (what must be TRUE):
+  1. `/cv` and `/de/cv` print cleanly to a CV layout
+  2. A downloadable PDF CV is hosted for each language
+  3. Impressum and Datenschutz pages are reachable from the footer in both languages
+  4. A publish gate checklist records the PII review, client/logo clearance and the `notion-export/` tracking decision, all signed off
+**Plans**: TBD
+**UI hint**: yes
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. De-template | 0/TBD | Not started | - |
+| 2. Model + importer skeleton | 0/TBD | Not started | - |
+| 3. Parsing, assets, PII | 0/TBD | Not started | - |
+| 4. EN vertical slice | 0/TBD | Not started | - |
+| 5. i18n | 0/TBD | Not started | - |
+| 6. CV, legal, publish gate | 0/TBD | Not started | - |
