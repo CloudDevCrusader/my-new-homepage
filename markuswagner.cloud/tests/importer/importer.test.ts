@@ -71,7 +71,8 @@ describe('split + clean + projects', () => {
     expect(projects.every(f => !/project-title\.md$/.test(f))).toBe(true)
   })
   it('is stable across two runs', () => {
-    const a = tmp(); const b = tmp()
+    const a = tmp()
+    const b = tmp()
     const ra = runImport({ input: INPUT, out: a })
     const rb = runImport({ input: INPUT, out: b })
     expect(ra.files.map(f => path.relative(a, f))).toEqual(rb.files.map(f => path.relative(b, f)))
@@ -84,11 +85,13 @@ function walk(dir: string): string[] {
 }
 
 describe('idempotency, offline, schema, PII', () => {
-  const a = tmp(); const b = tmp()
+  const a = tmp()
+  const b = tmp()
   runImport({ input: INPUT, out: a })
   runImport({ input: INPUT, out: b })
   it('two runs give identical trees and bytes', () => {
-    const fa = walk(a); const fb = walk(b)
+    const fa = walk(a)
+    const fb = walk(b)
     expect(fa.map(f => path.relative(a, f))).toEqual(fb.map(f => path.relative(b, f)))
     fa.forEach((f, i) => expect(fs.readFileSync(f).equals(fs.readFileSync(fb[i]!))).toBe(true))
   })
