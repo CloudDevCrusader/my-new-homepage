@@ -56,11 +56,18 @@ export function splitExperience(text: string): RoleChunk[] {
     i++
     // first rule, then logo image
     while (i < block.length && !block[i]!.trim()) i++
-    if (i < block.length && RULE.test(block[i]!)) { used.add(i); i++ }
+    if (i < block.length && RULE.test(block[i]!)) {
+      used.add(i)
+      i++
+    }
     while (i < block.length && !block[i]!.trim()) i++
     let logo: string | undefined
     const li = IMG.exec(block[i] ?? '')
-    if (li) { logo = li[1]; used.add(i); i++ }
+    if (li) {
+      logo = li[1]
+      used.add(i)
+      i++
+    }
     // position H2 (first H2 after the date) and company line
     let p = i
     while (p < block.length && !H2.exec(block[p]!)) p++

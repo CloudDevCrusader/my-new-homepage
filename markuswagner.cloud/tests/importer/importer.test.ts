@@ -45,6 +45,25 @@ describe('end to end', () => {
     expect(res.assets.length).toBeGreaterThan(0)
     for (const a of res.assets) expect(fs.existsSync(path.join(out, 'public/notion', a))).toBe(true)
   })
+  it('splits experience into role files with required frontmatter and resolvable logos', () => {
+    const out = tmp()
+    const res = runImport({ input: INPUT, out })
+    const roles = res.files.filter(f => f.includes(`${path.sep}experience${path.sep}`))
+    const dates = (rootText().match(/^## \d{4}-\d{2}\s*[—–-]*\s*$/gm) ?? []).length
+    expect(roles.length).toBe(dates)
+    expect(roles.some(f => f.endsWith(`${path.sep}experience.md`))).toBe(false)
+    for (const f of roles) {
+      const { data, content } = matter(fs.readFileSync(f, 'utf8'))
+      for (const k of ['from', 'to', 'company', 'position', 'logo']) expect(data[k], `${f} ${k}`).toBeTruthy()
+      expect(fs.existsSync(path.join(out, 'public', data.logo as string))).toBe(true)
+      expect(content).toContain('### Core Business')
+    }
+  })
+  it('leaves no external images in generated content', () => {
+    const out = tmp()
+    const res = runImport({ input: INPUT, out })
+    for (const f of res.files) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/src="https?:\/\/|!\[[^\]]*\]\(https?:\/\//)
+  })
 })
 
 const rootText = () => matter(fs.readFileSync(discoverRoot(INPUT).file, 'utf8')).content

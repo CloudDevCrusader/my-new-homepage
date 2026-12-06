@@ -15,7 +15,7 @@ order: 0
 ### Summary of my skills
 
 <aside>
-<img src="https://img.icons8.com/ios/2x/engineering.png" alt="https://img.icons8.com/ios/2x/engineering.png" width="40px" />
+
 
 **Development Skills**
 
@@ -51,7 +51,7 @@ order: 0
     - Microsoft (Office, Tools etc.)
 
 <aside>
-<img src="https://img.icons8.com/ios/2x/placeholder-thumbnail-xml.png" alt="https://img.icons8.com/ios/2x/placeholder-thumbnail-xml.png" width="40px" />
+
 
 **Coding & Markup Languages and Frameworks**
 
@@ -93,7 +93,7 @@ order: 0
 
 
 <aside>
-<img src="https://img.icons8.com/ios/2x/design.png" alt="https://img.icons8.com/ios/2x/design.png" width="40px" />
+
 
 **Key Technologies & Tools**
 
