@@ -30,6 +30,12 @@ The export HAS 9 dated roles plus an Education section (corrects the earlier res
 - optional `photo` (decorative image before the date) and `note` (the `<aside>` callout)
 - **D-04:** One markdown file per role with frontmatter plus body sections (not YAML/JSON data files).
 
+### SIMPLIFICATION (supersedes D-02, D-04 and the experience record fields above)
+- **D-07:** Simplified approach: the importer copies and cleans the Notion markdown into `content/en/` with minimal frontmatter (`id`, `title`, `type`, optional `order`). Nuxt Content renders the markdown BODIES as-is (logo, dates, position, core business and tasks stay as markdown in the body).
+- **D-08:** DROP per-type Zod schemas (experience/education/project/skill/certification/profile) and remark section-parsing. Keep ONE small shared Zod frontmatter schema module used by both the importer and `content.config.ts` (MODEL-01, MODEL-02).
+- **D-09:** Per-locale collections (`*_en`, `*_de`) are still generated from that one schema (MODEL-03). Experience page splitting (one page per role) is allowed only as simple heading-based splitting of the root page into markdown files; no structured fields.
+- **D-10:** Tests still run against the real export, covering discovery, slug/NFC handling and idempotent output.
+
 ### Importer output
 - **D-05:** One markdown/data file per record under `content/en/<type>/`, assets under `public/notion/`. DE overrides live as separate files in `content/de/` (Phase 5 fills them). Generated files carry a "generated" header and must not be hand-edited.
 

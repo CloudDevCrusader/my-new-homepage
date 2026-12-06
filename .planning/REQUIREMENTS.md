@@ -10,8 +10,8 @@
 - [x] **BASE-03**: Static generation (`nuxt generate`) deploys to Vercel
 
 ### Unified model
-- [ ] **MODEL-01**: One shared Zod schema module is used by both the importer and `content.config.ts`
-- [ ] **MODEL-02**: Only `id` and `title` are required; sparse Notion data validates
+- [ ] **MODEL-01**: One small shared Zod frontmatter schema module is used by both the importer and `content.config.ts`
+- [ ] **MODEL-02**: Only `id` and `title` are required in frontmatter; the page body is rendered as markdown
 - [ ] **MODEL-03**: Per-locale collections (`*_en`, `*_de`) are built from the same schema
 
 ### Importer
