@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "start": "node .output/server/index.mjs",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "import:notion": "tsx importer/cli.ts"
   },
   "packageManager": "pnpm@11.29.0",
   "dependencies": {
@@ -32,6 +34,9 @@
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
-    "eslint": "9.39.5"
+    "eslint": "9.39.5",
+    "gray-matter": "^4.0.3",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
   }
 }
