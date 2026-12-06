@@ -4,6 +4,7 @@ import path from 'node:path'
 import matter from 'gray-matter'
 import { rewriteAssets, type AssetCtx } from './assets'
 import { clean } from './clean'
+import { checkInternalLinks } from './links'
 import { parseCsv } from './csv'
 import { discoverCsvs, discoverProjects, discoverRoot } from './discover'
 import { mergeProject, normTitle, parseHeaderLines } from './merge'
@@ -29,6 +30,7 @@ export function runImport(opts: RunOptions): RunResult {
   // D-07/D-09: heading-based split of the root page.
   const { chunks, skipped } = splitRoot(matter(fs.readFileSync(root.file, 'utf8')).content)
   for (const c of chunks) {
+    checkInternalLinks(c.body, root.exportDir, ctx, c.title)
     pages.push({
       type: c.type,
       data: { id: c.id, title: c.title, type: c.type, order: c.order },
@@ -76,6 +78,7 @@ export function runImport(opts: RunOptions): RunResult {
       data = mergeProject(data, row)
       matched.add(`${p.kind}:${rowKey}`)
     }
+    checkInternalLinks(header.rest, path.dirname(p.file), ctx, title)
     pages.push({
       type: 'project',
       data,

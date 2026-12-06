@@ -8,7 +8,7 @@ export interface AssetCtx {
   assets: Map<string, string> // destRel -> absolute source
 }
 
-const REMOTE = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/)/i
+export const REMOTE = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/)/i
 
 function destFor(src: string, ctx: AssetCtx): string {
   const rel = path.relative(ctx.exportDir, src).split(path.sep).map(nfc)
