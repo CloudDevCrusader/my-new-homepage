@@ -77,3 +77,44 @@ describe('split + clean + projects', () => {
     expect(ra.files.map(f => path.relative(a, f))).toEqual(rb.files.map(f => path.relative(b, f)))
   })
 })
+
+function walk(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]).sort()
+}
+
+describe('idempotency, offline, schema, PII', () => {
+  const a = tmp(); const b = tmp()
+  runImport({ input: INPUT, out: a })
+  runImport({ input: INPUT, out: b })
+  it('two runs give identical trees and bytes', () => {
+    const fa = walk(a); const fb = walk(b)
+    expect(fa.map(f => path.relative(a, f))).toEqual(fb.map(f => path.relative(b, f)))
+    fa.forEach((f, i) => expect(fs.readFileSync(f).equals(fs.readFileSync(fb[i]!))).toBe(true))
+  })
+  it('importer sources use no network APIs', () => {
+    const dir = path.resolve(__dirname, '../../importer')
+    for (const f of fs.readdirSync(dir)) {
+      const code = fs.readFileSync(path.join(dir, f), 'utf8').split('\n')
+        .filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')
+      expect(code, f).not.toMatch(/\bfetch\(|node:https?['"]|from ['"]https?['"]/)
+    }
+  })
+  const md = () => walk(path.join(a, 'content')).filter(f => f.endsWith('.md'))
+  it('every generated file is schema-valid and marked', () => {
+    expect(md().length).toBeGreaterThan(3)
+    for (const f of md()) {
+      const { data, content } = matter(fs.readFileSync(f, 'utf8'))
+      expect(frontmatterSchema.safeParse(data).success, f).toBe(true)
+      expect(content.trimStart().startsWith(GENERATED_MARKER), f).toBe(true)
+    }
+  })
+  it('contains no email or phone data', () => {
+    for (const f of md()) {
+      const t = fs.readFileSync(f, 'utf8')
+      expect(t, f).not.toMatch(/[\w.+-]+@[a-z][\w-]*\.(?!(?:png|jpe?g|webp|gif|svg)\b)[a-z]{2,}/i) // '@2x.png' filenames are not emails
+      expect(t, f).not.toMatch(/mailto:|tel:|\+49|\b0049\d/)
+      expect(t, f).not.toMatch(/\(\+?\d{2}\)\s*-?\s*\d{3}/)
+    }
+  })
+})
