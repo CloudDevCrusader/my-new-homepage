@@ -1,0 +1,64 @@
+# Requirements: markuswagner.cloud
+
+**Core value:** A bilingual (EN/DE) portfolio/CV generated from `notion-export/` through a unified content model.
+
+## v1 Requirements
+
+### Site baseline
+- [ ] **BASE-01**: Strip Canvas template branding, Hugo Richard content, canvas.hrcd.fr URLs and unused modules (Quasar, content-island, Studio, Resend) from `markuswagner.cloud/`
+- [ ] **BASE-02**: Replace the `fr` locale with `de`; site builds with `en` and `de`
+- [ ] **BASE-03**: Static generation (`nuxt generate`) deploys to Vercel
+
+### Unified model
+- [ ] **MODEL-01**: One shared Zod schema module is used by both the importer and `content.config.ts`
+- [ ] **MODEL-02**: Only `id` and `title` are required; sparse Notion data validates
+- [ ] **MODEL-03**: Per-locale collections (`*_en`, `*_de`) are built from the same schema
+
+### Importer
+- [ ] **IMPORT-01**: `pnpm import:notion` runs offline and writes committed output to `content/` and `public/notion/`
+- [ ] **IMPORT-02**: Parses `Key: value` page headers, merges `*_all.csv` metadata, and handles BOM, NFC normalization, hash suffixes and URL-encoded asset paths
+- [ ] **IMPORT-03**: Placeholder pages (`Untitled`, `Project Title`) and orphan CSVs are dropped and reported
+- [ ] **IMPORT-04**: Extracts intro, skills, certifications and work experience from the root page where present
+- [ ] **IMPORT-05**: Contact details are published only through an explicit allowlist; the phone number is off by default
+- [ ] **IMPORT-06**: Vitest covers the parsers
+
+### Content and sections
+- [ ] **SECT-01**: Intro & contact
+- [ ] **SECT-02**: Skills
+- [ ] **SECT-03**: Work experience timeline
+- [ ] **SECT-04**: Company projects
+- [ ] **SECT-05**: Personal projects & articles
+- [ ] **SECT-06**: Certifications
+
+### i18n
+- [ ] **I18N-01**: EN is the complete source; DE falls back to EN with a fallback report
+- [ ] **I18N-02**: Language switcher and `hreflang`; fallback DE pages are `noindex`
+- [ ] **I18N-03**: Hand-edited DE override files merge over the EN record (structure only; the DE text comes later)
+
+### Print CV and legal
+- [ ] **CV-01**: Print-friendly `/cv` page in each language
+- [ ] **CV-02**: Hosted PDF per language
+- [ ] **LEGAL-01**: Impressum and Datenschutz pages
+- [ ] **LEGAL-02**: Publish gate checklist (PII review, client/logo clearance, `notion-export/` tracking decision)
+
+## v2 (deferred)
+- DE translation content (translation workflow undecided)
+- Tag filtering from skill to project
+- Contact form
+- Open-to-work banner, photo
+
+## Out of scope
+- Runtime Notion API or CMS (Studio, content-island)
+- Machine translation in the build
+- Skill percentage bars
+- Publishing confidential client details
+
+## Traceability
+| Phase | Requirements |
+|---|---|
+| 1 De-template | BASE-01..03 |
+| 2 Model + importer skeleton | MODEL-01..03, IMPORT-01, IMPORT-06 |
+| 3 Parsing, assets, PII | IMPORT-02..05 |
+| 4 EN vertical slice | SECT-01..06 |
+| 5 i18n | I18N-01..03 |
+| 6 CV, legal, publish gate | CV-01..02, LEGAL-01..02 |
