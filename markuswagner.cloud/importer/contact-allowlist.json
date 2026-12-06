@@ -1,0 +1,14 @@
+[
+  {
+    "type": "email",
+    "label": "Email",
+    "value": "jobsearch@markuswagner.cloud",
+    "href": "mailto:jobsearch@markuswagner.cloud"
+  },
+  {
+    "type": "linkedin",
+    "label": "LinkedIn",
+    "value": "https://www.linkedin.com/in/markus-wagner-ab1348160/?locale=en_US",
+    "href": "https://www.linkedin.com/in/markus-wagner-ab1348160/?locale=en_US"
+  }
+]

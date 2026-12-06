@@ -9,6 +9,7 @@ import { parseCsv } from './csv'
 import { discoverCsvs, discoverProjects, discoverRoot } from './discover'
 import { mergeProject, normTitle, parseHeaderLines } from './merge'
 import { nfc, slug, stripNotionId } from './slug'
+import { extractProfile, type ContactEntry } from './profile'
 import { splitRoot } from './split'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
@@ -30,7 +31,7 @@ function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetC
   return out
 }
 
-export interface RunOptions { input: string, out: string }
+export interface RunOptions { input: string, out: string, allowlistFile?: string }
 export type DroppedKind = 'placeholder-page' | 'orphan-csv' | 'unmapped-heading' | 'unmatched-csv-row'
 export interface Dropped { kind: DroppedKind, name: string, detail: string }
 export interface RunResult {
@@ -42,6 +43,7 @@ export interface RunResult {
   pageCount: number
 }
 
+const DEFAULT_ALLOWLIST = path.join(__dirname, 'contact-allowlist.json')
 const PLACEHOLDER_TITLES = new Set(['project title', 'untitled'])
 
 export function runImport(opts: RunOptions): RunResult {
@@ -54,7 +56,11 @@ export function runImport(opts: RunOptions): RunResult {
   const pages: Array<Parameters<typeof writePage>[2]> = []
 
   // D-07/D-09: heading-based split of the root page.
-  const { chunks, skipped: splitSkipped } = splitRoot(matter(fs.readFileSync(root.file, 'utf8')).content)
+  const rootText = matter(fs.readFileSync(root.file, 'utf8')).content
+  const allowlist = JSON.parse(fs.readFileSync(opts.allowlistFile ?? DEFAULT_ALLOWLIST, 'utf8')) as ContactEntry[]
+  const profile = extractProfile(rootText, allowlist)
+  pages.push({ type: profile.type, data: profile.data, body: clean(profile.body) })
+  const { chunks, skipped: splitSkipped } = splitRoot(rootText)
   const dropped: Dropped[] = splitSkipped.map((t) => {
     const m = /^(.*) \((.*)\)$/s.exec(t)
     return { kind: 'unmapped-heading' as const, name: m?.[1] ?? t, detail: m?.[2] ?? '' }

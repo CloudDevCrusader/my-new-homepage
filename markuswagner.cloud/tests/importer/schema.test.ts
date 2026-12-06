@@ -33,7 +33,7 @@ describe('frontmatterSchema', () => {
 describe('constants', () => {
   it('exports locales and content types', () => {
     expect([...LOCALES]).toEqual(['en', 'de'])
-    expect([...CONTENT_TYPES]).toEqual(['experience', 'education', 'skills', 'certifications', 'project'])
+    expect([...CONTENT_TYPES]).toEqual(['experience', 'education', 'skills', 'certifications', 'project', 'profile'])
   })
 })
 

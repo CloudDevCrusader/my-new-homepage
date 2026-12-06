@@ -4,7 +4,7 @@
 import { z } from 'zod'
 
 export const LOCALES = ['en', 'de'] as const
-export const CONTENT_TYPES = ['experience', 'education', 'skills', 'certifications', 'project'] as const
+export const CONTENT_TYPES = ['experience', 'education', 'skills', 'certifications', 'project', 'profile'] as const
 
 // Only id and title are required (MODEL-02). Loose: unknown keys pass through.
 export const frontmatterSchema = z.looseObject({
@@ -23,6 +23,13 @@ export const frontmatterSchema = z.looseObject({
   url: z.string().optional(),
   link: z.string().optional(),
   images: z.array(z.string()).optional(),
+  // Allowlisted contact entries (profile page only, D-02).
+  contact: z.array(z.object({
+    type: z.enum(['email', 'linkedin', 'phone']),
+    label: z.string(),
+    value: z.string(),
+    href: z.string(),
+  })).optional(),
 })
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>

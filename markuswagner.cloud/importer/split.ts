@@ -1,6 +1,6 @@
 // Heading-based split of the root page (D-07, D-09): plain line scanning, no
 // markdown parser, no structured fields. The preamble (intro + Contact) is never
-// emitted: PII allowlisting is Phase 3 (T-02-03).
+// emitted here: profile.ts handles it with an allowlist (T-02-03).
 import { slug } from './slug'
 
 export type RootType = 'experience' | 'education' | 'skills' | 'certifications'
@@ -38,7 +38,7 @@ export function splitRoot(text: string): Split {
     const end = idx + 1 < bounds.length ? bounds[idx + 1]!.line : lines.length
     const spec = MAP[`${b.level}:${b.text.toLowerCase()}`]
     if (!spec) {
-      skipped.push(`${b.text} (unmapped heading, lines ${b.line + 1}-${end}${idx === 0 ? '; preamble incl. contact, PII Phase 3' : ''})`)
+      skipped.push(`${b.text} (unmapped heading, lines ${b.line + 1}-${end}${idx === 0 ? '; preamble handled by profile.ts' : ''})`)
       return
     }
     const id = slug(spec.title)
