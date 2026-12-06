@@ -54,7 +54,7 @@ export const collections = {
       schema: commonContentSchema,
     }),
   ),
-  content_fr: defineCollection(
+  content_de: defineCollection(
     asSeoCollection({
       type: 'page',
       source: {
@@ -75,7 +75,7 @@ export const collections = {
       schema: commonArticleSchema,
     }),
   ),
-  articles_fr: defineCollection(
+  articles_de: defineCollection(
     asSeoCollection({
       type: 'page',
       source: {
@@ -92,7 +92,7 @@ export const collections = {
       schema: commonProjectSchema,
     }),
   ),
-  projects_fr: defineCollection(
+  projects_de: defineCollection(
     asSeoCollection({
       type: 'data',
       source: 'de/projects/*.json',
@@ -117,7 +117,7 @@ export const collections = {
     source: 'en/faq.json',
     schema: commonFaqSchema,
   }),
-  faq_fr: defineCollection({
+  faq_de: defineCollection({
     type: 'data',
     source: 'de/faq.json',
     schema: commonFaqSchema,
