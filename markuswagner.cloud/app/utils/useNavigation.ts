@@ -15,6 +15,11 @@ export function getNavigation(where: Where): Record<string, Navigation> | [] {
           to: '/',
           icon: 'lucide:home',
         },
+        experience: {
+          name: 'Experience',
+          to: '/experience',
+          icon: 'lucide:history',
+        },
         works: {
           name: 'Works',
           to: '/works',

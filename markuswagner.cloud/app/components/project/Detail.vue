@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  page: any
+  page: ImportedPage & { title: string }
 }>()
 
 // D-07: only render images that come from the local /notion/ asset pipeline.

@@ -1,8 +1,10 @@
 import type { Collections } from '@nuxt/content'
+import type { Frontmatter } from '~~/schemas/content-frontmatter'
 import { CONTENT_TYPES, LOCALES } from '~~/schemas/content-frontmatter'
 
 export type ImportedType = typeof CONTENT_TYPES[number]
 export type ProjectKind = 'company' | 'personal'
+export type ImportedPage = Frontmatter & { path: string }
 
 // T-04-04: collection names are built only from allow-listed values, never from route params.
 function collectionName(type: ImportedType, locale: string) {
@@ -25,7 +27,7 @@ export async function queryImportedList(type: ImportedType, locale: string) {
   const rows = await queryWithFallback(
     type,
     locale,
-    name => queryCollection(name).order('order', 'ASC').all() as Promise<any[]>,
+    name => (queryCollection(name).order('order', 'ASC').all() as unknown) as Promise<ImportedPage[]>,
     v => v.length === 0,
   )
   return rows ?? []
@@ -36,7 +38,7 @@ export async function queryImportedProject(locale: string, slug: string, kind: P
   const page = await queryWithFallback(
     'project',
     locale,
-    name => queryCollection(name).path(path).first() as Promise<any>,
+    name => (queryCollection(name).path(path).first() as unknown) as Promise<ImportedPage | null>,
     () => false,
   )
   if (!page || page.kind !== kind)
