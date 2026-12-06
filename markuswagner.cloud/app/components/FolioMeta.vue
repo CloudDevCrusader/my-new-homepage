@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import type { ContentEnCollectionItem, ContentFrCollectionItem } from '@nuxt/content'
 
-useScriptPlausibleAnalytics({
-  domain: 'canvas.hrcd.fr',
-  scriptInput: {
-    src: 'https://analytics.hrcd.fr/js/script.js',
-  },
-})
-
 const { page, isWriting } = defineProps<{
   page: ContentEnCollectionItem | ContentFrCollectionItem
   isWriting: boolean
@@ -53,7 +46,7 @@ useHead({
   link,
 })
 
-defineOgImage({ url: 'https://canvas.hrcd.fr/og.png', width: 1200, height: 630, alt: 'Home image' })
+defineOgImage({ url: 'https://markuswagner.cloud/og.png', width: 1200, height: 630, alt: 'Home image' })
 </script>
 
 <template>
