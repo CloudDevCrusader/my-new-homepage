@@ -1,0 +1,25 @@
+// Shared frontmatter schema for the Notion importer and content.config.ts.
+// Keep this module dependency-free except for zod so it loads under tsx,
+// vitest and Nuxt's jiti.
+import { z } from 'zod'
+
+export const LOCALES = ['en', 'de'] as const
+export const CONTENT_TYPES = ['experience', 'education', 'skills', 'certifications', 'project'] as const
+
+// Only id and title are required (MODEL-02). Loose: unknown keys pass through.
+export const frontmatterSchema = z.looseObject({
+  id: z.string().nonempty(),
+  title: z.string().nonempty(),
+  type: z.string().optional(),
+  order: z.number().optional(),
+})
+
+export type Frontmatter = z.infer<typeof frontmatterSchema>
+
+// `id` experiment (Phase 2, plan 01, research Pitfall 2): a collection using this
+// schema with an `id` frontmatter key builds fine under `nuxt prepare` and
+// `nuxt generate`. Nuxt Content does NOT conflict, but it keeps its own
+// path-derived row id and the frontmatter `id` value is NOT stored (not in
+// columns, not in meta). So `id` is safe to emit; use it importer-side only,
+// do not rely on querying it from Nuxt Content.
+export const collectionSchema = frontmatterSchema
