@@ -20,7 +20,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 **Depends on**: Nothing (first phase)
 **Requirements**: BASE-01, BASE-02, BASE-03
 **Success Criteria** (what must be TRUE):
-  1. No Hugo Richard content, canvas.hrcd.fr URLs, Quasar, content-island, Studio or Resend remain in the source or dependencies
+  1. No Hugo Richard identity (sample projects/articles exempt), canvas.hrcd.fr URLs, Quasar, content-island or Studio remain in the source or dependencies (Resend is kept per D-09)
   2. The site builds and runs with `en` and `de` locales, and the `fr` locale and content are gone
   3. `nuxt generate` completes and produces a static output deployable to Vercel
   4. The site shows Markus Wagner naming and metadata, not template placeholders
