@@ -12,8 +12,7 @@ The Notion export is the single source of truth: running the import produces a c
 
 ### Validated
 
-- ✓ Nuxt 4 + Nuxt UI + Nuxt Content app scaffold with lint/typecheck CI — existing (`markuswagner.cloud/`)
-- ✓ Reference implementation of a localized, schema-validated Nuxt Content portfolio — existing (`my-canvas/`)
+- ✓ Nuxt 4 + Nuxt UI + Nuxt Content + i18n portfolio template (Canvas, en/fr, Zod collections) — existing (`markuswagner.cloud/`)
 
 ### Active
 
@@ -22,18 +21,19 @@ The Notion export is the single source of truth: running the import produces a c
 - [ ] Sections rendered: intro & contact, skills, work experience timeline, company projects, personal projects & articles, certifications
 - [ ] English and German content/routes (i18n)
 - [ ] Notion-specific artifacts (URL-encoded links, asset paths, empty/placeholder pages) are cleaned during import
-- [ ] Replace starter-template placeholder content (title, SEO, template menu, logo) with portfolio identity
+- [ ] Strip Canvas template branding/content (Hugo Richard profile, canvas.hrcd.fr, fr locale, unused modules) and replace with Markus Wagner identity
 
 ### Out of Scope
 
-- Changes to `my-canvas/` — reference/template only, not deployed
+- `my-canvas/` — now an empty directory; the Canvas template lives in `markuswagner.cloud/`
 - Live Notion API sync — the export is the source; re-import manually
 - Test framework introduction — none exists; add only where the import model needs it
 
 ## Context
 
 - Brownfield repo with two Nuxt apps; codebase map in `.planning/codebase/`
-- `markuswagner.cloud/` is currently the untouched Nuxt UI starter
+- `markuswagner.cloud/` is the Canvas template copy (package name `my-canvas`, en/fr content, Hugo Richard placeholders); `my-canvas/` is empty
+- `.planning/codebase/` map predates this move and is partly stale
 - `notion-export/` contains the portfolio index page, `Company Projects/` and `Personal Projects and Articles/` pages, CSV indexes, and media assets; includes `Untitled`/`Project Title` placeholder pages
 - Export contains personal contact details — review before publishing
 
@@ -47,7 +47,7 @@ The Notion export is the single source of truth: running the import produces a c
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| `markuswagner.cloud` is the site; `my-canvas` is reference only | User direction | — Pending |
+| `markuswagner.cloud` is the site (Canvas template already moved in; `my-canvas/` empty) | User direction | — Pending |
 | Build-time import script from `notion-export/` into Nuxt Content | User choice; keeps Notion as source of truth | — Pending |
 | Unified content model for all imported markdown | User requirement | — Pending |
 | English + German | User choice | — Pending |

@@ -1,0 +1,9 @@
+﻿Name,Project Description,Tags
+WissIntra Skill Database,Process & Quality Management together with consulting,"Process Management, Quality Management, b2b"
+AWS Success Story: ScaleNC,"An eCommerce Plattform, for customers owning a laser machine, but no suitable programmer for them. So it was first a PoC, that we developed the first version that could be used productively.","AWS, Cloud, ElasticSearch, Node.JS, Serverless, Vue.JS, Web Design, b2b"
+Cleaning Roboter Frontend,"For a cleaning roboter, the customer wanted a nice Frontend, Integrating the IoT Core from AWS",
+easyJet Raffle,,".NET, Raffle, Retail, WPF, b2c"
+NXP @ CES Expo Las Vegas 2015,"The customer wanted to showcase the new keyless function. The Application was developed with http://WPF.net and you could open the trunk, just by putting the NFC chip to the Car (See Picture in Description)",
+Brother Truck Showcase,Mobile Showcase,".NET, Desktop Application, Expo, Showcase, WPF"
+"Apollo KPI Dashboard ","Management Tool, collecting KPIS for each store, during mystery shopping. Goal was to measure the quality of the stores etx","C#, Process Management, Quality Management, UWP, b2b"
+Vögele Shoes KPI Dashboard,"A Dashboard written in Angular 2, with a CSV Import everyday","KPI Dashoard, SPA, Website, b2b"

@@ -1,0 +1,4 @@
+﻿Name,Project Description,Tags
+Medium Article about Microservices with AWS Lambda,,"AWS, AWS Lambda, B2B, Cloud, Microservices, Node.js"
+Riddle Rush,"A rework for a game, based on a classic game from “Ravensburger” Rate fix, which is currenly  work in progress and this is gonna be a PWA as MVP and gonna be afterwards a Mobile App","AWS, Game, Mobile, Nuxt.js, Vue"
+TutorialTranslator.NET,Developed only be for a client as freelancer. Main focus was live translation via GCP and a Client for Windows based on WPF. It first got the text from a given video and then translated the text with google for the user.,B2B
