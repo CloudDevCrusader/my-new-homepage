@@ -1,10 +1,10 @@
 {
-  "app_description": "Canvas is a simple but beautiful portfolio template for designers and developers built with Nuxt and Tailwind CSS. Made with ❤\uFE0F by HugoRCD",
+  "app_description": "Portfolio of Markus Wagner: software engineering, projects and writing.",
   "copied_to_clipboard": "Copied to clipboard",
   "article_link_copied": "Article link copied to clipboard",
   "email_copied": "Email copied to clipboard",
   "back_to_home": "Back to home",
-  "switch_french": "Translate to french",
+  "switch_german": "Translate to German",
   "switch_english": "Switch to english",
   "search": "Search for an command",
   "command": "Available commands",
@@ -15,7 +15,6 @@
   "contact": "Let's work together",
   "email": "Copy email",
   "cv": "Download resume",
-  "meeting": "Schedule a meeting",
   "available": "Available for new opportunities",
   "unavailable": "Currently working on other awesome projects",
   "all_rights_reserved": "All rights reserved"

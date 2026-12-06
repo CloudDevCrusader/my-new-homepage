@@ -1,0 +1,21 @@
+{
+  "app_description": "Portfolio von Markus Wagner: Softwareentwicklung, Projekte und Artikel.",
+  "copied_to_clipboard": "In die Zwischenablage kopiert",
+  "article_link_copied": "Artikellink in die Zwischenablage kopiert",
+  "email_copied": "E-Mail in die Zwischenablage kopiert",
+  "back_to_home": "Zurück zur Startseite",
+  "switch_german": "Auf Deutsch wechseln",
+  "switch_english": "Auf Englisch wechseln",
+  "search": "Befehl suchen",
+  "command": "Verfügbare Befehle",
+  "not_found": "Kein Befehl gefunden",
+  "see_more": "Mehr anzeigen",
+  "soon": "Demnächst verfügbar",
+  "experiences": "Erfahrungen",
+  "contact": "Lassen Sie uns zusammenarbeiten",
+  "email": "E-Mail kopieren",
+  "cv": "Lebenslauf herunterladen",
+  "available": "Offen für neue Möglichkeiten",
+  "unavailable": "Arbeitet derzeit an anderen spannenden Projekten",
+  "all_rights_reserved": "Alle Rechte vorbehalten"
+}
