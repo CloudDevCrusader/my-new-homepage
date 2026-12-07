@@ -9,7 +9,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 1: De-template** - Strip Canvas branding and unused modules, switch fr to de, confirm static deploy (completed 2026-12-06)
 - [x] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest (completed 2026-12-06)
 - [x] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data (completed 2026-12-06)
-- [ ] **Phase 4: EN vertical slice** - Render all six sections in English end to end
+- [x] **Phase 4: EN vertical slice** - Render all six sections in English end to end (completed 2026-12-07)
 - [ ] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure
 - [ ] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist
 
@@ -74,7 +74,7 @@ Plans:
   3. Company projects and personal projects/articles each have a list and detail pages with working images
   4. Certifications are listed
   5. A second import run produces no diff in `content/`
-**Plans**: 5/5 plans executed
+**Plans**: 5/5 plans complete
 Plans:
 - [x] 04-01-PLAN.md — Importer: split experience into per-role entries, role schema fields, drop external images, regenerate (wave 1)
 - [x] 04-02-PLAN.md — Routes/collections: /works and /writing lists + detail pages, remove /imported (wave 2)
@@ -114,6 +114,6 @@ Plans:
 | 1. De-template | 4/4 | Complete    | 2026-12-06 |
 | 2. Model + importer skeleton | 3/3 | Complete    | 2026-12-06 |
 | 3. Parsing, assets, PII | 3/3 | Complete    | 2026-12-06 |
-| 4. EN vertical slice | 5/5 | In Progress | - |
+| 4. EN vertical slice | 5/5 | Complete    | 2026-12-07 |
 | 5. i18n | 0/TBD | Not started | - |
 | 6. CV, legal, publish gate | 0/TBD | Not started | - |

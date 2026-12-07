@@ -1,0 +1,43 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "De-template",
+      "status": "complete"
+    },
+    {
+      "number": "2",
+      "name": "Model + importer skeleton",
+      "status": "complete"
+    },
+    {
+      "number": "3",
+      "name": "Parsing, assets, PII",
+      "status": "complete"
+    },
+    {
+      "number": "4",
+      "name": "EN vertical slice",
+      "status": "complete"
+    },
+    {
+      "number": "5",
+      "name": "i18n",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "CV, legal, publish gate",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step (plan phase 5)",
+    "reason": "Phase 5 of 6 — needs a plan"
+  },
+  "updated_at": "2026-12-07T10:30:42.148Z"
+}

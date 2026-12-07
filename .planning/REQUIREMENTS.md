@@ -59,7 +59,7 @@
 | BASE-01, BASE-02, BASE-03 | Phase 1: De-template | Pending |
 | MODEL-01, MODEL-02, MODEL-03, IMPORT-01, IMPORT-06 | Phase 2: Model + importer skeleton | Pending |
 | IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05 | Phase 3: Parsing, assets, PII | Pending |
-| SECT-01, SECT-02, SECT-03, SECT-04, SECT-05, SECT-06 | Phase 4: EN vertical slice | Pending |
+| SECT-01, SECT-02, SECT-03, SECT-04, SECT-05, SECT-06 | Phase 4: EN vertical slice | Complete |
 | I18N-01, I18N-02, I18N-03 | Phase 5: i18n | Pending |
 | CV-01, CV-02, LEGAL-01, LEGAL-02 | Phase 6: CV, legal, publish gate | Pending |
 
