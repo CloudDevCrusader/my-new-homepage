@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.." || exit 2
 FAIL=0
 EX=(--exclude-dir=node_modules --exclude-dir=.nuxt --exclude-dir=.output --exclude-dir=.data
   --exclude-dir=dist --exclude-dir=projects --exclude-dir=articles --exclude-dir=scripts
+  --exclude-dir=notion
   --exclude=pnpm-lock.yaml)
 
 check() { # name, pattern, paths...
