@@ -27,10 +27,27 @@ describe('content.config.ts collections', () => {
     expect(config).not.toContain('/imported')
   })
 
-  it('excludes imported dirs from content_en/content_de and keeps the articles exclude', () => {
+  it('excludes only imported dirs from content_en/content_de (Canvas articles gone, D-05)', () => {
     expect(config).toContain('`${locale}/${type}/**`')
     for (const l of LOCALES) {
-      expect(config).toContain(`exclude: ['${l}/articles/*.md', ...importedExcludes('${l}')]`)
+      expect(config).toContain(`exclude: [...importedExcludes('${l}')]`)
+      expect(config).not.toContain(`${l}/articles/*.md`)
+    }
+  })
+
+  it('removes Canvas sample collections and schemas (D-05)', () => {
+    for (const gone of [
+      'commonArticleSchema',
+      'commonProjectSchema',
+      'commonFaqSchema',
+      'articles_en',
+      'articles_de',
+      'projects_en',
+      'projects_de',
+      'faq_en',
+      'faq_de',
+    ]) {
+      expect(config).not.toContain(gone)
     }
   })
 })
