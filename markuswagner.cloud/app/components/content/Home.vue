@@ -13,17 +13,23 @@
       <HomeProfilePicture />
 
       <div class="z-20 flex flex-col items-center justify-center">
-        <!-- hero -->
+        <!-- hero: intro + allowlisted contact -->
         <HomeIntro />
 
-        <div class="mt-12 flex w-full max-w-3xl flex-col gap-4 lg:mt-16">
-          <!-- projects -->
+        <div class="mt-12 flex w-full max-w-3xl flex-col gap-10 lg:mt-16">
+          <!-- skills -->
+          <HomeSkills />
+
+          <Divider />
+
+          <!-- experience teaser -->
+          <HomeExperienceTeaser />
+
+          <Divider />
+
+          <!-- featured projects -->
           <HomeProjects />
         </div>
-
-        <Divider class="my-9" />
-
-        <HomeFaq />
       </div>
     </div>
   </section>
