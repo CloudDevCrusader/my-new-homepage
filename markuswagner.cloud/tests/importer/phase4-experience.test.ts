@@ -54,9 +54,11 @@ describe('experience timeline data contract (SECT-03, D-02)', () => {
   it('provides the structured fields the timeline item renders', () => {
     for (const role of roles) {
       expect(String(role.data.from), role.file).toMatch(/^\d{4}-\d{2}$/)
-      expect(String(role.data.to), role.file).not.toBe('')
-      expect(String(role.data.company), role.file).not.toBe('')
-      expect(String(role.data.position), role.file).not.toBe('')
+      expect(String(role.data.to), role.file).toMatch(/^\d{4}-\d{2}$/)
+      for (const key of ['company', 'position', 'logo'] as const) {
+        expect(typeof role.data[key], `${role.file} ${key}`).toBe('string')
+        expect(String(role.data[key]).trim(), `${role.file} ${key}`).not.toBe('')
+      }
       expect(String(role.data.type), role.file).toBe('experience')
       expect(String(role.data.title), role.file).toBe(`${role.data.position} — ${role.data.company}`)
       expect(String(role.data.logo), role.file).toMatch(/^\/notion\/\S+$/)

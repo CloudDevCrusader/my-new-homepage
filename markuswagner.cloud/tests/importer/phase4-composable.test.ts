@@ -27,8 +27,8 @@ const PROJECT_EN: Row[] = [
   { path: '/project/riddle-rush', title: 'Riddle', kind: 'personal', order: 9 },
 ]
 const EXPERIENCE_EN: Row[] = [
-  { path: '/experience/wirl-ingenieure-co-ko-kg-2025-07', title: 'Wirl', order: 0 },
   { path: '/experience/dtad-gmbh-2023-11', title: 'DTAD', order: 2 },
+  { path: '/experience/wirl-ingenieure-co-ko-kg-2025-07', title: 'Wirl', order: 0 },
 ]
 
 const calls: string[] = []
@@ -43,14 +43,9 @@ function fakeQueryCollection(name: string) {
   calls.push(name)
   const rows = tables[name] ?? []
   return {
-    // Honour the real chain so a changed sort direction/field would fail here.
-    order: (field: 'order', direction: 'ASC' | 'DESC') => ({
-      all: async () => [...rows].sort((a, b) => {
-        const av = Number(a[field] ?? 0)
-        const bv = Number(b[field] ?? 0)
-        return direction === 'DESC' ? bv - av : av - bv
-      }),
-    }),
+    // The composable sorts by `order` in JS (the generated collection type does
+    // not expose custom columns), so the mock returns rows unsorted.
+    all: async () => [...rows],
     path: (p: string) => ({ first: async () => rows.find(r => r.path === p) ?? null }),
   }
 }
@@ -94,7 +89,7 @@ describe('home featured projects / list split by kind (SECT-04, SECT-05, D-03)',
 })
 
 describe('timeline ordering (SECT-03)', () => {
-  it('queries experience ordered by order ASC, which is newest-first for imports', async () => {
+  it('sorts experience rows by order ASC in JS, which is newest-first for imports', async () => {
     calls.length = 0
     const rows = await mod.queryImportedList('experience', 'en')
     expect(rows.map(r => r.order)).toEqual([0, 2])

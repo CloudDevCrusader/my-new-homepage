@@ -27,10 +27,12 @@ export async function queryImportedList(type: ImportedType, locale: string) {
   const rows = await queryWithFallback(
     type,
     locale,
-    name => (queryCollection(name).order('order', 'ASC').all() as unknown) as Promise<ImportedPage[]>,
+    name => (queryCollection(name).all() as unknown) as Promise<ImportedPage[]>,
     v => v.length === 0,
   )
-  return rows ?? []
+  // Sort in JS: the generated collection type exposes only the built-in page
+  // fields, so `order()` is a type error even though the column exists.
+  return [...(rows ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
 }
 
 export async function queryImportedProject(locale: string, slug: string, kind: ProjectKind) {
