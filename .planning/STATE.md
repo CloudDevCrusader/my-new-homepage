@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 04
 current_phase_name: EN vertical slice
 status: executing
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-12-07T05:05:36.376Z"
+stopped_at: Completed 04-04-PLAN.md
+last_updated: "2026-12-07T05:15:56.219Z"
 last_activity: 2026-12-07
 last_activity_desc: Phase 04 execution started
-state_head: d133167f40fd80392ca4b0c102235166d9fd4df6
+state_head: 4b5fb8fcc65d49afa9f4f2b58812111c1001b3c4
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 15
-  completed_plans: 13
+  completed_plans: 14
   percent: 50
 ---
 
@@ -28,11 +28,11 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 04 (EN vertical slice) — EXECUTING
-Plan: 4 of 5
+Plan: 5 of 5
 Status: Ready to execute
 Last activity: 2026-12-07 — Phase 04 execution started
 
-Progress: [██████░░░░] 53% (13/15 plans)
+Progress: [█████░░░░░] 50% (13/15 plans)
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Progress: [██████░░░░] 53% (13/15 plans)
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 4 P3 | ~6min | 2 tasks | 7 files |
+| Phase 04 P04 | ~3min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,9 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Roadmap]: Importer is offline with committed output, not a Nuxt build hook
 - [Phase 4]: Timeline orders via queryImportedList (order ASC = newest first); limit prop reserved for the home teaser
 - [Phase 4]: About renders profile_<locale> then Education/Certifications; Canvas picture/signature/stack dropped
+- [Phase 04]: Home hero shows only the opening profile paragraph (minimark slice); the full bio stays on /about
+- [Phase 04]: HomeSocial renders profile-frontmatter contact entries with a per-type scheme guard (mailto/tel/https)
+- [Phase 04]: Featured projects = first 3 company + first 2 personal by order; no new frontmatter field
 
 ### Pending Todos
 
@@ -84,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-07T05:05:36.285Z
-Stopped at: Completed 04-03-PLAN.md
+Last session: 2026-12-07T05:15:56.138Z
+Stopped at: Completed 04-04-PLAN.md
 Resume file: None

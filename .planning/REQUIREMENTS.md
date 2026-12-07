@@ -23,11 +23,11 @@
 - [x] **IMPORT-06**: Vitest covers the parsers
 
 ### Content and sections
-- [ ] **SECT-01**: Intro & contact
-- [ ] **SECT-02**: Skills
+- [x] **SECT-01**: Intro & contact
+- [x] **SECT-02**: Skills
 - [x] **SECT-03**: Work experience timeline
-- [ ] **SECT-04**: Company projects
-- [ ] **SECT-05**: Personal projects & articles
+- [x] **SECT-04**: Company projects
+- [x] **SECT-05**: Personal projects & articles
 - [x] **SECT-06**: Certifications
 
 ### i18n
