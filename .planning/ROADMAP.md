@@ -74,11 +74,11 @@ Plans:
   3. Company projects and personal projects/articles each have a list and detail pages with working images
   4. Certifications are listed
   5. A second import run produces no diff in `content/`
-**Plans**: 5 plans
+**Plans**: 3/5 plans executed
 Plans:
-- [ ] 04-01-PLAN.md — Importer: split experience into per-role entries, role schema fields, drop external images, regenerate (wave 1)
-- [ ] 04-02-PLAN.md — Routes/collections: /works and /writing lists + detail pages, remove /imported (wave 2)
-- [ ] 04-03-PLAN.md — Experience timeline page, certifications/education on About (wave 3)
+- [x] 04-01-PLAN.md — Importer: split experience into per-role entries, role schema fields, drop external images, regenerate (wave 1)
+- [x] 04-02-PLAN.md — Routes/collections: /works and /writing lists + detail pages, remove /imported (wave 2)
+- [x] 04-03-PLAN.md — Experience timeline page, certifications/education on About (wave 3)
 - [ ] 04-04-PLAN.md — Home: intro + contact, skills, experience teaser, featured projects (wave 4)
 - [ ] 04-05-PLAN.md — Canvas sample removal + final verification gate (wave 5)
 **UI hint**: yes
@@ -114,6 +114,6 @@ Plans:
 | 1. De-template | 4/4 | Complete    | 2026-12-06 |
 | 2. Model + importer skeleton | 3/3 | Complete    | 2026-12-06 |
 | 3. Parsing, assets, PII | 3/3 | Complete    | 2026-12-06 |
-| 4. EN vertical slice | 0/TBD | Not started | - |
+| 4. EN vertical slice | 3/5 | In Progress | - |
 | 5. i18n | 0/TBD | Not started | - |
 | 6. CV, legal, publish gate | 0/TBD | Not started | - |

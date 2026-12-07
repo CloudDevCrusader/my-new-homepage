@@ -25,10 +25,10 @@
 ### Content and sections
 - [ ] **SECT-01**: Intro & contact
 - [ ] **SECT-02**: Skills
-- [ ] **SECT-03**: Work experience timeline
+- [x] **SECT-03**: Work experience timeline
 - [ ] **SECT-04**: Company projects
 - [ ] **SECT-05**: Personal projects & articles
-- [ ] **SECT-06**: Certifications
+- [x] **SECT-06**: Certifications
 
 ### i18n
 - [ ] **I18N-01**: EN is the complete source; DE falls back to EN with a fallback report
