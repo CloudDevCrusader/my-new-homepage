@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 04
 current_phase_name: EN vertical slice
-status: executing
-stopped_at: Completed 04-04-PLAN.md
-last_updated: "2026-12-07T05:15:56.219Z"
+status: verifying
+stopped_at: Completed 04-05-PLAN.md
+last_updated: "2026-12-07T05:24:18.080Z"
 last_activity: 2026-12-07
 last_activity_desc: Phase 04 execution started
-state_head: 4b5fb8fcc65d49afa9f4f2b58812111c1001b3c4
+state_head: a0861a8df6ad877fd3eab8c07746f1ed2c1bfc17
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 15
-  completed_plans: 14
+  completed_plans: 15
   percent: 50
 ---
 
@@ -29,10 +29,10 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 
 Phase: 04 (EN vertical slice) — EXECUTING
 Plan: 5 of 5
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-07 — Phase 04 execution started
 
-Progress: [█████░░░░░] 50% (13/15 plans)
+Progress: [█████░░░░░] 50% (15/15 plans)
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [█████░░░░░] 50% (13/15 plans)
 |------|----------|-------|-------|
 | Phase 4 P3 | ~6min | 2 tasks | 7 files |
 | Phase 04 P04 | ~3min | 2 tasks | 7 files |
+| Phase 04 P05 | ~3min | 2 tasks | 52 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,9 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 04]: Home hero shows only the opening profile paragraph (minimark slice); the full bio stays on /about
 - [Phase 04]: HomeSocial renders profile-frontmatter contact entries with a per-type scheme guard (mailto/tel/https)
 - [Phase 04]: Featured projects = first 3 company + first 2 personal by order; no new frontmatter field
+- [Phase 04]: Removed the unused stack collection + content/stack.json (no consumer after Canvas stack drop)
+- [Phase 04]: Phase 4 gate excludes generated public/notion assets from the Phase 1 leftover grep (base64 +33 false positive); PII covered by pii.test.ts
+- [Phase 04]: DE home/about wrappers reduced to thin component blocks; sitemap.loc corrected to /de and /de/about
 
 ### Pending Todos
 
@@ -88,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-07T05:15:56.138Z
-Stopped at: Completed 04-04-PLAN.md
+Last session: 2026-12-07T05:24:17.975Z
+Stopped at: Completed 04-05-PLAN.md
 Resume file: None
