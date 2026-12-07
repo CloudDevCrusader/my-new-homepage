@@ -55,8 +55,6 @@ export default defineNuxtConfig({
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
-      // TEMP (04-02): /experience page lands in plan 04-03; remove this ignore there.
-      ignore: ['/en/experience', '/de/experience'],
       routes: ['/en', '/de', '/en/works', '/en/writing', '/de/works', '/de/writing'],
     },
   },
