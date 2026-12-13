@@ -10,7 +10,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 2: Model + importer skeleton** - Shared Zod schema, per-locale collections, offline importer CLI, vitest (completed 2026-12-06)
 - [x] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data (completed 2026-12-06)
 - [x] **Phase 4: EN vertical slice** - Render all six sections in English end to end (completed 2026-12-07)
-- [ ] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure
+- [x] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure (completed 2026-12-14)
 - [ ] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist
 
 ## Phase Details
@@ -92,12 +92,12 @@ Plans:
   2. A language switcher moves between equivalent pages, and `hreflang` tags are present
   3. Fallback DE pages carry `noindex`
   4. A hand-edited DE override file replaces fields of the EN record and survives a re-import
-**Plans**: 3/4 plans executed
+**Plans**: 4/4 plans complete
 Plans:
 - [x] 05-01-PLAN.md — Importer: DE override merge over EN records + deterministic fallback report (wave 1)
 - [x] 05-02-PLAN.md — Runtime: merge-by-id fallback in useImported + sourceLocale/noindex wiring (wave 2)
 - [x] 05-03-PLAN.md — hreflang en/de/x-default via layout locale head + switcher equivalence (wave 3)
-- [ ] 05-04-PLAN.md — Phase 5 verification gate script (wave 4)
+- [x] 05-04-PLAN.md — Phase 5 verification gate script (wave 4)
 **UI hint**: yes
 
 ### Phase 6: CV, legal, publish gate
@@ -120,5 +120,5 @@ Plans:
 | 2. Model + importer skeleton | 3/3 | Complete    | 2026-12-06 |
 | 3. Parsing, assets, PII | 3/3 | Complete    | 2026-12-06 |
 | 4. EN vertical slice | 5/5 | Complete    | 2026-12-07 |
-| 5. i18n | 3/4 | In Progress | - |
+| 5. i18n | 4/4 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 0/TBD | Not started | - |
