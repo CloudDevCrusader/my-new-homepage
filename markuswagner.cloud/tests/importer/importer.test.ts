@@ -117,7 +117,7 @@ describe('idempotency, offline, schema, PII', () => {
   })
   it('importer sources use no network APIs', () => {
     const dir = path.resolve(__dirname, '../../importer')
-    for (const f of fs.readdirSync(dir)) {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true }).filter(entry => entry.isFile()).map(entry => entry.name)) {
       const code = fs.readFileSync(path.join(dir, f), 'utf8').split('\n')
         .filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')
       expect(code, f).not.toMatch(/\bfetch\(|node:https?['"]|from ['"]https?['"]/)

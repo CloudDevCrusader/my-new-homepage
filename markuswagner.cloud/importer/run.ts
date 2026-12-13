@@ -14,6 +14,7 @@ import { splitRoot } from './split'
 import { splitExperience } from './experience'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
+import { loadOverrides, mergeOverride } from './overrides'
 
 /** Rewrite the comma-separated Images value to /notion/ URLs, resolving refs against baseDir. */
 function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetCtx, label: string): Record<string, string> {
@@ -32,7 +33,7 @@ function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetC
   return out
 }
 
-export interface RunOptions { input: string, out: string, allowlistFile?: string }
+export interface RunOptions { input: string, out: string, allowlistFile?: string, overridesDir?: string }
 export type DroppedKind = 'placeholder-page' | 'orphan-csv' | 'unmapped-heading' | 'unmatched-csv-row'
 export interface Dropped { kind: DroppedKind, name: string, detail: string }
 export interface RunResult {
@@ -42,6 +43,7 @@ export interface RunResult {
   skipped: string[] // legacy view derived from dropped
   unmatchedCsvRows: string[]
   pageCount: number
+  fallbacks: Array<{ type: string, id: string }>
 }
 
 const DEFAULT_ALLOWLIST = path.join(__dirname, 'contact-allowlist.json')
@@ -134,10 +136,32 @@ export function runImport(opts: RunOptions): RunResult {
   }
 
   resetGenerated(opts.out, 'en', CONTENT_TYPES)
+  resetGenerated(opts.out, 'de', CONTENT_TYPES)
   const files = pages.map(pg => writePage(opts.out, 'en', pg))
+  const overrides = loadOverrides(opts.overridesDir ?? path.join(__dirname, 'overrides', 'de'))
+  const pagesByType = new Map<string, Map<string, Parameters<typeof writePage>[2]>>()
+  for (const page of pages) {
+    const byId = pagesByType.get(page.type) ?? new Map<string, Parameters<typeof writePage>[2]>()
+    byId.set(String(page.data.id), page)
+    pagesByType.set(page.type, byId)
+  }
+  const dePages: Parameters<typeof writePage>[2][] = []
+  for (const [type, typeOverrides] of overrides) {
+    const enPages = pagesByType.get(type) ?? new Map()
+    for (const [id, override] of typeOverrides) {
+      const enPage = enPages.get(id)
+      if (!enPage) throw new Error(`DE override "${type}/${id}" has no matching EN record`)
+      dePages.push(mergeOverride(enPage, override))
+    }
+  }
+  for (const page of dePages) files.push(writePage(opts.out, 'de', page))
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
   const unmatchedCsvRows = [...csvNames].filter(([k]) => !matched.has(k)).map(([, n]) => n).sort()
   for (const n of unmatchedCsvRows) dropped.push({ kind: 'unmatched-csv-row', name: n, detail: 'CSV row without page' })
   const skipped = dropped.filter(d => d.kind !== 'unmatched-csv-row').map(d => `${d.name} (${d.detail})`)
-  return { files, assets: [...ctx.assets.keys()].sort(), dropped, skipped, unmatchedCsvRows, pageCount: pages.length }
+  const fallbacks = pages
+    .filter(page => !overrides.get(page.type)?.has(String(page.data.id)))
+    .map(page => ({ type: page.type, id: String(page.data.id) }))
+    .sort((a, b) => a.type.localeCompare(b.type, 'en') || a.id.localeCompare(b.id, 'en'))
+  return { files, assets: [...ctx.assets.keys()].sort(), dropped, skipped, unmatchedCsvRows, pageCount: pages.length, fallbacks }
 }

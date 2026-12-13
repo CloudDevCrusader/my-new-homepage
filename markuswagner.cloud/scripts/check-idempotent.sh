@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 pnpm import:notion
-git diff --exit-code -- content/en public/notion
-untracked=$(git ls-files --others --exclude-standard -- content/en public/notion)
+git diff --exit-code -- content/en content/de public/notion import-report.md
+untracked=$(git ls-files --others --exclude-standard -- content/en content/de public/notion import-report.md)
 if [ -n "$untracked" ]; then
   echo "Untracked files after re-import:" >&2
   echo "$untracked" >&2

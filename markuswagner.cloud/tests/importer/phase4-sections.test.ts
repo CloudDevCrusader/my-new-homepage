@@ -79,11 +79,11 @@ describe('imported section records (SECT-01, SECT-02, SECT-06)', () => {
 })
 
 describe('DE fallback precondition (D-08)', () => {
-  it('leaves every DE imported collection empty so the UI must fall back to EN', () => {
+  it('contains only explicit DE overrides; all other collections fall back to EN', () => {
     for (const type of CONTENT_TYPES) {
       const dir = path.join(REPO, 'content/de', type)
       const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.md')) : []
-      expect(files, `content/de/${type}`).toEqual([])
+      expect(files, `content/de/${type}`).toEqual(type === 'profile' ? ['profile.md'] : [])
     }
   })
 
