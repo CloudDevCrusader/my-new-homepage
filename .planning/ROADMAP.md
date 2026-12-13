@@ -92,11 +92,11 @@ Plans:
   2. A language switcher moves between equivalent pages, and `hreflang` tags are present
   3. Fallback DE pages carry `noindex`
   4. A hand-edited DE override file replaces fields of the EN record and survives a re-import
-**Plans**: 2/4 plans executed
+**Plans**: 3/4 plans executed
 Plans:
 - [x] 05-01-PLAN.md — Importer: DE override merge over EN records + deterministic fallback report (wave 1)
 - [x] 05-02-PLAN.md — Runtime: merge-by-id fallback in useImported + sourceLocale/noindex wiring (wave 2)
-- [ ] 05-03-PLAN.md — hreflang en/de/x-default via layout locale head + switcher equivalence (wave 3)
+- [x] 05-03-PLAN.md — hreflang en/de/x-default via layout locale head + switcher equivalence (wave 3)
 - [ ] 05-04-PLAN.md — Phase 5 verification gate script (wave 4)
 **UI hint**: yes
 
@@ -120,5 +120,5 @@ Plans:
 | 2. Model + importer skeleton | 3/3 | Complete    | 2026-12-06 |
 | 3. Parsing, assets, PII | 3/3 | Complete    | 2026-12-06 |
 | 4. EN vertical slice | 5/5 | Complete    | 2026-12-07 |
-| 5. i18n | 2/4 | In Progress | - |
+| 5. i18n | 3/4 | In Progress | - |
 | 6. CV, legal, publish gate | 0/TBD | Not started | - |
