@@ -8,9 +8,13 @@ export type ImportedPage = Frontmatter & { path: string }
 export type ImportedListResult = { rows: ImportedPage[], hasFallback: boolean }
 
 // T-04-04: collection names are built only from allow-listed values, never from route params.
+function resolveLocale(locale: string) {
+  return (LOCALES as readonly string[]).includes(locale) ? locale : 'en'
+}
+
 function collectionName(type: ImportedType, locale: string) {
   const safeType = (CONTENT_TYPES as readonly string[]).includes(type) ? type : 'project'
-  const safeLocale = (LOCALES as readonly string[]).includes(locale) ? locale : 'en'
+  const safeLocale = resolveLocale(locale)
   return `${safeType}_${safeLocale}` as keyof Collections
 }
 
@@ -19,11 +23,14 @@ function pageId(page: ImportedPage) {
 }
 
 export async function queryImportedListWithSource(type: ImportedType, locale: string): Promise<ImportedListResult> {
-  const english = await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>)
-  if (locale === 'en')
+  const safeLocale = resolveLocale(locale)
+  if (safeLocale === 'en') {
+    const english = await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>)
     return { rows: sortRows(english), hasFallback: false }
+  }
 
-  const localized = await (queryCollection(collectionName(type, locale)).all() as unknown as Promise<ImportedPage[]>)
+  const localized = await (queryCollection(collectionName(type, safeLocale)).all() as unknown as Promise<ImportedPage[]>)
+  const english = await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>)
   const localizedById = new Map(localized.map(page => [pageId(page), page]))
   const rows = english.map(page => localizedById.get(pageId(page)) ?? page)
   return { rows: sortRows(rows), hasFallback: rows.some((page, index) => page === english[index]) }
@@ -40,9 +47,10 @@ export async function queryImportedList(type: ImportedType, locale: string) {
 }
 
 async function queryWithFallback<T>(type: ImportedType, locale: string, run: (name: keyof Collections) => Promise<T | null>) {
-  const localized = await run(collectionName(type, locale))
-  if (localized || locale === 'en')
-    return { value: localized, sourceLocale: locale }
+  const safeLocale = resolveLocale(locale)
+  const localized = await run(collectionName(type, safeLocale))
+  if (localized || safeLocale === 'en')
+    return { value: localized, sourceLocale: safeLocale }
   return { value: await run(collectionName(type, 'en')), sourceLocale: 'en' }
 }
 
