@@ -82,6 +82,24 @@ describe('split + clean + projects', () => {
     expect(clean('a  \r\n[x](Some%20Page%20c8bab2befcb843d18e0b0cf4f8d4879d.md)\n\n')).toBe('a\n[x](Some%20Page.md)\n')
     expect(clean('[r](https://a.b/c%20c8bab2befcb843d18e0b0cf4f8d4879d)')).toContain('c8bab2')
   })
+  it('clean strips unchecked Notion project checklist, bare external image links, and labels raw URLs', () => {
+    const raw = [
+      '### Project Checklist:',
+      '',
+      '- [ ] I\'ve described the project\'s challenge & my approach',
+      '- [ ] My writing speaks directly to the role that I\'m applying for',
+      '- [ ] I\'ve clearly demonstrated the value I could bring to the company',
+      '',
+      '[https://images.unsplash.com/photo-123](https://images.unsplash.com/photo-123)',
+      '[https://goo.gl/maps/abc123](https://goo.gl/maps/abc123)',
+      '[https://docs.google.com/document/d/abc/edit](https://docs.google.com/document/d/abc/edit)',
+    ].join('\n')
+    const out = clean(raw)
+    expect(out).not.toContain('Project Checklist')
+    expect(out).not.toContain('images.unsplash.com')
+    expect(out).toContain('[View on Google Maps](https://goo.gl/maps/abc123)')
+    expect(out).toContain('[Open Google Document](https://docs.google.com/document/d/abc/edit)')
+  })
   it('imports project pages, skips placeholder', () => {
     const out = tmp()
     const res = runImport({ input: INPUT, out })

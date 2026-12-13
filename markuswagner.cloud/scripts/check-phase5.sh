@@ -169,12 +169,12 @@ for entry in "${HREFLANG_SAMPLES[@]}"; do
   assert_count_once "criterion 2: hreflang=en" 'hreflang="en"' "$file" || c2_fail=1
   assert_count_once "criterion 2: hreflang=de" 'hreflang="de"' "$file" || c2_fail=1
   assert_count_once "criterion 2: hreflang=x-default" 'hreflang="x-default"' "$file" || c2_fail=1
-  if ! grep -qF "href=\"${en_href}\"" "$file"; then
-    fail "criterion 2: $rel missing EN alternate href=\"${en_href}\""
+  if ! grep -qF "href=\"https://markuswagner.cloud${en_href}\"" "$file"; then
+    fail "criterion 2: $rel missing EN alternate href=\"https://markuswagner.cloud${en_href}\""
     c2_fail=1
   fi
-  if ! grep -qF "href=\"${de_href}\"" "$file"; then
-    fail "criterion 2: $rel missing DE alternate href=\"${de_href}\""
+  if ! grep -qF "href=\"https://markuswagner.cloud${de_href}\"" "$file"; then
+    fail "criterion 2: $rel missing DE alternate href=\"https://markuswagner.cloud${de_href}\""
     c2_fail=1
   fi
 done

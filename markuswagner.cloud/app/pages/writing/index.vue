@@ -4,19 +4,22 @@ const { data: projects } = await useAsyncData(`writing-list-source-${locale.valu
   queryImportedProjectsWithSource(locale.value, 'personal'),
 )
 
-useHead({
-  meta: [{ name: 'robots', content: () => projects.value?.hasFallback ? 'noindex, follow' : 'index, follow' }],
+useSeoMeta({
+  title: () => t('navigation.writing'),
+  description: () => t('global.app_description'),
+  robots: () => projects.value?.hasFallback ? 'noindex, follow' : 'index, follow',
 })
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
-    <h1 class="text-3xl font-semibold text-white/90">
+  <section class="mx-auto mt-4 flex max-w-4xl flex-col gap-6 p-7 sm:mt-20">
+    <h1 class="font-newsreader italic text-white-shadow text-4xl">
       {{ t('navigation.writing') }}
     </h1>
+    <Divider />
     <ProjectImportedList
       kind="personal"
       base="/writing"
     />
-  </div>
+  </section>
 </template>

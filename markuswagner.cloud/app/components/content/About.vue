@@ -25,7 +25,7 @@ const { data: profile } = await useAsyncData(`about-profile-${locale.value}`, as
 
     <div
       v-if="profile"
-      class="text-sm leading-relaxed text-neutral-300 [&_a]:text-white/80 [&_a]:underline [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-white/85 [&_h3]:mt-4 [&_h3]:font-semibold [&_h3]:text-white/85 [&_hr]:my-6 [&_hr]:border-white/10 [&_li]:ml-4 [&_li]:list-disc [&_p]:mt-2 [&_strong]:text-white/90 [&_ul]:mt-2"
+      class="text-sm leading-relaxed text-neutral-300 [&_a]:break-words [&_a]:text-white/80 [&_a]:underline [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-white/85 [&_h3]:mt-4 [&_h3]:font-semibold [&_h3]:text-white/85 [&_hr]:my-6 [&_hr]:border-white/10 [&_li]:ml-4 [&_li]:list-disc [&_p]:mt-2 [&_strong]:text-white/90 [&_ul]:mt-2"
     >
       <ContentRenderer :value="profile" />
     </div>

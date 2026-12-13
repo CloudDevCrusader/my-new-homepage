@@ -4,15 +4,18 @@ const { t } = useI18n()
 
 <template>
   <section class="flex w-full flex-col gap-4">
-    <h3 class="font-newsreader italic text-white-shadow text-xl">
+    <h2 class="font-newsreader italic text-white-shadow text-2xl">
       {{ t('navigation.experience') }}
-    </h3>
-    <ExperienceTimeline :limit="3" />
+    </h2>
+    <ExperienceTimeline
+      :limit="3"
+      compact
+    />
     <NuxtLinkLocale
       to="/experience"
-      class="cursor-pointer font-newsreader italic text-white-shadow"
+      class="w-fit cursor-pointer font-newsreader italic text-white-shadow"
     >
-      {{ t('global.see_more') }}
+      {{ t('global.see_more') }} {{ t('navigation.experience') }}
     </NuxtLinkLocale>
   </section>
 </template>

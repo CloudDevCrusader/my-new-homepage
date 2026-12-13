@@ -25,6 +25,7 @@ const sourceLocale = computed(() => result.value?.sourceLocale)
     <ProjectDetail
       v-if="page"
       :page
+      back-to="/works"
     />
   </div>
 </template>

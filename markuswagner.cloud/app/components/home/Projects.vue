@@ -21,9 +21,9 @@ function slugOf(path: string) {
 
 <template>
   <section class="flex w-full flex-col gap-6">
-    <h3 class="font-newsreader italic text-white-shadow text-xl">
-      {{ t('navigation.works') }}
-    </h3>
+    <h2 class="font-newsreader italic text-white-shadow text-2xl">
+      {{ t('navigation.works') }} &amp; {{ t('navigation.writing') }}
+    </h2>
 
     <ul
       v-if="featured?.length"
@@ -41,7 +41,7 @@ function slugOf(path: string) {
           <div class="mx-2 hidden h-[0.1px] w-full bg-muted sm:block" />
           <span
             v-if="item.project.tags?.length"
-            class="whitespace-nowrap text-sm text-neutral-500"
+            class="whitespace-nowrap text-sm text-neutral-400"
           >{{ item.project.tags.slice(0, 3).join(' · ') }}</span>
         </NuxtLinkLocale>
       </li>

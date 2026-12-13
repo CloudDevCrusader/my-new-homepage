@@ -36,7 +36,7 @@ defineShortcuts({
   <div v-if="page">
     <FolioMeta
       :page
-      :is-writing="route.path.includes('/articles/')"
+      :is-writing="route.path.includes('/writing/')"
     />
     <ContentRenderer
       :dir="localeProperties?.dir ?? 'ltr'"

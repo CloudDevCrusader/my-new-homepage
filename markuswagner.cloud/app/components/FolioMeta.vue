@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ContentEnCollectionItem, ContentFrCollectionItem } from '@nuxt/content'
+import type { ContentDeCollectionItem, ContentEnCollectionItem } from '@nuxt/content'
 
 const { page, isWriting, noindex } = defineProps<{
-  page: ContentEnCollectionItem | ContentFrCollectionItem
+  page: ContentEnCollectionItem | ContentDeCollectionItem | ImportedPage
   isWriting: boolean
   noindex?: boolean
 }>()
@@ -16,9 +16,10 @@ const pageSEO = computed(() => ({
 }))
 
 const getTitleTemplate = (title: string | undefined) => {
-  if (route.path === '/') return title || `${seo.title}`
-  if (isWriting) return title
-  return `${title} | ${seo.title}`
+  if (route.path === '/' || route.path === '/en' || route.path === '/de') return seo.title
+  if (!title || title === seo.title) return seo.title
+  if (isWriting) return `${title} | ${profile.name}`
+  return `${title} | ${profile.name}`
 }
 
 useSeoMeta({

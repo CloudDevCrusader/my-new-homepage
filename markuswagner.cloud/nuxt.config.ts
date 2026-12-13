@@ -16,6 +16,7 @@ export default defineNuxtConfig({
   css: ['~/assets/style/main.css'],
 
   site: {
+    name: 'Markus Wagner',
     url: 'https://markuswagner.cloud',
     defaultLocale: 'en',
     indexable: true,
@@ -72,6 +73,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    baseUrl: 'https://markuswagner.cloud',
     locales: [
       { code: 'en', name: 'English', language: 'en-US' },
       { code: 'de', name: 'Deutsch', language: 'de-DE' },

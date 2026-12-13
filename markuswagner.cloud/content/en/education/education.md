@@ -16,9 +16,7 @@ Secondary school (Mittlere Reife)
 
 ---
 
-[https://goo.gl/maps/cdJ1Enoc1XZ3YR8h6](https://goo.gl/maps/cdJ1Enoc1XZ3YR8h6)
-
-[https://images.unsplash.com/photo-1519452575417-564c1401ecc0?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb](https://images.unsplash.com/photo-1519452575417-564c1401ecc0?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb)
+[View on Google Maps](https://goo.gl/maps/cdJ1Enoc1XZ3YR8h6)
 
 ## 2012—
 2015
@@ -30,8 +28,6 @@ ITS-Schule Stuttgart
 
 ---
 
-[https://goo.gl/maps/NonfB6XEzDuBcfiH8](https://goo.gl/maps/NonfB6XEzDuBcfiH8)
-
-[https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTleeLqJr28vUgqPRQ_HzxSJmZwrzk41ZykTvtKHMI6-Q&s=10](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTleeLqJr28vUgqPRQ_HzxSJmZwrzk41ZykTvtKHMI6-Q&s=10)
+[View on Google Maps](https://goo.gl/maps/NonfB6XEzDuBcfiH8)
 
 ---

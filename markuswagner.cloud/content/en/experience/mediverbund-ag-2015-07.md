@@ -17,6 +17,4 @@ logo: /notion/mediverbund-logo2x.png
 - Calculating how much money each doctor will receive from the insurance.  These doctors are all “Family Doctors”, Private patient will be billed a complete different.
 - Only military has a higher “confidential” grade. We had special trainings, e.g. if you get caught not locking your pc, when you are not using it can cost you a fine 2,5 million €
 
-
-
 ![k_k_information_services_gmbh_wissintra_ng_image.png](/notion/k-k-information-services-gmbh-wissintra-ng-image.png)

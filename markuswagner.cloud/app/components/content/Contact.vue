@@ -72,7 +72,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         @submit="onSubmit"
       >
         <UFormField
-          label="Fullname"
+          label="Full name"
           name="fullname"
           required
         >
@@ -132,7 +132,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             autoresize
             class="w-full"
             :rows="4"
-            placeholder="Lets work together!"
+            placeholder="Let's work together!"
           />
         </UFormField>
         <div class="flex justify-center">

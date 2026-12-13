@@ -8,14 +8,13 @@ order: 0
 
 [Resume available via Google Drive](https://docs.google.com/document/d/1lApYqmh2hk4AIRwBTIb60lQTbcopiF79Qd8XUwCMQq4/edit?usp=sharing)
 
-[https://docs.google.com/document/d/1lApYqmh2hk4AIRwBTIb60lQTbcopiF79Qd8XUwCMQq4/edit?tab=t.0](https://docs.google.com/document/d/1lApYqmh2hk4AIRwBTIb60lQTbcopiF79Qd8XUwCMQq4/edit?tab=t.0)
+[Open Google Document](https://docs.google.com/document/d/1lApYqmh2hk4AIRwBTIb60lQTbcopiF79Qd8XUwCMQq4/edit?tab=t.0)
 
 ---
 
 ### Summary of my skills
 
 <aside>
-
 
 **Development Skills**
 
@@ -51,7 +50,6 @@ order: 0
     - Microsoft (Office, Tools etc.)
 
 <aside>
-
 
 **Coding & Markup Languages and Frameworks**
 
@@ -90,10 +88,7 @@ order: 0
 - **(4y+)**  Python
     - Flask
 
-
-
 <aside>
-
 
 **Key Technologies & Tools**
 
@@ -118,8 +113,6 @@ order: 0
     - Visual Studio / Visual Studio Code
     - Atom/
     - JetBrains WebStorm
-
-
 
 <aside>
 🏠

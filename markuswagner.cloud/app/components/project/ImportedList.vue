@@ -20,39 +20,48 @@ function firstImage(p: { images?: string[] }) {
 </script>
 
 <template>
-  <ul class="grid gap-4 sm:grid-cols-2">
+  <ul
+    v-if="projects?.length"
+    class="grid gap-4 sm:grid-cols-2"
+  >
     <li
       v-for="p in projects"
       :key="p.path"
     >
       <NuxtLink
         :to="localePath(`${base}/${slugOf(p)}`)"
-        :aria-label="p.title + ' project link'"
-        class="group flex h-full flex-col gap-2 rounded-lg border border-white/10 bg-zinc-900/80 p-3 shadow-2xl shadow-zinc-950/50 backdrop-blur-sm"
+        :aria-label="`${p.title} project link`"
+        class="group flex h-full flex-col gap-2.5 rounded-xl border border-white/10 bg-zinc-900/70 p-4 shadow-2xl shadow-zinc-950/50 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-zinc-900"
       >
         <img
           v-if="firstImage(p)"
           :src="firstImage(p)"
           :alt="p.title"
           loading="lazy"
-          class="h-40 w-full rounded-lg object-cover"
+          class="aspect-video w-full rounded-lg border border-white/5 object-cover"
         >
-        <span class="text-sm font-semibold text-white/90">{{ p.title }}</span>
+        <span class="text-base font-semibold text-white/90 group-hover:text-white">{{ p.title }}</span>
         <span
           v-if="p.description"
-          class="text-xs text-neutral-400"
+          class="line-clamp-3 text-xs leading-relaxed text-neutral-300"
         >{{ p.description }}</span>
         <span
           v-if="p.tags?.length"
-          class="flex flex-wrap gap-1"
+          class="mt-auto flex flex-wrap gap-1.5 pt-1"
         >
           <span
             v-for="tag in p.tags"
             :key="tag"
-            class="rounded-full border border-white/10 px-2 text-xs text-neutral-500"
+            class="rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-neutral-400"
           >{{ tag }}</span>
         </span>
       </NuxtLink>
     </li>
   </ul>
+  <p
+    v-else
+    class="text-sm text-neutral-400"
+  >
+    No entries available yet.
+  </p>
 </template>
