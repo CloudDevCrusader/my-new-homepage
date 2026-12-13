@@ -1,3 +1,13 @@
+<script setup lang="ts">
+const i18nHead = useLocaleHead({ seo: true })
+
+useHead(() => ({
+  htmlAttrs: i18nHead.value.htmlAttrs,
+  link: i18nHead.value.link,
+  meta: i18nHead.value.meta,
+}))
+</script>
+
 <template>
   <div>
     <SettingsLanguageToggle class="fixed right-1 z-50 top-1" />
