@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 5
 current_phase_name: i18n
 status: planning
-stopped_at: Phase 04 complete, ready to plan Phase 5
-last_updated: "2026-12-07T10:30:42.135Z"
-last_activity: 2026-12-07
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-12-13T05:01:43.430Z"
+last_activity: 2026-12-13
 last_activity_desc: Phase 04 complete, transitioned to Phase 5
-state_head: 3f4687b7cfc14f70fcb8cb0d9fcae11d8789175b
+state_head: aa16bb09d2412fdb11204783ecf5ab0f2bde41eb
 progress:
   total_phases: 6
   completed_phases: 4
-  total_plans: 15
-  completed_plans: 15
+  total_plans: 19
+  completed_plans: 16
   percent: 67
 ---
 
@@ -23,16 +23,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-06)
 
 **Core value:** The Notion export is the single source of truth: running the import produces a complete, correctly structured portfolio/CV without hand-copying content.
-**Current focus:** Phase 04 — EN vertical slice
+**Current focus:** Phase 5 — i18n
 
 ## Current Position
 
 Phase: 5 — i18n
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-07 — Phase 04 complete, transitioned to Phase 5
+Current Plan: 2
+Total Plans in Phase: 4
+Status: Ready to execute
+Last activity: 2026-12-13 — Plan 05-01 complete; ready for Plan 05-02
 
-Progress: [███████░░░] 67% (15/15 plans)
+Progress: [███████░░░] 67% (16/19 plans)
 
 ## Performance Metrics
 
@@ -56,6 +57,7 @@ Progress: [███████░░░] 67% (15/15 plans)
 | Phase 4 P3 | ~6min | 2 tasks | 7 files |
 | Phase 04 P04 | ~3min | 2 tasks | 7 files |
 | Phase 04 P05 | ~3min | 2 tasks | 52 files |
+| Phase 05 P01 | 4 | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -73,6 +75,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 04]: Removed the unused stack collection + content/stack.json (no consumer after Canvas stack drop)
 - [Phase 04]: Phase 4 gate excludes generated public/notion assets from the Phase 1 leftover grep (base64 +33 false positive); PII covered by pii.test.ts
 - [Phase 04]: DE home/about wrappers reduced to thin component blocks; sitemap.loc corrected to /de and /de/about
+- [Phase 05]: DE overrides are hand-edited outside generated content and merge by type/id over EN records
+- [Phase 05]: Override identity is pinned to the matching EN record; unknown types and IDs fail loudly
 
 ### Pending Todos
 
@@ -92,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-07T05:24:17.975Z
-Stopped at: Phase 04 complete, ready to plan Phase 5
+Last session: 2026-12-13T05:01:43.131Z
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
