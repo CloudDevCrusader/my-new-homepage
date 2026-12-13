@@ -17,6 +17,7 @@ pnpm dev
 | `pnpm dev` | Start local development server |
 | `pnpm import:notion` | Run offline Notion importer from `../notion-export/` |
 | `pnpm test` | Run Vitest unit & importer tests |
+| `pnpm test:e2e` | Run Playwright browser E2E tests against `.output/public` (desktop + mobile) |
 | `pnpm typecheck` | Run TypeScript type check |
 | `pnpm lint` / `pnpm lint:fix` | Run ESLint |
 | `pnpm generate` | Build static output into `.output/public` |

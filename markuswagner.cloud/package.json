@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "import:notion": "tsx importer/cli.ts",
     "check:idempotent": "bash scripts/check-idempotent.sh"
   },
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
+    "@playwright/test": "^1.66.0",
     "eslint": "9.39.5",
     "gray-matter": "^4.0.3",
     "tsx": "^4.23.15",

@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 5
-current_phase_name: i18n
-current_plan: 4
-status: complete
-stopped_at: Completed 05-04-PLAN.md
-last_updated: "2026-12-14T00:30:00.000Z"
+current_phase: 6
+current_phase_name: cv-legal-publish-gate
+current_plan: 0
+status: planning
+stopped_at: Completed Phase 5.1 (Design polish & Playwright E2E)
+last_updated: "2026-12-14T00:38:00.000Z"
 last_activity: 2026-12-14
-last_activity_desc: Phase 05 complete (all 4 plans verified), ready for Phase 6
+last_activity_desc: Phase 5.1 complete (45/45 Playwright E2E + 105/105 Vitest), transitioning to Phase 6 convergence
 progress:
-  total_phases: 6
-  completed_phases: 5
-  total_plans: 19
-  completed_plans: 19
-  percent: 83
+  total_phases: 7
+  completed_phases: 6
+  total_plans: 21
+  completed_plans: 21
+  percent: 86
 ---
 
 # Project State
@@ -23,17 +23,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-06)
 
 **Core value:** The Notion export is the single source of truth: running the import produces a complete, correctly structured portfolio/CV without hand-copying content.
-**Current focus:** Phase 5 — i18n
+**Current focus:** Phase 6 — CV, legal, publish gate
 
 ## Current Position
 
-Phase: 5 — i18n
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Complete — ready for Phase 6
-Last activity: 2026-12-14 — Plan 05-04 complete; Phase 5 gate and full suite passing
+Phase: 6 — CV, legal, publish gate
+Current Plan: 0
+Total Plans in Phase: TBD
+Status: Planning (with plan-review convergence enabled)
+Last activity: 2026-12-14 — Phase 5.1 complete; starting Phase 6 plan convergence
 
-Progress: [████████░░] 83% (19/19 planned tasks complete across Phases 1–5)
+Progress: [█████████░] 86% (6/7 phases complete)
 
 ## Performance Metrics
 

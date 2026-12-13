@@ -11,6 +11,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 3: Parsing, assets, PII** - Parse pages/CSVs/index page, clean Notion artifacts, allowlist contact data (completed 2026-12-06)
 - [x] **Phase 4: EN vertical slice** - Render all six sections in English end to end (completed 2026-12-07)
 - [x] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure (completed 2026-12-14)
+- [x] **Phase 5.1: Design polish & Playwright E2E** *(INSERTED)* - Fix UI audit blockers (containers, hero avatar, prose/links, 404, SEO/nav/hierarchy) and add browser E2E test suite (completed 2026-12-14)
 - [ ] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist
 
 ## Phase Details
@@ -100,6 +101,21 @@ Plans:
 - [x] 05-04-PLAN.md — Phase 5 verification gate script (wave 4)
 **UI hint**: yes
 
+### Phase 5.1: Design polish & Playwright E2E *(INSERTED)*
+**Goal**: Resolve the Phase 4 UI audit blockers (page containers, hero image fallback, detail typography, raw URL/checklist cleanup, 404 page, nav/SEO/heading hierarchy) and establish a repeatable Playwright browser E2E test suite against the generated static site
+**Depends on**: Phase 5
+**Requirements**: UI-POLISH, E2E-01
+**Success Criteria** (what must be TRUE):
+  1. `/works`, `/writing`, and all project/writing detail pages render inside the shared `max-w-4xl` page container with styled prose and readable external link labels (no horizontal overflow on mobile 375px)
+  2. Home hero renders cleanly with zero broken `<img>` elements (`naturalWidth > 0` across all pages), and the experience teaser shows scannable compact cards rather than duplicating `/experience` verbatim
+  3. 404 page renders high-contrast visible action buttons redirecting to the active locale root; navbar items are localized with visible labels on desktop; `<title>` and absolute `hreflang` URLs (`i18n.baseUrl`) are consistent without build warnings
+  4. `pnpm test:e2e` runs Playwright against the generated static output covering EN/DE navigation, language switcher slug preservation, zero broken images/console errors, no mobile horizontal overflow, 404 recovery, and contact form UX
+**Plans**: 2/2 plans complete
+Plans:
+- [x] 05.1-01-PLAN.md — Design polish: containers, hero avatar fallback, detail prose & link cleanup, 404, SEO/nav/typography
+- [x] 05.1-02-PLAN.md — Playwright E2E test suite against generated static output + full verification
+**UI hint**: yes
+
 ### Phase 6: CV, legal, publish gate
 **Goal**: The site is safe and legally ready to publish, with a printable CV in each language
 **Depends on**: Phase 5
@@ -121,4 +137,5 @@ Plans:
 | 3. Parsing, assets, PII | 3/3 | Complete    | 2026-12-06 |
 | 4. EN vertical slice | 5/5 | Complete    | 2026-12-07 |
 | 5. i18n | 4/4 | Complete    | 2026-12-14 |
+| 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 0/TBD | Not started | - |

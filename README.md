@@ -35,6 +35,7 @@ pnpm dev             # Start local dev server
 ```bash
 cd markuswagner.cloud
 pnpm test               # Vitest suite (importer, schema, PII, composable fallback)
+pnpm test:e2e           # Playwright E2E suite against prerendered .output/public (desktop + mobile)
 pnpm typecheck          # TypeScript check
 pnpm lint               # ESLint
 pnpm generate           # Prerender static site to .output/public
