@@ -1,9 +1,13 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { locale, t } = useI18n()
+const { data: experience } = await useAsyncData(`experience-source-${locale.value}`, () =>
+  queryImportedListWithSource('experience', locale.value),
+)
 
 useSeoMeta({
   title: () => t('navigation.experience'),
   description: () => t('navigation.experience'),
+  robots: () => experience.value?.hasFallback ? 'noindex, follow' : 'index, follow',
 })
 </script>
 

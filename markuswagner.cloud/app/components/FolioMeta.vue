@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { ContentEnCollectionItem, ContentFrCollectionItem } from '@nuxt/content'
 
-const { page, isWriting } = defineProps<{
+const { page, isWriting, noindex } = defineProps<{
   page: ContentEnCollectionItem | ContentFrCollectionItem
   isWriting: boolean
+  noindex?: boolean
 }>()
 
 const route = useRoute()
@@ -40,7 +41,7 @@ useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
     { name: 'charset', content: 'utf-8' },
-    { name: 'robots', content: 'index, follow' },
+    { name: 'robots', content: noindex ? 'noindex, follow' : 'index, follow' },
     { name: 'color-scheme', content: 'light dark' },
   ],
   link,

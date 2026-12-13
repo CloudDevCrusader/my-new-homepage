@@ -3,17 +3,28 @@ const route = useRoute()
 const { locale } = useI18n()
 const slug = String(route.params.slug)
 
-const { data: page } = await useAsyncData(`writing-${locale.value}-${slug}`, () =>
-  queryImportedProject(locale.value, slug, 'personal'),
+const { data: result } = await useAsyncData(`writing-${locale.value}-${slug}`, () =>
+  queryImportedProjectWithSource(locale.value, slug, 'personal'),
 )
 
-if (!page.value)
+if (!result.value)
   throw createError({ statusCode: 404, statusMessage: 'Page not found' })
+
+const page = computed(() => result.value?.page)
+const sourceLocale = computed(() => result.value?.sourceLocale)
 </script>
 
 <template>
-  <ProjectDetail
-    v-if="page"
-    :page
-  />
+  <div>
+    <FolioMeta
+      v-if="page"
+      :page
+      :is-writing="true"
+      :noindex="locale !== 'en' && sourceLocale === 'en'"
+    />
+    <ProjectDetail
+      v-if="page"
+      :page
+    />
+  </div>
 </template>

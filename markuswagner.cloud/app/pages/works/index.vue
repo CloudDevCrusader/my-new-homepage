@@ -1,5 +1,12 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { locale, t } = useI18n()
+const { data: projects } = await useAsyncData(`works-list-source-${locale.value}`, () =>
+  queryImportedProjectsWithSource(locale.value, 'company'),
+)
+
+useHead({
+  meta: [{ name: 'robots', content: () => projects.value?.hasFallback ? 'noindex, follow' : 'index, follow' }],
+})
 </script>
 
 <template>
