@@ -157,4 +157,4 @@ Plans:
 | 5. i18n | 4/4 | Complete    | 2026-12-14 |
 | 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
-| 7. AI Portfolio Assistant & /llms.txt | 0/TBD | Designing (AI-SPEC) | - |
+| 7. AI Portfolio Assistant & /llms.txt | 0/TBD | AI-SPEC ready | - |
