@@ -1,0 +1,16 @@
+{
+  "meta_title": "CV — Markus Wagner",
+  "meta_description": "Curriculum Vitae of Markus Wagner, Software & Cloud Engineer — work experience, selected projects, technical skills, education, and certifications.",
+  "subtitle": "Curriculum Vitae",
+  "print_button": "Print CV",
+  "download_pdf": "Download PDF",
+  "sections": {
+    "summary": "Profile",
+    "experience": "Work Experience",
+    "projects": "Selected Projects",
+    "skills": "Skills",
+    "education": "Education",
+    "certifications": "Certifications"
+  },
+  "fallback_notice": "Some sections are currently displayed in English."
+}

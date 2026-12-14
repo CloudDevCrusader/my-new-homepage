@@ -10,11 +10,11 @@ useHead(() => ({
 
 <template>
   <div>
-    <SettingsLanguageToggle class="fixed right-1 z-50 top-1" />
-    <LayoutNavbar class="fixed bottom-0 z-50 flex sm:bottom-auto sm:top-0" />
-    <div class="sm:mt-[50px]">
+    <SettingsLanguageToggle class="fixed right-1 z-50 top-1 print:hidden" />
+    <LayoutNavbar class="fixed bottom-0 z-50 flex sm:bottom-auto sm:top-0 print:hidden" />
+    <div class="sm:mt-[50px] print:mt-0">
       <slot />
     </div>
-    <LayoutFooter />
+    <LayoutFooter class="print:hidden" />
   </div>
 </template>

@@ -10,18 +10,23 @@ import de_global from './de/global.json'
 import en_writing from './en/writing.json'
 import de_writing from './de/writing.json'
 
+import en_cv from './en/cv.json'
+import de_cv from './de/cv.json'
+
 const messages = {
   en: {
     navigation: en_navigation,
     contact: en_contact,
     global: en_global,
     writing: en_writing,
+    cv: en_cv,
   },
   de: {
     navigation: de_navigation,
     contact: de_contact,
     global: de_global,
     writing: de_writing,
+    cv: de_cv,
   },
 }
 

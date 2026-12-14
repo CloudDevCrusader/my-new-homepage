@@ -22,7 +22,7 @@ function isActive(to: string) {
 
 <template>
   <div class="mx-auto my-2 flex w-full items-center justify-center px-3">
-    <header class="rounded-full">
+    <header class="max-w-full rounded-full">
       <SpotlightButton
         rounded
         transparent
@@ -31,7 +31,7 @@ function isActive(to: string) {
       >
         <nav
           aria-label="Primary"
-          class="z-10 flex h-[48px] items-center justify-around gap-1 p-1 transition-all duration-300 ease-in-out sm:h-[44px] sm:gap-1.5"
+          class="z-10 flex h-[48px] max-w-full items-center justify-center gap-0.5 p-1 transition-all duration-300 ease-in-out sm:h-[44px] sm:gap-1.5"
         >
           <NuxtLink
             v-for="item in navigation"
@@ -45,7 +45,7 @@ function isActive(to: string) {
                 : 'text-neutral-400 hover:text-white/90',
             ]"
             :to="localePath(item.to)"
-            class="flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 transition-all duration-200 ease-in-out hover:border-white/10 hover:bg-zinc-900/50 sm:px-3.5"
+            class="flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 transition-all duration-200 ease-in-out hover:border-white/10 hover:bg-zinc-900/50 sm:px-3.5"
           >
             <UIcon
               :name="item.icon"

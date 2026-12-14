@@ -69,3 +69,135 @@ html, body, #__nuxt, #__layout {
     text-shadow: 0 4px 10px rgba(0, 87, 255, .2), 0 -4px 10px rgba(255, 90, 0, .15), 0 0 30px rgba(255, 255, 255, .2);
   }
 }
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  html,
+  html.dark,
+  body,
+  #__nuxt,
+  #__layout {
+    background: #ffffff !important;
+    color: #111827 !important;
+    color-scheme: light !important;
+    height: auto !important;
+    --ui-bg: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #ffffff;
+    --font-primary: #111827;
+    --font-muted: #4b5563;
+    --border-primary: #d1d5db;
+    --border-primary-hover: #9ca3af;
+    --border-muted: #e5e7eb;
+  }
+
+  nav[aria-label="Primary"],
+  footer,
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  .text-white-shadow {
+    text-shadow: none !important;
+  }
+
+  .cv-sheet,
+  .cv-sheet * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .cv-sheet {
+    background: #ffffff !important;
+    color: #111827 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cv-sheet h1,
+  .cv-sheet h2,
+  .cv-sheet h3,
+  .cv-sheet h4,
+  .cv-sheet strong {
+    color: #111827 !important;
+  }
+
+  .cv-sheet p,
+  .cv-sheet li,
+  .cv-sheet span,
+  .cv-sheet a {
+    color: #1f2937 !important;
+  }
+
+  .cv-sheet .cv-muted {
+    color: #4b5563 !important;
+  }
+
+  .cv-sheet a {
+    text-decoration: none !important;
+  }
+
+  /* Explicitly suppress raw URL expansion in print and PDF output. */
+  .cv-sheet a::after,
+  .cv-sheet a[href]::after {
+    content: none !important;
+  }
+
+  .cv-sheet .cv-section {
+    background: transparent !important;
+    border-color: #d1d5db !important;
+  }
+
+  .cv-sheet .cv-item {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-sheet .cv-badge {
+    background: #f3f4f6 !important;
+    border-color: #d1d5db !important;
+    color: #374151 !important;
+  }
+
+  .cv-sheet hr,
+  .cv-sheet .linebreak {
+    border-color: #d1d5db !important;
+    background: #d1d5db !important;
+    background-image: none !important;
+  }
+
+  .cv-sheet aside {
+    background: #f9fafb !important;
+    border-color: #d1d5db !important;
+    color: #111827 !important;
+  }
+
+  .cv-sheet img {
+    max-height: 24mm !important;
+    width: auto !important;
+    object-fit: contain !important;
+    border-color: #d1d5db !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}

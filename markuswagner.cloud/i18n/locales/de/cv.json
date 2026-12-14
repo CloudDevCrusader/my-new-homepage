@@ -1,0 +1,16 @@
+{
+  "meta_title": "Lebenslauf — Markus Wagner",
+  "meta_description": "Lebenslauf von Markus Wagner, Software & Cloud Engineer — Berufserfahrung, ausgewählte Projekte, technische Fähigkeiten, Ausbildung und Zertifizierungen.",
+  "subtitle": "Lebenslauf",
+  "print_button": "Lebenslauf drucken",
+  "download_pdf": "PDF herunterladen",
+  "sections": {
+    "summary": "Profil",
+    "experience": "Berufserfahrung",
+    "projects": "Ausgewählte Projekte",
+    "skills": "Fähigkeiten",
+    "education": "Ausbildung",
+    "certifications": "Zertifizierungen"
+  },
+  "fallback_notice": "Einige Abschnitte werden derzeit auf Englisch angezeigt."
+}
