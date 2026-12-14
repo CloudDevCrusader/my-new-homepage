@@ -56,7 +56,20 @@ export default defineNuxtConfig({
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
-      routes: ['/en', '/de', '/en/works', '/en/writing', '/en/cv', '/de/works', '/de/writing', '/de/cv'],
+      routes: [
+        '/en',
+        '/de',
+        '/en/works',
+        '/en/writing',
+        '/en/cv',
+        '/en/impressum',
+        '/en/datenschutz',
+        '/de/works',
+        '/de/writing',
+        '/de/cv',
+        '/de/impressum',
+        '/de/datenschutz',
+      ],
     },
   },
 

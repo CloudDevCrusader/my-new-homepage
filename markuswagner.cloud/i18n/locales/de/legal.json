@@ -1,0 +1,97 @@
+{
+  "footer_nav_label": "Fußzeilen-Navigation",
+  "impressum_title": "Impressum",
+  "datenschutz_title": "Datenschutz",
+  "draft_notice": "Vorab-Entwurf vor Veröffentlichung: Bitte alle [OWNER TODO: ...]-Platzhalter durch geprüfte Angaben ersetzen und diesen Hinweis vor dem Livegang entfernen.",
+  "back_to_home": "Zurück zur Startseite",
+  "see_datenschutz": "Datenschutzerklärung",
+  "see_impressum": "Impressum",
+  "impressum": {
+    "meta_title": "Impressum — Markus Wagner",
+    "meta_description": "Impressum gemäß § 5 DDG (vormals § 5 TMG) und § 18 Abs. 2 MStV für markuswagner.cloud.",
+    "subtitle": "Angaben gemäß § 5 DDG (vormals § 5 TMG)",
+    "provider": {
+      "heading": "Anbieterkennzeichnung (§ 5 Abs. 1 Nr. 1 DDG)",
+      "intro": "Verantwortlicher Anbieter dieser Website:",
+      "street_todo": "[OWNER TODO: Ladungsfähige Anschrift gemäß § 5 Abs. 1 Nr. 1 DDG (Straße und Hausnummer, kein Postfach) eintragen]",
+      "city_todo": "[OWNER TODO: Postleitzahl und Ort eintragen]",
+      "country": "Deutschland"
+    },
+    "contact": {
+      "heading": "Kontakt (§ 5 Abs. 1 Nr. 2 DDG)",
+      "email_label": "E-Mail",
+      "second_channel_label": "Zweiter schneller elektronischer Kommunikationsweg",
+      "second_channel_todo": "[OWNER TODO: Zweiten schnellen elektronischen Kommunikationsweg (z. B. aktiviertes Kontaktformular oder geschäftliche Telefonnummer) gemäß § 5 Abs. 1 Nr. 2 DDG bestätigen]"
+    },
+    "vat": {
+      "heading": "Umsatzsteuer-Identifikationsnummer (§ 27a UStG)",
+      "body_todo": "[OWNER TODO: USt-IdNr. gemäß § 27a UStG eintragen, sofern vorhanden — oder diesen Abschnitt entfernen, falls keine Umsatzsteuer-ID erforderlich bzw. rein nicht-gewerblich]"
+    },
+    "editorial": {
+      "heading": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+      "intro": "Verantwortlich für journalistisch-redaktionelle Inhalte gemäß § 18 Abs. 2 MStV:",
+      "address_todo": "[OWNER TODO: Ladungsfähige Anschrift von Markus Wagner für § 18 Abs. 2 MStV bestätigen oder Abschnitt entfernen, sofern keine journalistisch-redaktionellen Inhalte veröffentlicht werden]"
+    },
+    "liability_content": {
+      "heading": "Haftung für Inhalte",
+      "body": "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung unberührt."
+    },
+    "liability_links": {
+      "heading": "Haftung für Links",
+      "body": "Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte kein Einfluss besteht. Deshalb kann für diese fremden Inhalte keine Gewähr übernommen werden. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren zu diesem Zeitpunkt nicht erkennbar. Bei Bekanntwerden von Rechtsverletzungen werden derartige Links umgehend entfernt."
+    },
+    "copyright": {
+      "heading": "Urheberrecht",
+      "body": "Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors. Soweit Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet und entsprechend gekennzeichnet."
+    }
+  },
+  "datenschutz": {
+    "meta_title": "Datenschutz — Markus Wagner",
+    "meta_description": "Datenschutzerklärung gemäß DSGVO zu statischem Hosting, funktionalem Sprach-Cookie, Kontaktaufnahme und Betroffenenrechten auf markuswagner.cloud.",
+    "subtitle": "Datenschutzerklärung gemäß Datenschutz-Grundverordnung (DSGVO)",
+    "controller": {
+      "heading": "1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)",
+      "intro": "Verantwortlicher für die Datenverarbeitung auf dieser Website ist:",
+      "street_todo": "[OWNER TODO: Ladungsfähige Anschrift (Straße und Hausnummer) eintragen]",
+      "city_todo": "[OWNER TODO: Postleitzahl und Ort eintragen]",
+      "country": "Deutschland",
+      "email_label": "E-Mail"
+    },
+    "hosting": {
+      "heading": "2. Hosting und Server-Logfiles",
+      "body": "Diese Website wird als statische Website über Vercel bereitgestellt. Beim Aufruf dieser Website erhebt und speichert die Hosting-Infrastruktur automatisch technische Server-Logfiles, um die sichere und stabile Auslieferung der Seiten zu gewährleisten.",
+      "logs_body": "Zu den verarbeiteten technischen Zugriffsdaten zählen insbesondere IP-Adresse, Datum und Uhrzeit der Anfrage, abgerufener URL-Pfad, HTTP-Statuscode, Browsertyp und -version, Betriebssystem sowie die Referrer-URL. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren und zuverlässigen Betrieb gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine Zusammenführung dieser Daten mit anderen Datenquellen erfolgt nicht.",
+      "dpa_todo": "[OWNER TODO: Produktive Vercel-Hosting-Region, abgeschlossenen Auftragsverarbeitungsvertrag (AVV / DPA) sowie EU-US-Transfergarantien (DPF / Standardvertragsklauseln) bestätigen]"
+    },
+    "cookies": {
+      "heading": "3. Cookies und Sprachauswahl",
+      "no_tracking": "Diese Website setzt keine Werbe-Tracker, keine Marketing-Cookies und keine Dienste zur externen Reichweitenmessung ein.",
+      "i18n_cookie": "Um die von Ihnen gewählte Anzeigesprache (Deutsch oder Englisch) zu speichern, verwendet diese Website ausschließlich ein technisch notwendiges Funktions-Cookie mit dem Namen i18n_redirected. Rechtsgrundlage sind § 25 Abs. 2 Nr. 2 TDDDG sowie Art. 6 Abs. 1 lit. f DSGVO."
+    },
+    "contact_processing": {
+      "heading": "4. Kontaktaufnahme per E-Mail und optionales Kontaktformular",
+      "email_body": "Wenn Sie per E-Mail Kontakt aufnehmen, werden Ihre E-Mail-Adresse sowie die übermittelten Angaben ausschließlich zur Bearbeitung und Beantwortung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO bei vorvertraglichen oder Bewerbungsanfragen bzw. Art. 6 Abs. 1 lit. f DSGVO bei allgemeinen Anfragen).",
+      "form_body": "Sofern das optionale Kontaktformular im Produktivbetrieb aktiviert ist, werden die eingegebenen Felder (Name, E-Mail-Adresse und Nachricht) über den Versanddienstleister Resend übermittelt, um Ihre Anfrage an das oben genannte Postfach weiterzuleiten.",
+      "resend_todo": "[OWNER TODO: Produktivstatus des optionalen Resend-Kontaktformulars, abgeschlossenen Auftragsverarbeitungsvertrag (AVV / DPA) inklusive Drittlandtransfergarantien sowie die Speicherdauer für Anfragen bestätigen]"
+    },
+    "external_links": {
+      "heading": "5. Externe Links",
+      "body": "Diese Website enthält Verlinkungen zu externen Plattformen Dritter (z. B. LinkedIn oder GitHub). Es werden keine Social-Media-Tracking-Plugins eingebunden. Beim Aufruf eines externen Links gelten die Datenschutzbestimmungen des jeweiligen Anbieters."
+    },
+    "rights": {
+      "heading": "6. Ihre Rechte als betroffene Person",
+      "intro": "Nach der DSGVO stehen Ihnen hinsichtlich Ihrer personenbezogenen Daten folgende Rechte zu:",
+      "items": {
+        "access": "Auskunftsrecht (Art. 15 DSGVO): Auskunft über die zu Ihrer Person verarbeiteten Daten und deren Verarbeitungszwecke.",
+        "rectification": "Recht auf Berichtigung (Art. 16 DSGVO): Unverzügliche Berichtigung unrichtiger oder Vervollständigung unvollständiger Daten.",
+        "erasure": "Recht auf Löschung (Art. 17 DSGVO): Löschung Ihrer gespeicherten personenbezogenen Daten bei Vorliegen der gesetzlichen Voraussetzungen.",
+        "restriction": "Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO): Einschränkung der Verarbeitung unter den gesetzlichen Voraussetzungen.",
+        "portability": "Recht auf Datenübertragbarkeit (Art. 20 DSGVO): Herausgabe der von Ihnen bereitgestellten Daten in einem strukturierten, gängigen und maschinenlesbaren Format.",
+        "objection": "Widerspruchsrecht (Art. 21 DSGVO): Widerspruch gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO aus Gründen, die sich aus Ihrer besonderen Situation ergeben.",
+        "withdrawal": "Recht auf Widerruf (Art. 7 Abs. 3 DSGVO): Jederzeitiger Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft."
+      },
+      "complaint_body": "Zudem haben Sie gemäß Art. 77 DSGVO das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren.",
+      "authority_todo": "[OWNER TODO: Optional die zuständige Landesdatenschutz-Aufsichtsbehörde passend zur bestätigten Anschrift benennen]"
+    }
+  }
+}

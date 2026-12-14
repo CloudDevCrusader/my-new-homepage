@@ -1,0 +1,97 @@
+{
+  "footer_nav_label": "Footer navigation",
+  "impressum_title": "Legal Notice (Impressum)",
+  "datenschutz_title": "Privacy Policy",
+  "draft_notice": "Pre-publish legal template: Please replace every [OWNER TODO: ...] placeholder with verified details and remove this banner before going live.",
+  "back_to_home": "Back to home",
+  "see_datenschutz": "Privacy Policy (Datenschutz)",
+  "see_impressum": "Legal Notice (Impressum)",
+  "impressum": {
+    "meta_title": "Legal Notice (Impressum) — Markus Wagner",
+    "meta_description": "Legal notice pursuant to § 5 DDG (formerly § 5 TMG) and § 18 Abs. 2 MStV for markuswagner.cloud.",
+    "subtitle": "Information pursuant to § 5 DDG (formerly § 5 TMG)",
+    "provider": {
+      "heading": "Provider Identification (§ 5 Abs. 1 Nr. 1 DDG)",
+      "intro": "Responsible provider of this website:",
+      "street_todo": "[OWNER TODO: Insert summonable street address (ladungsfähige Anschrift gemäß § 5 Abs. 1 Nr. 1 DDG) — no P.O. box]",
+      "city_todo": "[OWNER TODO: Insert postal code and city]",
+      "country": "Germany"
+    },
+    "contact": {
+      "heading": "Contact (§ 5 Abs. 1 Nr. 2 DDG)",
+      "email_label": "Email",
+      "second_channel_label": "Second rapid electronic contact channel",
+      "second_channel_todo": "[OWNER TODO: Confirm second rapid electronic contact channel (e.g., contact form availability or business phone number) pursuant to § 5 Abs. 1 Nr. 2 DDG]"
+    },
+    "vat": {
+      "heading": "VAT Identification Number (§ 27a UStG)",
+      "body_todo": "[OWNER TODO: Insert VAT ID (USt-IdNr.) if applicable, or remove this section if this site is strictly non-commercial and no VAT ID applies]"
+    },
+    "editorial": {
+      "heading": "Editorial Responsibility (§ 18 Abs. 2 MStV)",
+      "intro": "Responsible for journalistic-editorial content pursuant to § 18 Abs. 2 MStV:",
+      "address_todo": "[OWNER TODO: Confirm summonable address of Markus Wagner for § 18 Abs. 2 MStV or remove this section if no journalistic-editorial content is published]"
+    },
+    "liability_content": {
+      "heading": "Liability for Content",
+      "body": "The content on this website has been created with care. As a service provider, I am responsible for my own content on these pages under general statutory laws. However, no guarantee can be given for the absolute completeness, accuracy, or up-to-dateness of all information. Statutory obligations to remove or block the use of information remain unaffected upon becoming aware of a specific legal infringement."
+    },
+    "liability_links": {
+      "heading": "Liability for External Links",
+      "body": "This website contains links to external third-party websites over whose content I have no control. Therefore, I cannot assume any liability for external content. The respective provider or operator of the linked pages is always responsible for their content. Linked pages were checked for possible legal violations at the time of linking, and unlawful content was not recognizable at that time. Upon notification of any legal infringement, such links will be removed promptly."
+    },
+    "copyright": {
+      "heading": "Copyright",
+      "body": "All content and works created by the site operator on these pages are subject to German copyright law. Reproduction, editing, distribution, or any form of exploitation outside the limits of copyright law requires written consent from the author. Where content on this site was not created by the operator, third-party copyrights are respected and credited accordingly."
+    }
+  },
+  "datenschutz": {
+    "meta_title": "Privacy Policy — Markus Wagner",
+    "meta_description": "Privacy Policy (GDPR / DSGVO) explaining static hosting, functional language cookie, contact handling, and data subject rights on markuswagner.cloud.",
+    "subtitle": "Information pursuant to the General Data Protection Regulation (GDPR / DSGVO)",
+    "controller": {
+      "heading": "1. Controller (Art. 4(7) GDPR)",
+      "intro": "The controller responsible for data processing on this website is:",
+      "street_todo": "[OWNER TODO: Insert summonable street address (ladungsfähige Anschrift)]",
+      "city_todo": "[OWNER TODO: Insert postal code and city]",
+      "country": "Germany",
+      "email_label": "Email"
+    },
+    "hosting": {
+      "heading": "2. Hosting and Server Log Files",
+      "body": "This website is deployed as a static site hosted on Vercel. When you access this website, technical server log files are automatically recorded by the hosting infrastructure to deliver the pages reliably and protect against abuse.",
+      "logs_body": "Processed technical access data may include IP address, date and time of request, requested URL path, HTTP status code, browser type and version, operating system, and referrer URL. Processing is based on legitimate interests in secure and reliable operation (Art. 6(1)(f) GDPR). Log data is not combined with other personal data sources.",
+      "dpa_todo": "[OWNER TODO: Confirm production Vercel hosting region, signed Data Processing Agreement (AVV / DPA), and applicable EU-US transfer safeguards (DPF / Standard Contractual Clauses)]"
+    },
+    "cookies": {
+      "heading": "3. Cookies and Language Preference",
+      "no_tracking": "This website does not use third-party advertising trackers, marketing pixels, or third-party web tracking tools.",
+      "i18n_cookie": "To remember your selected display language (English or German) across visits, this website sets a single strictly necessary functional cookie named i18n_redirected. Storage and readout are based on § 25(2) Nr. 2 TDDDG and Art. 6(1)(f) GDPR."
+    },
+    "contact_processing": {
+      "heading": "4. Contact by Email and Optional Contact Form",
+      "email_body": "If you send an inquiry by email, your email address and the message details you provide are processed solely to handle and reply to your request (Art. 6(1)(b) GDPR for pre-contractual/recruitment inquiries or Art. 6(1)(f) GDPR for general correspondence).",
+      "form_body": "When the optional contact form is enabled in production, submitted form fields (name, email address, and message) are transmitted via the email delivery service Resend to forward your inquiry to the inbox listed above.",
+      "resend_todo": "[OWNER TODO: Confirm whether the Resend contact form is enabled in production, verify the signed Resend Data Processing Agreement (AVV / DPA) and transfer safeguards, and specify the retention period for inquiries]"
+    },
+    "external_links": {
+      "heading": "5. External Links",
+      "body": "This website links to external third-party platforms (such as LinkedIn or GitHub). No embedded social-media tracking plugins are loaded on this website. When you follow an external link, the privacy policy of the respective destination provider applies."
+    },
+    "rights": {
+      "heading": "6. Your Rights as a Data Subject",
+      "intro": "Under the GDPR, you have the following rights regarding personal data concerning you:",
+      "items": {
+        "access": "Right of access (Art. 15 GDPR): Obtain confirmation as to whether personal data concerning you is processed and request information about that data.",
+        "rectification": "Right to rectification (Art. 16 GDPR): Request immediate correction of inaccurate or incomplete personal data.",
+        "erasure": "Right to erasure (Art. 17 GDPR): Request deletion of your personal data where statutory conditions are met.",
+        "restriction": "Right to restriction of processing (Art. 18 GDPR): Request restriction of processing under the statutory conditions.",
+        "portability": "Right to data portability (Art. 20 GDPR): Receive data you provided in a structured, commonly used, machine-readable format.",
+        "objection": "Right to object (Art. 21 GDPR): Object at any time, on grounds relating to your particular situation, to processing based on Art. 6(1)(f) GDPR.",
+        "withdrawal": "Right to withdraw consent (Art. 7(3) GDPR): Withdraw any previously granted consent at any time with effect for the future."
+      },
+      "complaint_body": "You also have the right to lodge a complaint with a data protection supervisory authority pursuant to Art. 77 GDPR.",
+      "authority_todo": "[OWNER TODO: Optionally name the competent German state data protection supervisory authority (Landesdatenschutzbeauftragte/r) matching the confirmed address]"
+    }
+  }
+}

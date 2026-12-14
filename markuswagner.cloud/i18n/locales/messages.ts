@@ -13,6 +13,9 @@ import de_writing from './de/writing.json'
 import en_cv from './en/cv.json'
 import de_cv from './de/cv.json'
 
+import en_legal from './en/legal.json'
+import de_legal from './de/legal.json'
+
 const messages = {
   en: {
     navigation: en_navigation,
@@ -20,6 +23,7 @@ const messages = {
     global: en_global,
     writing: en_writing,
     cv: en_cv,
+    legal: en_legal,
   },
   de: {
     navigation: de_navigation,
@@ -27,6 +31,7 @@ const messages = {
     global: de_global,
     writing: de_writing,
     cv: de_cv,
+    legal: de_legal,
   },
 }
 
