@@ -24,6 +24,7 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.pdf': 'application/pdf',
 }
 
 function resolveFile(urlPath) {
@@ -35,7 +36,7 @@ function resolveFile(urlPath) {
     path.join(ROOT, rel, 'index.html'),
   ]
   for (const candidate of candidates) {
-    if (!candidate.startsWith(ROOT))
+    if (candidate !== ROOT && !candidate.startsWith(ROOT + path.sep))
       continue
     if (fs.existsSync(candidate) && fs.statSync(candidate).isFile())
       return candidate

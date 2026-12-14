@@ -9,6 +9,9 @@ const { locale, t } = useI18n()
 const appConfig = useAppConfig()
 const localePath = useLocalePath()
 
+const pdfLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
+const pdfHref = computed(() => `/cv/markus-wagner-cv-${pdfLocale.value}.pdf`)
+
 const { data: cvData } = await useAsyncData(`cv-page-${locale.value}`, async () => {
   const [profile, experience, projects, skills, education, certifications] = await Promise.all([
     queryImportedListWithSource('profile', locale.value),
@@ -188,7 +191,18 @@ const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words
         {{ hasFallback ? t('cv.fallback_notice') : t('cv.subtitle') }}
       </p>
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Plan 06-02 mounts the hosted PDF download link alongside Print -->
+        <a
+          :href="pdfHref"
+          download
+          class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-950 transition-colors hover:bg-neutral-200"
+        >
+          <UIcon
+            name="lucide:download"
+            class="size-4"
+            aria-hidden="true"
+          />
+          <span>{{ t('cv.download_pdf') }}</span>
+        </a>
         <button
           type="button"
           class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-white/30 hover:bg-white/15"

@@ -9,7 +9,7 @@ FAIL=0
 EX=(--exclude-dir=node_modules --exclude-dir=.nuxt --exclude-dir=.output --exclude-dir=.data
   --exclude-dir=dist --exclude-dir=projects --exclude-dir=articles --exclude-dir=scripts
   --exclude-dir=notion
-  --exclude=pnpm-lock.yaml)
+  --exclude=pnpm-lock.yaml '--exclude=*.pdf')
 
 check() { # name, pattern, paths...
   local name=$1 pat=$2
