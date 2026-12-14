@@ -31,15 +31,15 @@
 - [x] **SECT-06**: Certifications
 
 ### i18n
-- [ ] **I18N-01**: EN is the complete source; DE falls back to EN with a fallback report
-- [ ] **I18N-02**: Language switcher and `hreflang`; fallback DE pages are `noindex`
-- [ ] **I18N-03**: Hand-edited DE override files merge over the EN record (structure only; the DE text comes later)
+- [x] **I18N-01**: EN is the complete source; DE falls back to EN with a fallback report
+- [x] **I18N-02**: Language switcher and `hreflang`; fallback DE pages are `noindex`
+- [x] **I18N-03**: Hand-edited DE override files merge over the EN record (structure only; the DE text comes later)
 
 ### Print CV and legal
-- [ ] **CV-01**: Print-friendly `/cv` page in each language
-- [ ] **CV-02**: Hosted PDF per language
-- [ ] **LEGAL-01**: Impressum and Datenschutz pages
-- [ ] **LEGAL-02**: Publish gate checklist (PII review, client/logo clearance, `notion-export/` tracking decision)
+- [x] **CV-01**: Print-friendly `/cv` page in each language
+- [x] **CV-02**: Hosted PDF per language
+- [x] **LEGAL-01**: Impressum and Datenschutz pages
+- [x] **LEGAL-02**: Publish gate checklist (PII review, client/logo clearance, `notion-export/` tracking decision)
 
 ## v2 (deferred)
 - DE translation content (translation workflow undecided)
@@ -56,11 +56,11 @@
 ## Traceability
 | Requirement | Phase | Status |
 |---|---|---|
-| BASE-01, BASE-02, BASE-03 | Phase 1: De-template | Pending |
-| MODEL-01, MODEL-02, MODEL-03, IMPORT-01, IMPORT-06 | Phase 2: Model + importer skeleton | Pending |
-| IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05 | Phase 3: Parsing, assets, PII | Pending |
+| BASE-01, BASE-02, BASE-03 | Phase 1: De-template | Complete |
+| MODEL-01, MODEL-02, MODEL-03, IMPORT-01, IMPORT-06 | Phase 2: Model + importer skeleton | Complete |
+| IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05 | Phase 3: Parsing, assets, PII | Complete |
 | SECT-01, SECT-02, SECT-03, SECT-04, SECT-05, SECT-06 | Phase 4: EN vertical slice | Complete |
-| I18N-01, I18N-02, I18N-03 | Phase 5: i18n | Pending |
-| CV-01, CV-02, LEGAL-01, LEGAL-02 | Phase 6: CV, legal, publish gate | Pending |
+| I18N-01, I18N-02, I18N-03 | Phase 5: i18n | Complete |
+| CV-01, CV-02, LEGAL-01, LEGAL-02 | Phase 6: CV, legal, publish gate | Complete |
 
 Coverage: 25/25 v1 requirements mapped, no orphans.

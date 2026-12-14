@@ -12,7 +12,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 4: EN vertical slice** - Render all six sections in English end to end (completed 2026-12-07)
 - [x] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure (completed 2026-12-14)
 - [x] **Phase 5.1: Design polish & Playwright E2E** *(INSERTED)* - Fix UI audit blockers (containers, hero avatar, prose/links, 404, SEO/nav/hierarchy) and add browser E2E test suite (completed 2026-12-14)
-- [ ] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist
+- [x] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist (completed 2026-12-14)
 
 ## Phase Details
 
@@ -125,12 +125,12 @@ Plans:
   2. A downloadable PDF CV is hosted for each language
   3. Impressum and Datenschutz pages are reachable from the footer in both languages
   4. A publish gate checklist records the PII review, client/logo clearance and the `notion-export/` tracking decision, all signed off
-**Plans**: 0/4 plans executed (converged, ready to execute)
+**Plans**: 4/4 plans complete
 Plans:
-- [ ] 06-01-PLAN.md — Bilingual print-friendly CV (`/en/cv`, `/de/cv`, `/cv` redirect, `@media print` A4, CV nav) (wave 1)
-- [ ] 06-02-PLAN.md — Reproducible Playwright PDF CV generator (`pnpm generate:cv`), hosted EN/DE PDFs, download CTAs (wave 2)
-- [ ] 06-03-PLAN.md — Bilingual Impressum (§ 5 DDG) & Datenschutz (DSGVO) with `[OWNER TODO: ...]` placeholders + footer links (wave 3)
-- [ ] 06-04-PLAN.md — Publish gate checklist, `scripts/check-phase6.sh`, and Playwright E2E `tests/e2e/phase6.spec.ts` (wave 4)
+- [x] 06-01-PLAN.md — Bilingual print-friendly CV (`/en/cv`, `/de/cv`, `/cv` redirect, `@media print` A4, CV nav) (wave 1)
+- [x] 06-02-PLAN.md — Reproducible Playwright PDF CV generator (`pnpm generate:cv`), hosted EN/DE PDFs, download CTAs (wave 2)
+- [x] 06-03-PLAN.md — Bilingual Impressum (§ 5 DDG) & Datenschutz (DSGVO) with `[OWNER TODO: ...]` placeholders + footer links (wave 3)
+- [x] 06-04-PLAN.md — Publish gate checklist, `scripts/check-phase6.sh`, and Playwright E2E `tests/e2e/phase6.spec.ts` (wave 4)
 **UI hint**: yes
 
 ## Progress
@@ -143,4 +143,4 @@ Plans:
 | 4. EN vertical slice | 5/5 | Complete    | 2026-12-07 |
 | 5. i18n | 4/4 | Complete    | 2026-12-14 |
 | 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
-| 6. CV, legal, publish gate | 0/4 | Planned (converged) | - |
+| 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
