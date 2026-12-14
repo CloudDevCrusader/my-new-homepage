@@ -84,6 +84,12 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 05]: Imported DE fallback pages use noindex, follow; static DE content remains indexable
 - [Phase 05]: Locale SEO metadata is emitted once from the default layout via useLocaleHead
 
+### Quick Tasks Completed
+
+| Slug | Date | Summary | Status |
+|------|------|---------|--------|
+| `20261214-primevue-scss-layout` | 2026-12-14 | Integrated `@primevue/nuxt-module` (v5 Aura dark preset) + modular `sass-embedded` SCSS layout/token partials across shell, cards, tags, dividers, and pages (73/73 E2E green) | complete ✓ |
+
 ### Pending Todos
 
 None yet.
@@ -102,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-14T00:30:00.000Z
-Stopped at: Completed 05-04-PLAN.md (Phase 5 complete)
+Last session: 2026-12-14T01:12:00.000Z
+Stopped at: Completed Phase 6 + quick task 20261214-primevue-scss-layout; starting Phase 7 AI-SPEC
 Resume file: None

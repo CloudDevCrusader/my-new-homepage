@@ -12,11 +12,11 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="mx-auto mt-4 flex max-w-4xl flex-col gap-6 p-7 sm:mt-20">
+  <section class="portfolio-shell">
     <h1 class="font-newsreader italic text-white-shadow text-4xl">
       {{ t('navigation.experience') }}
     </h1>
-    <Divider />
+    <PrimeDivider class="portfolio-divider" />
     <ExperienceTimeline />
-  </div>
+  </section>
 </template>

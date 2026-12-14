@@ -1,0 +1,60 @@
+// Portfolio SCSS design tokens, responsive breakpoints, and shared mixins.
+// Loaded via modern @use (no deprecated @import).
+
+$shell-max-width: 56rem;
+$shell-padding-x: 1.75rem;
+$shell-padding-y: 1.75rem;
+$shell-top-mobile: 1rem;
+$shell-top-desktop: 5rem;
+$shell-gap: 1.5rem;
+
+$bp-sm: 40rem; // 640px
+$bp-md: 48rem; // 768px
+$bp-lg: 64rem; // 1024px
+
+$radius-card: 0.75rem;
+$radius-media: 0.5rem;
+$radius-pill: 9999px;
+
+$transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+$transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+:root,
+html.dark {
+  --portfolio-shell-max-width: #{$shell-max-width};
+  --portfolio-surface: rgba(24, 24, 27, 0.72);
+  --portfolio-surface-subtle: rgba(24, 24, 27, 0.58);
+  --portfolio-surface-elevated: rgba(24, 24, 27, 0.94);
+  --portfolio-border: rgba(255, 255, 255, 0.1);
+  --portfolio-border-subtle: rgba(255, 255, 255, 0.07);
+  --portfolio-border-hover: rgba(255, 255, 255, 0.24);
+  --portfolio-tag-bg: rgba(255, 255, 255, 0.06);
+  --portfolio-tag-border: rgba(255, 255, 255, 0.12);
+  --portfolio-tag-color: rgb(212 212 212);
+  --portfolio-shadow-card: 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+  --portfolio-shadow-card-hover: 0 28px 54px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --portfolio-radius-card: #{$radius-card};
+  --portfolio-radius-media: #{$radius-media};
+  --portfolio-transition: #{$transition-base};
+}
+
+@mixin respond-sm {
+  @media (min-width: #{$bp-sm}) {
+    @content;
+  }
+}
+
+@mixin respond-md {
+  @media (min-width: #{$bp-md}) {
+    @content;
+  }
+}
+
+@mixin glass-surface($bg: var(--portfolio-surface)) {
+  background: $bg;
+  border: 1px solid var(--portfolio-border);
+  border-radius: var(--portfolio-radius-card);
+  box-shadow: var(--portfolio-shadow-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

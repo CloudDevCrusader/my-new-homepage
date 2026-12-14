@@ -1,7 +1,10 @@
+import Aura from '@primeuix/themes/aura'
+
 export default defineNuxtConfig({
   modules: [
     '@vueuse/nuxt',
     '@nuxt/ui',
+    '@primevue/nuxt-module',
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
     '@nuxt/content',
@@ -13,7 +16,7 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
-  css: ['~/assets/style/main.css'],
+  css: ['~/assets/style/main.css', '~/assets/style/scss/app.scss'],
 
   site: {
     name: 'Markus Wagner',
@@ -116,5 +119,26 @@ export default defineNuxtConfig({
 
   ogImage: {
     zeroRuntime: true,
+  },
+
+  primevue: {
+    components: {
+      prefix: 'Prime',
+    },
+    composables: {
+      exclude: ['useToast'],
+    },
+    options: {
+      theme: {
+        preset: Aura,
+        options: {
+          darkModeSelector: '.dark',
+          cssLayer: {
+            name: 'primevue',
+            order: 'theme, base, primevue, utilities',
+          },
+        },
+      },
+    },
   },
 })

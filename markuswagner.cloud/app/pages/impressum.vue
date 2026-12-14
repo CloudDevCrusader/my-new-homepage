@@ -12,7 +12,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="mx-auto mt-4 flex max-w-4xl flex-col gap-6 p-7 sm:mt-20">
+  <section class="portfolio-shell">
     <header class="flex flex-col gap-2">
       <p class="font-mono text-xs uppercase tracking-widest text-neutral-400">
         {{ t('legal.impressum.subtitle') }}
@@ -22,7 +22,7 @@ useSeoMeta({
       </h1>
     </header>
 
-    <Divider />
+    <PrimeDivider class="portfolio-divider" />
 
     <div
       role="note"
@@ -117,7 +117,7 @@ useSeoMeta({
       </section>
     </div>
 
-    <Divider />
+    <PrimeDivider class="portfolio-divider" />
 
     <nav class="flex flex-wrap items-center justify-between gap-4 text-sm text-neutral-400">
       <NuxtLinkLocale
@@ -133,5 +133,5 @@ useSeoMeta({
         {{ t('legal.back_to_home') }}
       </NuxtLinkLocale>
     </nav>
-  </main>
+  </section>
 </template>

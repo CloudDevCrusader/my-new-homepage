@@ -31,7 +31,7 @@ const backLabel = computed(() =>
 </script>
 
 <template>
-  <article class="mx-auto mt-4 flex max-w-4xl flex-col gap-6 p-7 sm:mt-20">
+  <article class="portfolio-shell">
     <NuxtLinkLocale
       v-if="backTo"
       :to="backTo"
@@ -68,9 +68,13 @@ const backLabel = computed(() =>
         <li
           v-for="tag in page.tags"
           :key="tag"
-          class="rounded-full border border-white/10 px-3 py-0.5 text-xs text-neutral-300"
         >
-          {{ tag }}
+          <PrimeTag
+            :value="tag"
+            severity="secondary"
+            rounded
+            class="portfolio-tag"
+          />
         </li>
       </ul>
       <ul
@@ -80,9 +84,13 @@ const backLabel = computed(() =>
         <li
           v-for="tech in page.technologies"
           :key="tech"
-          class="rounded-full border border-white/5 bg-zinc-900/50 px-3 py-0.5 text-xs text-neutral-300"
         >
-          {{ tech }}
+          <PrimeTag
+            :value="tech"
+            severity="secondary"
+            rounded
+            class="portfolio-tag portfolio-tag--subtle"
+          />
         </li>
       </ul>
       <a
@@ -101,11 +109,11 @@ const backLabel = computed(() =>
       </a>
     </header>
 
-    <Divider />
+    <PrimeDivider class="portfolio-divider" />
 
     <div
       v-if="images.length"
-      class="grid gap-4 sm:grid-cols-2"
+      class="portfolio-grid"
     >
       <img
         v-for="src in images"
@@ -117,7 +125,7 @@ const backLabel = computed(() =>
       >
     </div>
 
-    <div class="text-sm leading-relaxed text-neutral-300 [&_a]:break-words [&_a]:text-white/85 [&_a]:underline [&_a]:decoration-white/30 [&_a]:underline-offset-4 [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-white/90 [&_h3]:mt-4 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-white/85 [&_hr]:my-6 [&_hr]:border-white/10 [&_img]:my-4 [&_img]:max-h-96 [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-white/10 [&_img]:object-contain [&_li]:ml-4 [&_li]:list-disc [&_p]:mt-2 [&_strong]:text-white/90 [&_ul]:mt-2">
+    <div class="portfolio-prose">
       <ContentRenderer :value="page" />
     </div>
   </article>

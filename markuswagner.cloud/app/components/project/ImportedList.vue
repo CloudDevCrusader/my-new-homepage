@@ -22,39 +22,57 @@ function firstImage(p: { images?: string[] }) {
 <template>
   <ul
     v-if="projects?.length"
-    class="grid gap-4 sm:grid-cols-2"
+    class="portfolio-grid"
   >
     <li
       v-for="p in projects"
       :key="p.path"
+      class="min-w-0"
     >
       <NuxtLink
         :to="localePath(`${base}/${slugOf(p)}`)"
         :aria-label="`${p.title} project link`"
-        class="group flex h-full flex-col gap-2.5 rounded-xl border border-white/10 bg-zinc-900/70 p-4 shadow-2xl shadow-zinc-950/50 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-zinc-900"
+        class="group block h-full rounded-xl focus-visible:outline-none"
       >
-        <img
-          v-if="firstImage(p)"
-          :src="firstImage(p)"
-          :alt="p.title"
-          loading="lazy"
-          class="aspect-video w-full rounded-lg border border-white/5 object-cover"
-        >
-        <span class="text-base font-semibold text-white/90 group-hover:text-white">{{ p.title }}</span>
-        <span
-          v-if="p.description"
-          class="line-clamp-3 text-xs leading-relaxed text-neutral-300"
-        >{{ p.description }}</span>
-        <span
-          v-if="p.tags?.length"
-          class="mt-auto flex flex-wrap gap-1.5 pt-1"
-        >
-          <span
-            v-for="tag in p.tags"
-            :key="tag"
-            class="rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-neutral-400"
-          >{{ tag }}</span>
-        </span>
+        <PrimeCard class="portfolio-card portfolio-card--interactive">
+          <template
+            v-if="firstImage(p)"
+            #header
+          >
+            <img
+              :src="firstImage(p)"
+              :alt="p.title"
+              loading="lazy"
+              class="aspect-video w-full rounded-lg border border-white/5 object-cover"
+            >
+          </template>
+          <template #title>
+            {{ p.title }}
+          </template>
+          <template
+            v-if="p.description"
+            #content
+          >
+            <p class="line-clamp-3 text-xs leading-relaxed text-neutral-300">
+              {{ p.description }}
+            </p>
+          </template>
+          <template
+            v-if="p.tags?.length"
+            #footer
+          >
+            <div class="flex flex-wrap gap-1.5">
+              <PrimeTag
+                v-for="tag in p.tags"
+                :key="tag"
+                :value="tag"
+                severity="secondary"
+                rounded
+                class="portfolio-tag"
+              />
+            </div>
+          </template>
+        </PrimeCard>
       </NuxtLink>
     </li>
   </ul>
