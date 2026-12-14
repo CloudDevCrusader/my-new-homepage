@@ -13,6 +13,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 5: i18n** - DE with EN fallback, switcher, hreflang, override structure (completed 2026-12-14)
 - [x] **Phase 5.1: Design polish & Playwright E2E** *(INSERTED)* - Fix UI audit blockers (containers, hero avatar, prose/links, 404, SEO/nav/hierarchy) and add browser E2E test suite (completed 2026-12-14)
 - [x] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist (completed 2026-12-14)
+- [ ] **Phase 7: AI Portfolio Assistant & `/llms.txt`** - Interactive grounded Q&A assistant ("Ask AI about Markus's portfolio/CV") + `/llms.txt` machine-readable profile
 
 ## Phase Details
 
@@ -133,6 +134,18 @@ Plans:
 - [x] 06-04-PLAN.md — Publish gate checklist, `scripts/check-phase6.sh`, and Playwright E2E `tests/e2e/phase6.spec.ts` (wave 4)
 **UI hint**: yes
 
+### Phase 7: AI Portfolio Assistant & `/llms.txt`
+**Goal**: Provide a grounded, interactive "Ask AI about Markus's portfolio/CV" Q&A assistant backed strictly by imported portfolio records, plus static `/llms.txt` and `/llms-full.txt` machine-readable profile endpoints for AI agents and recruiters
+**Depends on**: Phase 6
+**Requirements**: AI-01, AI-02, AI-03, AI-04
+**Success Criteria** (what must be TRUE):
+  1. `/llms.txt` and `/llms-full.txt` are generated deterministically from imported Notion collections with zero non-allowlisted PII and valid links
+  2. Interactive portfolio Q&A assistant answers recruiter/visitor questions in EN and DE grounded strictly in Markus Wagner's imported portfolio/CV records with citations and graceful out-of-scope refusal
+  3. Server endpoint enforces input validation, rate limiting, PII/prompt-injection guardrails, and degrades cleanly when API key is unset (matching Resend contact-form pattern)
+  4. Automated eval suite (code-based grounding/PII/citation checks + LLM-judge faithfulness rubric over reference dataset) passes CI thresholds
+**Plans**: TBD (design contract `07-AI-SPEC.md` first)
+**UI hint**: yes
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -144,3 +157,4 @@ Plans:
 | 5. i18n | 4/4 | Complete    | 2026-12-14 |
 | 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
+| 7. AI Portfolio Assistant & /llms.txt | 0/TBD | Designing (AI-SPEC) | - |
