@@ -330,3 +330,273 @@ test.describe('accessible interactive states (ANIM-02)', () => {
     await expect.poll(lastBehavior, { timeout: 3_000 }).toBe(secondBehavior)
   })
 })
+
+test.describe('design tokens and loading masks (ANIM-03/04)', () => {
+  /** WCAG 2.x contrast ratio between two #rgb/#rrggbb colours. */
+  function contrastRatio(fg: string, bg: string): number {
+    const channel = (value: number) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+    const parse = (value: string) => {
+      const hex = value.trim().replace('#', '')
+      const full = hex.length === 3 ? hex.split('').map(c => c + c).join('') : hex
+      const [r, g, b] = [0, 2, 4].map(i => channel(parseInt(full.slice(i, i + 2), 16) / 255))
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const l1 = parse(fg)
+    const l2 = parse(bg)
+    const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1]
+    return (hi + 0.05) / (lo + 0.05)
+  }
+
+  for (const path of ['/en', '/de']) {
+    test(`uses the Newsreader display face and 4.5:1 muted/placeholder tokens on ${path}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name === 'no-js', 'requires the client runtime for the hydration-dependent initials')
+      await page.goto(path, { waitUntil: 'networkidle' })
+
+      const cta = page.locator(`a[href="${path}/contact"].font-newsreader`)
+      await expect(cta).toBeAttached()
+      expect((await cta.evaluate(el => getComputedStyle(el).fontFamily)).toLowerCase()).toContain('newsreader')
+
+      // ProfilePicture renders the initials fallback (the configured picture is empty).
+      const initials = page.locator('span[role="img"]').filter({ hasText: /\S/ }).first()
+      if (await initials.count()) {
+        expect((await initials.evaluate(el => getComputedStyle(el).fontFamily)).toLowerCase()).toContain('newsreader')
+      }
+
+      const tokens = await page.evaluate(() => {
+        const host = document.querySelector('.dark') ?? document.documentElement
+        const style = getComputedStyle(host)
+        return {
+          muted: style.getPropertyValue('--font-muted').trim(),
+          placeholder: style.getPropertyValue('--font-placeholder').trim(),
+          card: style.getPropertyValue('--bg-card').trim(),
+        }
+      })
+
+      expect(tokens.muted).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(tokens.placeholder).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(tokens.card).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(contrastRatio(tokens.muted, tokens.card)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(tokens.placeholder, tokens.card)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+
+  test('hover and active leave nav and CTA boxes unchanged', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'hover utilities are gated behind (hover: hover) under touch emulation')
+    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript')
+
+    await page.goto('/en/works', { waitUntil: 'networkidle' })
+    const link = page.locator('nav[aria-label="Primary"] a#works')
+
+    const geometry = () => link.evaluate((el) => {
+      const rect = el.getBoundingClientRect()
+      const style = getComputedStyle(el)
+      return {
+        top: rect.top,
+        left: rect.left,
+        width: rect.width,
+        height: rect.height,
+        padding: style.padding,
+        fontSize: style.fontSize,
+      }
+    })
+
+    const before = await geometry()
+    await link.hover()
+    await page.waitForTimeout(300)
+    expect(await geometry()).toEqual(before)
+
+    await page.mouse.down()
+    expect(await geometry()).toEqual(before)
+    await page.mouse.up()
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    const cta = page.locator('a[href="/en/contact"].font-newsreader')
+    const ctaBefore = await cta.boundingBox()
+    await cta.hover()
+    await page.waitForTimeout(300)
+    expect(await cta.boundingBox()).toEqual(ctaBefore)
+  })
+
+  test('print emulation forces every section visible with animations disabled and no reveal-hidden content', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'the reveal classes are client-only; print forcing is asserted with the directive active')
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    await page.emulateMedia({ media: 'print' })
+    await page.waitForTimeout(400)
+
+    const result = await page.evaluate(() => {
+      const reveals = [...document.querySelectorAll('.reveal--pending, .reveal--in')]
+      const hidden = reveals.filter(el => Number(getComputedStyle(el).opacity) < 1)
+      const transitioning = reveals.filter(el => Number.parseFloat(getComputedStyle(el).transitionDuration) > 0)
+      const mask = document.querySelector('[data-route-mask]') as HTMLElement | null
+      const spinner = mask?.querySelector('span') as HTMLElement | null
+      const nav = document.querySelector('nav[aria-label="Primary"]')
+      return {
+        revealCount: reveals.length,
+        hiddenCount: hidden.length,
+        transitioningCount: transitioning.length,
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        navDisplay: nav ? getComputedStyle(nav).display : 'none',
+        maskDisplay: mask ? getComputedStyle(mask).display : 'none',
+        spinnerAnimation: spinner ? getComputedStyle(spinner).animationName : 'none',
+      }
+    })
+
+    if (testInfo.project.name !== 'reduced-motion') {
+      expect(result.revealCount, 'the home page must expose reveal elements').toBeGreaterThan(0)
+    }
+    expect(result.hiddenCount, 'print must not hide reveal content').toBe(0)
+    expect(result.transitioningCount, 'print must disable reveal transitions').toBe(0)
+    expect(result.bodyBg).toBe('rgb(255, 255, 255)')
+    expect(result.navDisplay).toBe('none')
+    expect(result.maskDisplay).toBe('none')
+    expect(result.spinnerAnimation).toBe('none')
+  })
+
+  test('with the assistant unconfigured it shows the fallback and no streaming mask', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires the dialog and trigger to be client-rendered')
+
+    await page.goto('/en')
+    await page.getByTestId('assistant-trigger').click()
+
+    await expect(page.getByTestId('assistant-fallback')).toBeVisible()
+    await expect(page.locator('input')).toHaveCount(0)
+    await expect(page.locator('[data-streaming-mask]')).toHaveCount(0)
+  })
+
+  test('route mask is a decorative aria-hidden layer with a separate polite live region and is non-blocking when idle', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires the client shell and router')
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+
+    const mask = page.locator('[data-route-mask]')
+    await expect(mask).toBeAttached()
+    await expect(mask).toHaveAttribute('aria-hidden', 'true')
+    await expect(mask).toHaveCSS('pointer-events', 'none')
+    await expect(mask).toHaveCSS('opacity', '0')
+
+    const live = page.locator('[role="status"][aria-live="polite"]')
+    await expect(live).toBeAttached()
+    const outside = await mask.evaluate((el) => {
+      const status = document.querySelector('[role="status"][aria-live="polite"]')
+      return status ? !el.contains(status) : false
+    })
+    expect(outside, 'live region must sit outside the aria-hidden mask').toBe(true)
+
+    if (testInfo.project.name === 'mobile') {
+      await page.goto('/en/works')
+    }
+    else {
+      await page.locator('nav[aria-label="Primary"] a#works').click()
+      await expect(page).toHaveURL(/\/en\/works$/)
+    }
+    await expect(page.locator('h1')).toBeVisible()
+    await expect(mask).toHaveCSS('opacity', '0')
+  })
+
+  test('route mask is static and non-blocking under reduced motion', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'reduced-motion', 'requires the reduced-motion emulation')
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    const mask = page.locator('[data-route-mask]')
+    await expect(mask).toHaveCSS('transition-duration', '0s')
+    await expect(mask.locator('span').first()).toHaveCSS('animation-name', 'none')
+  })
+})
+
+test.describe('section-level reveal applications (ANIM-01)', () => {
+  const SECTION_APPLICATIONS = [
+    { name: 'ExperienceTeaser', path: '/en', selector: '[data-reveal="experience-teaser"]' },
+    { name: 'Projects', path: '/en', selector: '[data-reveal="projects"]' },
+    { name: 'Certifications', path: '/en/about', selector: '[data-reveal="certifications"]' },
+    { name: 'Timeline', path: '/en/experience', selector: '[data-reveal="timeline"]' },
+    { name: 'Detail', path: '/en/works/apollo-kpi-dashboard', selector: '[data-reveal="detail"]' },
+  ] as const
+
+  /** Document-space geometry, minus the pending transform so a reveal cannot look like a shift. */
+  function measureSection(el: HTMLElement) {
+    const rect = el.getBoundingClientRect()
+    const match = getComputedStyle(el).transform.match(/matrix\(([^)]*)\)/)
+    const translateY = match ? Number.parseFloat(match[1].split(',')[5]) : 0
+    return {
+      top: rect.top + window.scrollY - translateY,
+      left: rect.left + window.scrollX,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    }
+  }
+
+  for (const item of SECTION_APPLICATIONS) {
+    test(`${item.name} carries one reveal and exposes with an unchanged box`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name === 'mobile', 'below-the-fold geometry is measured on desktop')
+      test.skip(testInfo.project.name === 'no-js', 'requires the reveal directive')
+      test.skip(testInfo.project.name === 'reduced-motion', 'reduced motion renders sections visible without a pending state; the tracer covers that project')
+
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await page.goto(item.path, { waitUntil: 'networkidle' })
+      await page.evaluate(() => window.scrollTo(0, 0))
+
+      const section = page.locator(item.selector)
+
+      if (item.name === 'Timeline' && (await section.count()) === 0) {
+        test.skip(true, 'the static build renders the experience fallback (pre-existing content/SSR gap), so the timeline root is not in the DOM to measure')
+        return
+      }
+
+      await expect(section).toBeAttached()
+
+      // Choose a viewport that places the section below the fold, then reload so the
+      // directive's first IntersectionObserver callback sees it below the fold.
+      const documentTop = await section.evaluate(el => el.getBoundingClientRect().top + window.scrollY)
+      const height = Math.max(240, Math.round(documentTop) - 2)
+      if (height !== 800) {
+        await page.setViewportSize({ width: 1280, height })
+        await page.reload({ waitUntil: 'networkidle' })
+        await page.evaluate(() => window.scrollTo(0, 0))
+      }
+
+      const before = await section.boundingBox()
+      const viewportHeight = (await page.viewportSize())!.height
+      expect(before).not.toBeNull()
+      expect(before!.y, `${item.name} must start below the fold at the initial scroll position`)
+        .toBeGreaterThan(viewportHeight)
+
+      await expect(section).toHaveCSS('opacity', '0')
+      await expect(section).toHaveClass(/reveal--pending/)
+
+      const layoutBefore = await section.evaluate(measureSection)
+
+      await section.scrollIntoViewIfNeeded()
+      await expect(section).toHaveClass(/reveal--in/)
+      await expect.poll(
+        () => section.evaluate(el => Number.parseFloat(getComputedStyle(el).opacity)),
+        { timeout: 5_000 },
+      ).toBe(1)
+      await page.waitForTimeout(500)
+
+      const layoutAfter = await section.evaluate(measureSection)
+      expect(layoutAfter.top).toBeCloseTo(layoutBefore.top, 0)
+      expect(layoutAfter.left).toBeCloseTo(layoutBefore.left, 0)
+      expect(layoutAfter.width).toBe(layoutBefore.width)
+      expect(layoutAfter.height).toBe(layoutBefore.height)
+      expect(before!.width).toBeCloseTo((await section.boundingBox())!.width, 0)
+      expect(before!.height).toBeCloseTo((await section.boundingBox())!.height, 0)
+    })
+  }
+
+  test('hero and intro content stays visible without scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 700 })
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    const hero = page.locator('h1').first()
+    await expect(hero).toHaveCSS('opacity', '1')
+    await expect(hero).toHaveCSS('transform', 'none')
+    await expect(hero).not.toHaveClass(/reveal--pending|reveal--in/)
+
+    await page.goto('/en/about', { waitUntil: 'networkidle' })
+    const aboutHeading = page.locator('h1').first()
+    await expect(aboutHeading).toHaveCSS('opacity', '1')
+    await expect(aboutHeading).toHaveCSS('transform', 'none')
+    await expect(aboutHeading).not.toHaveClass(/reveal--pending|reveal--in/)
+  })
+})

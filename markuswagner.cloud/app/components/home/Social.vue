@@ -44,13 +44,12 @@ const links = computed(() =>
       :target="contact.type === 'email' || contact.type === 'phone' ? undefined : '_blank'"
       :rel="contact.type === 'email' || contact.type === 'phone' ? undefined : 'noopener noreferrer'"
       class="flex items-center justify-center"
-      :aria-label="'Go to ' + contact.label"
+      :aria-label="$t('global.social_go_to', { label: contact.label })"
     >
       <UIcon
         :name="iconByType[contact.type]"
-        class="size-6 text-muted transition-all duration-300 hover:text-neutral-300"
-        :alt="contact.label + ' logo'"
-        :aria-label="contact.label + ' logo'"
+        aria-hidden="true"
+        class="size-6 text-muted transition-colors duration-300 hover:text-neutral-300"
       />
     </a>
   </div>

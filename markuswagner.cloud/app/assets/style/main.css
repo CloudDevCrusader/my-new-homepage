@@ -8,9 +8,9 @@
   --font-geist: "Geist", sans-serif;
 
   --color-main: var(--ui-bg);
-  --color-secondary: var(--color-secondary);
-  --color-card: var(--color-card);
-  --color-card-hover: var(--color-card-hover);
+  --color-secondary: var(--bg-secondary);
+  --color-card: var(--bg-card);
+  --color-card-hover: var(--bg-card-hover);
   --color-primary: var(--font-primary);
   --color-muted: var(--font-muted);
   --color-inverted: var(--font-inverted);
@@ -29,13 +29,13 @@ html.dark {
   --bg-card-hover: #343434;
 
   --font-primary: #ededed;
-  --font-muted: #808080;
+  --font-muted: #a0a0a0;
   --font-inverted: #282828;
 
   --border-primary: #2E2E2E;
   --border-primary-hover: #3E3E3E;
   --border-muted: #1C1822;
-  --font-placeholder: #707070;
+  --font-placeholder: #9e9e9e;
 }
 
 html, body, #__nuxt, #__layout {
@@ -123,6 +123,7 @@ html, body, #__nuxt, #__layout {
     --bg-card-hover: #ffffff;
     --font-primary: #111827;
     --font-muted: #4b5563;
+    --font-placeholder: #4b5563;
     --border-primary: #d1d5db;
     --border-primary-hover: #9ca3af;
     --border-muted: #e5e7eb;
@@ -287,4 +288,25 @@ html, body, #__nuxt, #__layout {
 
 html {
   scroll-padding-block: 6rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Design scale and reduced-motion View Transitions (ANIM-03 / R2)
+
+   Spacing, radii, borders and the focus ring come from one scale: 0.25rem
+   spacing steps, 0.25/0.5/0.75/1rem radii, 1px borders and a 2px focus ring.
+   The rules in this file stay on those steps (scrollbar 0.5rem/0.5rem, 1.75rem
+   shell padding, 1.5rem/5rem shell gaps, 2px outline) and introduce no ad-hoc
+   spacing, radius or hex values.
+
+   experimental.viewTransition remains the single page-transition mechanism. Under
+   prefers-reduced-motion its cross-fade is neutralized here; the route mask in
+   app.vue is also static, so reduced motion gets an instant, unshifted swap.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -17,6 +17,7 @@ const t = (key: string) => {
     placeholder: { en: 'Ask about Markus’s portfolio...', de: 'Fragen Sie zu Markus’ Portfolio...' },
     send: { en: 'Send', de: 'Senden' },
     stop: { en: 'Stop', de: 'Stop' },
+    streaming: { en: 'Assistant is generating a response.', de: 'Assistent generiert eine Antwort.' },
     errorTitle: { en: 'Assistant temporarily unavailable', de: 'Assistent vorübergehend nicht verfügbar' },
     retry: { en: 'Retry', de: 'Erneut versuchen' },
     contactLink: { en: 'Contact page', de: 'Kontaktseite' },
@@ -97,24 +98,46 @@ watch(error, () => {
             </p>
           </div>
 
-          <div class="h-64 overflow-y-auto mb-4 space-y-4">
+          <div class="relative mb-4">
+            <div class="h-64 overflow-y-auto space-y-4">
+              <div
+                v-for="(msg, idx) in messages"
+                :key="idx"
+                :class="msg.role === 'user' ? 'ml-auto' : 'mr-auto'"
+              >
+                <div
+                  v-if="msg.role === 'user'"
+                  class="p-3 rounded-2xl rounded-tl-none bg-primary text-primary-foreground text-sm max-w-[90%]"
+                >
+                  {{ msg.content }}
+                </div>
+                <div
+                  v-else
+                  class="p-3 rounded-2xl rounded-tr-none bg-muted text-sm max-w-[90%]"
+                >
+                  <AssistantMessage :text="msg.content" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative streaming layer: hidden from assistive tech and non-blocking. -->
             <div
-              v-for="(msg, idx) in messages"
-              :key="idx"
-              :class="msg.role === 'user' ? 'ml-auto' : 'mr-auto'"
+              v-if="status.value === 'streaming'"
+              data-streaming-mask
+              class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-950/60 backdrop-blur-[2px]"
+              aria-hidden="true"
             >
-              <div
-                v-if="msg.role === 'user'"
-                class="p-3 rounded-2xl rounded-tl-none bg-primary text-primary-foreground text-sm max-w-[90%]"
-              >
-                {{ msg.content }}
-              </div>
-              <div
-                v-else
-                class="p-3 rounded-2xl rounded-tr-none bg-muted text-sm max-w-[90%]"
-              >
-                <AssistantMessage :text="msg.content" />
-              </div>
+              <span class="h-2 w-2 animate-ping rounded-full bg-white/70 motion-reduce:animate-none" />
+            </div>
+
+            <!-- Polite live region outside the aria-hidden layer. -->
+            <div
+              v-if="status.value === 'streaming'"
+              role="status"
+              aria-live="polite"
+              class="sr-only"
+            >
+              {{ t('streaming') }}
             </div>
           </div>
 

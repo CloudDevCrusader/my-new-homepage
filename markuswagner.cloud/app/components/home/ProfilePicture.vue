@@ -16,7 +16,7 @@ const initials = computed(() =>
   <div class="z-10 flex items-center justify-center">
     <SpotlightButton rounded>
       <div
-        class="font-mona relative flex items-center justify-center gap-2 transition-all duration-200"
+        class="font-newsreader relative flex items-center justify-center gap-2 transition-all duration-200"
       >
         <ProseImg
           v-if="picture"
