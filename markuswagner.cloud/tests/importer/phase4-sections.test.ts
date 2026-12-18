@@ -84,7 +84,9 @@ describe('DE fallback precondition (D-08)', () => {
     for (const type of CONTENT_TYPES) {
       const dir = path.join(REPO, 'content/de', type)
       const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.md')) : []
-      expect(files, `content/de/${type}`).toEqual(type === 'profile' ? ['profile.md'] : [])
+      const expected
+        = type === 'profile' ? ['profile.md'] : type === 'education' ? ['education.md'] : []
+      expect(files, `content/de/${type}`).toEqual(expected)
     }
   })
 

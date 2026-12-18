@@ -11,7 +11,6 @@ dropped unmapped-heading: Markus Wagner’s Portfolio (unmapped heading, lines 1
 dropped unmapped-heading: Projects (unmapped heading, lines 472-495)
 dropped unmapped-heading: Thank you for visiting this page ❤️ and I hope you liked it! (unmapped heading, lines 530-530)
 fallback de: certifications/certifications (no DE override)
-fallback de: education/education (no DE override)
 fallback de: experience/alarm-it-factory-2023-05 (no DE override)
 fallback de: experience/compoundio-technology-holding-gmbh-2025-07 (no DE override)
 fallback de: experience/dtad-gmbh-2023-11 (no DE override)

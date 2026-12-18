@@ -19,7 +19,10 @@ function collectionName(type: ImportedType, locale: string) {
 }
 
 function pageId(page: ImportedPage) {
-  return String(page.id ?? page.path.split('/').filter(Boolean).pop() ?? '')
+  // Locale prefixes in the id/path must not break EN↔DE matching: both locales
+  // describe the same page (e.g. /education/education vs /de/education/education).
+  const raw = String(page.path ?? page.id ?? '')
+  return raw.replace(/^\/(en|de)\//, '/').replace(/(_en|_de)\//, '/')
 }
 
 export async function queryImportedListWithSource(type: ImportedType, locale: string): Promise<ImportedListResult> {

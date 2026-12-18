@@ -15,6 +15,19 @@ const PHASE6_ROUTES = [
 
 const CV_ROUTES = ['/en/cv', '/de/cv'] as const
 
+test.describe('German CV education override (DE-01)', () => {
+  test('/de/cv renders the German education entries instead of the English fallback', async ({ page }) => {
+    await page.goto('/de/cv', { waitUntil: 'networkidle' })
+    await expect(page.locator('body')).toContainText('ITS-Stuttgart — Stuttgart-Vaihingen')
+    await expect(page.locator('body')).toContainText('Technisches Fachabitur')
+    await expect(page.locator('body')).toContainText('Realschule Remseck, Pattonville')
+    await expect(page.locator('body')).toContainText('Mittlerer Bildungsabschluss')
+    await expect(page.locator('body')).toContainText('Silcherschule, Kornwestheim')
+    await expect(page.locator('body')).toContainText('Grundschulabschluss')
+    await expect(page.locator('body')).not.toContainText('Technical secondary school leaving certificate')
+  })
+})
+
 test.describe('Phase 6 routes render cleanly without errors, broken images, raw URLs, or overflow', () => {
   for (const route of PHASE6_ROUTES) {
     test(`${route} loads cleanly on desktop and mobile`, async ({ page }) => {
