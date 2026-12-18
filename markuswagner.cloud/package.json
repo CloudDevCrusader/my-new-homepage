@@ -27,8 +27,8 @@
     "@nuxt/devtools": "3.4.4",
     "@nuxt/image": "2.2.1",
     "@nuxt/scripts": "^0.13.4",
-    "@nuxt/ui": "^4.13.1",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/seo": "^3.4.0",
     "@vueuse/core": "14.4.0",
     "@vueuse/nuxt": "14.4.0",
@@ -45,12 +45,7 @@
     "gray-matter": "^4.0.3",
     "promptfoo": "^0.128.0",
     "sass-embedded": "^1.109.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "vitest": "^5.1.2"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "better-sqlite3"
-    ]
   }
 }
