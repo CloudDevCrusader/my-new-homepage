@@ -14,8 +14,8 @@ const contentClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-wor
 
 <template>
   <div
-    v-reveal
-    data-reveal="certifications"
+    data-aos="fade-up"
+    data-aos-id="certifications"
     class="flex flex-col gap-8"
   >
     <section

@@ -109,6 +109,13 @@ export default defineNuxtConfig({
     },
   },
 
+  aos: {
+    once: true,
+    duration: 600,
+    offset: 50,
+    easing: 'ease-out-cubic',
+  },
+
   i18n: {
     baseUrl: 'https://markuswagner.cloud',
     locales: [

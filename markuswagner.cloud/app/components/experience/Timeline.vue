@@ -51,8 +51,8 @@ const { data: roles } = await useAsyncData(
   <template v-else>
     <ol
       v-if="roles?.length"
-      v-reveal
-      data-reveal="timeline"
+      data-aos="fade-up"
+      data-aos-id="timeline"
       class="relative ml-1.5 flex flex-col gap-6 border-l border-white/10 pl-6"
     >
       <li

@@ -21,8 +21,8 @@ function slugOf(path: string) {
 
 <template>
   <section
-    v-reveal
-    data-reveal="projects"
+    data-aos="fade-up"
+    data-aos-id="projects"
     class="flex w-full flex-col gap-6"
   >
     <h2 class="font-newsreader italic text-white-shadow text-2xl">

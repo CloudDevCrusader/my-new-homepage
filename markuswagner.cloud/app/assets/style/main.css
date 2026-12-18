@@ -1,7 +1,29 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@import "./motion.css";
+/* AOS: keep content visible when JS is unavailable, motion is reduced, or printing. */
+@media print {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (scripting: none) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
 @theme {
   --font-newsreader: "Newsreader", serif;

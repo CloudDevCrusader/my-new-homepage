@@ -10,8 +10,8 @@ const { data: skills } = await useAsyncData(`home-skills-${locale.value}`, async
 <template>
   <section
     v-if="skills"
-    v-reveal
-    data-reveal-tracer
+    data-aos="fade-up"
+    data-aos-id="skills"
     class="flex w-full flex-col gap-4"
   >
     <h2 class="font-newsreader italic text-white-shadow text-2xl">

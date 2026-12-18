@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test'
 
-const SKILLS_SECTION = '[data-reveal-tracer]'
+const SKILLS_SECTION = '[data-aos-id="skills"]'
 
 /** Parses the ty component of a computed `matrix(...)` transform (0 for `none`). */
 function translateYOf(transform: string): number {
@@ -11,7 +11,7 @@ function translateYOf(transform: string): number {
   return Number.isFinite(values[5]) ? values[5] : 0
 }
 
-test.describe('v-reveal tracer (ANIM-01)', () => {
+test.describe('AOS tracer (ANIM-01)', () => {
   test('below-the-fold Skills section stays visible-until-scrolled then reveals without layout shift', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'requires JavaScript and the default motion preference')
 
@@ -29,8 +29,8 @@ test.describe('v-reveal tracer (ANIM-01)', () => {
     expect(before!.y, 'Skills section must sit below the fold at the initial scroll position')
       .toBeGreaterThan(700)
 
-    // The directive may add `reveal--pending` only after its first IntersectionObserver
-    // callback proves the element is below the fold; above-the-fold content is never hidden.
+    // AOS hides [data-aos] until its IntersectionObserver fires, so the
+    // below-the-fold section is at opacity 0 with a downward translate.
     await expect(section).toHaveCSS('opacity', '0')
     const pendingTransform = await section.evaluate(el => getComputedStyle(el).transform)
     const pendingTranslateY = translateYOf(pendingTransform)
@@ -49,7 +49,7 @@ test.describe('v-reveal tracer (ANIM-01)', () => {
 
     await section.scrollIntoViewIfNeeded()
 
-    await expect(section).toHaveClass(/reveal--in/)
+    await expect(section).toHaveClass(/aos-animate/)
     await expect.poll(
       () => section.evaluate(el => Number.parseFloat(getComputedStyle(el).opacity)),
       { timeout: 5_000 },
@@ -78,7 +78,8 @@ test.describe('v-reveal tracer (ANIM-01)', () => {
     expect(layoutAfter.height).toBe(layoutBefore.height)
     expect(after!.width).toBeCloseTo(before!.width, 0)
     expect(after!.height).toBeCloseTo(before!.height, 0)
-    await expect(section).toHaveCSS('transform', 'none')
+    const finalTransform = await section.evaluate(el => getComputedStyle(el).transform)
+    expect(translateYOf(finalTransform), 'AOS animate state must collapse the translate').toBe(0)
   })
 
   test('reduced-motion project shows the Skills section visible and untransformed from first paint', async ({ page }, testInfo) => {
@@ -90,8 +91,6 @@ test.describe('v-reveal tracer (ANIM-01)', () => {
     await expect(section).toBeAttached()
     await expect(section).toHaveCSS('opacity', '1')
     await expect(section).toHaveCSS('transform', 'none')
-    await expect(section).not.toHaveClass(/reveal--pending/)
-    await expect(section).not.toHaveClass(/reveal--in/)
   })
 
   test('no-JS project renders the Skills section text visible at opacity 1', async ({ page }, testInfo) => {
@@ -104,7 +103,7 @@ test.describe('v-reveal tracer (ANIM-01)', () => {
     await expect(section).toContainText(/Skills/)
     await expect(section).toHaveCSS('opacity', '1')
     await expect(section).toHaveCSS('transform', 'none')
-    await expect(section).not.toHaveClass(/reveal--pending/)
+    await expect(section).not.toHaveClass(/aos-animate/)
   })
 })
 
@@ -418,21 +417,21 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
   })
 
   test('print emulation forces every section visible with animations disabled and no reveal-hidden content', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'no-js', 'the reveal classes are client-only; print forcing is asserted with the directive active')
+    test.skip(testInfo.project.name === 'no-js', 'the AOS runtime and nav mask are client-only; print forcing is asserted with the client runtime')
 
     await page.goto('/en', { waitUntil: 'networkidle' })
     await page.emulateMedia({ media: 'print' })
     await page.waitForTimeout(400)
 
     const result = await page.evaluate(() => {
-      const reveals = [...document.querySelectorAll('.reveal--pending, .reveal--in')]
+      const reveals = [...document.querySelectorAll('[data-aos]')]
       const hidden = reveals.filter(el => Number(getComputedStyle(el).opacity) < 1)
       const transitioning = reveals.filter(el => Number.parseFloat(getComputedStyle(el).transitionDuration) > 0)
       const mask = document.querySelector('[data-route-mask]') as HTMLElement | null
       const spinner = mask?.querySelector('span') as HTMLElement | null
       const nav = document.querySelector('nav[aria-label="Primary"]')
       return {
-        revealCount: reveals.length,
+        aosCount: reveals.length,
         hiddenCount: hidden.length,
         transitioningCount: transitioning.length,
         bodyBg: getComputedStyle(document.body).backgroundColor,
@@ -443,10 +442,10 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     })
 
     if (testInfo.project.name !== 'reduced-motion') {
-      expect(result.revealCount, 'the home page must expose reveal elements').toBeGreaterThan(0)
+      expect(result.aosCount, 'the home page must expose AOS elements').toBeGreaterThan(0)
     }
-    expect(result.hiddenCount, 'print must not hide reveal content').toBe(0)
-    expect(result.transitioningCount, 'print must disable reveal transitions').toBe(0)
+    expect(result.hiddenCount, 'print must not hide AOS content').toBe(0)
+    expect(result.transitioningCount, 'print must disable AOS transitions').toBe(0)
     expect(result.bodyBg).toBe('rgb(255, 255, 255)')
     expect(result.navDisplay).toBe('none')
     expect(result.maskDisplay).toBe('none')
@@ -506,11 +505,11 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
 
 test.describe('section-level reveal applications (ANIM-01)', () => {
   const SECTION_APPLICATIONS = [
-    { name: 'ExperienceTeaser', path: '/en', selector: '[data-reveal="experience-teaser"]' },
-    { name: 'Projects', path: '/en', selector: '[data-reveal="projects"]' },
-    { name: 'Certifications', path: '/en/about', selector: '[data-reveal="certifications"]' },
-    { name: 'Timeline', path: '/en/experience', selector: '[data-reveal="timeline"]' },
-    { name: 'Detail', path: '/en/works/apollo-kpi-dashboard', selector: '[data-reveal="detail"]' },
+    { name: 'ExperienceTeaser', path: '/en', selector: '[data-aos-id="experience-teaser"]' },
+    { name: 'Projects', path: '/en', selector: '[data-aos-id="projects"]' },
+    { name: 'Certifications', path: '/en/about', selector: '[data-aos-id="certifications"]' },
+    { name: 'Timeline', path: '/en/experience', selector: '[data-aos-id="timeline"]' },
+    { name: 'Detail', path: '/en/works/apollo-kpi-dashboard', selector: '[data-aos-id="detail"]' },
   ] as const
 
   /** Document-space geometry, minus the pending transform so a reveal cannot look like a shift. */
@@ -529,7 +528,7 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
   for (const item of SECTION_APPLICATIONS) {
     test(`${item.name} carries one reveal and exposes with an unchanged box`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name === 'mobile', 'below-the-fold geometry is measured on desktop')
-      test.skip(testInfo.project.name === 'no-js', 'requires the reveal directive')
+      test.skip(testInfo.project.name === 'no-js', 'requires the AOS client runtime')
 
       await page.setViewportSize({ width: 1280, height: 800 })
       await page.goto(item.path, { waitUntil: 'networkidle' })
@@ -546,35 +545,35 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
         // Reduced motion must show every section from first paint with no pending state.
         await expect(section).toHaveCSS('opacity', '1')
         await expect(section).toHaveCSS('transform', 'none')
-        await expect(section).not.toHaveClass(/reveal--pending|reveal--in/)
         return
       }
 
       await expect(section).toBeAttached()
 
-      // Choose a viewport that places the section below the fold, then reload so the
-      // directive's first IntersectionObserver callback sees it below the fold.
-      const documentTop = await section.evaluate(el => el.getBoundingClientRect().top + window.scrollY)
-      const height = Math.max(240, Math.round(documentTop) - 2)
-      if (height !== 800) {
+      // Fit the viewport so the section starts below the fold. Measure the
+      // untransformed document position (the AOS pending transform would
+      // otherwise skew the bounding box) and re-fit after reloads.
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const doc = await section.evaluate(measureSection)
+        const height = Math.max(240, Math.round(doc.top) - 2)
+        if (height === 800) break
         await page.setViewportSize({ width: 1280, height })
         await page.reload({ waitUntil: 'networkidle' })
         await page.evaluate(() => window.scrollTo(0, 0))
       }
 
-      const before = await section.boundingBox()
+      const layoutBefore = await section.evaluate(measureSection)
       const viewportHeight = (await page.viewportSize())!.height
-      expect(before).not.toBeNull()
-      expect(before!.y, `${item.name} must start below the fold at the initial scroll position`)
+      expect(layoutBefore.top, `${item.name} must start below the fold at the initial scroll position`)
         .toBeGreaterThan(viewportHeight)
 
       await expect(section).toHaveCSS('opacity', '0')
-      await expect(section).toHaveClass(/reveal--pending/)
-
-      const layoutBefore = await section.evaluate(measureSection)
+      await expect(section).not.toHaveClass(/aos-animate/)
+      const pendingTransform = await section.evaluate(el => getComputedStyle(el).transform)
+      expect(translateYOf(pendingTransform), 'AOS pending state must translate the section').toBeGreaterThan(0)
 
       await section.scrollIntoViewIfNeeded()
-      await expect(section).toHaveClass(/reveal--in/)
+      await expect(section).toHaveClass(/aos-animate/)
       await expect.poll(
         () => section.evaluate(el => Number.parseFloat(getComputedStyle(el).opacity)),
         { timeout: 5_000 },
@@ -586,8 +585,8 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
       expect(layoutAfter.left).toBeCloseTo(layoutBefore.left, 0)
       expect(layoutAfter.width).toBe(layoutBefore.width)
       expect(layoutAfter.height).toBe(layoutBefore.height)
-      expect(before!.width).toBeCloseTo((await section.boundingBox())!.width, 0)
-      expect(before!.height).toBeCloseTo((await section.boundingBox())!.height, 0)
+      expect(layoutBefore.width).toBeCloseTo((await section.boundingBox())!.width, 0)
+      expect(layoutBefore.height).toBeCloseTo((await section.boundingBox())!.height, 0)
     })
   }
 
@@ -598,12 +597,12 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
     const hero = page.locator('h1').first()
     await expect(hero).toHaveCSS('opacity', '1')
     await expect(hero).toHaveCSS('transform', 'none')
-    await expect(hero).not.toHaveClass(/reveal--pending|reveal--in/)
+    await expect(hero).not.toHaveAttribute('data-aos')
 
     await page.goto('/en/about', { waitUntil: 'networkidle' })
     const aboutHeading = page.locator('h1').first()
     await expect(aboutHeading).toHaveCSS('opacity', '1')
     await expect(aboutHeading).toHaveCSS('transform', 'none')
-    await expect(aboutHeading).not.toHaveClass(/reveal--pending|reveal--in/)
+    await expect(aboutHeading).not.toHaveAttribute('data-aos')
   })
 })

@@ -112,8 +112,8 @@ const backLabel = computed(() =>
     <USeparator class="portfolio-divider" />
 
     <div
-      v-reveal
-      data-reveal="detail"
+      data-aos="fade-up"
+      data-aos-id="detail"
       class="flex flex-col gap-6"
     >
       <div

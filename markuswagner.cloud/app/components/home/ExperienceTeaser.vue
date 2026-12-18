@@ -4,8 +4,8 @@ const { t } = useI18n()
 
 <template>
   <section
-    v-reveal
-    data-reveal="experience-teaser"
+    data-aos="fade-up"
+    data-aos-id="experience-teaser"
     class="flex w-full flex-col gap-4"
   >
     <h2 class="font-newsreader italic text-white-shadow text-2xl">
