@@ -22,7 +22,7 @@ const initials = computed(() =>
           v-if="picture"
           width="96"
           :src="picture"
-          class="size-24 rounded-full border-2 border-neutral-800/30 object-cover"
+          class="size-24 rounded-full border-2 border-default object-cover"
           :alt="`${profile.name} Profile Picture`"
           :aria-label="`${profile.name} Profile Picture`"
         />
@@ -30,7 +30,7 @@ const initials = computed(() =>
           v-else
           role="img"
           :aria-label="profile.name"
-          class="flex size-24 items-center justify-center rounded-full border border-white/15 bg-zinc-900/90 font-newsreader text-3xl italic tracking-tight text-white/90 shadow-inner"
+          class="flex size-24 items-center justify-center rounded-full border border-default bg-elevated font-newsreader text-3xl italic tracking-tight text-highlighted shadow-inner"
         >
           {{ initials }}
         </span>

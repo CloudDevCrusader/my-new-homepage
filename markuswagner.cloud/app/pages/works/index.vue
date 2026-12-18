@@ -16,7 +16,7 @@ useSeoMeta({
     <h1 class="font-newsreader italic text-white-shadow text-4xl">
       {{ t('navigation.works') }}
     </h1>
-    <USeparator class="portfolio-divider" />
+    <USeparator />
     <ProjectImportedList
       kind="company"
       base="/works"

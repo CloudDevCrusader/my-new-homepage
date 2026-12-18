@@ -16,7 +16,7 @@ useSeoMeta({
     <h1 class="font-newsreader italic text-white-shadow text-4xl">
       {{ t('navigation.experience') }}
     </h1>
-    <USeparator class="portfolio-divider" />
+    <USeparator />
     <ExperienceTimeline />
   </section>
 </template>

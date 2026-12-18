@@ -1,3 +1,3 @@
 <template>
-  <div class="linebreak" />
+  <USeparator />
 </template>

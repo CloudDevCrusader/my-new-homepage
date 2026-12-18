@@ -18,16 +18,26 @@ export default defineAppConfig({
   },
   ui: {
     colors: {
-      primary: 'emerald',
-      neutral: 'neutral',
+      primary: 'dracula',
+      secondary: 'pink',
+      success: 'green',
+      info: 'cyan',
+      warning: 'orange',
+      error: 'red',
+      neutral: 'slate',
     },
-    notifications: {
-      position: 'top-0 bottom-auto',
+    toaster: {
+      position: 'top-right',
     },
-    notification: {
-      progress: {
-        base: 'absolute bottom-0 end-0 start-0 h-0',
-        background: 'bg-transparent dark:bg-transparent',
+    card: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    badge: {
+      defaultVariants: {
+        color: 'neutral',
+        variant: 'subtle',
       },
     },
     button: {
@@ -53,37 +63,37 @@ export default defineAppConfig({
     },
     prose: {
       p: {
-        base: 'my-2.5 leading-relaxed text-neutral-300 text-pretty',
+        base: 'my-2.5 leading-relaxed text-toned text-pretty',
       },
       h2: {
         slots: {
-          base: 'mt-5 mb-2 text-lg font-semibold text-white/90',
+          base: 'mt-5 mb-2 text-lg font-semibold text-highlighted',
         },
       },
       h3: {
         slots: {
-          base: 'mt-4 mb-1.5 text-base font-semibold text-white/85',
+          base: 'mt-4 mb-1.5 text-base font-semibold text-highlighted',
         },
       },
       h4: {
         slots: {
-          base: 'mt-3 mb-1 text-sm font-semibold text-white/85',
+          base: 'mt-3 mb-1 text-sm font-semibold text-highlighted',
         },
       },
       ul: {
-        base: 'my-2 list-disc ps-5 space-y-1 text-neutral-300',
+        base: 'my-2 list-disc ps-5 space-y-1 text-toned',
       },
       ol: {
-        base: 'my-2 list-decimal ps-5 space-y-1 text-neutral-300',
+        base: 'my-2 list-decimal ps-5 space-y-1 text-toned',
       },
       li: {
         base: 'leading-relaxed [&>ul]:my-1 [&>ol]:my-1',
       },
       hr: {
-        base: 'my-6 border-white/10',
+        base: 'my-6 border-default',
       },
       strong: {
-        base: 'font-semibold text-white/95',
+        base: 'font-semibold text-highlighted',
       },
       table: {
         slots: {
@@ -91,10 +101,10 @@ export default defineAppConfig({
         },
       },
       th: {
-        base: 'border-b border-white/15 px-3 py-2 text-left font-semibold text-white/90',
+        base: 'border-b border-accented px-3 py-2 text-left font-semibold text-highlighted',
       },
       td: {
-        base: 'border-b border-white/10 px-3 py-2 text-neutral-300',
+        base: 'border-b border-default px-3 py-2 text-toned',
       },
     },
   },

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
+
 const { t, locale: current, setLocaleCookie, locales } = useI18n()
 
 watch(current, (newLocale) => {
@@ -13,7 +15,7 @@ const showSelector = ref(true)
 const open = ref(false)
 const menuId = 'language-menu'
 const wrapperRef = ref<HTMLElement | null>(null)
-const triggerRef = ref<HTMLButtonElement | null>(null)
+const triggerRef = ref<ComponentPublicInstance | null>(null)
 let hideTimer: ReturnType<typeof setTimeout> | null = null
 
 const HIDE_DELAY = 3000
@@ -57,7 +59,7 @@ const closeMenu = () => {
     return
   open.value = false
   startHideTimer()
-  triggerRef.value?.focus()
+  ;(triggerRef.value?.$el as HTMLElement | undefined)?.focus()
 }
 
 const handleFocusIn = () => pauseHideTimer()
@@ -100,11 +102,11 @@ onUnmounted(() => {
   >
     <!-- Full selector shown briefly on first visit -->
     <ClientOnly v-if="showSelector">
-      <div class="flex items-center gap-3 rounded-lg border border-white/10 bg-zinc-900/90 px-3 py-1 backdrop-blur-xl">
+      <div class="flex items-center gap-3 rounded-lg border border-default bg-elevated/90 px-3 py-1 backdrop-blur-xl">
         <NuxtLink
           v-for="locale in locales"
           :key="locale.code"
-          class="cursor-pointer select-none text-white"
+          class="cursor-pointer select-none text-highlighted"
           :to="switchLocalePath(locale.code)"
           :aria-label="locale.code === 'en' ? $t('global.switch_english') : $t('global.switch_german')"
           :title="t(locale.code === 'en' ? 'global.language_english' : 'global.language_german')"
@@ -117,33 +119,31 @@ onUnmounted(() => {
     <!-- Compact triangle trigger after the delay; pulls the menu out -->
     <ClientOnly v-else>
       <div class="relative inline-block">
-        <button
+        <UButton
           id="language-trigger"
           ref="triggerRef"
-          type="button"
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors hover:bg-white/10"
+          color="neutral"
+          variant="ghost"
+          size="sm"
+          square
+          icon="lucide:chevron-right"
           :aria-label="open ? t('global.language_close') : t('global.language_open')"
           :aria-expanded="open"
           :aria-controls="menuId"
+          :ui="{ leadingIcon: open ? 'rotate-180 transition-transform' : 'transition-transform' }"
           @click="toggleMenu"
-        >
-          <UIcon
-            name="lucide:chevron-right"
-            class="size-4"
-            :class="open ? 'rotate-180' : ''"
-          />
-        </button>
+        />
 
         <div
           :id="menuId"
-          class="absolute right-full mr-1 top-1/2 -translate-y-1/2 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-zinc-900/90 px-2 py-1 backdrop-blur-xl transition-[max-width,opacity] duration-300 ease-out"
+          class="absolute right-full mr-1 top-1/2 -translate-y-1/2 shrink-0 overflow-hidden rounded-lg border border-default bg-elevated/90 px-2 py-1 backdrop-blur-xl transition-[max-width,opacity] duration-300 ease-out"
           :class="open ? 'max-w-[180px] opacity-100' : 'invisible pointer-events-none max-w-0 opacity-0'"
         >
           <div class="flex items-center gap-2">
             <NuxtLink
               v-for="locale in locales"
               :key="locale.code"
-              class="cursor-pointer select-none text-white focus-inset-ring"
+              class="cursor-pointer select-none text-highlighted focus-inset-ring"
               :to="switchLocalePath(locale.code)"
               :aria-label="locale.code === 'en' ? $t('global.switch_english') : $t('global.switch_german')"
               :title="t(locale.code === 'en' ? 'global.language_english' : 'global.language_german')"

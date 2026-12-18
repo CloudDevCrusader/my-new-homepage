@@ -5,7 +5,7 @@ const props = defineProps<{
   rel?: string | string[]
 }>()
 
-const linkClass = 'break-words text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white'
+const linkClass = 'break-words text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary/80 hover:decoration-primary'
 
 const externalRel = computed(() => {
   const incoming = Array.isArray(props.rel)

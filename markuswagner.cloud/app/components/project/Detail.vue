@@ -5,6 +5,7 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 
 // D-07: only render images that come from the local /notion/ asset pipeline.
 const images = computed<string[]>(() =>
@@ -32,32 +33,29 @@ const backLabel = computed(() =>
 
 <template>
   <article class="portfolio-shell">
-    <NuxtLinkLocale
+    <UButton
       v-if="backTo"
-      :to="backTo"
-      class="inline-flex w-fit items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-white"
-    >
-      <UIcon
-        name="lucide:arrow-left"
-        class="size-4"
-        aria-hidden="true"
-      />
-      <span>{{ backLabel }}</span>
-    </NuxtLinkLocale>
+      :to="localePath(backTo)"
+      variant="link"
+      color="neutral"
+      leading-icon="lucide:arrow-left"
+      class="w-fit px-0"
+      :label="backLabel"
+    />
 
     <header class="flex flex-col gap-3">
-      <h1 class="font-newsreader italic text-white-shadow text-4xl">
+      <h1 class="font-newsreader italic text-white-shadow text-4xl text-highlighted">
         {{ page.title }}
       </h1>
       <p
         v-if="page.description"
-        class="text-sm leading-relaxed text-neutral-300"
+        class="text-sm leading-relaxed text-toned"
       >
         {{ page.description }}
       </p>
       <p
         v-if="page.date"
-        class="font-mono text-xs uppercase tracking-wider text-neutral-400"
+        class="font-mono text-xs uppercase tracking-wider text-muted"
       >
         {{ page.date }}
       </p>
@@ -73,7 +71,7 @@ const backLabel = computed(() =>
             :label="tag"
             color="neutral"
             variant="subtle"
-            class="portfolio-tag"
+            size="sm"
           />
         </li>
       </ul>
@@ -87,29 +85,28 @@ const backLabel = computed(() =>
         >
           <UBadge
             :label="tech"
-            color="neutral"
+            color="primary"
             variant="outline"
-            class="portfolio-tag portfolio-tag--subtle"
+            size="sm"
           />
         </li>
       </ul>
-      <a
+      <UButton
         v-if="link"
-        :href="link"
+        :to="link"
+        external
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex w-fit items-center gap-1.5 text-sm text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-      >
-        <span>{{ linkLabel }}</span>
-        <UIcon
-          name="lucide:external-link"
-          class="size-3.5"
-          aria-hidden="true"
-        />
-      </a>
+        color="primary"
+        variant="subtle"
+        size="sm"
+        trailing-icon="lucide:external-link"
+        class="w-fit"
+        :label="linkLabel"
+      />
     </header>
 
-    <USeparator class="portfolio-divider" />
+    <USeparator />
 
     <div
       data-aos="fade-up"
@@ -126,7 +123,7 @@ const backLabel = computed(() =>
           :src="src"
           :alt="page.title"
           loading="lazy"
-          class="aspect-video w-full rounded-lg border border-white/10 bg-zinc-900/60 object-cover"
+          class="aspect-video w-full rounded-lg border border-default bg-elevated object-cover"
         >
       </div>
 

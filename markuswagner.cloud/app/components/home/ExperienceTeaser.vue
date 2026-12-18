@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -16,11 +17,13 @@ const { t } = useI18n()
       compact
       :reveal="false"
     />
-    <NuxtLinkLocale
-      to="/experience"
-      class="w-fit cursor-pointer font-newsreader italic text-white-shadow"
-    >
-      {{ t('global.see_more') }} {{ t('navigation.experience') }}
-    </NuxtLinkLocale>
+    <UButton
+      :to="localePath('/experience')"
+      variant="link"
+      color="primary"
+      trailing-icon="lucide:arrow-right"
+      class="w-fit px-0 font-newsreader italic text-base"
+      :label="`${t('global.see_more')} ${t('navigation.experience')}`"
+    />
   </section>
 </template>

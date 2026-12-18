@@ -25,7 +25,7 @@ const { data: roles } = await useAsyncData(
 <template>
   <ol
     v-if="roles?.length"
-    class="relative ml-1.5 flex flex-col gap-6 border-l border-white/10 pl-6"
+    class="relative ml-1.5 flex flex-col gap-6 border-l border-default pl-6"
   >
     <li
       v-for="(role, index) in roles"
@@ -35,7 +35,7 @@ const { data: roles } = await useAsyncData(
       class="relative"
     >
       <span
-        class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-white/20 bg-zinc-950 shadow-[0_0_12px_rgba(255,255,255,0.35)]"
+        class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-primary/60 bg-default shadow-[0_0_12px_var(--ui-primary)]"
         aria-hidden="true"
       />
       <ExperienceTimelineItem
@@ -46,7 +46,7 @@ const { data: roles } = await useAsyncData(
   </ol>
   <p
     v-else
-    class="text-sm text-neutral-400"
+    class="text-sm text-muted"
   >
     No experience entries available yet.
   </p>

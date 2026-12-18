@@ -24,5 +24,14 @@
   "language_english": "Englisch",
   "language_german": "Deutsch",
   "social_go_to": "Zu {label} wechseln",
-  "project_link": "{title} Projektlink"
+  "project_link": "{title} Projektlink",
+  "theme_open": "Design wechseln",
+  "theme_label": "Design",
+  "themes": {
+    "dracula": "Dracula",
+    "emerald": "Smaragd",
+    "nord": "Nord",
+    "sunset": "Sonnenuntergang",
+    "daylight": "Tageslicht"
+  }
 }

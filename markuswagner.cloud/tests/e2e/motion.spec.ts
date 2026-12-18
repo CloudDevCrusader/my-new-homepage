@@ -520,6 +520,28 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     await expect(mask).toHaveCSS('opacity', '0')
   })
 
+  test('route mask is visible while a navigation is in flight and hidden after it resolves', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires the client router')
+    test.skip(testInfo.project.name === 'mobile', 'uses the desktop navbar')
+
+    // Hold the route payload so the in-flight window is observable.
+    await page.route('**/en/about/**', async (route) => {
+      await new Promise(resolve => setTimeout(resolve, 1200))
+      await route.continue()
+    })
+    await page.route('**/en/about', async (route) => {
+      await new Promise(resolve => setTimeout(resolve, 1200))
+      await route.continue()
+    })
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    await page.locator('nav a[href="/en/about"]').first().click()
+
+    await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '1', { timeout: 3_000 })
+    await page.waitForURL(/en\/about/, { timeout: 5_000 })
+    await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '0', { timeout: 3_000 })
+  })
+
   test('route mask is static and non-blocking under reduced motion', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'reduced-motion', 'requires the reduced-motion emulation')
 

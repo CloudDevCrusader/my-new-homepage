@@ -29,11 +29,11 @@ const kindLabel = computed<string>(() => {
 
 <template>
   <article>
-    <UCard class="portfolio-card portfolio-card--timeline">
+    <UCard variant="subtle">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div
           v-if="logo"
-          class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-white/5 p-2"
+          class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-default bg-muted p-2"
         >
           <img
             :src="logo"
@@ -48,24 +48,24 @@ const kindLabel = computed<string>(() => {
             <div class="flex flex-wrap items-center gap-2">
               <p
                 v-if="range"
-                class="font-mono text-xs uppercase tracking-wider text-neutral-400"
+                class="font-mono text-xs uppercase tracking-wider text-muted"
               >
                 {{ range }}
               </p>
               <UBadge
                 v-if="kindLabel"
                 :label="kindLabel"
-                color="neutral"
+                color="primary"
                 variant="subtle"
-                class="portfolio-tag portfolio-tag--meta"
+                size="sm"
               />
             </div>
-            <h3 class="font-newsreader text-2xl italic text-white-shadow text-white/90">
+            <h3 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
               {{ role.position ?? role.title }}
             </h3>
             <p
               v-if="role.company"
-              class="text-sm text-neutral-400"
+              class="text-sm text-muted"
             >
               {{ role.company }}
             </p>

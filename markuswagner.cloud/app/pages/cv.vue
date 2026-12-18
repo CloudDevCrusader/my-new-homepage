@@ -181,60 +181,57 @@ function printCv() {
 <template>
   <div class="mx-auto mt-4 flex max-w-4xl flex-col gap-6 p-7 sm:mt-20 print:m-0 print:max-w-none print:p-0">
     <!-- Screen-only CV toolbar (hidden in print/PDF) -->
-    <div
+    <UCard
+      variant="subtle"
       data-print-hide
-      class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-900/60 px-4 py-3 backdrop-blur-sm print:hidden"
+      class="print:hidden"
+      :ui="{ body: 'flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-4 sm:py-3' }"
     >
-      <p class="text-xs text-neutral-400">
+      <p class="text-xs text-muted">
         {{ hasFallback ? t('cv.fallback_notice') : t('cv.subtitle') }}
       </p>
       <div class="flex flex-wrap items-center gap-2">
-        <a
-          :href="pdfHref"
+        <UButton
+          :to="pdfHref"
+          external
           download
-          class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-950 transition-colors hover:bg-neutral-200"
-        >
-          <UIcon
-            name="lucide:download"
-            class="size-4"
-            aria-hidden="true"
-          />
-          <span>{{ t('cv.download_pdf') }}</span>
-        </a>
-        <button
+          color="primary"
+          variant="solid"
+          size="xs"
+          icon="lucide:download"
+          :label="t('cv.download_pdf')"
+        />
+        <UButton
           type="button"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-white/30 hover:bg-white/15"
+          color="neutral"
+          variant="subtle"
+          size="xs"
+          icon="lucide:printer"
+          :label="t('cv.print_button')"
           @click="printCv"
-        >
-          <UIcon
-            name="lucide:printer"
-            class="size-4"
-            aria-hidden="true"
-          />
-          <span>{{ t('cv.print_button') }}</span>
-        </button>
+        />
       </div>
-    </div>
+    </UCard>
 
     <!-- Printable CV sheet -->
     <article class="cv-sheet flex flex-col gap-8 print:gap-5">
       <!-- Header -->
-      <header class="cv-section flex flex-col gap-3 border-b border-white/10 pb-6 print:pb-4">
+      <header class="cv-section flex flex-col gap-3 border-b border-default pb-6 print:pb-4">
         <div class="flex flex-col gap-1">
-          <p class="cv-muted font-mono text-xs uppercase tracking-widest text-neutral-400">
+          <p class="cv-muted font-mono text-xs uppercase tracking-widest text-muted">
             {{ t('cv.subtitle') }}
           </p>
-          <h1 class="font-newsreader text-4xl italic text-white-shadow text-white print:text-3xl">
+          <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted print:text-3xl">
             {{ appConfig.profile.name }}
           </h1>
-          <p class="cv-muted text-base text-neutral-300">
+          <p class="cv-muted text-base text-toned">
             {{ appConfig.profile.job }}
           </p>
         </div>
 
         <ul
           v-if="contactLinks.length"
-          class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm text-neutral-300"
+          class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm text-toned"
         >
           <li
             v-for="contact in contactLinks"
@@ -244,11 +241,11 @@ function printCv() {
               :href="contact.href"
               :target="contact.type === 'email' || contact.type === 'phone' ? undefined : '_blank'"
               :rel="contact.type === 'email' || contact.type === 'phone' ? undefined : 'noopener noreferrer'"
-              class="inline-flex items-center gap-1.5 text-neutral-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+              class="inline-flex items-center gap-1.5 text-default underline-offset-4 transition-colors hover:text-highlighted hover:underline"
             >
               <UIcon
                 :name="iconByType[contact.type]"
-                class="size-4 shrink-0 text-neutral-400"
+                class="size-4 shrink-0 text-muted"
                 aria-hidden="true"
               />
               <span>{{ contact.display }}</span>
@@ -262,7 +259,7 @@ function printCv() {
         v-if="profileDoc"
         class="cv-section flex flex-col gap-3"
       >
-        <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
+        <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.summary') }}
         </h2>
         <div class="portfolio-prose portfolio-prose--cv">
@@ -275,45 +272,52 @@ function printCv() {
         v-if="experienceRoles.length"
         class="cv-section flex flex-col gap-4"
       >
-        <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
+        <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.experience') }}
         </h2>
         <ol class="flex flex-col gap-4 print:gap-3">
           <li
             v-for="role in experienceRoles"
             :key="role.path"
-            class="cv-item flex flex-col gap-2.5 rounded-xl border border-white/10 bg-zinc-900/60 p-5 shadow-2xl shadow-zinc-950/40 backdrop-blur-sm print:p-3.5"
           >
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <div class="flex flex-col gap-0.5">
-                <h3 class="text-lg font-semibold text-white/95">
-                  {{ role.position ?? role.title }}
-                </h3>
-                <p
-                  v-if="role.company"
-                  class="cv-muted text-sm text-neutral-400"
-                >
-                  {{ role.company }}
-                </p>
+            <UCard
+              variant="subtle"
+              class="cv-item"
+              :ui="{ body: 'flex flex-col gap-2.5 p-5 sm:p-5 print:p-3.5' }"
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="text-lg font-semibold text-highlighted">
+                    {{ role.position ?? role.title }}
+                  </h3>
+                  <p
+                    v-if="role.company"
+                    class="cv-muted text-sm text-muted"
+                  >
+                    {{ role.company }}
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span
+                    v-if="formatRange(role)"
+                    class="cv-muted font-mono text-xs uppercase tracking-wider text-muted"
+                  >
+                    {{ formatRange(role) }}
+                  </span>
+                  <UBadge
+                    v-if="formatKind(role.kind)"
+                    color="primary"
+                    variant="subtle"
+                    size="xs"
+                    class="cv-badge uppercase tracking-wider"
+                    :label="formatKind(role.kind)"
+                  />
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  v-if="formatRange(role)"
-                  class="cv-muted font-mono text-xs uppercase tracking-wider text-neutral-400"
-                >
-                  {{ formatRange(role) }}
-                </span>
-                <span
-                  v-if="formatKind(role.kind)"
-                  class="cv-badge rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[0.65rem] uppercase tracking-wider text-neutral-300"
-                >
-                  {{ formatKind(role.kind) }}
-                </span>
+              <div class="portfolio-prose portfolio-prose--cv">
+                <ContentRenderer :value="role" />
               </div>
-            </div>
-            <div class="portfolio-prose portfolio-prose--cv">
-              <ContentRenderer :value="role" />
-            </div>
+            </UCard>
           </li>
         </ol>
       </section>
@@ -323,49 +327,56 @@ function printCv() {
         v-if="selectedProjects.length"
         class="cv-section flex flex-col gap-4"
       >
-        <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
+        <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.projects') }}
         </h2>
         <ul class="grid gap-3.5 sm:grid-cols-2 print:grid-cols-2 print:gap-2.5">
           <li
             v-for="project in selectedProjects"
             :key="project.path"
-            class="cv-item flex flex-col gap-2 rounded-xl border border-white/10 bg-zinc-900/60 p-4 shadow-xl shadow-zinc-950/30 backdrop-blur-sm print:p-3"
           >
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-sm font-semibold text-white/95">
-                <NuxtLink
-                  :to="localePath(`/works/${slugOf(project)}`)"
-                  class="underline-offset-4 hover:underline"
+            <UCard
+              variant="subtle"
+              class="cv-item h-full"
+              :ui="{ body: 'flex h-full flex-col gap-2 p-4 sm:p-4 print:p-3' }"
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-highlighted">
+                  <NuxtLink
+                    :to="localePath(`/works/${slugOf(project)}`)"
+                    class="underline-offset-4 hover:underline"
+                  >
+                    {{ project.title }}
+                  </NuxtLink>
+                </h3>
+                <span
+                  v-if="projectMeta(project)"
+                  class="cv-muted font-mono text-[0.7rem] text-muted"
                 >
-                  {{ project.title }}
-                </NuxtLink>
-              </h3>
-              <span
-                v-if="projectMeta(project)"
-                class="cv-muted font-mono text-[0.7rem] text-neutral-400"
+                  {{ projectMeta(project) }}
+                </span>
+              </div>
+              <p
+                v-if="project.description"
+                class="text-xs leading-relaxed text-toned"
               >
-                {{ projectMeta(project) }}
-              </span>
-            </div>
-            <p
-              v-if="project.description"
-              class="text-xs leading-relaxed text-neutral-300"
-            >
-              {{ project.description }}
-            </p>
-            <div
-              v-if="projectChips(project).length"
-              class="mt-auto flex flex-wrap gap-1.5 pt-1"
-            >
-              <span
-                v-for="chip in projectChips(project)"
-                :key="chip"
-                class="cv-badge rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[0.68rem] text-neutral-300"
+                {{ project.description }}
+              </p>
+              <div
+                v-if="projectChips(project).length"
+                class="mt-auto flex flex-wrap gap-1.5 pt-1"
               >
-                {{ chip }}
-              </span>
-            </div>
+                <UBadge
+                  v-for="chip in projectChips(project)"
+                  :key="chip"
+                  color="neutral"
+                  variant="subtle"
+                  size="xs"
+                  class="cv-badge"
+                  :label="chip"
+                />
+              </div>
+            </UCard>
           </li>
         </ul>
       </section>
@@ -375,7 +386,7 @@ function printCv() {
         v-if="filteredSkillsDocs.length"
         class="cv-section flex flex-col gap-3"
       >
-        <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
+        <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.skills') }}
         </h2>
         <div
@@ -392,16 +403,18 @@ function printCv() {
         v-if="educationDocs.length"
         class="cv-section flex flex-col gap-3"
       >
-        <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
+        <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.education') }}
         </h2>
-        <div
+        <UCard
           v-for="doc in educationDocs"
           :key="doc.path"
-          class="cv-item portfolio-prose portfolio-prose--cv rounded-xl border border-white/10 bg-zinc-900/60 p-5 print:p-3.5"
+          variant="subtle"
+          class="cv-item"
+          :ui="{ body: 'portfolio-prose portfolio-prose--cv p-5 sm:p-5 print:p-3.5' }"
         >
           <ContentRenderer :value="doc" />
-        </div>
+        </UCard>
       </section>
 
       <!-- Certifications -->
@@ -409,16 +422,18 @@ function printCv() {
         v-if="certificationDocs.length"
         class="cv-section flex flex-col gap-3"
       >
-        <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
+        <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.certifications') }}
         </h2>
-        <div
+        <UCard
           v-for="doc in certificationDocs"
           :key="doc.path"
-          class="cv-item portfolio-prose portfolio-prose--cv rounded-xl border border-white/10 bg-zinc-900/60 p-5 [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:gap-4 [&_hr]:hidden [&_p]:my-0 print:p-3.5"
+          variant="subtle"
+          class="cv-item"
+          :ui="{ body: 'portfolio-prose portfolio-prose--cv p-5 sm:p-5 [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:gap-4 [&_hr]:hidden [&_p]:my-0 print:p-3.5' }"
         >
           <ContentRenderer :value="doc" />
-        </div>
+        </UCard>
       </section>
     </article>
   </div>

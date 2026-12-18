@@ -36,7 +36,8 @@ test.describe('Root redirect, primary SPA navigation & responsive chrome', () =>
 
       await expect(page).toHaveURL(step.urlRe)
       await expect(page.locator('h1').first()).toContainText(step.headingRe)
-      await expect(navLink).toHaveClass(/text-white/)
+      await expect(navLink).toHaveAttribute('aria-current', 'page')
+      await expect(navLink).toHaveClass(/text-highlighted/)
 
       const sessionMarker = await page.evaluate(
         () => (window as unknown as { __spaSession?: string }).__spaSession,
@@ -49,12 +50,14 @@ test.describe('Root redirect, primary SPA navigation & responsive chrome', () =>
 
   test('nested project and writing detail pages keep parent navbar section highlighted', async ({ page }) => {
     await page.goto('/en/works/apollo-kpi-dashboard', { waitUntil: 'networkidle' })
-    await expect(page.locator('nav[aria-label="Primary"] a#works')).toHaveClass(/text-white/)
-    await expect(page.locator('nav[aria-label="Primary"] a#writing')).not.toHaveClass(/bg-zinc-900\/70/)
+    await expect(page.locator('nav[aria-label="Primary"] a#works')).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav[aria-label="Primary"] a#works')).toHaveClass(/text-highlighted/)
+    await expect(page.locator('nav[aria-label="Primary"] a#writing')).not.toHaveAttribute('aria-current', 'page')
 
     await page.goto('/en/writing/riddle-rush', { waitUntil: 'networkidle' })
-    await expect(page.locator('nav[aria-label="Primary"] a#writing')).toHaveClass(/text-white/)
-    await expect(page.locator('nav[aria-label="Primary"] a#works')).not.toHaveClass(/bg-zinc-900\/70/)
+    await expect(page.locator('nav[aria-label="Primary"] a#writing')).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav[aria-label="Primary"] a#writing')).toHaveClass(/text-highlighted/)
+    await expect(page.locator('nav[aria-label="Primary"] a#works')).not.toHaveAttribute('aria-current', 'page')
   })
 
   test('navbar placement adapts to viewport and never blocks top-right language toggle clicks', async ({ page }, testInfo) => {

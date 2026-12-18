@@ -28,7 +28,7 @@ function isActive(to: string) {
         rounded
         transparent
         :animate="false"
-        class="border border-white/10"
+        class="border border-default"
       >
         <nav
           aria-label="Primary"
@@ -43,11 +43,11 @@ function isActive(to: string) {
             :aria-current="isActive(item.to) ? 'page' : undefined"
             :class="[
               isActive(item.to)
-                ? 'border border-white/10 bg-zinc-900/70 text-white shadow-sm'
-                : 'text-neutral-400 hover:text-white/90',
+                ? 'border-default bg-elevated text-highlighted shadow-sm'
+                : 'text-muted hover:text-highlighted',
             ]"
             :to="localePath(item.to)"
-            class="flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 focus-inset-ring transition-[background-color,border-color,color] duration-200 ease-in-out hover:border-white/10 hover:bg-zinc-900/50 sm:px-3.5"
+            class="flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 focus-inset-ring transition-[background-color,border-color,color] duration-200 ease-in-out hover:border-default hover:bg-elevated/60 sm:px-3.5"
           >
             <UIcon
               :name="item.icon"

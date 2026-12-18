@@ -37,20 +37,19 @@ const links = computed(() =>
     v-if="links.length"
     class="my-7 flex items-center justify-center gap-6 sm:gap-10"
   >
-    <a
+    <UButton
       v-for="contact in links"
       :key="contact.type"
-      :href="contact.href"
+      :to="contact.href"
+      external
       :target="contact.type === 'email' || contact.type === 'phone' ? undefined : '_blank'"
       :rel="contact.type === 'email' || contact.type === 'phone' ? undefined : 'noopener noreferrer'"
-      class="flex items-center justify-center"
+      :icon="iconByType[contact.type]"
+      color="neutral"
+      variant="ghost"
+      size="lg"
+      square
       :aria-label="$t('global.social_go_to', { label: contact.label })"
-    >
-      <UIcon
-        :name="iconByType[contact.type]"
-        aria-hidden="true"
-        class="size-6 text-muted transition-colors duration-300 hover:text-neutral-300"
-      />
-    </a>
+    />
   </div>
 </template>

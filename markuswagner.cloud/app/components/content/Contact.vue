@@ -144,6 +144,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             <UButton
               :loading
               :disabled="!isResendEnabled"
+              color="primary"
               type="submit"
               block
             >
@@ -155,7 +156,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <Divider class="my-10" />
       <div class="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
         <div class="flex flex-col gap-3">
-          <dd class="flex items-center gap-3 text-neutral-400">
+          <dd class="flex items-center gap-3 text-muted">
             <UIcon
               name="heroicons-envelope"
               class="size-6"
@@ -163,11 +164,11 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             />
             <UTooltip
               :text="$t('global.email')"
-              :shortcuts="['⌘', 'O']"
+              :kbds="['⌘', 'O']"
             >
               <NuxtLink
                 :to="`mailto:${profile.email}`"
-                class="cursor-pointer transition-colors duration-300"
+                class="cursor-pointer transition-colors duration-300 hover:text-highlighted"
               >
                 {{ profile.email }}
               </NuxtLink>
@@ -176,6 +177,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </div>
         <UButton
           color="primary"
+          icon="lucide:calendar"
           @click="showPopupWidget('https://calendly.com/mwa93')"
         >
           {{ $t('contact.schedule') }}

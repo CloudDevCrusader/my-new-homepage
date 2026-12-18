@@ -6,7 +6,7 @@
     <div class="relative mx-auto flex max-w-7xl flex-col justify-center gap-4 px-4 py-8 sm:px-6 lg:px-8 lg:py-16">
       <!-- spotlight -->
       <div
-        class="absolute -top-8 left-1/2 size-72 -translate-x-1/2 rounded-full bg-white/25 blur-[120px] lg:-top-8 lg:size-[32rem] lg:blur-[200px]"
+        class="absolute -top-8 left-1/2 size-72 -translate-x-1/2 rounded-full bg-[var(--theme-spotlight)] blur-[120px] lg:-top-8 lg:size-[32rem] lg:blur-[200px]"
       />
 
       <!-- profile picture -->

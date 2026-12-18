@@ -5,23 +5,23 @@
       <Logo />
       <nav
         :aria-label="$t('legal.footer_nav_label')"
-        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-neutral-400"
+        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted"
       >
         <NuxtLinkLocale
           to="/cv"
-          class="transition-colors hover:text-white"
+          class="transition-colors hover:text-highlighted"
         >
           {{ $t('navigation.cv') }}
         </NuxtLinkLocale>
         <NuxtLinkLocale
           to="/impressum"
-          class="transition-colors hover:text-white"
+          class="transition-colors hover:text-highlighted"
         >
           {{ $t('legal.impressum_title') }}
         </NuxtLinkLocale>
         <NuxtLinkLocale
           to="/datenschutz"
-          class="transition-colors hover:text-white"
+          class="transition-colors hover:text-highlighted"
         >
           {{ $t('legal.datenschutz_title') }}
         </NuxtLinkLocale>

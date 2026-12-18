@@ -6,16 +6,16 @@ const currentAvailability = computed(() => {
     {
       status: 'available',
       message: 'Available for hire',
-      color: 'bg-green-600/80',
-      bgColor: 'bg-green-500/80',
-      textColor: 'text-green-500/80',
+      color: 'bg-success/80',
+      bgColor: 'bg-success',
+      textColor: 'text-success',
     },
     {
       status: 'unavailable',
       message: 'Not available for hire',
-      color: 'bg-red-500',
-      bgColor: 'bg-red-400',
-      textColor: 'text-red-400',
+      color: 'bg-error/80',
+      bgColor: 'bg-error',
+      textColor: 'text-error',
     },
   ][appConfig.available ? 0 : 1]
 })
@@ -31,7 +31,7 @@ defineProps({
 <template>
   <div
     class="flex items-center rounded-full"
-    :class="{ 'border border-white/10 bg-zinc-900/80 px-5 py-2 backdrop-blur-3xl': background }"
+    :class="{ 'border border-default bg-elevated/80 px-5 py-2 backdrop-blur-3xl': background }"
   >
     <span class="relative flex size-3">
       <span

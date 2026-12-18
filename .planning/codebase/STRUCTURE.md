@@ -197,7 +197,7 @@ my-new-homepage/
 - `pages/` — File-based routing (Nuxt convention)
   - `[...slug].vue` — Catch-all handler for all content routes
   - `articles/` — Article collection (optional prefix route)
-- `components/` — Vue components organized by feature domain
+- `../../markuswagner.cloud/components` — Vue components organized by feature domain
   - `layout/` — Reusable layout components (navbar, footer)
   - `content/` — Full-page section components (Home, Works, About, etc.)
   - `home/`, `about/`, `project/`, `settings/` — Feature-specific sub-components
@@ -270,7 +270,7 @@ my-new-homepage/
 
 **Structure:**
 - `pages/index.vue` — Single landing page (/)
-- `components/` — Minimal components (AppLogo, TemplateMenu)
+- `../../markuswagner.cloud/components` — Minimal components (AppLogo, TemplateMenu)
 - `app.vue` — Root component (UHeader, UMain, UFooter wrapper)
 - `app.config.ts` — Basic SEO setup
 - `assets/css/main.css` — Tailwind styling
@@ -293,7 +293,7 @@ my-new-homepage/
 
 **Vue Components:**
 - **PascalCase:** `Navbar.vue`, `ProjectCard.vue`, `LanguageToggle.vue`
-- Location determines scope: `components/layout/Navbar.vue` is global, `components/home/ProfilePicture.vue` is feature-scoped
+- Location determines scope: `../../markuswagner.cloud/components` is global, `../../markuswagner.cloud/components` is feature-scoped
 
 **Composables:**
 - **camelCase with `use` prefix:** `useClipboard.ts`, `useNavigation.ts`
@@ -319,7 +319,7 @@ my-new-homepage/
 ### **Directories**
 
 **Component Folders:**
-- **PascalCase (feature-based):** `components/layout/`, `components/home/`, `components/content/`
+- **PascalCase (feature-based):** `../../markuswagner.cloud/components`, `../../markuswagner.cloud/components`, `../../markuswagner.cloud/components`
 - **Purpose: Organize by scope and feature domain**
 
 **Content Folders:**

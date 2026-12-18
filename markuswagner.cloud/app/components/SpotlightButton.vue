@@ -23,7 +23,7 @@ defineProps({
   <component
     :is="as"
     :class="`group relative inline-flex items-center overflow-hidden transition ${rounded ? 'rounded-full' : 'rounded-md px-8 py-1'} ${
-      transparent ? '' : 'bg-zinc-800'
+      transparent ? '' : 'bg-accented'
     }`"
   >
     <div
@@ -37,8 +37,8 @@ defineProps({
     </div>
 
     <div
-      class="absolute inset-0.5 bg-zinc-900 sm:bg-zinc-900/80 sm:backdrop-blur-md"
-      :class="`${transparent ? '' : 'bg-zinc-800'} ${rounded ? 'rounded-full' : 'rounded-md'}`"
+      class="absolute inset-0.5 bg-elevated sm:bg-elevated/80 sm:backdrop-blur-md"
+      :class="`${transparent ? '' : 'bg-accented'} ${rounded ? 'rounded-full' : 'rounded-md'}`"
     />
 
     <div

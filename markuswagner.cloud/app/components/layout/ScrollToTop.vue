@@ -23,19 +23,18 @@ function scrollToTop() {
 
 <template>
   <div class="fixed bottom-36 right-3 z-50 sm:bottom-20">
-    <SpotlightButton
+    <UButton
       data-testid="scroll-to-top"
       :aria-label="t('global.scroll_to_top')"
-      class="flex size-10 items-center justify-center p-1 text-muted focus-inset-ring"
-      rounded
-      :class="{ 'opacity-100': isScrolling, 'pointer-events-none opacity-0': !isScrolling }"
+      icon="lucide:arrow-up"
+      color="neutral"
+      variant="subtle"
+      size="lg"
+      square
+      class="rounded-full transition-[opacity,background-color,color] duration-200 focus-inset-ring"
+      :class="isScrolling ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'"
       :tabindex="isScrolling ? undefined : -1"
       @click="scrollToTop"
-    >
-      <UIcon
-        name="heroicons-arrow-up"
-        class="z-20 size-6"
-      />
-    </SpotlightButton>
+    />
   </div>
 </template>

@@ -10,6 +10,7 @@ useHead(() => ({
 
 <template>
   <div class="flex min-h-screen flex-col print:min-h-0">
+    <SettingsThemePicker class="fixed left-2 top-2 z-[60] print:hidden" />
     <SettingsLanguageToggle class="fixed right-1 z-[60] top-1 print:hidden" />
     <LayoutNavbar class="fixed bottom-0 left-1/2 z-50 -translate-x-1/2 sm:bottom-auto sm:top-0 print:hidden" />
     <ClientOnly>

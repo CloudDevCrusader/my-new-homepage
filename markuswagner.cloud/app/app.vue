@@ -30,8 +30,8 @@ const t = (key: string) => {
         <div
           data-route-mask
           aria-hidden="true"
-          class="route-mask pointer-events-none fixed inset-0 z-[65] flex items-center justify-center bg-default/40 backdrop-blur-[1px] opacity-0 transition-opacity duration-150 print:hidden motion-reduce:transition-none motion-reduce:duration-0"
-          :class="{ 'opacity-100': routeLoading }"
+          class="route-mask pointer-events-none fixed inset-0 z-[65] flex items-center justify-center bg-default/40 backdrop-blur-[1px] transition-opacity duration-150 print:hidden motion-reduce:transition-none motion-reduce:duration-0"
+          :class="{ 'opacity-100': routeLoading, 'opacity-0': !routeLoading }"
         >
           <div class="flex items-center gap-2 rounded-full border border-default bg-elevated/90 px-4 py-2 shadow-lg">
             <LoadingSpinner

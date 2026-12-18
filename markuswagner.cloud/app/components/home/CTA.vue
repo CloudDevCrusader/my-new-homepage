@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { locale, t } = useI18n()
+const localePath = useLocalePath()
 
 const pdfLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
 const pdfHref = computed(() => `/cv/markus-wagner-cv-${pdfLocale.value}.pdf`)
@@ -10,35 +11,29 @@ const pdfHref = computed(() => `/cv/markus-wagner-cv-${pdfLocale.value}.pdf`)
     <div class="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-3">
       <UTooltip
         :text="$t('global.email')"
-        :shortcuts="['⌘', 'O']"
+        :kbds="['⌘', 'O']"
       >
-        <SpotlightButton as="div">
-          <NuxtLinkLocale
-            class="font-newsreader relative flex items-center justify-center gap-2 bg-gradient-to-b from-white/25 to-white bg-clip-text text-lg font-medium text-transparent transition-all duration-200"
-            to="/contact"
-          >
-            {{ t("global.contact") }}
-            <UIcon
-              name="heroicons-envelope"
-              class="size-5 text-white/80"
-            />
-          </NuxtLinkLocale>
-        </SpotlightButton>
+        <UButton
+          :to="localePath('/contact')"
+          color="primary"
+          variant="solid"
+          size="lg"
+          trailing-icon="lucide:mail"
+          class="font-newsreader italic"
+          :label="t('global.contact')"
+        />
       </UTooltip>
-      <SpotlightButton as="div">
-        <a
-          :href="pdfHref"
-          download
-          class="font-newsreader relative flex items-center justify-center gap-2 bg-gradient-to-b from-white/25 to-white bg-clip-text text-lg font-medium text-transparent transition-all duration-200"
-        >
-          {{ t('global.cv') }}
-          <UIcon
-            name="lucide:file-down"
-            class="size-5 text-white/80"
-            aria-hidden="true"
-          />
-        </a>
-      </SpotlightButton>
+      <UButton
+        :to="pdfHref"
+        external
+        download
+        color="neutral"
+        variant="subtle"
+        size="lg"
+        trailing-icon="lucide:file-down"
+        class="font-newsreader italic"
+        :label="t('global.cv')"
+      />
     </div>
   </div>
 </template>

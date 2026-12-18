@@ -30,6 +30,6 @@ const safeSrc = computed<string | undefined>(() => {
     :height="props.height"
     loading="lazy"
     decoding="async"
-    class="my-3 max-w-full rounded-lg border border-white/10 object-contain"
+    class="my-3 max-w-full rounded-lg border border-default object-contain"
   >
 </template>

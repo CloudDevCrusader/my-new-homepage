@@ -34,7 +34,10 @@ function firstImage(p: { images?: string[] }) {
         :aria-label="$t('global.project_link', { title: p.title })"
         class="group block h-full rounded-xl focus-inset-ring"
       >
-        <UCard class="portfolio-card portfolio-card--interactive h-full">
+        <UCard
+          variant="subtle"
+          class="h-full transition-colors group-hover:bg-elevated group-hover:ring-accented"
+        >
           <template
             v-if="firstImage(p)"
             #header
@@ -43,16 +46,16 @@ function firstImage(p: { images?: string[] }) {
               :src="firstImage(p)"
               :alt="p.title"
               loading="lazy"
-              class="aspect-video w-full rounded-lg border border-white/5 object-cover"
+              class="aspect-video w-full rounded-lg border border-default object-cover"
             >
           </template>
           <div class="flex flex-col gap-2">
-            <h2 class="font-newsreader text-xl italic text-white/95 group-hover:text-white">
+            <h2 class="font-newsreader text-xl italic text-highlighted">
               {{ p.title }}
             </h2>
             <p
               v-if="p.description"
-              class="line-clamp-3 text-xs leading-relaxed text-neutral-300"
+              class="line-clamp-3 text-xs leading-relaxed text-toned"
             >
               {{ p.description }}
             </p>
@@ -68,7 +71,7 @@ function firstImage(p: { images?: string[] }) {
                 :label="tag"
                 color="neutral"
                 variant="subtle"
-                class="portfolio-tag"
+                size="sm"
               />
             </div>
           </template>
@@ -78,7 +81,7 @@ function firstImage(p: { images?: string[] }) {
   </ul>
   <p
     v-else
-    class="text-sm text-neutral-400"
+    class="text-sm text-muted"
   >
     No entries available yet.
   </p>

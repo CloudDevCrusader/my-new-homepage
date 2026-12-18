@@ -21,40 +21,36 @@ function onCopy() {
 </script>
 
 <template>
-  <div class="my-4 overflow-hidden rounded-lg border border-white/10 bg-zinc-900/80">
+  <div class="my-4 overflow-hidden rounded-lg border border-default bg-elevated/80">
     <div
       v-if="headerLabel"
-      class="flex items-center justify-between gap-2 border-b border-white/10 bg-white/5 px-3.5 py-2 text-xs text-neutral-400"
+      class="flex items-center justify-between gap-2 border-b border-default bg-muted px-3.5 py-2 text-xs text-muted"
     >
       <span class="truncate font-mono">{{ headerLabel }}</span>
-      <button
-        type="button"
+      <UButton
+        color="neutral"
+        variant="ghost"
+        size="xs"
+        square
+        :icon="copied ? 'lucide:check' : 'lucide:copy'"
         :aria-label="copied ? 'Code copied' : 'Copy code'"
-        class="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:border-white/25 hover:text-white print:hidden"
+        class="print:hidden"
         @click="onCopy"
-      >
-        <UIcon
-          :name="copied ? 'lucide:check' : 'lucide:copy'"
-          class="size-3.5"
-          aria-hidden="true"
-        />
-      </button>
+      />
     </div>
 
     <div class="relative">
-      <button
+      <UButton
         v-if="!headerLabel"
-        type="button"
+        color="neutral"
+        variant="ghost"
+        size="xs"
+        square
+        :icon="copied ? 'lucide:check' : 'lucide:copy'"
         :aria-label="copied ? 'Code copied' : 'Copy code'"
-        class="absolute right-2.5 top-2.5 inline-flex size-7 cursor-pointer items-center justify-center rounded border border-white/10 bg-zinc-950/75 text-neutral-300 transition-colors hover:border-white/25 hover:text-white print:hidden"
+        class="absolute right-2.5 top-2.5 print:hidden"
         @click="onCopy"
-      >
-        <UIcon
-          :name="copied ? 'lucide:check' : 'lucide:copy'"
-          class="size-3.5"
-          aria-hidden="true"
-        />
-      </button>
+      />
       <pre
         ref="preRef"
         :class="['overflow-x-auto p-3.5 text-xs leading-relaxed', props.class]"

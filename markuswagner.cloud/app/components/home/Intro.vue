@@ -37,7 +37,7 @@ const heroPage = computed(() => {
 
 <template>
   <div class="flex flex-col items-center justify-center">
-    <h1 class="mx-auto font-medium text-center text-pretty bg-gradient-to-b from-white/90 to-white/30 bg-clip-text text-3xl text-transparent lg:max-w-3xl lg:text-4xl">
+    <h1 class="mx-auto font-medium text-center text-pretty bg-gradient-to-b from-[var(--theme-hero-from)] to-[var(--theme-hero-to)] bg-clip-text text-3xl text-transparent lg:max-w-3xl lg:text-4xl">
       {{ appConfig.profile.name }}
     </h1>
 
