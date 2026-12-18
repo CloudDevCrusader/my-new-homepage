@@ -36,13 +36,23 @@
     {
       "number": "6",
       "name": "CV, legal, publish gate",
-      "status": "pending"
+      "status": "complete"
+    },
+    {
+      "number": "7",
+      "name": "AI Portfolio Assistant & /llms.txt",
+      "status": "complete"
+    },
+    {
+      "number": "8",
+      "name": "Motion & Design Polish",
+      "status": "in_progress"
     }
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 6)",
-    "reason": "Phase 7 of 7 — needs a plan"
+    "label": "Advance to the next step (verify)",
+    "reason": "Phase 9 of 9 · 89% · ready to verify"
   },
-  "updated_at": "2026-12-14T00:41:22.524Z"
+  "updated_at": "2026-12-18T06:45:17.609Z"
 }

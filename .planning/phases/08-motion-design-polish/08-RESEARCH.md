@@ -45,6 +45,7 @@ Design-token issues are concrete: `--font-mona` is used in three components but 
 | ANIM-01 | Subtle, reduced-motion-aware scroll reveal for below-the-fold sections | Pattern 1 (`v-reveal` + IntersectionObserver + CSS transform/opacity); pitfalls on SSR-hidden content, `fill-mode: both`, print/PDF, and no-JS; validation tests in the Validation Architecture |
 | ANIM-02 | Accessible interactive states (hover/focus/active) with visible focus rings across nav, buttons and cards | Pattern 3 (global focus-visible token + component adoption); WCAG 2.4.7/2.4.11 findings; ScrollToTop/LanguageToggle/Navbar/Footer/Social/ImportedList audit; focus and contrast tests |
 | ANIM-03 | Design polish pass unifying typography, spacing, color and components across locales and page types | Pattern 4 (token-first pass); `font-mona`, contrast values, circular aliases, radii/borders/spacing/type-scale audit; dark-only vs light-theme decision; EN/DE parity tests |
+| ANIM-04 | Loading mask for assistant responses and route transitions, design-system match, reduced-motion/accessibility handling | R2 (route mask is a non-transition overlay; `experimental.viewTransition` stays the only page transition) + R4 (motion-safe/reduced-motion/print guards); the aria-hidden decorative layer + polite live-region split is a plan decision recorded in 08-03 Task 3, not a research finding; no axe scanner adopted (R8), so accessibility is asserted with computed DOM/aria state |
 
 ## User Constraints (from the phase brief)
 
@@ -657,7 +658,7 @@ Remove `font-mona` from `home/CTA.vue` and `home/ProfilePicture.vue`, choosing `
 
 **If this table is empty:** All claims in this research were verified or cited — no user confirmation needed. (It is not empty; see above.)
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Dark-only or light theme?**
    - What we know: `colorMode.preference/fallback` are `dark`; there is no `ColorMode` component in the layout; many component classes use hardcoded dark colors.
@@ -683,6 +684,15 @@ Remove `font-mona` from `home/CTA.vue` and `home/ProfilePicture.vue`, choosing `
    - What we know: the 3s timer can collapse the selector while focus is inside; labels are hardcoded English; the current e2e asserts the collapse behavior.
    - What's unclear: whether the launch-bar UX is more valuable than the focus-risk.
    - Recommendation: pause the timer on focus/hover and add Escape/aria-controls/translated labels; if the e2e must change, update it explicitly. Removing the timer is the simplest accessible fix.
+
+### Decisions recorded by Phase 8 planning
+
+1. **Dark-only (resolves Q1).** Phase 8 keeps the existing dark-only experience and adds no light theme. Rationale: no user-facing light mode, `colorMode.preference/fallback` are `dark`, and many component classes use hardcoded dark colours; a light theme would need a separate full token/variant pass.
+2. **Keep View Transitions, add no second mechanism (resolves Q2).** `experimental.viewTransition` stays the only page transition. The route-loading mask is a non-transition overlay; no `app.pageTransition` and no Vue `<Transition>` around `NuxtPage` are added.
+3. **Reveal scope is section-level, not prose (resolves Q3).** One `v-reveal` per section/container root on `home/ExperienceTeaser.vue`, `home/Projects.vue`, `about/Certifications.vue`, `experience/Timeline.vue` and `project/Detail.vue`. Hero/intro sections (`home/Intro.vue`, `about/Intro.vue`), `Skills.vue` (tracer), prose paragraphs, list items, cards and timeline items stay unobserved; no nested reveals; optional stagger is one small delay on a grid root only, max ~120ms total.
+4. **No automated a11y scanner (resolves Q4).** Playwright computed-style assertions only; no new dependency (R8), so the package-legitimacy gate does not apply. PDF page count/extracted text stays manual for the same reason: `generate:cv` checks size and the `%PDF-` header only.
+5. **Pause the language-toggle auto-hide; do not remove it (resolves Q5).** The 3s timer remains but is paused/cleared on focus-within and hover, with `aria-controls`, Escape-to-close and translated labels whose English values exactly match the strings `navigation-and-i18n.spec.ts` queries. Removing the timer was considered and rejected because it would change the launch-bar behaviour that existing e2e asserts.
+6. **Estimate calibration (plan-level).** The phase estimate is uncalibrated (confidence low): there is no execution sample for this stack and phase size, so `tokens`/`raw_tokens` are a raw projection.
 
 ## Environment Availability
 

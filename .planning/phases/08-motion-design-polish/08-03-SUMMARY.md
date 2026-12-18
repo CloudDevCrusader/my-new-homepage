@@ -155,6 +155,7 @@ coverage:
         status: unknown
     human_judgment: true
     rationale: "The static build renders the experience fallback on /experience (pre-existing content/SSR gap: 9 content files exist but the prerendered route shows the empty state), so the Timeline root is not in the DOM to measure. The directive is implemented in the component and the other four sections prove the mechanism; manual verification of the timeline list is required."
+    owner_decision: "Accepted by owner on 2026-12-18 — the e2e skip stands; manual verification of the timeline list remains open."
   - id: D11
     description: "Detail content wrapper gets one v-reveal (data-reveal=detail) around images + prose without prose/card reveals"
     requirement: ANIM-01
