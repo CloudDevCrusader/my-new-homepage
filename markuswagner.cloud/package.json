@@ -28,12 +28,9 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/seo": "^3.4.0",
-    "@primeuix/themes": "^3.1.1",
-    "@primevue/nuxt-module": "^5.0.6",
     "@vueuse/core": "14.4.0",
     "@vueuse/nuxt": "14.4.0",
     "nuxt": "4.7.0",
-    "primevue": "^5.0.6",
     "resend": "6.39.0",
     "ufo": "^1.6.4",
     "zod": "^4.6.7"

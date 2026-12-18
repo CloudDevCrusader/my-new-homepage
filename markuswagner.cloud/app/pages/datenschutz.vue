@@ -32,7 +32,7 @@ useSeoMeta({
       </h1>
     </header>
 
-    <PrimeDivider class="portfolio-divider" />
+    <USeparator class="portfolio-divider" />
 
     <div
       role="note"
@@ -141,7 +141,7 @@ useSeoMeta({
       </section>
     </div>
 
-    <PrimeDivider class="portfolio-divider" />
+    <USeparator class="portfolio-divider" />
 
     <nav class="flex flex-wrap items-center justify-between gap-4 text-sm text-neutral-400">
       <NuxtLinkLocale

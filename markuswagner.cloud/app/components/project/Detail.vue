@@ -69,10 +69,9 @@ const backLabel = computed(() =>
           v-for="tag in page.tags"
           :key="tag"
         >
-          <PrimeTag
-            :value="tag"
+          <UBadge
+            :label="tag"
             severity="secondary"
-            rounded
             class="portfolio-tag"
           />
         </li>
@@ -85,10 +84,9 @@ const backLabel = computed(() =>
           v-for="tech in page.technologies"
           :key="tech"
         >
-          <PrimeTag
-            :value="tech"
+          <UBadge
+            :label="tech"
             severity="secondary"
-            rounded
             class="portfolio-tag portfolio-tag--subtle"
           />
         </li>
@@ -109,7 +107,7 @@ const backLabel = computed(() =>
       </a>
     </header>
 
-    <PrimeDivider class="portfolio-divider" />
+    <USeparator class="portfolio-divider" />
 
     <div
       v-if="images.length"

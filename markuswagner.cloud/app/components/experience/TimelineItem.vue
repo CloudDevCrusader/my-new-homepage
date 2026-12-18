@@ -29,7 +29,7 @@ const kindLabel = computed<string>(() => {
 
 <template>
   <article>
-    <PrimeCard class="portfolio-card portfolio-card--timeline">
+    <UCard class="portfolio-card portfolio-card--timeline">
       <template #content>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
           <div
@@ -53,11 +53,10 @@ const kindLabel = computed<string>(() => {
                 >
                   {{ range }}
                 </p>
-                <PrimeTag
+                <UBadge
                   v-if="kindLabel"
-                  :value="kindLabel"
+                  :label="kindLabel"
                   severity="secondary"
-                  rounded
                   class="portfolio-tag portfolio-tag--meta"
                 />
               </div>
@@ -81,6 +80,6 @@ const kindLabel = computed<string>(() => {
           </div>
         </div>
       </template>
-    </PrimeCard>
+    </UCard>
   </article>
 </template>

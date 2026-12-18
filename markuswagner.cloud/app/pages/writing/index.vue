@@ -16,7 +16,7 @@ useSeoMeta({
     <h1 class="font-newsreader italic text-white-shadow text-4xl">
       {{ t('navigation.writing') }}
     </h1>
-    <PrimeDivider class="portfolio-divider" />
+    <USeparator class="portfolio-divider" />
     <ProjectImportedList
       kind="personal"
       base="/writing"

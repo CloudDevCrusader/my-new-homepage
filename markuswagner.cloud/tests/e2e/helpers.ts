@@ -1,13 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 import { expect, type Page } from '@playwright/test'
 
-const CONTENT_PROJECT_DIR = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../../content/en/project',
-)
+const CONTENT_PROJECT_DIR = path.resolve(process.cwd(), 'content/en/project')
 
 export interface ProjectCatalog {
   company: Array<{ slug: string, title: string }>

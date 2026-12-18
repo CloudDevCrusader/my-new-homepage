@@ -34,7 +34,7 @@ function firstImage(p: { images?: string[] }) {
         :aria-label="`${p.title} project link`"
         class="group block h-full rounded-xl focus-visible:outline-none"
       >
-        <PrimeCard class="portfolio-card portfolio-card--interactive">
+        <UCard class="portfolio-card portfolio-card--interactive">
           <template
             v-if="firstImage(p)"
             #header
@@ -62,17 +62,16 @@ function firstImage(p: { images?: string[] }) {
             #footer
           >
             <div class="flex flex-wrap gap-1.5">
-              <PrimeTag
+              <UBadge
                 v-for="tag in p.tags"
                 :key="tag"
-                :value="tag"
+                :label="tag"
                 severity="secondary"
-                rounded
                 class="portfolio-tag"
               />
             </div>
           </template>
-        </PrimeCard>
+        </UCard>
       </NuxtLink>
     </li>
   </ul>

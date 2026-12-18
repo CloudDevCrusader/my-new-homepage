@@ -1,10 +1,7 @@
-import Aura from '@primeuix/themes/aura'
-
 export default defineNuxtConfig({
   modules: [
     '@vueuse/nuxt',
     '@nuxt/ui',
-    '@primevue/nuxt-module',
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
     '@nuxt/content',
@@ -121,24 +118,4 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
 
-  primevue: {
-    components: {
-      prefix: 'Prime',
-    },
-    composables: {
-      exclude: ['useToast'],
-    },
-    options: {
-      theme: {
-        preset: Aura,
-        options: {
-          darkModeSelector: '.dark',
-          cssLayer: {
-            name: 'primevue',
-            order: 'theme, base, primevue, utilities',
-          },
-        },
-      },
-    },
-  },
 })
