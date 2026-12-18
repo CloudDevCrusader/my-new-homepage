@@ -24,25 +24,23 @@ Clean, allowlisted Markdown corpus of all imported portfolio records. Zero PII e
 - **Type:** education
 - **ID:** education
 
-## 2000—
-2012
+## 2012—2015
 
----
+### ITS-Stuttgart — Stuttgart-Vaihingen
 
-## ***Degree***
-Secondary school (Mittlere Reife)
+Technical secondary school leaving certificate (Technisches Fachabitur)
 
----
+## 2004—2012
 
-## 2012—
-2015
+### Realschule Remseck, Pattonville
 
----
+Middle school certificate (Mittlerer Bildungsabschluss)
 
-## Apprenticeship
-ITS-Schule Stuttgart
+## 2000—2004
 
----
+### Silcherschule, Kornwestheim
+
+Primary school certificate (Grundschulabschluss)
 
 ---
 

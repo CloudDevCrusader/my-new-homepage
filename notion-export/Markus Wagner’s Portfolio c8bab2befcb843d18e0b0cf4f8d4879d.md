@@ -449,33 +449,23 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 
 # Education
 
-## 2000—
-2012
+## 2012—2015
 
----
+### ITS-Stuttgart — Stuttgart-Vaihingen
 
-## ***Degree***
-Secondary school (Mittlere Reife)
+Technical secondary school leaving certificate (Technisches Fachabitur)
 
----
+## 2004—2012
 
-[https://goo.gl/maps/cdJ1Enoc1XZ3YR8h6](https://goo.gl/maps/cdJ1Enoc1XZ3YR8h6)
+### Realschule Remseck, Pattonville
 
-[https://images.unsplash.com/photo-1519452575417-564c1401ecc0?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb](https://images.unsplash.com/photo-1519452575417-564c1401ecc0?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb)
+Middle school certificate (Mittlerer Bildungsabschluss)
 
-## 2012—
-2015
+## 2000—2004
 
----
+### Silcherschule, Kornwestheim
 
-## Apprenticeship
-ITS-Schule Stuttgart
-
----
-
-[https://goo.gl/maps/NonfB6XEzDuBcfiH8](https://goo.gl/maps/NonfB6XEzDuBcfiH8)
-
-[https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTleeLqJr28vUgqPRQ_HzxSJmZwrzk41ZykTvtKHMI6-Q&s=10](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTleeLqJr28vUgqPRQ_HzxSJmZwrzk41ZykTvtKHMI6-Q&s=10)
+Primary school certificate (Grundschulabschluss)
 
 ---
 
