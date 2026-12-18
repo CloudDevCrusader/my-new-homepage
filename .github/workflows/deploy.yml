@@ -36,7 +36,9 @@ jobs:
           cache-dependency-path: markuswagner.cloud/pnpm-lock.yaml
 
       - name: Abhängigkeiten installieren
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm rebuild better-sqlite3
 
       - name: Lint, Typecheck & Unit-Tests
         run: |
