@@ -1,0 +1,41 @@
+/* Motion layer: progressive scroll-reveal (v-reveal) plus reduced-motion and print guards.
+ *
+ * Content is visible by default (SSR / no-JS / reduced motion). The `reveal--pending`
+ * class is added by the directive only after an IntersectionObserver callback proves the
+ * element is below the fold, and `reveal--in` removes it. Only opacity and transform are
+ * animated here — no layout property ever changes.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal--pending {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .reveal--in {
+    opacity: 1;
+    transform: none;
+    transition-property: opacity, transform;
+    transition-duration: 300ms, 400ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal--pending,
+  .reveal--in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .reveal--pending,
+  .reveal--in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

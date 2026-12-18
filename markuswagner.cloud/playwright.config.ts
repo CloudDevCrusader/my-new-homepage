@@ -30,6 +30,26 @@ export default defineConfig({
         isMobile: true,
       },
     },
+    {
+      name: 'reduced-motion',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: 'reduce',
+      },
+      // The reduced-motion/no-js profiles exist for the motion tracer; running the
+      // JS-heavy specs under them would fail on desktop-layout assumptions.
+      testMatch: /motion\.spec\.ts/,
+    },
+    {
+      name: 'no-js',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        javaScriptEnabled: false,
+      },
+      testMatch: /motion\.spec\.ts/,
+    },
   ],
   webServer: {
     command: `PORT=${PORT} node scripts/serve-static.mjs`,
