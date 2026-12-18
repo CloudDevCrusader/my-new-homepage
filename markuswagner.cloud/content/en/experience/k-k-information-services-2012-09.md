@@ -1,10 +1,10 @@
 ---
-id: k-k-information-services-2012-07
+id: k-k-information-services-2012-09
 title: (Dual work) Apprenticeship to Software Developer — k+k information services
 type: experience
 order: 8
 url: 'https://www.kuk-is.de/'
-from: 2012-07
+from: 2012-09
 to: 2015-07
 company: k+k information services
 position: (Dual work) Apprenticeship to Software Developer

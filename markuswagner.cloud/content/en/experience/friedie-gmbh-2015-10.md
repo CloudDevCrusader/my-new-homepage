@@ -1,10 +1,10 @@
 ---
-id: friedie-gmbh-2015-11
+id: friedie-gmbh-2015-10
 title: Full Stack Developer — Friedie GmbH
 type: experience
 order: 6
 url: 'https://fridie.de'
-from: 2015-11
+from: 2015-10
 to: 2016-05
 company: Friedie GmbH
 position: Full Stack Developer

@@ -1,11 +1,11 @@
 ---
-id: wirl-ingenieure-co-kg-2025-07
+id: wirl-ingenieure-co-kg-2025-06
 title: Full Stack Cloud-Developer — Wirl Ingenieure & Co. KG
 type: experience
 order: 0
 kind: freelance
-from: 2025-07
-to: 2026-06
+from: 2025-06
+to: 2026-12
 company: Wirl Ingenieure & Co. KG
 position: Full Stack Cloud-Developer
 logo: /notion/logo.png

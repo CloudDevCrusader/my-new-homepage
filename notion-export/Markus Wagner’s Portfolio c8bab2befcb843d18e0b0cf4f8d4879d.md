@@ -198,8 +198,8 @@ The order of the Items are starting from most to less used experienced.
 
 ![riddle-rush-responsive-showcase.svg](Markus%20Wagner%E2%80%99s%20Portfolio/riddle-rush-responsive-showcase.svg)
 
-## 2025-07—
-2026-06
+## 2025-06—
+2026-12
 
 ---
 
@@ -222,8 +222,8 @@ Wirl Ingenieure & Co. KG (Freelance)
 
 ![office.jpg](Markus%20Wagner%E2%80%99s%20Portfolio/office.jpg)
 
-## 2025-07—
-2025-08
+## 2023-07—
+2025-10
 
 ---
 
@@ -296,7 +296,7 @@ Wirl Ingenieure & Co. KG (Freelance)
 
 ![inside.zoi.jpg](Markus%20Wagner%E2%80%99s%20Portfolio/inside.zoi.jpg)
 
-## 2018-07—
+## 2018-09—
 2023-03
 
 ---
@@ -332,7 +332,7 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 ![netvico-Referenz-Stuttgarter-Kickers_4.jpg](Markus%20Wagner%E2%80%99s%20Portfolio/netvico-Referenz-Stuttgarter-Kickers_4.jpg)
 
 ## 2016-05—
-2018-07
+2018-09
 
 ---
 
@@ -357,7 +357,7 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 
 ![fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg](Markus%20Wagner%E2%80%99s%20Portfolio/fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg)
 
-## 2015-11—
+## 2015-10—
 2016-05
 
 ---
@@ -402,7 +402,7 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 
 ![k_k_information_services_gmbh_wissintra_ng_image.png](Markus%20Wagner%E2%80%99s%20Portfolio/k_k_information_services_gmbh_wissintra_ng_image.png)
 
-## 2012-07—
+## 2012-09—
 2015-07
 
 ---

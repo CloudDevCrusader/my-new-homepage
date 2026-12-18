@@ -1,12 +1,12 @@
 ---
-id: compoundio-technology-holding-gmbh-2025-07
+id: compoundio-technology-holding-gmbh-2023-07
 title: Full Stack Cloud-Developer — Compoundio Technology Holding GmbH
 type: experience
 order: 1
 kind: part-time
 url: 'http://www.compoundio.co'
-from: 2025-07
-to: 2025-08
+from: 2023-07
+to: 2025-10
 company: Compoundio Technology Holding GmbH
 position: Full Stack Cloud-Developer
 logo: /notion/white-1024x258.png

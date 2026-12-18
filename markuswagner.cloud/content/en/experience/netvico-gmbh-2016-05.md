@@ -5,7 +5,7 @@ type: experience
 order: 5
 url: 'https://www.netvico.com/'
 from: 2016-05
-to: 2018-07
+to: 2018-09
 company: netvico GmbH
 position: Full Stack Developer
 logo: /notion/logo-netvico-schwarz.png

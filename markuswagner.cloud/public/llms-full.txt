@@ -50,7 +50,7 @@ Primary school certificate (Grundschulabschluss)
 
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
-- **ID:** wirl-ingenieure-co-kg-2025-07
+- **ID:** wirl-ingenieure-co-kg-2025-06
 
 ![riddle-rush-responsive-showcase.svg](/notion/riddle-rush-responsive-showcase.svg)
 
@@ -72,7 +72,7 @@ Primary school certificate (Grundschulabschluss)
 
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
-- **ID:** compoundio-technology-holding-gmbh-2025-07
+- **ID:** compoundio-technology-holding-gmbh-2023-07
 
 - Backend in Python with FastAPI running in Docker/Kubernetes or simple/cheaer in Google Cloud Run. The Frontend is in React
 
@@ -134,7 +134,7 @@ Primary school certificate (Grundschulabschluss)
 
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
-- **ID:** zoi-techcon-gmbh-2018-07
+- **ID:** zoi-techcon-gmbh-2018-09
 
 <aside>
 💡
@@ -185,7 +185,7 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
-- **ID:** friedie-gmbh-2015-11
+- **ID:** friedie-gmbh-2015-10
 
 ### Core Business
 
@@ -220,7 +220,7 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
-- **ID:** k-k-information-services-2012-07
+- **ID:** k-k-information-services-2012-09
 
 ### Core Business
 

@@ -46,9 +46,9 @@ describe('experience timeline data contract (SECT-03, D-02)', () => {
     expect(byOrder.map(r => r.data.order)).toEqual(dates.map((_, i) => i))
   })
 
-  it('keeps from dates descending for the default timeline order', () => {
-    const froms = byOrder.map(r => String(r.data.from))
-    expect([...froms].sort().reverse()).toEqual(froms)
+  it('orders by end date descending (source order)', () => {
+    const tos = byOrder.map(r => String(r.data.to))
+    expect([...tos].sort().reverse()).toEqual(tos)
   })
 
   it('provides the structured fields the timeline item renders', () => {

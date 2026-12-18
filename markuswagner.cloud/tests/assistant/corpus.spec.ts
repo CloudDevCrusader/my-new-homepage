@@ -69,7 +69,7 @@ describe('assistant corpus budget and coverage', () => {
 
   it('surfaces experience date ranges for timeline questions', () => {
     expect(PORTFOLIO_CORPUS_MD).toContain('2023-11 - 2025-06')
-    expect(PORTFOLIO_CORPUS_MD).toContain('2018-07 - 2023-03')
+    expect(PORTFOLIO_CORPUS_MD).toContain('2018-09 - 2023-03')
   })
 })
 

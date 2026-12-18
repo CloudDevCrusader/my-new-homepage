@@ -1,10 +1,10 @@
 ---
-id: zoi-techcon-gmbh-2018-07
+id: zoi-techcon-gmbh-2018-09
 title: Full Stack Cloud-Developer — zoi TechCon GmbH
 type: experience
 order: 4
 url: 'https://zoi..tech'
-from: 2018-07
+from: 2018-09
 to: 2023-03
 company: zoi TechCon GmbH
 position: Full Stack Cloud-Developer
