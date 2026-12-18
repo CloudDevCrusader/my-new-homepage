@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 6
-current_phase_name: CV, legal, publish gate
-current_plan: 4
-status: complete
-stopped_at: Completed Phase 6 (CV, legal, publish gate — all 4 plans verified, 73 Playwright E2E passed)
-last_updated: "2026-12-14T01:05:00.000Z"
-last_activity: 2026-12-14
-last_activity_desc: Phase 6 complete (CV, hosted PDFs, Impressum/Datenschutz, publish gate checklist, 73 Playwright E2E)
+current_phase: 7
+current_phase_name: AI Portfolio Assistant & /llms.txt
+current_plan: 1
+status: in-progress
+stopped_at: Phase 7 / 07-01 — Tasks 1-2 complete and committed (121e6a9, f2e0a2f); Task 3 (eval suite) pending
+last_updated: "2026-12-18T04:35:00.000Z"
+last_activity: 2026-12-18
+last_activity_desc: Phase 7 started — /llms.txt + unconfigured assistant skeleton (Task 1), streaming endpoint with guardrails, citation allowlist filtering and safe UI rendering (Task 2)
 progress:
   total_phases: 7
-  completed_phases: 7
-  total_plans: 25
+  completed_phases: 6
+  total_plans: 26
   completed_plans: 25
-  percent: 100
+  percent: 86
 ---
 
 # Project State
@@ -27,13 +27,13 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 
 ## Current Position
 
-Phase: 6 (CV, legal, publish gate) — COMPLETE
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Complete (owner sign-off tracked in PUBLISH-CHECKLIST.md)
-Last activity: 2026-12-14 — Phase 6 verified (check-phase4/5/6.sh + 105 Vitest + 73 Playwright E2E)
+Phase: 7 (AI Portfolio Assistant & /llms.txt) — IN PROGRESS
+Current Plan: 1 (07-01)
+Total Plans in Phase: 1
+Status: Task 1 ✅ committed (b7e6808) · Task 2 ✅ committed (121e6a9) · Task 3 pending
+Last activity: 2026-12-18 — resumed; completed Task 2 (guardrails, streaming, citation allowlist filtering, safe UI rendering) and committed; 105 Vitest + 7 new citation cases pass, typecheck/lint clean, `pnpm generate` passes on Node 24
 
-Progress: [██████████] 100% (7/7 v1 phases complete)
+Progress: [████████░░] 86% (6/7 v1 phases complete)
 
 ## Performance Metrics
 
@@ -109,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-14T02:35:00.000Z
-Stopped at: Completed Phase 6, quick task 20261214-primevue-scss-layout, and Phase 7 AI-SPEC (07-AI-SPEC.md)
+Last session: 2026-12-18T04:35:00.000Z
+Stopped at: Resumed from prior session; completed and committed 07-01 Task 2 (citation allowlist filtering + safe rendering), then applied pending layout/E2E fixes. Next: 07-01 Task 3 (eval suite: Vitest llms/PII/guardrails/corpus, reference dataset, Promptfoo, Playwright phase7.spec.ts).
 Resume file: None
