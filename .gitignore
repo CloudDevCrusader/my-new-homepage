@@ -1,2 +1,7 @@
 # Local IDE
 .idea/
+.vercel
+.env*
+
+# Turborepo
+.turbo

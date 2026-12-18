@@ -10,6 +10,7 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/scripts',
     '@vercel/analytics',
+    '@vercel/speed-insights',
   ],
 
   devtools: {
