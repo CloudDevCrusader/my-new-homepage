@@ -22,6 +22,7 @@ const t = (key: string) => {
   >
     <Body>
       <UApp :locale="locales[locale]">
+        <LayoutAnimatedBackground />
         <LayoutScrollToTop class="print:hidden" />
         <NuxtLayout>
           <NuxtPage />
@@ -48,7 +49,6 @@ const t = (key: string) => {
         >
           {{ routeLoading ? t('routeLoading') : '' }}
         </div>
-        <DotPattern class="absolute inset-0 -z-10 size-full fill-[var(--theme-dot-fill)] [mask-image:radial-gradient(white,transparent_85%)] print:hidden" />
       </UApp>
     </Body>
   </Html>
