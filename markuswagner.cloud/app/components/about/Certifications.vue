@@ -8,8 +8,6 @@ const { data: education } = await useAsyncData(`about-education-${locale.value}`
 const { data: certifications } = await useAsyncData(`about-certifications-${locale.value}`, () =>
   queryImportedList('certifications', locale.value),
 )
-
-const contentClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words [&_a]:text-white/80 [&_a]:underline [&_h2]:mt-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-white/85 [&_h3]:mt-3 [&_h3]:font-semibold [&_h3]:text-white/85 [&_hr]:my-6 [&_hr]:border-white/10 [&_img]:my-3 [&_img]:max-h-48 [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-white/10 [&_img]:object-contain [&_li]:ml-4 [&_li]:list-disc [&_p]:mt-1 [&_strong]:text-white/90 [&_ul]:mt-1'
 </script>
 
 <template>
@@ -29,7 +27,7 @@ const contentClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-wor
         <div
           v-for="entry in education"
           :key="entry.path"
-          :class="contentClasses"
+          class="portfolio-prose portfolio-prose--compact"
         >
           <ContentRenderer :value="entry" />
         </div>
@@ -47,7 +45,7 @@ const contentClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-wor
         <div
           v-for="entry in certifications"
           :key="entry.path"
-          :class="contentClasses"
+          class="portfolio-prose portfolio-prose--compact"
         >
           <ContentRenderer :value="entry" />
         </div>

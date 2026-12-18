@@ -45,7 +45,6 @@
     "nuxt": "4.7.0",
     "nuxt-aos": "1.2.6",
     "nuxt-calendly": "0.1.21",
-    "nuxt-studio": "1.8.2",
     "resend": "6.39.0",
     "ufo": "^1.6.4",
     "zod": "^4.6.7"

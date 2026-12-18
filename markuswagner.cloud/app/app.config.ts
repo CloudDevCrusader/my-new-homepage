@@ -51,6 +51,52 @@ export default defineAppConfig({
     icons: {
       loading: 'lucide:loader',
     },
+    prose: {
+      p: {
+        base: 'my-2.5 leading-relaxed text-neutral-300 text-pretty',
+      },
+      h2: {
+        slots: {
+          base: 'mt-5 mb-2 text-lg font-semibold text-white/90',
+        },
+      },
+      h3: {
+        slots: {
+          base: 'mt-4 mb-1.5 text-base font-semibold text-white/85',
+        },
+      },
+      h4: {
+        slots: {
+          base: 'mt-3 mb-1 text-sm font-semibold text-white/85',
+        },
+      },
+      ul: {
+        base: 'my-2 list-disc ps-5 space-y-1 text-neutral-300',
+      },
+      ol: {
+        base: 'my-2 list-decimal ps-5 space-y-1 text-neutral-300',
+      },
+      li: {
+        base: 'leading-relaxed [&>ul]:my-1 [&>ol]:my-1',
+      },
+      hr: {
+        base: 'my-6 border-white/10',
+      },
+      strong: {
+        base: 'font-semibold text-white/95',
+      },
+      table: {
+        slots: {
+          base: 'my-4 w-full border-collapse text-sm',
+        },
+      },
+      th: {
+        base: 'border-b border-white/15 px-3 py-2 text-left font-semibold text-white/90',
+      },
+      td: {
+        base: 'border-b border-white/10 px-3 py-2 text-neutral-300',
+      },
+    },
   },
   link: [
     {

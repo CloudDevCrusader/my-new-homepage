@@ -176,8 +176,6 @@ function printCv() {
   if (import.meta.client)
     window.print()
 }
-
-const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words [&_a]:text-white/85 [&_a]:underline [&_aside]:my-3 [&_aside]:rounded-lg [&_aside]:border [&_aside]:border-white/10 [&_aside]:bg-white/5 [&_aside]:px-3.5 [&_aside]:py-2 [&_h2]:mt-4 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-white/90 [&_h3]:mt-3 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-white/90 [&_hr]:my-4 [&_hr]:border-white/10 [&_img]:my-2 [&_img]:inline-block [&_img]:max-h-28 [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-white/10 [&_img]:object-contain [&_li]:ml-4 [&_li]:list-disc [&_p]:mt-1.5 [&_strong]:text-white/95 [&_ul]:mt-1.5'
 </script>
 
 <template>
@@ -267,7 +265,7 @@ const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-white/95">
           {{ t('cv.sections.summary') }}
         </h2>
-        <div :class="proseClasses">
+        <div class="portfolio-prose portfolio-prose--cv">
           <ContentRenderer :value="profileDoc" />
         </div>
       </section>
@@ -313,7 +311,7 @@ const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words
                 </span>
               </div>
             </div>
-            <div :class="proseClasses">
+            <div class="portfolio-prose portfolio-prose--cv">
               <ContentRenderer :value="role" />
             </div>
           </li>
@@ -383,7 +381,7 @@ const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words
         <div
           v-for="doc in filteredSkillsDocs"
           :key="doc.path"
-          :class="proseClasses"
+          class="portfolio-prose portfolio-prose--cv"
         >
           <ContentRenderer :value="doc" />
         </div>
@@ -400,8 +398,7 @@ const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words
         <div
           v-for="doc in educationDocs"
           :key="doc.path"
-          class="cv-item rounded-xl border border-white/10 bg-zinc-900/60 p-5 print:p-3.5"
-          :class="proseClasses"
+          class="cv-item portfolio-prose portfolio-prose--cv rounded-xl border border-white/10 bg-zinc-900/60 p-5 print:p-3.5"
         >
           <ContentRenderer :value="doc" />
         </div>
@@ -418,8 +415,7 @@ const proseClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-words
         <div
           v-for="doc in certificationDocs"
           :key="doc.path"
-          class="cv-item rounded-xl border border-white/10 bg-zinc-900/60 p-5 [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:gap-4 [&_hr]:hidden [&_p]:mt-0 print:p-3.5"
-          :class="proseClasses"
+          class="cv-item portfolio-prose portfolio-prose--cv rounded-xl border border-white/10 bg-zinc-900/60 p-5 [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:gap-4 [&_hr]:hidden [&_p]:my-0 print:p-3.5"
         >
           <ContentRenderer :value="doc" />
         </div>

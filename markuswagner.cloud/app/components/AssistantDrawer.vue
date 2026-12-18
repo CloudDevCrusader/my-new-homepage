@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { extractAssistantMessageText } from '~/utils/assistantMarkdown'
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -109,20 +110,23 @@ watch(error, () => {
                   v-if="msg.role === 'user'"
                   class="p-3 rounded-2xl rounded-tl-none bg-primary text-primary-foreground text-sm max-w-[90%]"
                 >
-                  {{ msg.content }}
+                  {{ extractAssistantMessageText(msg) }}
                 </div>
                 <div
                   v-else
                   class="p-3 rounded-2xl rounded-tr-none bg-muted text-sm max-w-[90%]"
                 >
-                  <AssistantMessage :text="msg.content" />
+                  <AssistantMessage
+                    :text="extractAssistantMessageText(msg)"
+                    :streaming="status === 'streaming' && idx === messages.length - 1"
+                  />
                 </div>
               </div>
             </div>
 
             <!-- Decorative streaming layer: hidden from assistive tech and non-blocking. -->
             <div
-              v-if="status.value === 'streaming'"
+              v-if="status === 'streaming'"
               data-streaming-mask
               class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-950/60 backdrop-blur-[2px]"
               aria-hidden="true"
@@ -132,7 +136,7 @@ watch(error, () => {
 
             <!-- Polite live region outside the aria-hidden layer. -->
             <div
-              v-if="status.value === 'streaming'"
+              v-if="status === 'streaming'"
               role="status"
               aria-live="polite"
               class="sr-only"
@@ -173,15 +177,15 @@ watch(error, () => {
               v-model="input"
               :placeholder="t('placeholder')"
               class="flex-1"
-              :disabled="status.value !== 'ready'"
+              :disabled="status !== 'ready'"
               @keydown.enter="handleSubmit"
             />
             <UButton
-              :disabled="status.value !== 'ready' || !input.value"
+              :disabled="status !== 'ready' || !input"
               size="sm"
               @click="handleSubmit"
             >
-              {{ status.value === 'streaming' ? t('stop') : t('send') }}
+              {{ status === 'streaming' ? t('stop') : t('send') }}
             </UButton>
           </div>
         </template>
@@ -243,9 +247,5 @@ watch(error, () => {
   bottom: 6rem;
   right: 1.5rem;
   z-index: 70;
-}
-
-.prose-invert code {
-  color: inherit;
 }
 </style>

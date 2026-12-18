@@ -508,7 +508,7 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
     { name: 'ExperienceTeaser', path: '/en', selector: '[data-aos-id="experience-teaser"]' },
     { name: 'Projects', path: '/en', selector: '[data-aos-id="projects"]' },
     { name: 'Certifications', path: '/en/about', selector: '[data-aos-id="certifications"]' },
-    { name: 'Timeline', path: '/en/experience', selector: '[data-aos-id="timeline"]' },
+    { name: 'Timeline', path: '/en/experience', selector: '[data-aos-id="timeline-item-2"]' },
     { name: 'Detail', path: '/en/works/apollo-kpi-dashboard', selector: '[data-aos-id="detail"]' },
   ] as const
 
@@ -520,8 +520,8 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
     return {
       top: rect.top + window.scrollY - translateY,
       left: rect.left + window.scrollX,
-      width: el.offsetWidth,
-      height: el.offsetHeight,
+      width: rect.width,
+      height: rect.height,
     }
   }
 
@@ -535,11 +535,6 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
       await page.evaluate(() => window.scrollTo(0, 0))
 
       const section = page.locator(item.selector)
-
-      if (item.name === 'Timeline' && (await section.count()) === 0) {
-        test.skip(true, 'the static build renders the experience fallback (pre-existing content/SSR gap), so the timeline root is not in the DOM to measure')
-        return
-      }
 
       if (testInfo.project.name === 'reduced-motion') {
         // Reduced motion must show every section from first paint with no pending state.
@@ -604,5 +599,37 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
     await expect(aboutHeading).toHaveCSS('opacity', '1')
     await expect(aboutHeading).toHaveCSS('transform', 'none')
     await expect(aboutHeading).not.toHaveAttribute('data-aos')
+
+    await page.goto('/en/experience', { waitUntil: 'networkidle' })
+    const experienceHeading = page.locator('h1').first()
+    await expect(experienceHeading).toHaveCSS('opacity', '1')
+    await expect(experienceHeading).toHaveCSS('transform', 'none')
+    await expect(experienceHeading).not.toHaveAttribute('data-aos')
+  })
+
+  test('experience timeline items expose per-card AOS reveals without nesting on home teaser', async ({ page }, testInfo) => {
+    await page.goto('/en/experience', { waitUntil: 'networkidle' })
+    const articles = page.locator('ol article')
+    const items = page.locator('ol > li[data-aos="fade-up"]')
+    const articleCount = await articles.count()
+    expect(articleCount).toBeGreaterThan(3)
+    await expect(items).toHaveCount(articleCount)
+
+    await page.goto('/en', { waitUntil: 'networkidle' })
+    await expect(page.locator('[data-aos-id="experience-teaser"] [data-aos]')).toHaveCount(0)
+
+    if (testInfo.project.name === 'desktop') {
+      await page.locator('nav[aria-label="Primary"] a#experience').click()
+      await expect(page).toHaveURL(/\/en\/experience\/?$/)
+      await expect(page.locator('ol > li[data-aos="fade-up"]')).toHaveCount(articleCount)
+
+      const target = page.locator('[data-aos-id="timeline-item-2"]')
+      await target.scrollIntoViewIfNeeded()
+      await expect(target).toHaveClass(/aos-animate/)
+      await expect.poll(
+        () => target.evaluate(el => Number.parseFloat(getComputedStyle(el).opacity)),
+        { timeout: 5_000 },
+      ).toBe(1)
+    }
   })
 })

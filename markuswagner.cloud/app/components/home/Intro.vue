@@ -43,7 +43,7 @@ const heroPage = computed(() => {
 
     <div
       v-if="heroPage"
-      class="mt-4 max-w-xl text-center text-sm leading-relaxed text-neutral-300 [&_p]:mt-0"
+      class="portfolio-prose mt-4 max-w-xl text-center [&_p]:my-0"
     >
       <ContentRenderer :value="heroPage" />
     </div>
