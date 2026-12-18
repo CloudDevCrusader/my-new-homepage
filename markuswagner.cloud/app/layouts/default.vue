@@ -12,7 +12,9 @@ useHead(() => ({
   <div class="flex min-h-screen flex-col print:min-h-0">
     <SettingsLanguageToggle class="fixed right-1 z-[60] top-1 print:hidden" />
     <LayoutNavbar class="fixed bottom-0 left-1/2 z-50 -translate-x-1/2 sm:bottom-auto sm:top-0 print:hidden" />
-    <AssistantDrawer />
+    <ClientOnly>
+      <AssistantDrawer />
+    </ClientOnly>
     <main class="portfolio-main flex-1 sm:mt-[50px] print:mt-0">
       <slot />
     </main>

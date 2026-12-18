@@ -65,7 +65,10 @@ const parts = computed(() => parse(props.text ?? '', allowed.value))
 
 <template>
   <span class="assistant-text">
-    <template v-for="(part, index) in parts" :key="index">
+    <template
+      v-for="(part, index) in parts"
+      :key="index"
+    >
       <NuxtLink
         v-if="part.type === 'link' && part.path"
         :to="part.path"
