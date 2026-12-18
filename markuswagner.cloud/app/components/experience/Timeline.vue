@@ -21,31 +21,60 @@ const { data: roles } = await useAsyncData(
 </script>
 
 <template>
-  <ol
-    v-if="roles?.length && props.reveal !== false"
-    v-reveal
-    data-reveal="timeline"
-    class="relative ml-1.5 flex flex-col gap-6 border-l border-white/10 pl-6"
-  >
-    <li
-      v-for="role in roles"
-      :key="role.path"
-      class="relative"
+  <template v-if="props.reveal === false">
+    <ol
+      v-if="roles?.length"
+      class="relative ml-1.5 flex flex-col gap-6 border-l border-white/10 pl-6"
     >
-      <span
-        class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-white/20 bg-zinc-950 shadow-[0_0_12px_rgba(255,255,255,0.35)]"
-        aria-hidden="true"
-      />
-      <ExperienceTimelineItem
-        :role="role"
-        :compact="compact"
-      />
-    </li>
-  </ol>
-  <p
-    v-else
-    class="text-sm text-neutral-400"
-  >
-    No experience entries available yet.
-  </p>
+      <li
+        v-for="role in roles"
+        :key="role.path"
+        class="relative"
+      >
+        <span
+          class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-white/20 bg-zinc-950 shadow-[0_0_12px_rgba(255,255,255,0.35)]"
+          aria-hidden="true"
+        />
+        <ExperienceTimelineItem
+          :role="role"
+          :compact="compact"
+        />
+      </li>
+    </ol>
+    <p
+      v-else
+      class="text-sm text-neutral-400"
+    >
+      No experience entries available yet.
+    </p>
+  </template>
+  <template v-else>
+    <ol
+      v-if="roles?.length"
+      v-reveal
+      data-reveal="timeline"
+      class="relative ml-1.5 flex flex-col gap-6 border-l border-white/10 pl-6"
+    >
+      <li
+        v-for="role in roles"
+        :key="role.path"
+        class="relative"
+      >
+        <span
+          class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-white/20 bg-zinc-950 shadow-[0_0_12px_rgba(255,255,255,0.35)]"
+          aria-hidden="true"
+        />
+        <ExperienceTimelineItem
+          :role="role"
+          :compact="compact"
+        />
+      </li>
+    </ol>
+    <p
+      v-else
+      class="text-sm text-neutral-400"
+    >
+      No experience entries available yet.
+    </p>
+  </template>
 </template>
