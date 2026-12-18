@@ -42,10 +42,10 @@
 - [x] **LEGAL-02**: Publish gate checklist (PII review, client/logo clearance, `notion-export/` tracking decision)
 
 ### Motion & design
-- [ ] **ANIM-01**: Subtle, reduced-motion-aware scroll reveal for below-the-fold sections
+- [x] **ANIM-01**: Subtle, reduced-motion-aware scroll reveal for below-the-fold sections
 - [x] **ANIM-02**: Accessible interactive states (hover/focus/active) with visible focus rings across nav, buttons and cards
-- [ ] **ANIM-03**: Design polish pass unifying typography, spacing, color and components across locales and page types
-- [ ] **ANIM-04**: Loading mask for assistant responses and route transitions, matching the design system, with reduced-motion/accessibility handling
+- [x] **ANIM-03**: Design polish pass unifying typography, spacing, color and components across locales and page types
+- [x] **ANIM-04**: Loading mask for assistant responses and route transitions, matching the design system, with reduced-motion/accessibility handling
 
 ## v2 (deferred)
 - DE translation content (translation workflow undecided)
@@ -68,7 +68,7 @@
 | SECT-01, SECT-02, SECT-03, SECT-04, SECT-05, SECT-06 | Phase 4: EN vertical slice | Complete |
 | I18N-01, I18N-02, I18N-03 | Phase 5: i18n | Complete |
 | CV-01, CV-02, LEGAL-01, LEGAL-02 | Phase 6: CV, legal, publish gate | Complete |
-| ANIM-01, ANIM-03, ANIM-04 | Phase 8: Motion & design polish | Planned |
+| ANIM-01, ANIM-03, ANIM-04 | Phase 8: Motion & design polish | Complete |
 | ANIM-02 | Phase 8: Motion & design polish | Complete |
 
 Coverage: 29/29 v1 requirements mapped, no orphans.

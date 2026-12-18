@@ -161,7 +161,7 @@ Plans:
 Plans:
 - [x] 08-01-PLAN.md — Tracer: v-reveal directive, motion.css, one section, reduced-motion/no-js e2e projects
 - [x] 08-02-PLAN.md — Accessible interactive states: focus rings, keyboard behaviour, motion guards, i18n keys
-- [ ] 08-03-PLAN.md — Design tokens and loading masks plus section-level reveal applications
+- [x] 08-03-PLAN.md — Design tokens and loading masks plus section-level reveal applications
 **UI hint**: yes
 
 ## Progress
@@ -176,4 +176,4 @@ Plans:
 | 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
 | 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |
-| 8. Motion & Design Polish | 2/3 | In Progress | - |
+| 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |

@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 8
 current_phase_name: Motion & Design Polish
 current_plan: 3
-status: executing
-stopped_at: Completed 08-02-PLAN.md
-last_updated: "2026-12-18T06:06:43.909Z"
+status: verifying
+stopped_at: Completed 08-03-PLAN.md
+last_updated: "2026-12-18T06:45:18.514Z"
 last_activity: 2026-12-18
 last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
-state_head: a68fe64a03ad34b849a2e99125bf1e2a135d6ef7
+state_head: 4ef96a518c198a41b7d2cb5afcbb0ef208d36d19
 progress:
   total_phases: 9
   completed_phases: 8
   total_plans: 29
-  completed_plans: 26
+  completed_plans: 27
   percent: 89
 ---
 
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 Phase: 8 (Motion & Design Polish) — EXECUTING
 Current Plan: 3
 Total Plans in Phase: 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-18 — Phase 8 execution started
 
 Progress: [█████████░] 89% (7/7 v1 phases complete)
@@ -65,6 +65,7 @@ Progress: [█████████░] 89% (7/7 v1 phases complete)
 | Phase 05 P03 | 7 | 2 tasks | 1 files |
 | Phase 8 P01 | 19 min | 1 tasks | 8 files |
 | Phase 08 P02 | 13 min | 1 tasks | 10 files |
+| Phase 08-motion-design-polish P03 | 95 | 2 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -92,6 +93,17 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 08]: Global unlayered :where(:focus-visible) ring plus a .focus-inset-ring utility for clipped ancestors; hidden scroll-to-top uses tabindex -1 rather than visibility:hidden so the existing getByRole scroll-to-top assertion stays green
 - [Phase 08]: usePreferredReducedMotion() is compared to 'reduce' because VueUse 14.4.0 returns a string union, not a boolean
 - [Phase 08]: Hover/active e2e is skipped on mobile and the scroll-spy spec on no-js with explicit reasons, keeping assertions only where they are meaningful
+- [Phase 08-motion-design-polish]: - Replaced self-referential --color-* aliases with real --bg-* surfaces and raised muted/placeholder to #a0a0a0/#9e9e9e with a computed 5.64/5.50:1 contrast matrix on #282828, plus light-theme and print placeholder tokens.
+- Used font-newsreader for ProfilePicture/CTA because font-mona is not defined in the theme, avoiding a new utility.
+- Kept the route mask and polite live region inside NuxtLayout after NuxtPage so the 404 error page stays inside Nuxt's error boundary; siblings produced uncaught pageerrors.
+- Drove route loading with page:start/page:finish/app:error because Nuxt 4.7.0 has no before/after navigate hooks, and cleared the flag on app:error.
+- Rendered Timeline's reveal=false as a disabled branch with the same list but no v-reveal, so the home teaser keeps its items and never nests a reveal.
+- Skipped the Timeline section e2e only when the static build renders the /experience fallback (pre-existing content/SSR gap), with a human_judgment entry and rationale. — - Contrast values were computed from WCAG relative luminance rather than chosen by eye, and alias removal fixes a silent self-reference that no utility could resolve.
+- The face already exists in the theme, so reusing it avoids adding an undefined utility and keeps the typography contract explicit.
+- The 404 regression was confirmed against a hardlinked baseline worktree build that passed the same test, so the layout placement is the cause, not the test or environment.
+- app:error clearing prevents a stuck mask on fatal route errors, and the plugin hooks are the only lifecycle available in Nuxt 4.7.0.
+- A directive-level toggle would hide the list via v-if; a render branch keeps the list and skips only the animation.
+- The skip is scoped to the one route affected by the pre-existing content gap and records the gap honestly instead of weakening the four passing section assertions.
 
 ### Quick Tasks Completed
 
@@ -118,6 +130,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-18T06:06:43.798Z
-Stopped at: Completed 08-02-PLAN.md
+Last session: 2026-12-18T06:45:18.390Z
+Stopped at: Completed 08-03-PLAN.md
 Resume file: None
