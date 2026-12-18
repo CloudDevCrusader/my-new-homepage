@@ -2,18 +2,18 @@
 gsd_state_version: "1.0"
 current_phase: 7
 current_phase_name: AI Portfolio Assistant & /llms.txt
-current_plan: 1
-status: in-progress
-stopped_at: Phase 7 / 07-01 — Tasks 1-2 complete and committed (121e6a9, f2e0a2f); Task 3 (eval suite) pending
-last_updated: "2026-12-18T04:35:00.000Z"
+current_plan: none (07-01 complete)
+status: complete
+stopped_at: Phase 7 complete — 07-01 Tasks 1-3 implemented, verified and committed (6aaf9ab, 160d21f)
+last_updated: "2026-12-18T05:10:00.000Z"
 last_activity: 2026-12-18
-last_activity_desc: Phase 7 started — /llms.txt + unconfigured assistant skeleton (Task 1), streaming endpoint with guardrails, citation allowlist filtering and safe UI rendering (Task 2)
+last_activity_desc: Phase 7 complete — /llms*.txt, grounded streaming assistant with citation allowlist filtering, eval suite, 20-example dataset, Promptfoo config, phase7 E2E; 139 Vitest + 150 Playwright pass, idempotent, typecheck/lint clean
 progress:
   total_phases: 7
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 26
-  completed_plans: 25
-  percent: 86
+  completed_plans: 26
+  percent: 100
 ---
 
 # Project State
@@ -27,13 +27,13 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 
 ## Current Position
 
-Phase: 7 (AI Portfolio Assistant & /llms.txt) — IN PROGRESS
-Current Plan: 1 (07-01)
+Phase: 7 (AI Portfolio Assistant & /llms.txt) — COMPLETE
+Current Plan: none (07-01 complete)
 Total Plans in Phase: 1
-Status: Task 1 ✅ committed (b7e6808) · Task 2 ✅ committed (121e6a9) · Task 3 pending
-Last activity: 2026-12-18 — resumed; completed Task 2 (guardrails, streaming, citation allowlist filtering, safe UI rendering) and committed; 105 Vitest + 7 new citation cases pass, typecheck/lint clean, `pnpm generate` passes on Node 24
+Status: Complete (07-01-SUMMARY.md written; Gate B needs an API key to run the LLM-judge suite)
+Last activity: 2026-12-18 — completed 07-01 Task 3 (eval suite, 20-example dataset, Promptfoo config, phase7 E2E), fixed drawer hydration/closed-state interception, committed 6aaf9ab and 160d21f; 139 Vitest + 150 Playwright pass, idempotent, typecheck/lint clean
 
-Progress: [████████░░] 86% (6/7 v1 phases complete)
+Progress: [██████████] 100% (7/7 v1 phases complete)
 
 ## Performance Metrics
 
@@ -109,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-18T04:35:00.000Z
-Stopped at: Resumed from prior session; completed and committed 07-01 Task 2 (citation allowlist filtering + safe rendering), then applied pending layout/E2E fixes. Next: 07-01 Task 3 (eval suite: Vitest llms/PII/guardrails/corpus, reference dataset, Promptfoo, Playwright phase7.spec.ts).
+Last session: 2026-12-18T05:10:00.000Z
+Stopped at: Phase 7 complete — 07-01 all three tasks implemented and verified (139 Vitest, 150 Playwright pass, idempotent, typecheck/lint clean); 07-01-SUMMARY.md written. Gate B (live Promptfoo run) remains for a key-gated CI run.
 Resume file: None
