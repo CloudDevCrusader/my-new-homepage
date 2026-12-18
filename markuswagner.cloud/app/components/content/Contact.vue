@@ -4,6 +4,7 @@ import type { FormSubmitEvent } from '#ui/types'
 
 const { profile } = useAppConfig()
 const { t } = useI18n()
+const { showPopupWidget } = useCalendly()
 const toast = useToast()
 
 const isResendEnabled = useRuntimeConfig().public.resend
@@ -173,6 +174,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             </UTooltip>
           </dd>
         </div>
+        <UButton
+          color="primary"
+          @click="showPopupWidget('https://calendly.com/mwa93')"
+        >
+          {{ $t('contact.schedule') }}
+        </UButton>
       </div>
     </div>
   </section>
