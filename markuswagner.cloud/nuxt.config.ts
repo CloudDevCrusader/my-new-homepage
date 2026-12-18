@@ -1,3 +1,5 @@
+import { KNOWN_ROUTE_PATHS } from './server/assistant/corpus.generated'
+
 export default defineNuxtConfig({
   modules: [
     '@vueuse/nuxt',
@@ -48,6 +50,8 @@ export default defineNuxtConfig({
     public: {
       resend: !!process.env.NUXT_PRIVATE_RESEND_API_KEY,
       assistantEnabled: !!process.env.NUXT_PRIVATE_AI_API_KEY,
+      // Client-side citation allowlist (mirrors KNOWN_ROUTE_PATHS; public routes only).
+      assistantRoutes: [...new Set(Object.values(KNOWN_ROUTE_PATHS).flat())],
     },
   },
 
