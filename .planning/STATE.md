@@ -5,10 +5,10 @@ current_phase_name: Motion & Design Polish
 current_plan: 3
 status: verifying
 stopped_at: Completed 08-03-PLAN.md
-last_updated: "2026-12-18T06:45:18.514Z"
+last_updated: "2026-12-18T20:24:37.051Z"
 last_activity: 2026-12-18
 last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
-state_head: 4ef96a518c198a41b7d2cb5afcbb0ef208d36d19
+state_head: 39e442052cda88021b14db686c0545a55b8995dd
 progress:
   total_phases: 9
   completed_phases: 8
@@ -32,7 +32,7 @@ Phase: 8 (Motion & Design Polish) — EXECUTING
 Current Plan: 3
 Total Plans in Phase: 3
 Status: Phase complete — ready for verification
-Last activity: 2026-12-18 — Phase 8 execution started
+Last activity: 2026-12-18 - Completed quick task 261218-tk0: add loading spinner
 
 Progress: [█████████░] 89% (7/7 v1 phases complete)
 
@@ -107,9 +107,10 @@ Decisions are logged in PROJECT.md Key Decisions table.
 
 ### Quick Tasks Completed
 
-| Slug | Date | Summary | Status |
-|------|------|---------|--------|
-| `20261214-primevue-scss-layout` | 2026-12-14 | Integrated `@primevue/nuxt-module` (v5 Aura dark preset) + modular `sass-embedded` SCSS layout/token partials across shell, cards, tags, dividers, and pages (73/73 E2E green) | complete ✓ |
+| # | Description | Date | Commit | Status | Directory |
+| --- | ------------- | ------ | -------- | -------- | ----------- |
+| 1 | `20261214-primevue-scss-layout` · Integrated `@primevue/nuxt-module` (v5 Aura dark preset) + modular `sass-embedded` SCSS layout/token partials across shell, cards, tags, dividers, and pages (73/73 E2E green) | 2026-12-14 | — | complete ✓ | — |
+| 261218-tk0 | add loading spinner | 2026-12-18 | 39e4420 | — | [261218-tk0-add-loading-spinner](./quick/261218-tk0-add-loading-spinner/) |
 
 ### Pending Todos
 
