@@ -8,13 +8,12 @@ import {
 import { assistantRequestSchema } from '../../schemas/assistant'
 
 function eventFor(ip: string): H3Event {
+  const headers = new Headers({ 'x-forwarded-for': ip })
+  const socket = { remoteAddress: ip }
   return {
-    node: {
-      req: {
-        headers: { 'x-forwarded-for': ip },
-        socket: { remoteAddress: ip },
-      },
-    },
+    node: { req: { headers, socket } },
+    // h3 2.x reads event.req.headers as a web-standard Headers object.
+    req: { headers, socket },
   } as unknown as H3Event
 }
 
@@ -27,8 +26,11 @@ function expect429(fn: () => void) {
     const e = err as { statusCode?: number, headers?: Record<string, string>, cause?: { headers?: Record<string, string> } }
     expect(e.statusCode).toBe(429)
     // h3 wraps the original error; headers live on the cause.
-    const headers = e.headers ?? e.cause?.headers
-    expect(headers?.['Retry-After']).toBeDefined()
+    const headers = (e.headers ?? e.cause?.headers) as unknown
+    const retryAfter = headers instanceof Headers
+      ? headers.get('Retry-After')
+      : (headers as Record<string, string> | undefined)?.['Retry-After']
+    expect(retryAfter).toBeDefined()
   }
 }
 
