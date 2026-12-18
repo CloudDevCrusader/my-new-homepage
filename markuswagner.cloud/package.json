@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "import:notion": "tsx importer/cli.ts",
     "check:idempotent": "bash scripts/check-idempotent.sh"
@@ -41,6 +42,7 @@
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
     "@playwright/test": "^1.66.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "9.39.5",
     "gray-matter": "^4.0.3",
     "promptfoo": "^0.128.0",

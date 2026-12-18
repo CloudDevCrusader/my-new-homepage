@@ -28,3 +28,4 @@ rt_base
 .env*.local
 playwright-report
 test-results
+/coverage/
