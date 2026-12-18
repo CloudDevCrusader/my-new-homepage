@@ -26,7 +26,12 @@
     {
       "number": "5",
       "name": "i18n",
-      "status": "pending"
+      "status": "complete"
+    },
+    {
+      "number": "5.1",
+      "name": "Design polish & Playwright E2E",
+      "status": "complete"
     },
     {
       "number": "6",
@@ -36,8 +41,8 @@
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 5)",
-    "reason": "Phase 5 of 6 — needs a plan"
+    "label": "Advance to the next step (plan phase 6)",
+    "reason": "Phase 7 of 7 — needs a plan"
   },
-  "updated_at": "2026-12-07T10:30:42.148Z"
+  "updated_at": "2026-12-14T00:41:22.524Z"
 }
