@@ -1,19 +1,20 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 7
-current_phase_name: AI Portfolio Assistant & /llms.txt
-current_plan: none (07-01 complete)
-status: complete
-stopped_at: Phase 7 complete — 07-01 Tasks 1-3 implemented, verified and committed (6aaf9ab, 160d21f)
-last_updated: "2026-12-18T05:10:00.000Z"
+current_phase: 8
+current_phase_name: Motion & Design Polish
+current_plan: 2
+status: executing
+stopped_at: Completed 08-01-PLAN.md
+last_updated: "2026-12-18T05:35:56.293Z"
 last_activity: 2026-12-18
-last_activity_desc: Phase 7 complete — /llms*.txt, grounded streaming assistant with citation allowlist filtering, eval suite, 20-example dataset, Promptfoo config, phase7 E2E; 139 Vitest + 150 Playwright pass, idempotent, typecheck/lint clean
+last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
+state_head: 5b913531ac437246eb7b1d6cfff85d68129d00e9
 progress:
-  total_phases: 7
-  completed_phases: 7
-  total_plans: 26
-  completed_plans: 26
-  percent: 100
+  total_phases: 9
+  completed_phases: 8
+  total_plans: 29
+  completed_plans: 25
+  percent: 86
 ---
 
 # Project State
@@ -23,17 +24,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-06)
 
 **Core value:** The Notion export is the single source of truth: running the import produces a complete, correctly structured portfolio/CV without hand-copying content.
-**Current focus:** Phase 6 — CV, legal, publish gate
+**Current focus:** Phase 8 — Motion & Design Polish
 
 ## Current Position
 
-Phase: 7 (AI Portfolio Assistant & /llms.txt) — COMPLETE
-Current Plan: none (07-01 complete)
-Total Plans in Phase: 1
-Status: Complete (07-01-SUMMARY.md written; Gate B needs an API key to run the LLM-judge suite)
-Last activity: 2026-12-18 — completed 07-01 Task 3 (eval suite, 20-example dataset, Promptfoo config, phase7 E2E), fixed drawer hydration/closed-state interception, committed 6aaf9ab and 160d21f; 139 Vitest + 150 Playwright pass, idempotent, typecheck/lint clean
+Phase: 8 (Motion & Design Polish) — EXECUTING
+Current Plan: 2
+Total Plans in Phase: 3
+Status: Ready to execute
+Last activity: 2026-12-18 — Phase 8 execution started
 
-Progress: [██████████] 100% (7/7 v1 phases complete)
+Progress: [█████████░] 86% (7/7 v1 phases complete)
 
 ## Performance Metrics
 
@@ -62,6 +63,7 @@ Progress: [██████████] 100% (7/7 v1 phases complete)
 | Phase 05 P03 | 7 | 2 tasks | 1 file |
 | Phase 05 P02 | 8 | 2 tasks | 7 files |
 | Phase 05 P03 | 7 | 2 tasks | 1 files |
+| Phase 8 P01 | 19 min | 1 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -83,6 +85,9 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 05]: Override identity is pinned to the matching EN record; unknown types and IDs fail loudly
 - [Phase 05]: Imported DE fallback pages use noindex, follow; static DE content remains indexable
 - [Phase 05]: Locale SEO metadata is emitted once from the default layout via useLocaleHead
+- [Phase 8]: v-reveal adds reveal--pending only inside the first IntersectionObserver callback when the entry is not intersecting, and defines the transition on .reveal--in only, so SSR/above-the-fold content never starts hidden and never fades out
+- [Phase 8]: Reduced-motion and no-js Playwright projects are scoped to motion.spec.ts via testMatch so the full suite stays green; desktop/mobile are unchanged
+- [Phase 8]: The tracer test uses a 1280x700 viewport (width unchanged) because the Skills section starts at y~752 at 1280x800, which would still intersect the fold
 
 ### Quick Tasks Completed
 
@@ -109,6 +114,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-18T05:10:00.000Z
-Stopped at: Phase 7 complete — 07-01 all three tasks implemented and verified (139 Vitest, 150 Playwright pass, idempotent, typecheck/lint clean); 07-01-SUMMARY.md written. Gate B (live Promptfoo run) remains for a key-gated CI run.
+Last session: 2026-12-18T05:35:19.031Z
+Stopped at: Completed 08-01-PLAN.md
 Resume file: None

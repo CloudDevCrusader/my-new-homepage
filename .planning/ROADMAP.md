@@ -148,6 +148,22 @@ Plans:
 - [x] 07-01-PLAN.md — Deterministic /llms.txt & /llms-full.txt generation + assistant endpoint skeleton + guardrails + client UI + eval suite
 **UI hint**: yes
 
+### Phase 8: Motion & Design Polish
+**Goal**: Add purposeful motion and a cohesive design pass so the portfolio feels alive and refined without hurting performance, accessibility or the static build
+**Depends on**: Phase 7
+**Requirements**: ANIM-01, ANIM-02, ANIM-03, ANIM-04
+**Success Criteria** (what must be TRUE):
+  1. Below-the-fold content reveals on scroll with a short, subtle animation; `prefers-reduced-motion` disables it and the page remains fully readable
+  2. Interactive controls (nav, buttons, cards, links) have clear hover/focus/active states with visible focus rings and no layout shift from animation
+  3. A design pass unifies typography, spacing, color and components across EN/DE routes, hero, lists and detail pages; `pnpm test:e2e`, `pnpm lint` and `pnpm typecheck` stay green
+  4. A loading mask covers assistant responses and route transitions in the existing visual language, with reduced-motion/accessibility handling
+**Plans**: 3
+Plans:
+- [x] 08-01-PLAN.md — Tracer: v-reveal directive, motion.css, one section, reduced-motion/no-js e2e projects
+- [ ] 08-02-PLAN.md — Accessible interactive states: focus rings, keyboard behaviour, motion guards, i18n keys
+- [ ] 08-03-PLAN.md — Design tokens and loading masks plus section-level reveal applications
+**UI hint**: yes
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -160,3 +176,4 @@ Plans:
 | 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
 | 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |
+| 8. Motion & Design Polish | 1/3 | In Progress | - |
