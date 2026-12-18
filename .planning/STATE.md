@@ -2,19 +2,19 @@
 gsd_state_version: "1.0"
 current_phase: 8
 current_phase_name: Motion & Design Polish
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 08-01-PLAN.md
-last_updated: "2026-12-18T05:35:56.293Z"
+stopped_at: Completed 08-02-PLAN.md
+last_updated: "2026-12-18T06:06:43.909Z"
 last_activity: 2026-12-18
 last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
-state_head: 5b913531ac437246eb7b1d6cfff85d68129d00e9
+state_head: a68fe64a03ad34b849a2e99125bf1e2a135d6ef7
 progress:
   total_phases: 9
   completed_phases: 8
   total_plans: 29
-  completed_plans: 25
-  percent: 86
+  completed_plans: 26
+  percent: 89
 ---
 
 # Project State
@@ -29,12 +29,12 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 8 (Motion & Design Polish) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 3
 Status: Ready to execute
 Last activity: 2026-12-18 — Phase 8 execution started
 
-Progress: [█████████░] 86% (7/7 v1 phases complete)
+Progress: [█████████░] 89% (7/7 v1 phases complete)
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Progress: [█████████░] 86% (7/7 v1 phases complete)
 | Phase 05 P02 | 8 | 2 tasks | 7 files |
 | Phase 05 P03 | 7 | 2 tasks | 1 files |
 | Phase 8 P01 | 19 min | 1 tasks | 8 files |
+| Phase 08 P02 | 13 min | 1 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,9 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 8]: v-reveal adds reveal--pending only inside the first IntersectionObserver callback when the entry is not intersecting, and defines the transition on .reveal--in only, so SSR/above-the-fold content never starts hidden and never fades out
 - [Phase 8]: Reduced-motion and no-js Playwright projects are scoped to motion.spec.ts via testMatch so the full suite stays green; desktop/mobile are unchanged
 - [Phase 8]: The tracer test uses a 1280x700 viewport (width unchanged) because the Skills section starts at y~752 at 1280x800, which would still intersect the fold
+- [Phase 08]: Global unlayered :where(:focus-visible) ring plus a .focus-inset-ring utility for clipped ancestors; hidden scroll-to-top uses tabindex -1 rather than visibility:hidden so the existing getByRole scroll-to-top assertion stays green
+- [Phase 08]: usePreferredReducedMotion() is compared to 'reduce' because VueUse 14.4.0 returns a string union, not a boolean
+- [Phase 08]: Hover/active e2e is skipped on mobile and the scroll-spy spec on no-js with explicit reasons, keeping assertions only where they are meaningful
 
 ### Quick Tasks Completed
 
@@ -114,6 +118,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-18T05:35:19.031Z
-Stopped at: Completed 08-01-PLAN.md
+Last session: 2026-12-18T06:06:43.798Z
+Stopped at: Completed 08-02-PLAN.md
 Resume file: None
