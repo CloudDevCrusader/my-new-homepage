@@ -11,12 +11,18 @@ export default defineNuxtConfig({
     '@nuxt/scripts',
     '@vercel/analytics',
     '@vercel/speed-insights',
+    '@nuxt/eslint',
+    '@nuxtjs/mdc',
+    '@nuxtjs/mcp-toolkit',
+    'nuxt-studio',
+    'auto-skeleton-vue/nuxt',
+    'nuxt-calendly',
+    'nuxt-aos',
   ],
 
   devtools: {
     enabled: true,
   },
-
   css: ['~/assets/style/main.css', '~/assets/style/scss/app.scss'],
 
   site: {
@@ -134,6 +140,19 @@ export default defineNuxtConfig({
 
   ogImage: {
     zeroRuntime: true,
+  },
+
+  studio: {
+    // Studio admin route (default: '/_studio')
+    route: '/_studio',
+
+    // Git repository configuration (owner and repo are required)
+    repository: {
+      provider: 'github', // 'github' or 'gitlab'
+      owner: 'CloudDevCrusader', // your GitHub/GitLab username or organization
+      repo: 'my-new-homepage', // your repository name
+      branch: 'main', // the branch to commit to (default: main)
+    },
   },
 
 })
