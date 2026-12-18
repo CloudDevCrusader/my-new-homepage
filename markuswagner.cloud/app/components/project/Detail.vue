@@ -71,7 +71,8 @@ const backLabel = computed(() =>
         >
           <UBadge
             :label="tag"
-            severity="secondary"
+            color="neutral"
+            variant="subtle"
             class="portfolio-tag"
           />
         </li>
@@ -86,7 +87,8 @@ const backLabel = computed(() =>
         >
           <UBadge
             :label="tech"
-            severity="secondary"
+            color="neutral"
+            variant="outline"
             class="portfolio-tag portfolio-tag--subtle"
           />
         </li>

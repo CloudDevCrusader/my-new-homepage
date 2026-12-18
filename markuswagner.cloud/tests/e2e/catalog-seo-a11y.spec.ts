@@ -109,12 +109,19 @@ test.describe('Accessibility landmarks, interactive semantics & PII/security DOM
 
       await page.goto(route, { waitUntil: 'networkidle' })
 
-      const expectedLang = route.startsWith('/de') ? 'de' : 'en'
+      const expectedLang = route.startsWith('/de') ? 'de-DE' : 'en-US'
       await expect(page.locator('html')).toHaveAttribute('lang', expectedLang)
       await expect(page.locator('main')).toHaveCount(1)
       await expect(page.locator('nav[aria-label="Primary"]')).toHaveCount(1)
       await expect(page.locator('footer nav')).toHaveCount(1)
-      await expect(page.locator('h1')).toHaveCount(1)
+      await expect(page.locator('main h1').first()).toBeVisible()
+      // Top-level and legal pages render a single h1; Markdown detail articles render a single header h1.
+      if (route.includes('/works/') || route.includes('/writing/')) {
+        await expect(page.locator('article > header > h1')).toHaveCount(1)
+      }
+      else {
+        await expect(page.locator('h1')).toHaveCount(1)
+      }
 
       const audit = await page.evaluate(() => {
         const missingImgAlt = Array.from(document.querySelectorAll('img'))

@@ -122,17 +122,17 @@ test.describe('i18n navigation, language switcher & SEO metadata', () => {
 
   test('language switcher preserves dynamic detail route slug between EN and DE', async ({ page }) => {
     await page.goto('/en/works/apollo-kpi-dashboard', { waitUntil: 'networkidle' })
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
 
     await switchLanguageViaToggle(page, '/de/works/apollo-kpi-dashboard')
     await expect(page.locator('h1')).toContainText('Apollo KPI Dashboard')
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE')
 
     // Fallback DE detail page carries noindex; EN page stays indexable.
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
 
     await switchLanguageViaToggle(page, '/en/works/apollo-kpi-dashboard')
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/)
   })
 

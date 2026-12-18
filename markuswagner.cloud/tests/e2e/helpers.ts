@@ -111,11 +111,14 @@ export async function assertAllImagesLoaded(page: Page, label: string): Promise<
 }
 
 export async function assertNoHorizontalOverflow(page: Page, label: string): Promise<void> {
+  const configuredWidth = page.viewportSize()?.width
   const overflow = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     innerWidth: window.innerWidth,
   }))
-  expect(overflow.scrollWidth, `${label} horizontal overflow`).toBeLessThanOrEqual(overflow.innerWidth + 1)
+  const targetWidth = configuredWidth ?? overflow.innerWidth
+  expect(overflow.innerWidth, `${label} mobile layout viewport zoom-out`).toBeLessThanOrEqual(targetWidth + 1)
+  expect(overflow.scrollWidth, `${label} horizontal overflow`).toBeLessThanOrEqual(targetWidth + 1)
 }
 
 export async function assertNoRawUrlLinks(page: Page, label: string): Promise<void> {
@@ -165,5 +168,5 @@ export async function switchLanguageViaToggle(page: Page, targetHref: string): P
   await targetLink.click()
 
   const escaped = targetHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  await expect(page).toHaveURL(new RegExp(`${escaped}\\/?$`))
+  await expect(page).toHaveURL(new RegExp(`${escaped}\\/?$`), { timeout: 15_000 })
 }

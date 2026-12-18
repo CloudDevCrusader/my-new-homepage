@@ -21,8 +21,8 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <div class="pointer-events-none mx-auto my-2 flex w-full items-center justify-center px-3">
-    <header class="pointer-events-auto max-w-full rounded-full">
+  <div class="my-2 flex w-max max-w-[100vw] items-center justify-center px-3">
+    <header class="max-w-full rounded-full">
       <SpotlightButton
         as="div"
         rounded

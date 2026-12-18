@@ -1,5 +1,5 @@
 <template>
-  <section class="relative pt-12">
+  <section class="relative overflow-x-clip pt-12">
     <!-- grid -->
     <div class="pointer-events-none absolute inset-0 bg-center bg-grid-white/10 bg-grid-16 [mask-image:radial-gradient(white,transparent_85%)]" />
 

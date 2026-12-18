@@ -184,17 +184,20 @@ test.describe('Contact form controls & keyboard shortcut interactions', () => {
     }
   })
 
-  test('Meta+O keyboard shortcut copies email and displays localized toast notification', async ({ page, context }) => {
+  test('Meta/Ctrl+O keyboard shortcut copies email and displays localized toast notification', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
 
     await page.goto('/en/contact', { waitUntil: 'networkidle' })
-    await page.locator('body').click()
-    await page.keyboard.press('Meta+o')
-    await expect(page.getByText('Email copied to clipboard')).toBeVisible()
+    const isMacUA = await page.evaluate(() => /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent))
+    const shortcut = isMacUA ? 'Meta+o' : 'Control+o'
+
+    await page.locator('h1').click()
+    await page.keyboard.press(shortcut)
+    await expect(page.getByText('Email copied to clipboard', { exact: true })).toBeVisible()
 
     await page.goto('/de/contact', { waitUntil: 'networkidle' })
-    await page.locator('body').click()
-    await page.keyboard.press('Meta+o')
-    await expect(page.getByText('E-Mail in die Zwischenablage kopiert')).toBeVisible()
+    await page.locator('h1').click()
+    await page.keyboard.press(shortcut)
+    await expect(page.getByText('E-Mail in die Zwischenablage kopiert', { exact: true })).toBeVisible()
   })
 })

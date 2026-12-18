@@ -34,7 +34,7 @@ function firstImage(p: { images?: string[] }) {
         :aria-label="`${p.title} project link`"
         class="group block h-full rounded-xl focus-visible:outline-none"
       >
-        <UCard class="portfolio-card portfolio-card--interactive">
+        <UCard class="portfolio-card portfolio-card--interactive h-full">
           <template
             v-if="firstImage(p)"
             #header
@@ -46,17 +46,17 @@ function firstImage(p: { images?: string[] }) {
               class="aspect-video w-full rounded-lg border border-white/5 object-cover"
             >
           </template>
-          <template #title>
-            {{ p.title }}
-          </template>
-          <template
-            v-if="p.description"
-            #content
-          >
-            <p class="line-clamp-3 text-xs leading-relaxed text-neutral-300">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-newsreader text-xl italic text-white/95 group-hover:text-white">
+              {{ p.title }}
+            </h2>
+            <p
+              v-if="p.description"
+              class="line-clamp-3 text-xs leading-relaxed text-neutral-300"
+            >
               {{ p.description }}
             </p>
-          </template>
+          </div>
           <template
             v-if="p.tags?.length"
             #footer
@@ -66,7 +66,8 @@ function firstImage(p: { images?: string[] }) {
                 v-for="tag in p.tags"
                 :key="tag"
                 :label="tag"
-                severity="secondary"
+                color="neutral"
+                variant="subtle"
                 class="portfolio-tag"
               />
             </div>

@@ -31,7 +31,7 @@ test.describe('Root redirect, primary SPA navigation & responsive chrome', () =>
 
     for (const step of steps) {
       const navLink = page.locator(`nav[aria-label="Primary"] a#${step.id}`)
-      await expect(navLink).toBeVisible()
+      await expect(navLink, `nav #${step.id} visible`).toBeVisible()
       await navLink.click()
 
       await expect(page).toHaveURL(step.urlRe)
@@ -141,7 +141,7 @@ test.describe('LanguageToggle launch bar, auto-collapse timer, drawer toggle & c
     await toggle.locator('a[href="/de/about"]').click()
 
     await expect(page).toHaveURL(/\/de\/about\/?$/)
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE')
 
     const cookies = await page.context().cookies()
     const i18nCookie = cookies.find(c => c.name === 'i18n_redirected')

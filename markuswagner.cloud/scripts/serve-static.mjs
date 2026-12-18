@@ -25,6 +25,7 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.pdf': 'application/pdf',
+  '.wasm': 'application/wasm',
 }
 
 function resolveFile(urlPath) {

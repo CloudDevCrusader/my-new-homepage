@@ -37,11 +37,11 @@ function slugOf(path: string) {
           :to="`${item.base}/${slugOf(item.project.path)}`"
           class="flex flex-col gap-1 rounded-lg px-4 py-2 hover:bg-neutral-900 sm:flex-row sm:items-center sm:gap-2"
         >
-          <span class="whitespace-nowrap font-medium">{{ item.project.title }}</span>
+          <span class="font-medium sm:whitespace-nowrap">{{ item.project.title }}</span>
           <div class="mx-2 hidden h-[0.1px] w-full bg-muted sm:block" />
           <span
             v-if="item.project.tags?.length"
-            class="whitespace-nowrap text-sm text-neutral-400"
+            class="text-sm text-neutral-400 sm:whitespace-nowrap"
           >{{ item.project.tags.slice(0, 3).join(' · ') }}</span>
         </NuxtLinkLocale>
       </li>
