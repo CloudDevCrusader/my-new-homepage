@@ -21,7 +21,7 @@ function scrollToTop() {
       aria-label="scroll to top button"
       class="flex size-10 items-center justify-center p-1 text-muted transition-all duration-200"
       rounded
-      :class="{ 'opacity-100': isScrolling, 'opacity-0': !isScrolling }"
+      :class="{ 'opacity-100': isScrolling, 'pointer-events-none opacity-0': !isScrolling }"
       @click="scrollToTop"
     >
       <UIcon

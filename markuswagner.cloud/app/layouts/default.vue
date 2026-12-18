@@ -10,7 +10,7 @@ useHead(() => ({
 
 <template>
   <div class="flex min-h-screen flex-col print:min-h-0">
-    <SettingsLanguageToggle class="fixed right-1 z-50 top-1 print:hidden" />
+    <SettingsLanguageToggle class="fixed right-1 z-[60] top-1 print:hidden" />
     <LayoutNavbar class="fixed bottom-0 z-50 flex sm:bottom-auto sm:top-0 print:hidden" />
     <main class="portfolio-main flex-1 sm:mt-[50px] print:mt-0">
       <slot />

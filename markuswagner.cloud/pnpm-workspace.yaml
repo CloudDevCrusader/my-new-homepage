@@ -10,7 +10,7 @@ allowBuilds:
   vue-demi: false
   sharp: true
   unrs-resolver: false
-  better-sqlite3: set this to true or false
+  better-sqlite3: false
 
 minimumReleaseAge: 2880
 

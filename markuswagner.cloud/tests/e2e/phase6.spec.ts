@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test'
+import {
+  assertCleanRouteRender,
+  switchLanguageViaToggle,
+} from './helpers'
 
 const PHASE6_ROUTES = [
   '/en/cv',
@@ -14,71 +18,36 @@ const CV_ROUTES = ['/en/cv', '/de/cv'] as const
 test.describe('Phase 6 routes render cleanly without errors, broken images, raw URLs, or overflow', () => {
   for (const route of PHASE6_ROUTES) {
     test(`${route} loads cleanly on desktop and mobile`, async ({ page }) => {
-      const consoleErrors: string[] = []
-      const pageErrors: string[] = []
-      page.on('console', (msg) => {
-        if (msg.type() === 'error')
-          consoleErrors.push(msg.text())
-      })
-      page.on('pageerror', err => pageErrors.push(err.message))
-
-      const response = await page.goto(route, { waitUntil: 'networkidle' })
-      expect(response?.status(), `${route} HTTP status`).toBe(200)
-
-      await expect(page.locator('h1').first()).toBeVisible()
-
-      // Every rendered <img> must load cleanly (naturalWidth > 0).
-      const brokenImages = await page.evaluate(async () => {
-        const imgs = Array.from(document.querySelectorAll('img'))
-        await Promise.all(
-          imgs.map(img =>
-            img.complete
-              ? Promise.resolve()
-              : new Promise<void>((resolve) => {
-                  img.loading = 'eager'
-                  img.addEventListener('load', () => resolve(), { once: true })
-                  img.addEventListener('error', () => resolve(), { once: true })
-                  setTimeout(resolve, 3000)
-                }),
-          ),
-        )
-        return imgs
-          .filter(img => !img.complete || img.naturalWidth === 0)
-          .map(img => ({ src: img.getAttribute('src'), alt: img.getAttribute('alt') }))
-      })
-      expect(brokenImages, `${route} broken images`).toEqual([])
-
-      // No horizontal viewport overflow on either desktop or mobile.
-      const overflow = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
-      }))
-      expect(overflow.scrollWidth, `${route} horizontal overflow`).toBeLessThanOrEqual(overflow.innerWidth + 1)
-
-      // No raw https:// or http:// URLs appear as visible link text.
-      const rawUrlLinks = await page.evaluate(() =>
-        Array.from(document.querySelectorAll('a'))
-          .map(a => (a.textContent ?? '').trim())
-          .filter(text => /^https?:\/\//i.test(text)),
-      )
-      expect(rawUrlLinks, `${route} raw URL link text`).toEqual([])
+      await assertCleanRouteRender(page, route)
 
       // Redundant external Google Drive resume links must be filtered out of /en/cv and /de/cv.
       if (route === '/en/cv' || route === '/de/cv') {
         await expect(page.locator('a[href*="docs.google.com"]')).toHaveCount(0)
       }
-
-      expect(pageErrors, `${route} uncaught page errors`).toEqual([])
-      expect(consoleErrors, `${route} console errors`).toEqual([])
     })
   }
 })
 
-test.describe('CV route redirect and @media print layout (CV-01)', () => {
+test.describe('CV route redirect, print trigger, and @media print layout (CV-01)', () => {
   test('/cv redirects to /en/cv', async ({ page }) => {
     await page.goto('/cv', { waitUntil: 'networkidle' })
     await expect(page).toHaveURL(/\/en\/cv\/?$/)
     await expect(page.locator('h1').first()).toBeVisible()
+  })
+
+  test('Print CV toolbar button invokes window.print()', async ({ page }) => {
+    await page.goto('/en/cv', { waitUntil: 'networkidle' })
+
+    await page.evaluate(() => {
+      ;(window as unknown as { __printCalls: number }).__printCalls = 0
+      window.print = () => {
+        ;(window as unknown as { __printCalls: number }).__printCalls += 1
+      }
+    })
+
+    await page.getByRole('button', { name: 'Print CV' }).click()
+    const printCalls = await page.evaluate(() => (window as unknown as { __printCalls: number }).__printCalls)
+    expect(printCalls).toBe(1)
   })
 
   for (const route of CV_ROUTES) {
@@ -88,39 +57,37 @@ test.describe('CV route redirect and @media print layout (CV-01)', () => {
       const navbar = page.locator('nav[aria-label="Primary"]')
       const footer = page.locator('footer')
       const printToolbar = page.locator('[data-print-hide]')
-      const otherLocaleHref = route === '/en/cv' ? '/de/cv' : '/en/cv'
-      const languageToggleLink = page.locator(`a[href="${otherLocaleHref}"]`).first()
+      const languageToggle = page.getByTestId('language-toggle')
 
       // Wait for ClientOnly LanguageToggle hydration on screen before emulating print media.
-      await expect(languageToggleLink).toBeVisible()
+      await expect(languageToggle.locator('a, button').first()).toBeAttached()
       await page.emulateMedia({ media: 'print' })
 
       await expect(navbar).not.toBeVisible()
       await expect(footer).not.toBeVisible()
       await expect(printToolbar).not.toBeVisible()
-      await expect(languageToggleLink).not.toBeVisible()
+      await expect(languageToggle).not.toBeVisible()
       await expect(page.locator('h1').first()).toBeVisible()
 
       // Verify explicit display: none on chrome elements and light ink-on-white surfaces.
-      const printStyles = await page.evaluate((altHref) => {
+      const printStyles = await page.evaluate(() => {
         const navEl = document.querySelector('nav[aria-label="Primary"]')
         const footerEl = document.querySelector('footer')
         const toolbarEl = document.querySelector('[data-print-hide]')
+        const langRootEl = document.querySelector('[data-testid="language-toggle"]')
         const sheetEl = document.querySelector('.cv-sheet')
         const headingEl = document.querySelector('.cv-sheet h1')
-        const langLink = document.querySelector(`a[href="${altHref}"]`)
-        const langWrapper = langLink?.closest('div') ?? null
 
         return {
           navDisplay: navEl ? getComputedStyle(navEl).display : null,
           footerDisplay: footerEl ? getComputedStyle(footerEl).display : null,
           toolbarDisplay: toolbarEl ? getComputedStyle(toolbarEl).display : null,
-          langWrapperDisplay: langWrapper ? getComputedStyle(langWrapper).display : null,
+          langWrapperDisplay: langRootEl ? getComputedStyle(langRootEl).display : null,
           bodyBg: getComputedStyle(document.body).backgroundColor,
           sheetBg: sheetEl ? getComputedStyle(sheetEl).backgroundColor : null,
           headingColor: headingEl ? getComputedStyle(headingEl).color : null,
         }
-      }, otherLocaleHref)
+      })
 
       expect(printStyles.navDisplay, `${route} print navbar display`).toBe('none')
       expect(printStyles.footerDisplay, `${route} print footer display`).toBe('none')
@@ -154,7 +121,7 @@ test.describe('Hosted CV PDF artifacts and download links (CV-02)', () => {
     }
   })
 
-  test('CV and Home pages expose matching locale PDF download links', async ({ page }) => {
+  test('CV and Home pages expose matching locale PDF download links with download attribute', async ({ page }) => {
     const expectations: Array<{ route: string, pdfHref: string }> = [
       { route: '/en/cv', pdfHref: '/cv/markus-wagner-cv-en.pdf' },
       { route: '/en', pdfHref: '/cv/markus-wagner-cv-en.pdf' },
@@ -164,7 +131,9 @@ test.describe('Hosted CV PDF artifacts and download links (CV-02)', () => {
 
     for (const { route, pdfHref } of expectations) {
       await page.goto(route, { waitUntil: 'networkidle' })
-      await expect(page.locator(`a[href="${pdfHref}"]`).first()).toBeVisible()
+      const pdfLink = page.locator(`a[href="${pdfHref}"]`).first()
+      await expect(pdfLink).toBeVisible()
+      await expect(pdfLink).toHaveAttribute('download', '')
     }
   })
 })
@@ -189,11 +158,8 @@ test.describe('Legal page footer reachability and EN <-> DE language switching (
     await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://markuswagner.cloud/en/impressum')
     await expect(page.locator('link[hreflang="de"]')).toHaveAttribute('href', 'https://markuswagner.cloud/de/impressum')
 
-    // Switch EN -> DE on /impressum.
-    const switchToDe = page.locator('a[href="/de/impressum"]').first()
-    await expect(switchToDe).toBeVisible()
-    await switchToDe.click()
-    await expect(page).toHaveURL(/\/de\/impressum\/?$/)
+    // Switch EN -> DE on /impressum (works whether launch bar is still shown or collapsed).
+    await switchLanguageViaToggle(page, '/de/impressum')
     await expect(page.locator('body')).toContainText('DDG')
     await expect(page.locator('body')).toContainText('[OWNER TODO:')
 
@@ -226,10 +192,7 @@ test.describe('Legal page footer reachability and EN <-> DE language switching (
     await expect(page.locator('link[hreflang="de"]')).toHaveAttribute('href', 'https://markuswagner.cloud/de/datenschutz')
 
     // Switch DE -> EN on /datenschutz.
-    const switchToEn = page.locator('a[href="/en/datenschutz"]').first()
-    await expect(switchToEn).toBeVisible()
-    await switchToEn.click()
-    await expect(page).toHaveURL(/\/en\/datenschutz\/?$/)
+    await switchLanguageViaToggle(page, '/en/datenschutz')
     await expect(page.locator('body')).toContainText('GDPR')
 
     // Verify DE footer Impressum link as well.
@@ -245,16 +208,10 @@ test.describe('Legal page footer reachability and EN <-> DE language switching (
     await page.goto('/en/cv', { waitUntil: 'networkidle' })
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/)
 
-    const deLink = page.locator('a[href="/de/cv"]').first()
-    await expect(deLink).toBeVisible()
-    await deLink.click()
-    await expect(page).toHaveURL(/\/de\/cv\/?$/)
+    await switchLanguageViaToggle(page, '/de/cv')
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
 
-    const enLink = page.locator('a[href="/en/cv"]').first()
-    await expect(enLink).toBeVisible()
-    await enLink.click()
-    await expect(page).toHaveURL(/\/en\/cv\/?$/)
+    await switchLanguageViaToggle(page, '/en/cv')
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/)
   })
 })
