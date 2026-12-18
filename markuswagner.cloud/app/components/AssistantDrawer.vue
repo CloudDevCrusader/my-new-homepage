@@ -45,62 +45,56 @@ watch(error, () => {
   <div class="assistant-drawer print:hidden">
     <div class="fixed bottom-20 right-6 z-[70] flex flex-col items-end gap-1 sm:bottom-6">
       <UBadge
-        size="sm"
+        color="primary"
         variant="subtle"
+        size="sm"
         aria-label="AI assistant"
         data-testid="ai-art50-badge"
-      >
-        AI
-      </UBadge>
+        label="AI"
+      />
       <UButton
         data-testid="assistant-trigger"
-        size="sm"
-        variant="background"
+        color="neutral"
+        variant="subtle"
+        size="md"
+        square
+        icon="lucide:bot"
         aria-label="Open AI assistant"
         @click="isOpen = true"
-      >
-        <UIcon
-          name="lucide:bot"
-          class="size-5"
-        />
-      </UButton>
+      />
     </div>
 
-    <UDialog
+    <USlideover
       v-model:open="isOpen"
-      :close-on-click-outside="true"
+      :title="t('aiBadge')"
+      :description="assistantEnabled ? t('firstNoticeEn') : t('disabledNotice')"
+      side="right"
     >
-      <template #header>
+      <template #title>
         <div class="flex items-center gap-2">
           <UBadge
-            variant="destructive"
+            color="primary"
+            variant="subtle"
             size="sm"
-            class="flex-shrink-0"
-          >
-            🤖 {{ t('aiBadge') }}
-          </UBadge>
-          <span class="font-semibold">
-            {{ t('aiBadge') }}
-          </span>
+            icon="lucide:bot"
+            :label="t('aiBadge')"
+          />
         </div>
       </template>
 
-      <div
-        v-if="isOpen"
-        class="p-4"
-      >
+      <template #body>
         <template v-if="assistantEnabled">
-          <div class="mb-4 p-3 rounded-lg border border-amber-500/30 bg-amber-500/5 text-amber-200 text-sm">
-            <p class="font-medium">
-              {{ t('firstNoticeEn') }}
-            </p>
-            <p class="text-amber-300 text-xs mt-1">
-              {{ t('dsgvoHint') }}
-            </p>
-          </div>
+          <UAlert
+            color="warning"
+            variant="subtle"
+            icon="lucide:info"
+            :title="t('firstNoticeEn')"
+            :description="t('dsgvoHint')"
+            class="mb-4"
+          />
 
-          <div class="relative mb-4">
-            <div class="h-64 overflow-y-auto space-y-4">
+          <div class="relative">
+            <div class="max-h-[55vh] space-y-4 overflow-y-auto">
               <div
                 v-for="(msg, idx) in messages"
                 :key="idx"
@@ -108,13 +102,13 @@ watch(error, () => {
               >
                 <div
                   v-if="msg.role === 'user'"
-                  class="p-3 rounded-2xl rounded-tl-none bg-primary text-primary-foreground text-sm max-w-[90%]"
+                  class="max-w-[90%] rounded-2xl rounded-tl-none bg-primary p-3 text-sm text-inverted"
                 >
                   {{ extractAssistantMessageText(msg) }}
                 </div>
                 <div
                   v-else
-                  class="p-3 rounded-2xl rounded-tr-none bg-muted text-sm max-w-[90%]"
+                  class="max-w-[90%] rounded-2xl rounded-tr-none bg-elevated p-3 text-sm text-default ring ring-default"
                 >
                   <AssistantMessage
                     :text="extractAssistantMessageText(msg)"
@@ -128,10 +122,14 @@ watch(error, () => {
             <div
               v-if="status === 'streaming'"
               data-streaming-mask
-              class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-950/60 backdrop-blur-[2px]"
+              class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-default/60 backdrop-blur-[2px]"
               aria-hidden="true"
             >
-              <span class="h-2 w-2 animate-ping rounded-full bg-white/70 motion-reduce:animate-none" />
+              <LoadingSpinner
+                size="md"
+                color="primary"
+                decorative
+              />
             </div>
 
             <!-- Polite live region outside the aria-hidden layer. -->
@@ -145,99 +143,106 @@ watch(error, () => {
             </div>
           </div>
 
-          <div
+          <UAlert
             v-if="showError"
-            class="mb-4 p-3 rounded-lg border border-destructive/50 bg-destructive/10 text-destructive text-sm flex items-start gap-2"
+            color="error"
+            variant="subtle"
+            icon="lucide:alert-circle"
+            :title="errorMessage"
+            class="mt-4"
           >
-            <UIcon
-              name="lucide:alert-circle"
-              class="size-4 shrink-0 mt-0.5"
-            />
-            <div>
-              <p class="font-medium">
-                {{ errorMessage }}
-              </p>
-              <button
-                class="mt-1 text-xs underline hover:text-white"
+            <template #actions>
+              <UButton
+                variant="link"
+                color="error"
+                size="xs"
+                :label="t('retry')"
                 @click="handleSubmit"
-              >
-                {{ t('retry') }}
-              </button>
-              <NuxtLink
-                :to="localePath(`/contact`)"
-                class="mt-1 text-xs underline hover:text-white"
-              >
-                {{ t('contactLink') }}
-              </NuxtLink>
-            </div>
-          </div>
-
-          <div class="flex gap-2">
-            <UInput
-              v-model="input"
-              :placeholder="t('placeholder')"
-              class="flex-1"
-              :disabled="status !== 'ready'"
-              @keydown.enter="handleSubmit"
-            />
-            <UButton
-              :disabled="status !== 'ready' || !input"
-              size="sm"
-              @click="handleSubmit"
-            >
-              {{ status === 'streaming' ? t('stop') : t('send') }}
-            </UButton>
-          </div>
+              />
+              <UButton
+                :to="localePath('/contact')"
+                variant="link"
+                color="neutral"
+                size="xs"
+                :label="t('contactLink')"
+              />
+            </template>
+          </UAlert>
         </template>
 
         <div
           v-else
           data-testid="assistant-fallback"
-          class="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm"
+          class="flex flex-col gap-3"
         >
-          <p class="font-medium">
-            {{ t('disabledTitle') }}
-          </p>
-          <p class="text-amber-300 text-xs mt-1">
-            {{ t('disabledNotice') }}
-          </p>
-          <div class="mt-3 flex flex-wrap gap-2">
+          <UAlert
+            color="warning"
+            variant="subtle"
+            icon="lucide:info"
+            :title="t('disabledTitle')"
+            :description="t('disabledNotice')"
+          />
+          <div class="flex flex-wrap gap-2">
             <UButton
-              as="a"
               :to="localePath('/cv')"
+              color="neutral"
               variant="outline"
               size="sm"
-            >
-              CV
-            </UButton>
+              label="CV"
+            />
             <UButton
-              as="a"
               :to="localePath('/contact')"
+              color="neutral"
               variant="outline"
               size="sm"
-            >
-              Contact
-            </UButton>
-            <a
-              href="/llms.txt"
+              label="Contact"
+            />
+            <UButton
+              to="/llms.txt"
+              external
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center rounded-md px-2.5 py-1.5 text-xs ring ring-inset ring-accented text-default bg-default hover:bg-elevated"
-            >
-              llms.txt
-            </a>
-            <a
-              href="/llms-full.txt"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              label="llms.txt"
+            />
+            <UButton
+              to="/llms-full.txt"
+              external
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center rounded-md px-2.5 py-1.5 text-xs ring ring-inset ring-accented text-default bg-default hover:bg-elevated"
-            >
-              llms-full.txt
-            </a>
+              color="neutral"
+              variant="outline"
+              size="sm"
+              label="llms-full.txt"
+            />
           </div>
         </div>
-      </div>
-    </UDialog>
+      </template>
+
+      <template
+        v-if="assistantEnabled"
+        #footer
+      >
+        <div class="flex w-full gap-2">
+          <UInput
+            v-model="input"
+            :placeholder="t('placeholder')"
+            class="flex-1"
+            :disabled="status !== 'ready'"
+            @keydown.enter="handleSubmit"
+          />
+          <UButton
+            color="primary"
+            :disabled="status !== 'ready' || !input"
+            size="sm"
+            :label="status === 'streaming' ? t('stop') : t('send')"
+            @click="handleSubmit"
+          />
+        </div>
+      </template>
+    </USlideover>
   </div>
 </template>
 

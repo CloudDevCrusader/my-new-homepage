@@ -376,6 +376,23 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
       expect(tokens.card).toMatch(/^#[0-9a-f]{6}$/i)
       expect(contrastRatio(tokens.muted, tokens.card)).toBeGreaterThanOrEqual(4.5)
       expect(contrastRatio(tokens.placeholder, tokens.card)).toBeGreaterThanOrEqual(4.5)
+
+      // Verify Nuxt UI v4 semantic primary color resolves to Dracula purple (not neutral gray).
+      const ctaBg = await cta.evaluate(el => getComputedStyle(el).backgroundColor)
+      const oklchMatch = ctaBg.match(/oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)/)
+      const rgbMatch = ctaBg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/)
+      if (oklchMatch) {
+        const [, , chroma, hue] = oklchMatch.map(Number)
+        expect(chroma, `primary CTA must have chromatic saturation (${ctaBg})`).toBeGreaterThan(0.05)
+        expect(hue, `primary CTA Dracula purple hue (${ctaBg})`).toBeGreaterThanOrEqual(260)
+        expect(hue, `primary CTA Dracula purple hue (${ctaBg})`).toBeLessThanOrEqual(330)
+      }
+      else {
+        expect(rgbMatch, `primary CTA background must be an oklch() or rgb() color, got ${ctaBg}`).not.toBeNull()
+        const [, r, g, b] = rgbMatch!.map(Number)
+        expect(r, `primary CTA Dracula purple red channel must exceed green (${ctaBg})`).toBeGreaterThan(g!)
+        expect(b, `primary CTA Dracula purple blue channel must exceed green (${ctaBg})`).toBeGreaterThan(g!)
+      }
     })
   }
 
@@ -473,6 +490,16 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     await expect(mask).toHaveAttribute('aria-hidden', 'true')
     await expect(mask).toHaveCSS('pointer-events', 'none')
     await expect(mask).toHaveCSS('opacity', '0')
+
+    const spinner = mask.locator('span').first()
+    await expect(spinner).toBeAttached()
+    const spinnerName = await spinner.evaluate(el => getComputedStyle(el).animationName)
+    if (testInfo.project.name === 'reduced-motion') {
+      expect(spinnerName, 'route mask spinner must not animate under prefers-reduced-motion').toBe('none')
+    }
+    else {
+      expect(spinnerName).not.toBe('none')
+    }
 
     const live = page.locator('[role="status"][aria-live="polite"]')
     await expect(live).toBeAttached()
