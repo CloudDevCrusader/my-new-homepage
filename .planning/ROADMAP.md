@@ -143,7 +143,9 @@ Plans:
   2. Interactive portfolio Q&A assistant answers recruiter/visitor questions in EN and DE grounded strictly in Markus Wagner's imported portfolio/CV records with citations and graceful out-of-scope refusal
   3. Server endpoint enforces input validation, rate limiting, PII/prompt-injection guardrails, and degrades cleanly when API key is unset (matching Resend contact-form pattern)
   4. Automated eval suite (code-based grounding/PII/citation checks + LLM-judge faithfulness rubric over reference dataset) passes CI thresholds
-**Plans**: TBD (design contract `07-AI-SPEC.md` first)
+**Plans**: 1 plan
+Plans:
+- [ ] 07-01-PLAN.md — Deterministic /llms.txt & /llms-full.txt generation + assistant endpoint skeleton + guardrails + client UI + eval suite
 **UI hint**: yes
 
 ## Progress
