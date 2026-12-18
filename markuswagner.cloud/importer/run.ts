@@ -160,7 +160,15 @@ export function runImport(opts: RunOptions): RunResult {
 
   // Build-time /llms.txt + /llms-full.txt + corpus.generated.ts (Task 1)
   writeLlmsArtifacts(opts.out, pages)
-  writeCorpusManifest(opts.out, pages, dePages)
+  // Corpus must cover every imported page for both locales: pages without a DE
+  // override are served via the EN fallback, so their routes belong in KNOWN_ROUTES.de
+  // too (otherwise the citation allowlist would block valid /de/* answers).
+  const fallbackOverride = { data: {}, body: '' }
+  const deCorpusPages = pages.map(page => mergeOverride(
+    page,
+    overrides.get(page.type)?.get(String(page.data.id)) ?? fallbackOverride,
+  ))
+  writeCorpusManifest(opts.out, pages, deCorpusPages)
 
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
   const unmatchedCsvRows = [...csvNames].filter(([k]) => !matched.has(k)).map(([, n]) => n).sort()

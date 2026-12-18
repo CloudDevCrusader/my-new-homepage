@@ -60,7 +60,10 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(file).toLowerCase()
-  res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] ?? 'application/octet-stream' })
+  const contentType = file.endsWith('/llms.txt') || file.endsWith('/llms-full.txt')
+    ? 'text/markdown; charset=utf-8'
+    : (MIME_TYPES[ext] ?? 'application/octet-stream')
+  res.writeHead(200, { 'Content-Type': contentType })
   fs.createReadStream(file).pipe(res)
 })
 

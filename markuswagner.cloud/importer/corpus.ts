@@ -70,6 +70,12 @@ function renderCorpusSection(locale: 'en' | 'de', pages: PageOut[]): string {
     lines.push(`- Route: ${route}`)
     lines.push(`- Type: ${type}`)
     lines.push(`- ID: ${id}`)
+    if (type === 'experience' && (page.data.from || page.data.to)) {
+      // Date ranges live in the experience frontmatter; surface them so the
+      // assistant can answer timeline/overlap questions without guessing.
+      lines.push(`- Dates: ${String(page.data.from ?? '?')} - ${page.data.to ? String(page.data.to) : 'ongoing'}`)
+      lines.push('')
+    }
     lines.push('')
 
     const body = screenForPublic(page.body).trim()

@@ -79,17 +79,18 @@ const messageSchema = z.object({
 
 export function trimAndValidateMessages(messages: { role: string, content: string }[]): { role: string, content: string }[] {
   // Validate locale is not part of messages but we check message count and content
+  // Total cap first on raw input so it stays reachable even though the per-turn
+  // and message-count caps also bound the envelope.
+  const rawTotal = messages.reduce((sum, m) => sum + (typeof m.content === 'string' ? m.content.length : 0), 0)
+  if (rawTotal > 6000) {
+    throw createError({ statusCode: 400, statusMessage: 'Total conversation history exceeds 6000 characters' })
+  }
+
   if (messages.length > 12) {
     throw createError({ statusCode: 400, statusMessage: 'Maximum 12 messages (6 turns) allowed' })
   }
 
   const validated = messages.map(m => messageSchema.parse(m))
-
-  // Total character cap
-  const totalChars = validated.reduce((sum, m) => sum + m.content.length, 0)
-  if (totalChars > 6000) {
-    throw createError({ statusCode: 400, statusMessage: 'Total conversation history exceeds 6000 characters' })
-  }
 
   // Reject ASCII control characters
   for (const m of validated) {

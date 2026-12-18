@@ -83,7 +83,10 @@ watch(error, () => {
         </div>
       </template>
 
-      <div v-if="isOpen" class="p-4">
+      <div
+        v-if="isOpen"
+        class="p-4"
+      >
         <template v-if="assistantEnabled">
           <div class="mb-4 p-3 rounded-lg border border-amber-500/30 bg-amber-500/5 text-amber-200 text-sm">
             <p class="font-medium">
