@@ -31,7 +31,8 @@ defineProps({
       class="absolute inset-0 flex items-center [container-type:inline-size]"
     >
       <div
-        class="absolute size-[100cqw] animate-spin bg-[conic-gradient(from_0_at_50%_50%,rgba(255,255,255,0.5)_0deg,transparent_60deg,transparent_300deg,rgba(255,255,255,0.5)_360deg)] opacity-0 transition duration-300 group-hover:opacity-100"
+        data-testid="spotlight-spinner"
+        class="absolute size-[100cqw] motion-safe:animate-spin motion-reduce:animate-none bg-[conic-gradient(from_0_at_50%_50%,rgba(255,255,255,0.5)_0deg,transparent_60deg,transparent_300deg,rgba(255,255,255,0.5)_360deg)] opacity-0 transition-[opacity] duration-300 group-hover:opacity-100"
       />
     </div>
 
@@ -41,7 +42,7 @@ defineProps({
     />
 
     <div
-      class="absolute bottom-0 left-1/2 h-1/3 w-4/5 -translate-x-1/2 bg-white/10 opacity-50 blur-md transition-all duration-500 group-hover:h-2/3 group-hover:opacity-100"
+      class="absolute bottom-0 left-1/2 h-1/3 w-4/5 origin-bottom -translate-x-1/2 bg-white/10 opacity-50 blur-md transition-[opacity,transform] duration-500 group-hover:opacity-100 group-hover:scale-y-125"
       :class="rounded ? 'rounded-full' : 'rounded-md'"
     />
 

@@ -35,12 +35,15 @@ defineProps({
   >
     <span class="relative flex size-3">
       <span
-        class="absolute inline-flex size-full animate-ping rounded-full opacity-75"
+        data-testid="availability-ping"
+        class="absolute inline-flex size-full motion-safe:animate-ping motion-reduce:animate-none rounded-full opacity-75"
         :class="currentAvailability!.color"
+        aria-hidden="true"
       />
       <span
         class="relative inline-flex size-3 scale-90 rounded-full"
         :class="currentAvailability!.bgColor"
+        aria-hidden="true"
       />
     </span>
     <span

@@ -19,6 +19,7 @@
   --color-border-primary-hover: var(--border-primary-hover);
   --color-border-muted: var(--border-muted);
   --color-placeholder: var(--font-placeholder);
+  --focus-ring: #ffffff;
 }
 
 html.dark {
@@ -231,4 +232,59 @@ html, body, #__nuxt, #__layout {
     orphans: 3;
     widows: 3;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Global keyboard focus contract (ANIM-02 / ANIM-02 focus rings)
+
+   One :where() rule gives every focusable control a 2px solid ring with a 2px
+   offset, driven by the --focus-ring token, without raising specificity above
+   component utilities. `focus-inset-ring` is the component-level counterpart
+   for focusable elements whose ancestor clips with overflow-hidden (spotlight
+   cards, the language menu): an inset ring is never clipped.
+
+   scroll-padding-block keeps the fixed navbar (desktop top / mobile bottom)
+   and the floating language toggle from obscuring whatever the browser scrolls
+   into view, so WCAG 2.4.11 "Focus Not Obscured" holds for keyboard users.
+--------------------------------------------------------------------------- */
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--focus-ring, #ffffff);
+  outline-offset: 2px;
+}
+
+.focus-inset-ring:focus-visible {
+  outline: 2px solid var(--focus-ring, #ffffff);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .focus-inset-ring:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+html {
+  scroll-padding-block: 6rem;
 }

@@ -31,8 +31,8 @@ function firstImage(p: { images?: string[] }) {
     >
       <NuxtLink
         :to="localePath(`${base}/${slugOf(p)}`)"
-        :aria-label="`${p.title} project link`"
-        class="group block h-full rounded-xl focus-visible:outline-none"
+        :aria-label="$t('global.project_link', { title: p.title })"
+        class="group block h-full rounded-xl focus-inset-ring"
       >
         <UCard class="portfolio-card portfolio-card--interactive h-full">
           <template

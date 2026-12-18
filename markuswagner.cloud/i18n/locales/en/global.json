@@ -17,5 +17,12 @@
   "cv": "Download resume",
   "available": "Available for new opportunities",
   "unavailable": "Currently working on other awesome projects",
-  "all_rights_reserved": "All rights reserved"
+  "all_rights_reserved": "All rights reserved",
+  "scroll_to_top": "scroll to top button",
+  "language_open": "Open language menu",
+  "language_close": "Close language menu",
+  "language_english": "English",
+  "language_german": "Deutsch",
+  "social_go_to": "Go to {label}",
+  "project_link": "{title} project link"
 }

@@ -32,7 +32,7 @@ function isActive(to: string) {
       >
         <nav
           aria-label="Primary"
-          class="z-10 flex h-[48px] max-w-full items-center justify-center gap-0.5 p-1 transition-all duration-300 ease-in-out sm:h-[44px] sm:gap-1.5"
+          class="z-10 flex h-[48px] max-w-full items-center justify-center gap-0.5 p-1 transition-[height,padding,gap] duration-300 ease-in-out sm:h-[44px] sm:gap-1.5"
         >
           <NuxtLink
             v-for="item in navigation"
@@ -40,13 +40,14 @@ function isActive(to: string) {
             :key="item.key"
             :aria-label="t(`navigation.${item.key}`)"
             :title="t(`navigation.${item.key}`)"
+            :aria-current="isActive(item.to) ? 'page' : undefined"
             :class="[
               isActive(item.to)
                 ? 'border border-white/10 bg-zinc-900/70 text-white shadow-sm'
                 : 'text-neutral-400 hover:text-white/90',
             ]"
             :to="localePath(item.to)"
-            class="flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 transition-all duration-200 ease-in-out hover:border-white/10 hover:bg-zinc-900/50 sm:px-3.5"
+            class="flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 focus-inset-ring transition-[background-color,border-color,color] duration-200 ease-in-out hover:border-white/10 hover:bg-zinc-900/50 sm:px-3.5"
           >
             <UIcon
               :name="item.icon"
