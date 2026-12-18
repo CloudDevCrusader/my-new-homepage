@@ -3,13 +3,18 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="flex w-full flex-col gap-4">
+  <section
+    v-reveal
+    data-reveal="experience-teaser"
+    class="flex w-full flex-col gap-4"
+  >
     <h2 class="font-newsreader italic text-white-shadow text-2xl">
       {{ t('navigation.experience') }}
     </h2>
     <ExperienceTimeline
       :limit="3"
       compact
+      :reveal="false"
     />
     <NuxtLinkLocale
       to="/experience"

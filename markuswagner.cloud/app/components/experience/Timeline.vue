@@ -4,6 +4,9 @@ const props = defineProps<{
   limit?: number
   // Renders scannable header-only role cards (used on home so it does not duplicate /experience verbatim).
   compact?: boolean
+  // Set to false when the timeline is nested inside another reveal (the home
+  // teaser) so the section-level policy never nests two reveals.
+  reveal?: boolean
 }>()
 
 const { locale } = useI18n()
@@ -19,7 +22,9 @@ const { data: roles } = await useAsyncData(
 
 <template>
   <ol
-    v-if="roles?.length"
+    v-if="roles?.length && props.reveal !== false"
+    v-reveal
+    data-reveal="timeline"
     class="relative ml-1.5 flex flex-col gap-6 border-l border-white/10 pl-6"
   >
     <li

@@ -530,7 +530,6 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
     test(`${item.name} carries one reveal and exposes with an unchanged box`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name === 'mobile', 'below-the-fold geometry is measured on desktop')
       test.skip(testInfo.project.name === 'no-js', 'requires the reveal directive')
-      test.skip(testInfo.project.name === 'reduced-motion', 'reduced motion renders sections visible without a pending state; the tracer covers that project')
 
       await page.setViewportSize({ width: 1280, height: 800 })
       await page.goto(item.path, { waitUntil: 'networkidle' })
@@ -540,6 +539,14 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
 
       if (item.name === 'Timeline' && (await section.count()) === 0) {
         test.skip(true, 'the static build renders the experience fallback (pre-existing content/SSR gap), so the timeline root is not in the DOM to measure')
+        return
+      }
+
+      if (testInfo.project.name === 'reduced-motion') {
+        // Reduced motion must show every section from first paint with no pending state.
+        await expect(section).toHaveCSS('opacity', '1')
+        await expect(section).toHaveCSS('transform', 'none')
+        await expect(section).not.toHaveClass(/reveal--pending|reveal--in/)
         return
       }
 

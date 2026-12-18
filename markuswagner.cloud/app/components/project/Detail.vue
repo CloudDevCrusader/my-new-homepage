@@ -112,21 +112,27 @@ const backLabel = computed(() =>
     <USeparator class="portfolio-divider" />
 
     <div
-      v-if="images.length"
-      class="portfolio-grid"
+      v-reveal
+      data-reveal="detail"
+      class="flex flex-col gap-6"
     >
-      <img
-        v-for="src in images"
-        :key="src"
-        :src="src"
-        :alt="page.title"
-        loading="lazy"
-        class="aspect-video w-full rounded-lg border border-white/10 bg-zinc-900/60 object-cover"
+      <div
+        v-if="images.length"
+        class="portfolio-grid"
       >
-    </div>
+        <img
+          v-for="src in images"
+          :key="src"
+          :src="src"
+          :alt="page.title"
+          loading="lazy"
+          class="aspect-video w-full rounded-lg border border-white/10 bg-zinc-900/60 object-cover"
+        >
+      </div>
 
-    <div class="portfolio-prose">
-      <ContentRenderer :value="page" />
+      <div class="portfolio-prose">
+        <ContentRenderer :value="page" />
+      </div>
     </div>
   </article>
 </template>

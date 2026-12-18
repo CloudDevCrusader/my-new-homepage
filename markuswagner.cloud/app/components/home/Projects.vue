@@ -20,7 +20,11 @@ function slugOf(path: string) {
 </script>
 
 <template>
-  <section class="flex w-full flex-col gap-6">
+  <section
+    v-reveal
+    data-reveal="projects"
+    class="flex w-full flex-col gap-6"
+  >
     <h2 class="font-newsreader italic text-white-shadow text-2xl">
       {{ t('navigation.works') }} &amp; {{ t('navigation.writing') }}
     </h2>

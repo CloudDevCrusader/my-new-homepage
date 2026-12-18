@@ -13,7 +13,11 @@ const contentClasses = 'text-sm leading-relaxed text-neutral-300 [&_a]:break-wor
 </script>
 
 <template>
-  <div class="flex flex-col gap-8">
+  <div
+    v-reveal
+    data-reveal="certifications"
+    class="flex flex-col gap-8"
+  >
     <section
       v-if="education?.length"
       class="flex flex-col gap-3"
