@@ -1,0 +1,50 @@
+# Markus Wagner
+
+> Portfolio assistant for Markus Wagner — cloud & full-stack software engineer based in Germany. Ask about experience, projects, skills, education, and certifications. Full corpus at /llms-full.txt.
+
+## certifications
+
+- [Certifications](https://markuswagner.cloud/en/cv): 
+
+## Education & Certifications
+
+- [Education](https://markuswagner.cloud/en/cv): 
+
+## Experience
+
+- [Full Stack Cloud-Developer — Wirl Ingenieure & Co. KG](https://markuswagner.cloud/en/experience): Full Stack Cloud-Developer
+- [Full Stack Cloud-Developer — Compoundio Technology Holding GmbH](https://markuswagner.cloud/en/experience): Full Stack Cloud-Developer
+- [Full Stack Cloud-Developer — DTAD GmbH](https://markuswagner.cloud/en/experience): Full Stack Cloud-Developer
+- [Full Stack Cloud-Developer — Alarm IT Factory](https://markuswagner.cloud/en/experience): Full Stack Cloud-Developer
+- [Full Stack Cloud-Developer — zoi TechCon GmbH](https://markuswagner.cloud/en/experience): Full Stack Cloud-Developer
+- [Full Stack Developer — netvico GmbH](https://markuswagner.cloud/en/experience): Full Stack Developer
+- [Full Stack Developer — Friedie GmbH](https://markuswagner.cloud/en/experience): Full Stack Developer
+- [Full Stack Developer — Mediverbund AG](https://markuswagner.cloud/en/experience): Full Stack Developer
+- [(Dual work) Apprenticeship to Software Developer — k+k information services](https://markuswagner.cloud/en/experience): (Dual work) Apprenticeship to Software Developer
+
+## Profile & CV
+
+- [Profile](https://markuswagner.cloud/en/cv): 
+
+## Projects
+
+- [AWS Success Story: ScaleNC](https://markuswagner.cloud/en/works/aws-success-story-scalenc): An eCommerce Plattform, for customers owning a laser machine, but no suitable programmer for them. So it was first a PoC, that we developed the first version that could be used productively.
+- [Apollo KPI Dashboard](https://markuswagner.cloud/en/works/apollo-kpi-dashboard): Management Tool, collecting KPIS for each store, during mystery shopping. Goal was to measure the quality of the stores etx
+- [Brother Truck Showcase](https://markuswagner.cloud/en/works/brother-truck-showcase): Mobile Showcase
+- [Cleaning Roboter Frontend](https://markuswagner.cloud/en/works/cleaning-roboter-frontend): For a cleaning roboter, the customer wanted a nice Frontend, Integrating the IoT Core from AWS
+- [NXP @ CES Expo Las Vegas 2015](https://markuswagner.cloud/en/works/nxp-ces-expo-las-vegas-2015): The customer wanted to showcase the new keyless function. The Application was developed with http://WPF.net and you could open the trunk, just by putting the NFC chip to the Car (See Picture in Description)
+- [Vögele Shoes KPI Dashboard](https://markuswagner.cloud/en/works/vogele-shoes-kpi-dashboard): A Dashboard written in Angular 2, with a CSV Import everyday
+- [WissIntra Skill Database](https://markuswagner.cloud/en/works/wissintra-skill-database): Process & Quality Management together with consulting
+- [easyJet Raffle](https://markuswagner.cloud/en/works/easyjet-raffle): 
+- [Medium Article about Microservices with AWS Lambda](https://markuswagner.cloud/en/writing/medium-article-about-microservices-with-aws-lambda): 
+- [Riddle Rush](https://markuswagner.cloud/en/writing/riddle-rush): A rework for a game, based on a classic game from “Ravensburger” Rate fix, which is currenly  work in progress and this is gonna be a PWA as MVP and gonna be afterwards a Mobile App
+- [TutorialTranslator.NET](https://markuswagner.cloud/en/writing/tutorialtranslator-net): Developed only be for a client as freelancer. Main focus was live translation via GCP and a Client for Windows based on WPF. It first got the text from a given video and then translated the text with google for the user.
+
+## Skills
+
+- [Skills](https://markuswagner.cloud/en/cv): 
+
+## Optional
+
+- [Full corpus](https://markuswagner.cloud/llms-full.txt): Complete allowlisted Markdown corpus of all portfolio records (~25.4 KB), no build timestamps.
+- [German site](https://markuswagner.cloud/de): Localized German version of this portfolio.

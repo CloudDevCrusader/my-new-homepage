@@ -15,6 +15,8 @@ import { splitExperience } from './experience'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
 import { copyAsset, resetGenerated, writePage } from './write'
 import { loadOverrides, mergeOverride } from './overrides'
+import { writeLlmsArtifacts } from './llms'
+import { writeCorpusManifest } from './corpus'
 
 /** Rewrite the comma-separated Images value to /notion/ URLs, resolving refs against baseDir. */
 function rewriteImages(row: Record<string, string>, baseDir: string, ctx: AssetCtx, label: string): Record<string, string> {
@@ -155,6 +157,11 @@ export function runImport(opts: RunOptions): RunResult {
     }
   }
   for (const page of dePages) files.push(writePage(opts.out, 'de', page))
+
+  // Build-time /llms.txt + /llms-full.txt + corpus.generated.ts (Task 1)
+  writeLlmsArtifacts(opts.out, pages)
+  writeCorpusManifest(opts.out, pages, dePages)
+
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
   const unmatchedCsvRows = [...csvNames].filter(([k]) => !matched.has(k)).map(([, n]) => n).sort()
   for (const n of unmatchedCsvRows) dropped.push({ kind: 'unmatched-csv-row', name: n, detail: 'CSV row without page' })

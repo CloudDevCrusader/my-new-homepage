@@ -21,6 +21,8 @@
   },
   "packageManager": "pnpm@11.29.0",
   "dependencies": {
+    "@ai-sdk/google": "^4.0.145",
+    "@ai-sdk/vue": "^4.0.204",
     "@nuxt/content": "^3.17.0",
     "@nuxt/devtools": "3.4.4",
     "@nuxt/image": "2.2.1",
@@ -30,6 +32,7 @@
     "@nuxtjs/seo": "^3.4.0",
     "@vueuse/core": "14.4.0",
     "@vueuse/nuxt": "14.4.0",
+    "ai": "^7.1.14",
     "nuxt": "4.7.0",
     "resend": "6.39.0",
     "ufo": "^1.6.4",

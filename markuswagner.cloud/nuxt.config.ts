@@ -41,8 +41,13 @@ export default defineNuxtConfig({
     // Override via NUXT_CONTACT_TO / NUXT_CONTACT_FROM
     contactTo: 'jobsearch@markuswagner.cloud',
     contactFrom: 'Markus Wagner <jobsearch@markuswagner.cloud>',
+    // Server-only AI credentials (override via NUXT_PRIVATE_AI_API_KEY / NUXT_PRIVATE_AI_PROVIDER / NUXT_PRIVATE_AI_MODEL)
+    aiApiKey: process.env.NUXT_PRIVATE_AI_API_KEY ?? '',
+    aiProvider: process.env.NUXT_PRIVATE_AI_PROVIDER ?? 'google',
+    aiModel: process.env.NUXT_PRIVATE_AI_MODEL ?? 'gemini-2.5-flash',
     public: {
       resend: !!process.env.NUXT_PRIVATE_RESEND_API_KEY,
+      assistantEnabled: !!process.env.NUXT_PRIVATE_AI_API_KEY,
     },
   },
 
@@ -80,6 +85,13 @@ export default defineNuxtConfig({
           method: 'post',
           route: '/api/emails/send',
           handler: '~~/server/emails/send.ts',
+        })
+      }
+      if (process.env.NUXT_PRIVATE_AI_API_KEY) {
+        config.handlers?.push({
+          method: 'post',
+          route: '/api/assistant',
+          handler: '~~/server/assistant/chat.ts',
         })
       }
     },
