@@ -99,6 +99,7 @@ None yet.
 - [Phase 3/4]: Work experience source conflict; research disagrees on whether the export has dated roles. Re-inspect the root page, else hand-author `experience.yml`
 - [Phase 5]: DE translation source undecided (DE text is v2)
 - [Phase 6]: Owner decisions: phone removal, email policy, `notion-export/` tracking, client logos/NDA
+- [Phase 7]: PrimeVue removed due to license issues — AssistantDrawer uses Nuxt UI only; revert quick task `20261214-primevue-scss-layout` PrimeVue SCSS/layout partials
 
 ## Deferred Items
 
