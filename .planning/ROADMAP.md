@@ -143,9 +143,9 @@ Plans:
   2. Interactive portfolio Q&A assistant answers recruiter/visitor questions in EN and DE grounded strictly in Markus Wagner's imported portfolio/CV records with citations and graceful out-of-scope refusal
   3. Server endpoint enforces input validation, rate limiting, PII/prompt-injection guardrails, and degrades cleanly when API key is unset (matching Resend contact-form pattern)
   4. Automated eval suite (code-based grounding/PII/citation checks + LLM-judge faithfulness rubric over reference dataset) passes CI thresholds
-**Plans**: 1 plan
+**Plans**: 1/1 complete
 Plans:
-- [ ] 07-01-PLAN.md — Deterministic /llms.txt & /llms-full.txt generation + assistant endpoint skeleton + guardrails + client UI + eval suite
+- [x] 07-01-PLAN.md — Deterministic /llms.txt & /llms-full.txt generation + assistant endpoint skeleton + guardrails + client UI + eval suite
 **UI hint**: yes
 
 ## Progress
@@ -159,4 +159,4 @@ Plans:
 | 5. i18n | 4/4 | Complete    | 2026-12-14 |
 | 5.1. Design polish & Playwright E2E | 2/2 | Complete    | 2026-12-14 |
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
-| 7. AI Portfolio Assistant & /llms.txt | 0/TBD | AI-SPEC ready | - |
+| 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |

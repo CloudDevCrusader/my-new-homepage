@@ -1,7 +1,7 @@
 ---
 phase: 06-cv-legal-publish-gate
 verified: 2026-12-14
-status: passed_with_owner_signoff_pending
+status: human_needed
 requirements: [CV-01, CV-02, LEGAL-01, LEGAL-02]
 ---
 
