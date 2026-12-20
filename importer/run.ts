@@ -1,6 +1,7 @@
 // Importer orchestration (offline: node:fs/path only plus gray-matter).
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 import { registerAsset, rewriteAssets, type AssetCtx } from './assets'
 import { clean } from './clean'
@@ -48,7 +49,8 @@ export interface RunResult {
   fallbacks: Array<{ type: string, id: string }>
 }
 
-const DEFAULT_ALLOWLIST = path.join(__dirname, 'contact-allowlist.json')
+const IMPORTER_DIR = path.dirname(fileURLToPath(import.meta.url))
+const DEFAULT_ALLOWLIST = path.join(IMPORTER_DIR, 'contact-allowlist.json')
 const PLACEHOLDER_TITLES = new Set(['project title', 'untitled'])
 
 export function runImport(opts: RunOptions): RunResult {
@@ -140,7 +142,7 @@ export function runImport(opts: RunOptions): RunResult {
   resetGenerated(opts.out, 'en', CONTENT_TYPES)
   resetGenerated(opts.out, 'de', CONTENT_TYPES)
   const files = pages.map(pg => writePage(opts.out, 'en', pg))
-  const overrides = loadOverrides(opts.overridesDir ?? path.join(__dirname, 'overrides', 'de'))
+  const overrides = loadOverrides(opts.overridesDir ?? path.join(IMPORTER_DIR, 'overrides', 'de'))
   const pagesByType = new Map<string, Map<string, Parameters<typeof writePage>[2]>>()
   for (const page of pages) {
     const byId = pagesByType.get(page.type) ?? new Map<string, Parameters<typeof writePage>[2]>()
