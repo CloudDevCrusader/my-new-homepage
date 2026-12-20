@@ -5,10 +5,10 @@ current_phase_name: Motion & Design Polish
 current_plan: 3
 status: verifying
 stopped_at: Completed 08-03-PLAN.md
-last_updated: "2026-12-18T20:24:37.051Z"
+last_updated: "2026-12-20T20:10:03.348Z"
 last_activity: 2026-12-18
 last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
-state_head: 39e442052cda88021b14db686c0545a55b8995dd
+state_head: b26d464b5718e1f4cceebc484adc1e5cb50e0182
 progress:
   total_phases: 9
   completed_phases: 8
@@ -32,7 +32,7 @@ Phase: 8 (Motion & Design Polish) — EXECUTING
 Current Plan: 3
 Total Plans in Phase: 3
 Status: Phase complete — ready for verification
-Last activity: 2026-12-18 - Completed quick task 261218-tk0: add loading spinner
+Last activity: 2026-12-20 - Completed quick task 261220-sp6: Flatten folder hierarchy: move content of markuswagner.cloud to root folder
 
 Progress: [█████████░] 89% (7/7 v1 phases complete)
 
@@ -111,6 +111,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | --- | ------------- | ------ | -------- | -------- | ----------- |
 | 1 | `20261214-primevue-scss-layout` · Integrated `@primevue/nuxt-module` (v5 Aura dark preset) + modular `sass-embedded` SCSS layout/token partials across shell, cards, tags, dividers, and pages (73/73 E2E green) | 2026-12-14 | — | complete ✓ | — |
 | 261218-tk0 | add loading spinner | 2026-12-18 | 39e4420 | — | [261218-tk0-add-loading-spinner](./quick/261218-tk0-add-loading-spinner/) |
+| 261218-tvb | Rework background: animated, works on every display | 2026-12-18 | 767c2f7 | — | [261218-tvb-rework-background-to-change-animated-and](./quick/261218-tvb-rework-background-to-change-animated-and/) |
+| 261220-sp6 | Flatten folder hierarchy: move content of markuswagner.cloud to root folder | 2026-12-20 | b26d464 | complete | [261220-sp6-flatten-folder-hierarchy-move-content-of](./quick/261220-sp6-flatten-folder-hierarchy-move-content-of/) |
 
 ### Pending Todos
 
