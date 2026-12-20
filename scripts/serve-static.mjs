@@ -46,6 +46,13 @@ function resolveFile(urlPath) {
 }
 
 const server = http.createServer((req, res) => {
+  const urlPath = (req.url ?? '/').split('?')[0] ?? '/'
+  if (urlPath === '/_vercel/insights/script.js' || urlPath === '/_vercel/speed-insights/script.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' })
+    res.end('')
+    return
+  }
+
   const file = resolveFile(req.url ?? '/')
   if (!file) {
     const notFound = path.join(ROOT, '404.html')
