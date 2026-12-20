@@ -14,7 +14,7 @@
 #   .output/public must contain a fresh static build from `pnpm generate`
 #   (including copied public/cv/*.pdf artifacts) before running this gate.
 #
-# Run from anywhere; it cd's to markuswagner.cloud/.
+# Run from anywhere; it cd's to the repository root.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -61,7 +61,7 @@ assert_count_once() {
 
 P=.output/public
 NOINDEX_META_RE='<meta[^>]+(name="robots"[^>]+content="[^"]*noindex|content="[^"]*noindex[^"]*"[^>]+name="robots")'
-CHECKLIST="../.planning/phases/06-cv-legal-publish-gate/PUBLISH-CHECKLIST.md"
+CHECKLIST=".planning/phases/06-cv-legal-publish-gate/PUBLISH-CHECKLIST.md"
 
 # ---------------------------------------------------------------------------
 # Criterion 1 (CV-01): Printable CV routes, content rendering & @media print

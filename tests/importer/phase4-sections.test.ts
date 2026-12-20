@@ -10,7 +10,7 @@ import { CONTENT_TYPES } from '../../schemas/content-frontmatter'
 import { runImport } from '../../importer/run'
 import type { ContactEntry } from '../../importer/profile'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 const REPO = path.resolve(__dirname, '../..')
 
 function page(out: string, type: string, id: string) {

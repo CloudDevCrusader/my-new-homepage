@@ -7,7 +7,7 @@ import { mergeProject, normTitle, parseHeaderLines } from '../../importer/merge'
 import { runImport, type RunResult } from '../../importer/run'
 import { frontmatterSchema } from '../../schemas/content-frontmatter'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 
 describe('normTitle', () => {
   it('ignores trailing space and case', () => {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 1 leftover gate. Run from markuswagner.cloud: bash scripts/check-leftovers.sh [--build]
+# Phase 1 leftover gate. Run from repository root: bash scripts/check-leftovers.sh [--build]
 # Resend is intentionally kept (D-09) and is NOT checked here.
 # Sample projects/articles are exempt (D-03/D-04) via --exclude-dir.
 set -u
@@ -8,8 +8,11 @@ cd "$(dirname "$0")/.." || exit 2
 FAIL=0
 EX=(--exclude-dir=node_modules --exclude-dir=.nuxt --exclude-dir=.output --exclude-dir=.data
   --exclude-dir=dist --exclude-dir=projects --exclude-dir=articles --exclude-dir=scripts
-  --exclude-dir=notion
-  --exclude=pnpm-lock.yaml '--exclude=*.pdf')
+  --exclude-dir=notion --exclude-dir=.git --exclude-dir=.planning --exclude-dir=.gsd
+  --exclude-dir=.vercel --exclude-dir=.idea --exclude-dir=.turbo --exclude-dir=.vscode
+  --exclude-dir=.venv --exclude-dir=my-canvas --exclude-dir=notion-export
+  --exclude-dir=coverage --exclude-dir=test-results
+  --exclude=pnpm-lock.yaml --exclude=03-02-PLAN.md --exclude=03-03-PLAN.md '--exclude=*.pdf')
 
 check() { # name, pattern, paths...
   local name=$1 pat=$2

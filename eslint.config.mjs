@@ -10,3 +10,16 @@ export default createConfigForNuxt({
       'vue/multi-word-component-names': 'off',
     },
   })
+  .append({
+    ignores: [
+      'my-canvas/**',
+      'notion-export/**',
+      '.planning/**',
+      '.gsd/**',
+      '.vercel/**',
+      '.turbo/**',
+      '.venv/**',
+      'coverage/**',
+      'test-results/**',
+    ],
+  })

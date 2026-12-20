@@ -36,7 +36,7 @@ describe('DE overrides', () => {
     fs.mkdirSync(path.join(root, 'project'), { recursive: true })
     fs.writeFileSync(path.join(root, 'project', 'missing.md'), '---\ntitle: DE\n---\n')
     expect(() => runImport({
-      input: path.resolve(__dirname, '../../../notion-export'),
+      input: path.resolve(__dirname, '../../notion-export'),
       out: tempDir(),
       overridesDir: root,
     })).toThrow('DE override "project/missing" has no matching EN record')
@@ -47,7 +47,7 @@ describe('DE overrides', () => {
     fs.mkdirSync(path.join(root, 'profile'), { recursive: true })
     fs.writeFileSync(path.join(root, 'profile', 'profile.md'), '---\ntitle: Profil\n---\n')
     const result = runImport({
-      input: path.resolve(__dirname, '../../../notion-export'),
+      input: path.resolve(__dirname, '../../notion-export'),
       out: tempDir(),
       overridesDir: root,
     })

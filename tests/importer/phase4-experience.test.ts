@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { discoverRoot } from '../../importer/discover'
 import { runImport } from '../../importer/run'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 
 interface Role { file: string, data: Record<string, unknown>, body: string }
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { parseCsv } from '../../importer/csv'
 import { discoverCsvs, discoverRoot } from '../../importer/discover'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 
 describe('parseCsv', () => {
   it('strips BOM and trims headers', () => {

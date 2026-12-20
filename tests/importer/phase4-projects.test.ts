@@ -10,7 +10,7 @@ import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
 import { runImport } from '../../importer/run'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 const PLACEHOLDERS = new Set(['project title', 'untitled'])
 const KIND_DIRS: Array<{ dir: string, kind: 'company' | 'personal' }> = [
   { dir: 'Company Projects', kind: 'company' },

@@ -15,9 +15,6 @@ env:
 jobs:
   verify-and-deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: markuswagner.cloud
 
     steps:
       - name: Repository auschecken
@@ -33,7 +30,7 @@ jobs:
         with:
           node-version: 22
           cache: 'pnpm'
-          cache-dependency-path: markuswagner.cloud/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Abhängigkeiten installieren
         run: |
@@ -61,7 +58,6 @@ jobs:
       # Preview-Deployment bei Pull Requests
       - name: Vercel Preview Deploy
         if: github.event_name == 'pull_request'
-        working-directory: .
         run: |
           vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
           vercel build --token=${{ secrets.VERCEL_TOKEN }}
@@ -70,7 +66,6 @@ jobs:
       # Production-Deployment bei Push auf main
       - name: Vercel Production Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        working-directory: .
         run: |
           vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
           vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}

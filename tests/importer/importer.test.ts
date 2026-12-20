@@ -12,7 +12,7 @@ import { splitRoot } from '../../importer/split'
 import { GENERATED_MARKER } from '../../importer/write'
 import allowlist from '../../importer/contact-allowlist.json'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'imp-'))
 
 describe('discovery and slugs (real export)', () => {

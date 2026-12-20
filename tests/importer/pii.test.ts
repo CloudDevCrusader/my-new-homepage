@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { runImport } from '../../importer/run'
 import type { ContactEntry } from '../../importer/profile'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 const allowlist = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../importer/contact-allowlist.json'), 'utf8')) as ContactEntry[]
 
 // '@2x.png'-style asset filenames are not emails (Phase 2 exclusion kept).

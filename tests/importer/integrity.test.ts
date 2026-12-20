@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { formatReport } from '../../importer/report'
 import { runImport } from '../../importer/run'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 
 function tmpCopy(): { input: string, out: string } {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'integrity-'))

@@ -2,19 +2,21 @@
 
 ## Repository shape
 
-This repository contains two independent directories. There is no root
-`package.json` or shared workspace command; run package-manager commands from
-the application you are changing.
+The Markus Wagner portfolio (`markuswagner.cloud`) lives directly at the
+repository root (`package.json`, `nuxt.config.ts`, `app/`, `content/`,
+`importer/`, `scripts/`, `tests/`, `public/`, `i18n/`, `schemas/`, `server/`):
 
-- `markuswagner.cloud/` is the Markus Wagner portfolio: a Nuxt 4 app derived
-  from the Canvas template (Nuxt UI, Nuxt Content, Nuxt i18n with `en`/`de`,
-  Nuxt Image, Nuxt SEO, and a Resend contact form). It is deployed as a static
-  `nuxt generate` build to Vercel with Root Directory `markuswagner.cloud`.
-- `my-canvas/` is the untouched upstream reference copy of the Canvas
+- The root application is a Nuxt 4 portfolio derived from the Canvas template
+  (Nuxt UI, Nuxt Content, Nuxt i18n with `en`/`de`, Nuxt Image, Nuxt SEO, and
+  a Resend contact form). It is deployed as a static `nuxt generate` build to
+  Vercel with Root Directory `.` (repository root / empty).
+- `notion-export/` at the repository root contains the offline Notion export
+  source of truth. Keep it untouched.
+- `my-canvas/` is an untouched local upstream reference copy of the Canvas
   template. Do not edit it.
 
-Use the `packageManager` value in the app's `package.json` and its local
-lockfile (pnpm).
+Use the `packageManager` value in the root `package.json` and the root
+`pnpm-lock.yaml` (pnpm).
 
 ## Product source of truth
 
@@ -27,28 +29,30 @@ The export separates company projects, personal projects/articles, skills,
 experience, contact information, and media assets. When implementing the
 portfolio, preserve those categories and project metadata while adapting them
 to the application's content schema. Keep source material in the export
-unchanged; put the application-ready representation in the relevant
-`markuswagner.cloud/content/` files.
+unchanged; put the application-ready representation in `content/` via the
+offline importer (`pnpm import:notion`) and German overrides under
+`importer/overrides/de/`.
 
 ## Commands
 
-Run these from `markuswagner.cloud/`:
+Run all commands directly from the repository root:
 
 ```bash
 pnpm install
 pnpm dev
+pnpm import:notion
 pnpm lint
 pnpm typecheck
+pnpm test
 pnpm generate
+pnpm test:e2e
 pnpm preview
 ```
 
-There is no test runner, test script, or test directory configured, so there
-is no repository-supported single-test command. CI
-(`markuswagner.cloud/.github/workflows/build.yml`) runs `generate`,
-`typecheck`, and `lint`.
+CI (`.github/workflows/deploy.yml`) runs `pnpm lint`, `pnpm typecheck`,
+`pnpm test`, `pnpm generate`, `pnpm test:e2e`, and deploys to Vercel.
 
-## `markuswagner.cloud` architecture
+## Portfolio architecture
 
 The UI is composed from Vue components under `app/components`, with
 `app/pages/[...slug].vue` rendering localized content pages and
@@ -65,7 +69,7 @@ lives in `nuxt.config.ts`. The contact form uses Resend via
 
 ## Conventions
 
-- Both apps use two-space indentation and LF line endings.
+- Use two-space indentation and LF line endings.
 - Prefer `<script setup lang="ts">` and Nuxt/Vue auto-imports. Keep
   component-specific styles scoped when that is the existing pattern.
 - Use Nuxt UI and the existing Tailwind/theme configuration rather than

@@ -7,7 +7,7 @@ import { discoverRoot } from '../../importer/discover'
 import { extractProfile, type ContactEntry } from '../../importer/profile'
 import { runImport } from '../../importer/run'
 
-const INPUT = path.resolve(__dirname, '../../../notion-export')
+const INPUT = path.resolve(__dirname, '../../notion-export')
 const ALLOWLIST = path.resolve(__dirname, '../../importer/contact-allowlist.json')
 const allow = JSON.parse(fs.readFileSync(ALLOWLIST, 'utf8')) as ContactEntry[]
 const rootText = fs.readFileSync(discoverRoot(INPUT).file, 'utf8')

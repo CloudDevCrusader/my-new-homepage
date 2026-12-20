@@ -10,7 +10,7 @@ function arg(name: string, fallback: string): string {
 }
 
 const out = arg('out', '.')
-const result = runImport({ input: arg('input', '../notion-export'), out })
+const result = runImport({ input: arg('input', './notion-export'), out })
 const report = formatReport(result)
 for (const line of report) console.log(line)
 fs.writeFileSync(path.join(out, 'import-report.md'), `${report.join('\n')}\n`)
