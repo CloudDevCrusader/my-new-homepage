@@ -1,404 +1,287 @@
+---
+last_mapped_commit: 3c1402b356da8650a89e4dd4d4fcb46656c40a68
+last_mapped_at: 2026-12-21
+---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-21
 
 ## Test Framework
 
-**Runner:** Not detected
+**Runner:**
+- **Unit & integration tests:** Vitest `5.1.2` (`environment: 'node'`)
+  - Config: `vitest.config.ts`
+- **End-to-end browser tests:** Playwright `@playwright/test` `^1.66.0` (Chromium across 4 projects: `desktop`, `mobile`, `reduced-motion`, `no-js`)
+  - Config: `playwright.config.ts`
+- **AI grounded-answer evals (Gate B, optional/API-key gated):** Promptfoo `^0.128.0`
+  - Config: `evals/promptfooconfig.yaml`, provider: `evals/generate-grounded-answer.ts`, dataset: `evals/reference-dataset.yaml`
+- **Build/phase verification shell gates:** Bash scripts under `scripts/check-*.sh`
 
-**Status:** ⚠️ **No testing framework is currently configured in either Nuxt app**
+**Assertion Library:**
+- Vitest built-in `expect` (`import { describe, expect, it } from 'vitest'`) for unit/integration suites.
+- Playwright built-in `expect` (`import { expect, test } from '@playwright/test'`) with web-first async matchers (`toBeVisible`, `toHaveURL`, `toHaveAttribute`, `toHaveCSS`, `toHaveClass`, `toHaveCount`, `expect.poll`) for E2E suites.
 
-**Packages Present:**
-- Neither `markuswagner.cloud/package.json` nor `my-canvas/package.json` include Jest, Vitest, or any test runner
-- No `jest.config.*` or `vitest.config.*` files found
-- No test files (`*.test.ts`, `*.spec.ts`, `*.test.vue`) found in codebase
-
-**DevDependencies (markuswagner.cloud):**
-- `@nuxt/eslint`: ^1.17.0
-- `eslint`: ^10.16.0
-- `typescript`: ^6.0.3
-- `vue-tsc`: ^3.3.14
-
-**DevDependencies (my-canvas):**
-- `@nuxt/eslint-config`: 1.17.0
-- `eslint`: 9.39.5
-- No test frameworks
-
-## Recommendation for Test Setup
-
-**Suggested Test Framework:** Vitest
-
-**Why Vitest:**
-- Native ESM support (matches Nuxt 4's module system)
-- Nuxt devtools integration
-- Near-instant feedback in watch mode
-- Zero config with Vite (project already uses Vite via Nuxt)
-
-**Configuration Would Go In:**
-- `vitest.config.ts` at app root (markuswagner.cloud and my-canvas)
-- Or extend from Nuxt's Vite config if using Nuxt test utilities
+**Run Commands:**
+```bash
+pnpm test                  # Run all Vitest unit/integration tests (vitest run)
+pnpm test:coverage         # Run Vitest with V8 coverage (@vitest/coverage-v8)
+pnpm exec vitest           # Run Vitest in watch mode
+pnpm generate && pnpm test:e2e   # Build static site (.output/public) and run Playwright E2E suite
+pnpm check:idempotent      # Verify pnpm import:notion produces zero git diff or untracked files
+NUXT_PRIVATE_AI_API_KEY=... pnpm exec promptfoo eval -c evals/promptfooconfig.yaml --fail-on-error  # Gate B AI evals
+```
 
 ## Test File Organization
 
-**Current State:** No test files exist
+**Location:**
+- Keep all automated tests in the dedicated top-level `tests/` directory, separated by domain rather than co-located with source files.
+- Keep Promptfoo AI evaluation configs and reference datasets in `evals/`.
+- Keep static-output verification shell scripts in `scripts/`.
 
-**Recommended Location:**
-- Co-located with source: `app/components/AppLogo.test.vue` next to `app/components/AppLogo.vue`
-- Composables: `app/composables/useClipboard.test.ts` next to `app/composables/useClipboard.ts`
-- Utilities: `app/utils/useNavigation.test.ts` next to `app/utils/useNavigation.ts`
-- Server routes: `server/routes/api/emails/send.test.ts` next to implementation
+**Naming:**
+- `tests/importer/*.test.ts` — Vitest suites for importer pipeline, schema, overrides, PII, and composable behavior (`*.test.ts` matched by `vitest.config.ts`).
+- `tests/assistant/*.test.ts` and `tests/assistant/*.spec.ts` — Vitest suites for assistant citations, guardrails, markdown sanitization, corpus budget/determinism, `llms.txt`, and PII scanning (both `tests/**/*.test.ts` and `tests/assistant/**/*.spec.ts` are included in `vitest.config.ts`).
+- `tests/e2e/*.spec.ts` — Playwright browser tests (`playwright.config.ts` sets `testDir: './tests/e2e'`). Shared E2E helpers live in `tests/e2e/helpers.ts`. (Note: `tests/e2e/tmp-double.spec.ts` is an untracked/leftover debug harness with hardcoded local screenshot paths and should not be used as a template.)
 
-**Naming Convention to Implement:**
-- `*.test.ts` for TypeScript files
-- `*.test.vue` for Vue components
-- `*.spec.ts` as alternative (if team prefers)
-
-**Recommended Directory Structure:**
+**Structure:**
 ```
-markuswagner.cloud/
-├── app/
-│   ├── components/
-│   │   ├── AppLogo.vue
-│   │   ├── AppLogo.test.vue      # New: component test
-│   │   ├── TemplateMenu.vue
-│   │   └── TemplateMenu.test.vue # New: component test
-│   ├── composables/              # If created
-│   ├── utils/                     # If created
-│   └── pages/
-│       └── index.vue
-├── vitest.config.ts              # New: test config
-└── package.json
+tests/
+├── assistant/              # Vitest: AI assistant guardrails, citations, markdown, corpus, llms, PII
+│   ├── citations.test.ts
+│   ├── corpus.spec.ts
+│   ├── guardrails.spec.ts
+│   ├── llms.spec.ts
+│   ├── markdown.spec.ts
+│   └── pii.spec.ts
+├── e2e/                    # Playwright: static site (.output/public) served by scripts/serve-static.mjs
+│   ├── helpers.ts
+│   ├── background.spec.ts
+│   ├── catalog-seo-a11y.spec.ts
+│   ├── journeys-and-interactions.spec.ts
+│   ├── motion.spec.ts
+│   ├── navigation-and-i18n.spec.ts
+│   ├── phase6.spec.ts
+│   ├── phase7.spec.ts
+│   ├── portfolio.spec.ts
+│   └── themes.spec.ts
+└── importer/               # Vitest: Notion importer, schemas, DE overrides, collections, Phase 4 checks
+    ├── collections.test.ts
+    ├── csv.test.ts
+    ├── experience.test.ts
+    ├── importer.test.ts
+    ├── integrity.test.ts
+    ├── merge.test.ts
+    ├── overrides.test.ts
+    ├── phase4-composable.test.ts
+    ├── phase4-experience.test.ts
+    ├── phase4-projects.test.ts
+    ├── phase4-sections.test.ts
+    ├── pii.test.ts
+    ├── profile.test.ts
+    ├── report.test.ts
+    └── schema.test.ts
 ```
 
 ## Test Structure
 
-**To Be Implemented** — No testing patterns currently exist
-
-**Recommended Pattern (Vitest + Vue Test Utils):**
-
+**Suite Organization (Vitest):**
 ```typescript
-// Example: app/utils/useNavigation.test.ts
-import { describe, it, expect } from 'vitest'
-import { getNavigation } from './useNavigation'
+// tests/assistant/citations.test.ts
+import { describe, expect, it } from 'vitest'
 
-describe('useNavigation', () => {
-  describe('getNavigation()', () => {
-    it('returns navigation for home', () => {
-      const nav = getNavigation('home')
-      expect(nav).toHaveProperty('home')
-      expect(nav).toHaveProperty('works')
-      expect(nav.home.to).toBe('/')
-    })
+import { allowedRoutesFor, createCitationFilter, filterCitations, isAllowedCitationPath } from '../../server/assistant/citations'
 
-    it('returns empty array for unknown location', () => {
-      const nav = getNavigation('app' as any)
-      expect(nav).toEqual([])
-    })
+const EN = allowedRoutesFor('en')
+
+describe('citation allowlist filtering', () => {
+  it('allows allowlisted portfolio routes', () => {
+    expect(filterCitations('See [Apollo](/en/works/apollo-kpi-dashboard).', EN))
+      .toBe('See [Apollo](/en/works/apollo-kpi-dashboard).')
+  })
+
+  it('handles links split across deltas', () => {
+    const filter = createCitationFilter(EN)
+    const out = [
+      filter.push('m1', 'Read [Apollo](/en/works/'),
+      filter.push('m1', 'apollo-kpi-dashboard) and [bad](https://evil.test/x).'),
+    ].join('')
+    expect(out).toBe('Read [Apollo](/en/works/apollo-kpi-dashboard) and bad.')
   })
 })
 ```
 
-**Recommended Setup Pattern:**
-
+**Suite Organization (Playwright E2E):**
 ```typescript
-// vitest.config.ts at app root
-import { defineConfig } from 'vitest/config'
-import vue from '@vitejs/plugin-vue'
-import { fileURLToPath } from 'node:url'
+// tests/e2e/portfolio.spec.ts
+import { expect, test } from '@playwright/test'
+import { assertCleanRouteRender, attachPageDiagnostics } from './helpers'
 
-export default defineConfig({
-  plugins: [vue()],
-  test: {
-    environment: 'jsdom',
-    globals: true,
-    coverage: {
-      reporter: ['text', 'json', 'html'],
-      exclude: ['node_modules/']
-    }
-  },
-  resolve: {
-    alias: {
-      '~': fileURLToPath(new URL('./app', import.meta.url))
-    }
+const CORE_ROUTES = ['/en', '/en/experience', '/en/works', '/de', '/de/works']
+
+test.describe('Core routes render cleanly with zero broken images or runtime errors', () => {
+  for (const route of CORE_ROUTES) {
+    test(`${route} loads without errors, overflow, raw URLs, or broken images`, async ({ page }) => {
+      await assertCleanRouteRender(page, route)
+    })
   }
 })
 ```
+
+**Patterns:**
+- **Data-driven parameterization:** Loop over arrays of routes, themes, viewports, or catalog items discovered from `content/en/project/*.md` (`discoverImportedProjects()` in `tests/e2e/helpers.ts`) to register one test per item.
+- **Project-scoped E2E guards:** Use `test.skip(testInfo.project.name !== 'desktop', 'reason')` or `test.skip(testInfo.project.name === 'no-js', 'reason')` when a test targets a specific Playwright project profile (`tests/e2e/motion.spec.ts`, `tests/e2e/catalog-seo-a11y.spec.ts`, `tests/e2e/themes.spec.ts`).
+- **Diagnostic assertions on every E2E route:** Use `attachPageDiagnostics(page)` or `assertCleanRouteRender(page, route)` from `tests/e2e/helpers.ts` to fail on uncaught `pageerror`, `console.error`, HTTP `>= 400` local responses, broken/external `<img>` tags, horizontal overflow, raw URL link text, or broken title branding.
+- **Custom assertion messages:** Supply the second argument to `expect(actual, 'contextual message')` in loops so failures identify the exact file, route, or field (`tests/importer/integrity.test.ts`, `tests/assistant/llms.spec.ts`, `tests/e2e/catalog-seo-a11y.spec.ts`).
+- **Teardown:** Clean up temporary directories in `finally` blocks (`tests/assistant/corpus.spec.ts`), restore fake timers in `finally` (`tests/assistant/guardrails.spec.ts`), and delete global mocks in `afterAll` (`tests/importer/phase4-composable.test.ts`).
 
 ## Mocking
 
-**Current State:** No mocking framework configured
+**Framework:** Vitest `vi` timers (`vi.useFakeTimers`, `vi.setSystemTime`, `vi.useRealTimers`), manual lightweight fakes/stubs, and Playwright route/DOM interception (`page.route`, `page.addInitScript`, `page.emulateMedia`).
 
-**To Be Implemented Recommendation:**
-
-**Framework:** Vitest's built-in `vi` module
-
-**Patterns to Implement:**
-
-```typescript
-// Example: Mocking DOM APIs
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { copyToClipboard } from './useClipboard'
-
-describe('useClipboard', () => {
-  let createElementSpy: any
-  let appendChildSpy: any
-  let removeChildSpy: any
-
-  beforeEach(() => {
-    createElementSpy = vi.spyOn(document, 'createElement')
-    appendChildSpy = vi.spyOn(document.body, 'appendChild')
-    removeChildSpy = vi.spyOn(document.body, 'removeChild')
-    vi.spyOn(document, 'execCommand').mockReturnValue(true)
-  })
-
-  afterEach(() => {
-    vi.clearAllMocks()
-  })
-
-  it('copies text to clipboard', () => {
-    copyToClipboard('test-value')
-    expect(createElementSpy).toHaveBeenCalledWith('input')
-    expect(appendChildSpy).toHaveBeenCalled()
-    expect(removeChildSpy).toHaveBeenCalled()
-  })
-})
-```
+**Patterns:**
+- **Fake timers for time-window logic (`tests/assistant/guardrails.spec.ts`):**
+  ```typescript
+  vi.useFakeTimers()
+  const start = Date.now()
+  vi.setSystemTime(start)
+  try {
+    // advance time across burst & sliding windows
+    vi.setSystemTime(start + 61_000)
+    expect429(() => enforceRateLimit(event))
+  }
+  finally {
+    vi.useRealTimers()
+  }
+  ```
+- **Minimal H3 event stubs (`tests/assistant/guardrails.spec.ts`):**
+  ```typescript
+  function eventFor(ip: string): H3Event {
+    const headers = new Headers({ 'x-forwarded-for': ip })
+    const socket = { remoteAddress: ip }
+    return {
+      node: { req: { headers, socket } },
+      req: { headers, socket },
+    } as unknown as H3Event
+  }
+  ```
+- **Testing Nuxt composables in plain Vitest (`tests/importer/phase4-composable.test.ts`):** Because `vitest.config.ts` runs in pure `node` without the Nuxt test harness, `phase4-composable.test.ts` bundles `app/composables/useImported.ts` in `beforeAll` via `esbuild.buildSync` (rewriting `~~/` aliases), assigns a stub `globalThis.queryCollection`, and deletes it in `afterAll`.
+- **Network delay & browser API interception in Playwright (`tests/e2e/motion.spec.ts`, `tests/e2e/phase6.spec.ts`):** Use `page.route()` to hold route payloads for loading-mask visibility checks, `page.addInitScript()` to spy on `window.scrollTo` or `document.startViewTransition`, `page.evaluate()` to stub `window.print`, and `page.emulateMedia({ reducedMotion, media })` to verify reduced-motion and `@media print` behavior.
 
 **What to Mock:**
-- DOM APIs (`document.createElement`, `document.body.appendChild`, etc.)
-- API calls (fetch, axios, or $fetch in Nuxt)
-- External services (Resend email API, analytics, etc.)
-- Composable state when testing isolated logic
+- System time (`vi.useFakeTimers`) for rate-limit windows.
+- Nuxt runtime globals (`queryCollection`) and `H3Event` objects in pure Node unit tests.
+- Browser side effects (`window.print`) and artificial network latency (`page.route`) in Playwright specs.
+- Third-party analytics scripts (`/_vercel/insights/script.js`, `/_vercel/speed-insights/script.js`), stubbed with empty 200 JS responses by `scripts/serve-static.mjs` during E2E runs.
 
 **What NOT to Mock:**
-- Vue's reactivity system (use real `ref`, `computed`, etc.)
-- Nuxt routing (use `NuxtTestUtils` for route testing)
-- Component lifecycle hooks (let them run; test behavior not implementation)
-- Utility logic from same module (test integration)
+- The Notion importer filesystem pipeline: run `runImport()` against the real `notion-export/` directory (or a `fs.cpSync` copy in `os.tmpdir()`) rather than mocking `node:fs`.
+- Markdown/AST sanitization: run the real `@nuxtjs/mdc` parser (`parseAssistantMarkdown`) in `tests/assistant/markdown.spec.ts`.
+- Zod validation schemas: test real `frontmatterSchema` and `assistantRequestSchema` parsing directly.
+- Static site rendering in E2E: always test against the real prerendered `.output/public` served by `scripts/serve-static.mjs`.
 
 ## Fixtures and Factories
 
-**Current State:** No test fixtures or factories exist
-
-**To Be Implemented Recommendation:**
-
-**Location:** `tests/fixtures/` or `tests/factories/`
-
-**Test Data Pattern:**
-
-```typescript
-// tests/fixtures/navigation.ts
-export const mockNavigation = {
-  home: {
-    name: 'Home',
-    to: '/',
-    icon: 'lucide:home',
-  },
-  works: {
-    name: 'Works',
-    to: '/works',
-    icon: 'lucide:briefcase',
-  },
-}
-
-// Usage in test
-import { mockNavigation } from '~/../tests/fixtures/navigation'
-
-it('renders navigation items', () => {
-  const nav = getNavigation('home')
-  expect(nav).toEqual(mockNavigation)
-})
-```
-
-**Factory Pattern (if needed for dynamic test data):**
-
-```typescript
-// tests/factories/navigationFactory.ts
-export function createNavigation(overrides = {}) {
-  return {
-    name: 'Test Item',
-    to: '/test',
-    icon: 'lucide:test',
-    ...overrides,
+**Test Data:**
+- **Real export fixture:** Importer tests read directly from `notion-export/` (`const INPUT = path.resolve(__dirname, '../../notion-export')`) and write outputs to isolated temporary directories via `fs.mkdtempSync(path.join(os.tmpdir(), 'prefix-'))`. For destructive/negative tests (broken links, missing images), clone `notion-export/` with `fs.cpSync` via a `tmpCopy()` factory (`tests/importer/integrity.test.ts`):
+  ```typescript
+  function tmpCopy(): { input: string, out: string } {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'integrity-'))
+    const input = path.join(base, 'export')
+    fs.cpSync(INPUT, input, { recursive: true })
+    return { input, out: path.join(base, 'out') }
   }
-}
+  ```
+- **Inline factory builders:** Small domain objects (`samplePages: PageOut[]` in `tests/assistant/corpus.spec.ts`, `eventFor(ip)` in `tests/assistant/guardrails.spec.ts`, crafted `MDCRoot` ASTs in `tests/assistant/markdown.spec.ts`) are defined inline at the top of each test file.
+- **Generated artifact assertions:** `tests/assistant/llms.spec.ts`, `tests/assistant/pii.spec.ts`, and `tests/assistant/corpus.spec.ts` read committed generated artifacts (`public/llms.txt`, `public/llms-full.txt`, `server/assistant/corpus.generated.ts`, `content/en/**`) directly to enforce invariants.
+- **E2E catalog discovery:** `discoverImportedProjects()` in `tests/e2e/helpers.ts` parses `content/en/project/*.md` with `gray-matter` so E2E catalog tests stay synchronized with imported Notion records automatically.
+- **AI eval dataset:** `evals/reference-dataset.yaml` stores structured EN/DE evaluation prompts and assertions for Promptfoo Gate B.
 
-// Usage
-it('creates custom navigation item', () => {
-  const nav = createNavigation({ name: 'Custom' })
-  expect(nav.name).toBe('Custom')
-})
-```
+**Location:**
+- No dedicated `tests/fixtures/` folder exists; use `notion-export/`, committed `content/` + `public/` artifacts, inline builders, and `tests/e2e/helpers.ts`.
 
 ## Coverage
 
-**Current Requirements:** None enforced (no test framework)
-
-**To Be Implemented Recommendation:**
-
-**Target:** 70%+ coverage for critical paths (utils, composables, server routes)
-
-**Run Commands (to implement):**
-```bash
-npm run test                    # Run all tests
-npm run test -- --watch       # Watch mode
-npm run test:coverage         # Generate coverage report
-npm run test:ui               # Vitest UI dashboard
-```
-
-**Add to package.json:**
-```json
-{
-  "scripts": {
-    "test": "vitest",
-    "test:watch": "vitest --watch",
-    "test:coverage": "vitest --coverage",
-    "test:ui": "vitest --ui"
-  }
-}
-```
+**Requirements:** None enforced in `vitest.config.ts` or CI (`.github/workflows/deploy.yml` runs `pnpm test`, not `pnpm test:coverage`).
 
 **View Coverage:**
 ```bash
-npm run test:coverage
-# Then open coverage/index.html
+pnpm test:coverage
 ```
+Uses `@vitest/coverage-v8` (`5.1.2`); output writes to `coverage/` (ignored in `eslint.config.mjs`).
 
 ## Test Types
 
-**Unit Tests (to implement):**
-- Scope: Individual functions, composables, and utilities
-- Approach: Test function inputs/outputs in isolation
-- Example: `useNavigation.test.ts` testing `getNavigation()` logic
-- File location: Co-located with source (`app/utils/useNavigation.test.ts`)
+**Unit Tests (Vitest — `tests/importer/`, `tests/assistant/`):**
+- Pure functions, parsers, slugs, CSV parsing, markdown/AST sanitization, citation filtering, Zod schemas, rate-limiting guardrails, PII regex scanners, and static source-code hygiene checks (e.g., asserting `importer/` has zero network calls in `tests/importer/importer.test.ts` and `schemas/content-frontmatter.ts` imports only `zod` in `tests/importer/schema.test.ts`).
 
-**Integration Tests (to implement):**
-- Scope: Component interactions with stores, composables, and APIs
-- Approach: Mount components and test user interactions
-- Example: `AppLogo.test.vue` testing logo rendering and navigation
-- File location: Co-located with components (`app/components/AppLogo.test.vue`)
+**Integration Tests (Vitest — `tests/importer/`, `tests/assistant/`):**
+- Full offline importer execution (`runImport`), byte-for-byte determinism across two temp runs, DE override merging, generated `corpus.generated.ts` budget (< 40 KB) and route coverage, and `useImported` composable behavior via `esbuild` bundling.
 
-**E2E Tests (not currently used):**
-- **Status:** Not configured
-- **Recommendation:** Use Playwright or Cypress if needed for critical user flows
-- Would go in separate `e2e/` directory
-- Example: `e2e/homepage.spec.ts` for full homepage workflow
+**E2E Tests (Playwright — `tests/e2e/`):**
+- Configured in `playwright.config.ts` with `fullyParallel: true`, `forbidOnly: !!process.env.CI`, `retries: process.env.CI ? 1 : 0`, `reporter: 'list'`, and `trace: 'on-first-retry'`.
+- Automatically spawns `scripts/serve-static.mjs` against `.output/public` on `http://127.0.0.1:4173` (overridable via `E2E_PORT`).
+- Four browser profiles:
+  - `desktop` (`1280x800` Chromium)
+  - `mobile` (`375x812` Chromium with `hasTouch: true`, `isMobile: true`)
+  - `reduced-motion` (`1280x800`, `reducedMotion: 'reduce'`, runs `motion.spec.ts` only)
+  - `no-js` (`1280x800`, `javaScriptEnabled: false`, runs `motion.spec.ts` only)
+- Covers core route rendering, full EN/DE project catalog, SEO (`robots.txt`, sitemaps, `hreflang`, `noindex` policy), accessibility landmarks & focus rings, AOS scroll reveals & View Transitions, multi-theme switching & persistence, animated background viewports, printable CV & PDF artifact headers, legal pages, `llms.txt` content-type, and unconfigured AI assistant fallback.
 
-## Common Patterns (To Implement)
+**AI Evaluation Tests (Promptfoo — `evals/`):**
+- Offline-optional Gate B suite (`evals/promptfooconfig.yaml`) invoking `generateGroundedAnswer()` via `evals/generate-grounded-answer.ts`. Combines deterministic JS assertions (zero PII, allowlisted internal links, EN/DE language match) with 6 `llm-rubric` judges.
+
+**Static Build & Idempotency Shell Gates (`scripts/check-*.sh`):**
+- `scripts/check-idempotent.sh` (`pnpm check:idempotent`): re-runs `pnpm import:notion` and asserts clean `git diff --exit-code` and zero untracked files.
+- `scripts/check-leftovers.sh`, `scripts/check-phase4.sh`, `scripts/check-phase5.sh`, `scripts/check-phase6.sh`: verify `.output/public` static HTML and repo invariants against template leftovers, route coverage, and SEO rules.
+
+## Common Patterns
 
 **Async Testing:**
 ```typescript
-import { describe, it, expect } from 'vitest'
+// Vitest async parsing (tests/assistant/markdown.spec.ts)
+it('keeps allowlisted relative and same-host links as normalized internal anchors', async () => {
+  const md = 'See [Apollo](/en/works/apollo-kpi-dashboard?ref=1) and [CV](https://markuswagner.cloud/en/cv#top).'
+  const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
+  const links = collectElements(ast.children, 'a')
 
-describe('async operations', () => {
-  it('handles async data fetching', async () => {
-    // For Nuxt API calls, would test like:
-    const response = await $fetch('/api/emails/send')
-    expect(response).toBeDefined()
-  })
+  expect(links).toHaveLength(2)
+  expect(links[0]?.props?.href).toBe('/en/works/apollo-kpi-dashboard')
 })
+
+// Playwright async polling for CSS/animation state (tests/e2e/motion.spec.ts)
+await section.scrollIntoViewIfNeeded()
+await expect(section).toHaveClass(/aos-animate/)
+await expect.poll(
+  () => section.evaluate(el => Number.parseFloat(getComputedStyle(el).opacity)),
+  { timeout: 5_000 },
+).toBe(1)
 ```
 
 **Error Testing:**
 ```typescript
-import { describe, it, expect } from 'vitest'
+// Synchronous error matching (tests/importer/integrity.test.ts, tests/assistant/guardrails.spec.ts)
+expect(() => runImport(t)).toThrow(/unresolved Images ref nope\/missing\.jpg/)
+expect(() => trimAndValidateMessages([{ role: 'user', content: 'hello\u0000world' }]))
+  .toThrowError(/control characters/)
 
-describe('error handling', () => {
-  it('throws on invalid navigation type', () => {
-    expect(() => {
-      getNavigation('invalid' as any)
-    }).not.toThrow() // Current code returns []
-
-    // Or test that fallback works:
-    const result = getNavigation('invalid' as any)
-    expect(result).toEqual([])
-  })
-})
-```
-
-**Component Testing (Vue Test Utils):**
-```typescript
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
-import AppLogo from './AppLogo.vue'
-
-describe('AppLogo.vue', () => {
-  it('renders SVG', () => {
-    const wrapper = mount(AppLogo)
-    expect(wrapper.find('svg').exists()).toBe(true)
-  })
-})
-```
-
-## Linting During Tests
-
-**Current Setup:**
-- ESLint configured for both apps (see CONVENTIONS.md)
-- No test-specific linting rules
-
-**To Add:**
-- Pre-commit hook: Run ESLint before tests
-- CI/CD: Run lint before tests
-- Commands:
-  ```bash
-  npm run lint                  # Run ESLint
-  npm run lint:fix              # Auto-fix lint errors
-  npm run lint && npm run test  # Both checks
-  ```
-
-## CI/CD Validation
-
-**Current State:** No CI pipeline configured
-
-**GitHub Workflows:** `.github/workflows/` directory is empty
-
-**To Be Implemented:**
-
-**`.github/workflows/test.yml`:**
-```yaml
-name: Tests
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v2
-        with:
-          version: 11.29.0
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 20
-          cache: 'pnpm'
-      
-      - run: pnpm install
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm test:coverage
-      
-      - uses: codecov/codecov-action@v3
-        with:
-          files: ./coverage/coverage-final.json
+// Inspecting structured h3 HTTP errors (tests/assistant/guardrails.spec.ts)
+function expect429(fn: () => void) {
+  try {
+    fn()
+    throw new Error('expected 429')
+  }
+  catch (err: unknown) {
+    const e = err as { statusCode?: number, headers?: Record<string, string>, cause?: { headers?: Record<string, string> } }
+    expect(e.statusCode).toBe(429)
+    const headers = (e.headers ?? e.cause?.headers) as unknown
+    const retryAfter = headers instanceof Headers
+      ? headers.get('Retry-After')
+      : (headers as Record<string, string> | undefined)?.['Retry-After']
+    expect(retryAfter).toBeDefined()
+  }
+}
 ```
 
 ---
 
-*Testing analysis: 2026-12-06*
-
-## Summary
-
-**Current State:** No testing framework, no test files, no CI validation.
-
-**Priority Actions:**
-1. Install Vitest and @vue/test-utils
-2. Create `vitest.config.ts` in both apps
-3. Write tests for critical utilities (`useNavigation.ts`, `copyToClipboard.ts`)
-4. Add GitHub Actions workflow for lint + typecheck + test
-5. Set coverage target of 70% for new code
+*Testing analysis: 2026-12-21*

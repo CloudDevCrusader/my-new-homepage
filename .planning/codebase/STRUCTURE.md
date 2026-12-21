@@ -1,529 +1,237 @@
+---
+last_mapped_commit: 3c1402b356da8650a89e4dd4d4fcb46656c40a68
+last_mapped_at: 2026-12-21
+---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-21
 
 ## Directory Layout
 
-```
+```text
 my-new-homepage/
-├── .planning/                    # GSD project planning (created by this mapper)
-│   └── codebase/
-│       ├── ARCHITECTURE.md
-│       └── STRUCTURE.md
-├── .github/                      # GitHub workflows and config
-├── .vscode/                      # VS Code workspace settings
-├── README.md                     # Root placeholder (17 bytes)
-│
-├── my-canvas/                    # Full-featured portfolio application
-│   ├── app/
-│   │   ├── app.vue               # Root component with layout wrapper
-│   │   ├── app.config.ts         # App configuration (profile, socials, UI theme)
-│   │   ├── error.vue             # Nuxt error page fallback
-│   │   ├── pages/
-│   │   │   ├── [...slug].vue     # Catch-all dynamic router for all content
-│   │   │   └── articles/         # Article routes (prefix: /articles/)
-│   │   ├── layouts/
-│   │   │   └── default.vue       # Default layout wrapper
-│   │   ├── components/
-│   │   │   ├── layout/           # Layout-scoped components
-│   │   │   │   ├── Navbar.vue
-│   │   │   │   ├── Footer.vue
-│   │   │   │   └── ScrollToTop.vue
-│   │   │   ├── content/          # Feature-based sections
-│   │   │   │   ├── Home.vue
-│   │   │   │   ├── Works.vue
-│   │   │   │   ├── Writing.vue
-│   │   │   │   ├── About.vue
-│   │   │   │   ├── Contact.vue
-│   │   │   │   └── Experiences.vue
-│   │   │   ├── home/             # Home page specific components
-│   │   │   │   ├── ProfilePicture.vue
-│   │   │   │   ├── CTA.vue
-│   │   │   │   ├── Social.vue
-│   │   │   │   ├── Projects.vue
-│   │   │   │   └── Faq.vue
-│   │   │   ├── about/            # About page specific components
-│   │   │   │   ├── ProfilePicture.vue
-│   │   │   │   ├── Intro.vue
-│   │   │   │   └── Signature.vue
-│   │   │   ├── project/          # Project display components
-│   │   │   │   └── Card.vue
-│   │   │   ├── settings/         # Settings panel components
-│   │   │   │   ├── LanguageToggle.vue
-│   │   │   │   ├── Tools.vue
-│   │   │   │   └── Availability.vue
-│   │   │   ├── ArticleCard.vue   # Shared card component
-│   │   │   ├── NavList.vue       # Navigation list component
-│   │   │   ├── DotPattern.vue    # Background pattern decorator
-│   │   │   ├── Divider.vue       # Visual separator
-│   │   │   └── SpotlightButton.vue # Interactive button with spotlight effect
-│   │   ├── composables/
-│   │   │   └── useClipboard.ts   # Clipboard copy utility
-│   │   ├── utils/
-│   │   │   ├── useNavigation.ts  # Navigation helpers
-│   │   │   └── useString.ts      # String manipulation utilities
-│   │   └── assets/
-│   │       ├── style/            # CSS/Tailwind styles
-│   │       │   └── main.css
-│   │       └── icons/            # SVG/custom icons (27 subdirectories)
-│   │
-│   ├── server/
-│   │   ├── tsconfig.json         # Server-specific TypeScript config
-│   │   ├── api/
-│   │   │   └── hello.ts          # Demo API endpoint
-│   │   ├── emails/
-│   │   │   └── send.ts           # Email handler (Resend integration)
-│   │   └── routes/
-│   │       └── sitemap.xml.ts    # XML sitemap generator
-│   │
-│   ├── content/
-│   │   ├── stack.json            # Tech stack data (shared)
-│   │   ├── en/
-│   │   │   ├── 1.index.md        # Home content (prefix: /en)
-│   │   │   ├── 2.works.md
-│   │   │   ├── 3.writing.md
-│   │   │   ├── 4.about.md
-│   │   │   ├── 5.contact.md
-│   │   │   ├── projects/         # Project JSON data
-│   │   │   │   └── *.json        # Project definitions
-│   │   │   ├── faq.json
-│   │   │   └── articles/         # Blog articles
-│   │   │       ├── launch-your-portfolio.md
-│   │   │       ├── not-an-impostor.md
-│   │   │       └── 5-amazing-raycast-nuxt-snippets.md
-│   │   └── fr/
-│   │       ├── 1.index.md        # French home (prefix: /fr)
-│   │       ├── 2.works.md
-│   │       ├── 3.writing.md
-│   │       ├── 4.about.md
-│   │       ├── 5.contact.md
-│   │       ├── projects/
-│   │       ├── faq.json
-│   │       └── articles/
-│   │
-│   ├── i18n/
-│   │   ├── i18n.config.ts        # i18n configuration (prefix strategy)
-│   │   └── locales/
-│   │       ├── en.json           # English translations
-│   │       └── fr.json           # French translations
-│   │
-│   ├── content.config.ts         # @nuxt/content collection definitions
-│   ├── nuxt.config.ts            # Main Nuxt config (modules, routes, dev tools)
-│   ├── nuxt.schema.ts            # Nuxt schema definition
-│   ├── package.json              # Dependencies (Nuxt, UI, i18n, Resend, etc.)
-│   ├── pnpm-lock.yaml            # Lockfile
-│   ├── pnpm-workspace.yaml       # pnpm workspace config
-│   ├── tsconfig.json             # TypeScript config
-│   ├── eslint.config.mjs         # ESLint configuration
-│   ├── .editorconfig             # Editor settings
-│   ├── .gitignore
-│   ├── LICENSE
-│   ├── README.md
-│   ├── renovate.json             # Automated dependency updates
-│   ├── Dockerfile                # Docker image definition
-│   ├── docker-compose.*.yml      # Docker Compose for local/community
-│   ├── .env.example              # Environment variable template
-│   ├── .nuxt/                    # Build artifacts (generated)
-│   ├── .data/                    # Local data/cache
-│   ├── .config/                  # Configuration directory
-│   ├── public/                   # Static assets (favicons, etc.)
-│   └── node_modules/             # Dependencies (pnpm)
-│
-├── markuswagner.cloud/           # Simple Nuxt UI starter template
-│   ├── app/
-│   │   ├── app.vue               # Root component (UApp wrapper)
-│   │   ├── app.config.ts         # Basic app configuration
-│   │   ├── pages/
-│   │   │   └── index.vue         # Landing page (single page)
-│   │   ├── components/
-│   │   │   ├── AppLogo.vue       # Logo component
-│   │   │   └── TemplateMenu.vue  # Header menu
-│   │   └── assets/
-│   │       └── css/
-│   │           └── main.css
-│   │
-│   ├── nuxt.config.ts            # Minimal Nuxt config (UI focused)
-│   ├── package.json              # Dependencies (Nuxt, UI only)
-│   ├── pnpm-lock.yaml
-│   ├── pnpm-workspace.yaml
-│   ├── tsconfig.json
-│   ├── eslint.config.mjs
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── LICENSE
-│   ├── README.md
-│   ├── renovate.json
-│   ├── .nuxt/                    # Build artifacts (generated)
-│   ├── .vitehub/                 # ViteHub artifacts (generated)
-│   ├── public/                   # Static assets
-│   └── node_modules/             # Dependencies
-│
-└── notion-export/                # Reference portfolio material (archived)
-    └── Markus Wagner's Portfolio/
-        └── [Notion page directories and assets]
+├── app/                          # Nuxt 4 application source (pages, components, composables, plugins, assets)
+│   ├── assets/                   # Custom SVG icon collection (`icons/`) and Tailwind/theme CSS (`style/`)
+│   ├── components/               # Auto-imported Vue SFCs grouped by domain (`about/`, `content/`, `experience/`, `home/`, `layout/`, `mdc/`, `project/`, `settings/`)
+│   ├── composables/              # Auto-imported Vue composables (`useImported.ts`, `usePortfolioAssistant.ts`, `usePortfolioTheme.ts`, etc.)
+│   ├── directives/               # Reserved Nuxt directives directory (currently empty)
+│   ├── layouts/                  # Nuxt layout shells (`default.vue`)
+│   ├── pages/                    # File-based routes (`[...slug].vue`, `cv.vue`, `experience.vue`, `works/`, `writing/`, legal pages)
+│   ├── plugins/                  # Client-only Nuxt plugins (`theme.client.ts`, `route-loading.client.ts`, `aos-refresh.client.ts`)
+│   ├── utils/                    # Auto-imported pure helpers (`themes.ts`, `assistantMarkdown.ts`, `useNavigation.ts`, `useString.ts`)
+│   ├── app.config.ts             # Global portfolio metadata and Nuxt UI theme/prose defaults
+│   ├── app.vue                   # Root Vue shell (`<UApp>`, background, layout, route-loading mask)
+│   └── error.vue                 # Custom locale-aware error page
+├── content/                      # Nuxt Content v3 localized Markdown collections (`en/`, `de/`)
+│   ├── en/                       # Hand-authored MDC pages (`1.index.md`, `4.about.md`, `5.contact.md`) + importer-generated type folders
+│   └── de/                       # Hand-authored German MDC pages + German override-generated type folders (`education/`, `profile/`)
+├── i18n/                         # `@nuxtjs/i18n` config (`i18n.config.ts`) and EN/DE JSON dictionaries (`locales/{en,de}/`)
+├── schemas/                      # Dependency-free shared Zod v4 contracts (`content-frontmatter.ts`, `assistant.ts`)
+├── server/                       # Conditionally registered Nitro handlers (`assistant/`, `emails/`) + generated AI corpus
+├── importer/                     # Offline Notion-to-Content/Corpus/llms.txt ETL pipeline (`cli.ts`, `run.ts`, `overrides/de/`)
+├── evals/                        # Promptfoo grounded-answer eval suite (`promptfooconfig.yaml`, `reference-dataset.yaml`, `generate-grounded-answer.ts`)
+├── scripts/                      # Build, verification, CV PDF generation (`generate-cv-pdf.mjs`), and static E2E server (`serve-static.mjs`)
+├── tests/                        # Automated tests split by domain (`assistant/`, `importer/`, `e2e/`)
+├── public/                       # Static assets served from root (`notion/`, `cv/`, `assets/`, `llms.txt`, `llms-full.txt`, favicons)
+├── notion-export/                # Read-only Notion export source of truth (never edit manually)
+├── docs/                         # Reference documents (`Resume_2025-de-DE-v4.pdf`)
+├── .github/                      # Copilot instructions and CI/CD workflows (`deploy.yml`, `pages.yml`)
+├── components/                   # Stray root-level component (`SkeletonAsyncLoader.vue`) outside `app/components/`
+├── my-canvas/                    # Untouched local upstream Canvas template reference (do not edit)
+├── markuswagner.cloud/           # Legacy nested artifact directory (contains only `.nuxt/` and `node_modules/`)
+├── src/                          # Unused Python `uv` scaffold (`src/my_new_homepage/__init__.py`)
+├── content.config.ts             # Nuxt Content v3 collection definitions (14 collections)
+├── nuxt.config.ts                # Nuxt 4, i18n, SEO, MDC, prerender, and conditional Nitro hook config
+├── package.json                  # pnpm scripts and dependencies (`markuswagner-cloud`)
+├── tsconfig.json                 # TypeScript project references pointing into `.nuxt/tsconfig.*.json`
+├── vitest.config.ts              # Vitest unit/spec runner config
+├── playwright.config.ts          # Playwright E2E runner config (desktop, mobile, reduced-motion, no-js)
+└── eslint.config.mjs             # Nuxt ESLint flat configuration
 ```
-
----
 
 ## Directory Purposes
 
-### **Root Level**
+**`app/`:**
+- Purpose: Primary Nuxt 4 frontend application (`srcDir`).
+- Contains: Vue pages, layouts, domain components, composables, client plugins, pure utilities, CSS/SCSS, and custom SVG icons.
+- Key files: `app/app.vue`, `app/app.config.ts`, `app/error.vue`, `app/layouts/default.vue`, `app/assets/style/main.css`.
 
-**`.planning/`**
-- Purpose: GSD project planning and analysis documents
-- Contains: ARCHITECTURE.md, STRUCTURE.md, and future codebase maps
+**`app/components/`:**
+- Purpose: Auto-imported Vue components. Subdirectory names act as Nuxt auto-import prefixes (e.g., `app/components/home/Intro.vue` → `<HomeIntro />`, `app/components/layout/Navbar.vue` → `<LayoutNavbar />`).
+- Contains:
+  - `app/components/content/`: MDC block components invoked directly from Markdown (`Home.vue`, `About.vue`, `Contact.vue`, `Experiences.vue`).
+  - `app/components/mdc/`: Safe Markdown prose overrides (`ProseA.vue`, `ProseImg.vue`, `ProsePre.vue`, `ProseCode.vue`, `ProseBlockquote.vue`).
+  - `app/components/home/`, `about/`, `experience/`, `project/`, `layout/`, `settings/`: Feature-scoped UI sections and controls.
+  - Root `app/components/`: Shared primitives (`AssistantDrawer.vue`, `AssistantMessage.vue`, `FolioMeta.vue`, `SpotlightCard.vue`, `SpotlightButton.vue`, `Divider.vue`, `LoadingSpinner.vue`, `Logo.vue`).
+- Key files: `app/components/AssistantDrawer.vue`, `app/components/AssistantMessage.vue`, `app/components/FolioMeta.vue`, `app/components/project/Detail.vue`, `app/components/project/ImportedList.vue`, `app/components/experience/Timeline.vue`.
 
-**`.github/`**
-- Purpose: GitHub Actions workflows and configuration
-- Contains: CI/CD pipeline definitions
+**`app/pages/`:**
+- Purpose: File-based Nuxt routes (all automatically prefixed with `/en` and `/de` by `@nuxtjs/i18n`).
+- Contains: Catch-all MDC page (`[...slug].vue`), project catalog/detail pages (`works/index.vue`, `works/[slug].vue`, `writing/index.vue`, `writing/[slug].vue`), timeline (`experience.vue`), printable CV (`cv.vue`), and German legal pages (`impressum.vue`, `datenschutz.vue`).
+- Key files: `app/pages/[...slug].vue`, `app/pages/cv.vue`, `app/pages/works/[slug].vue`, `app/pages/writing/[slug].vue`.
 
-**`.vscode/`**
-- Purpose: VS Code workspace configuration
-- Contains: Editor settings, extensions recommendations
+**`app/composables/` & `app/utils/`:**
+- Purpose: Auto-imported reactive logic and pure utilities shared across pages and components.
+- Contains: Content query layer (`useImported.ts`), AI chat client (`usePortfolioAssistant.ts`), theme state (`usePortfolioTheme.ts`), baseURL path helper (`useAssetPath.ts`), clipboard helper (`useClipboard.ts`), theme registry (`themes.ts`), Markdown AST sanitizer (`assistantMarkdown.ts`), navigation items (`useNavigation.ts`), string helpers (`useString.ts`).
+- Key files: `app/composables/useImported.ts`, `app/composables/usePortfolioAssistant.ts`, `app/composables/usePortfolioTheme.ts`, `app/utils/assistantMarkdown.ts`.
 
-**`notion-export/`**
-- Purpose: Archived portfolio reference material from Notion export
-- Status: Read-only; not part of active applications
+**`app/plugins/`:**
+- Purpose: Client-only startup hooks and router lifecycle integration.
+- Contains: `theme.client.ts` (hydrates saved `localStorage` theme), `route-loading.client.ts` (delayed loading mask + View Transition skip), `aos-refresh.client.ts` (`enforce: 'pre'` AOS settlement).
 
----
+**`content/`:**
+- Purpose: Source Markdown files indexed by `@nuxt/content` into SQLite collections defined in `content.config.ts`.
+- Contains:
+  - Hand-authored MDC pages: `content/{en,de}/1.index.md`, `content/{en,de}/4.about.md`, `content/{en,de}/5.contact.md`.
+  - Importer-owned directories (overwritten on `pnpm import:notion`): `content/en/{certifications,education,experience,profile,project,skills}/*.md` and `content/de/{education,profile}/*.md`.
+- Key files: `content/en/1.index.md`, `content/en/profile/profile.md`, `content/en/skills/skills.md`, `content/de/profile/profile.md`.
 
-### **my-canvas/ (Full Portfolio Application)**
+**`importer/`:**
+- Purpose: Deterministic offline ETL pipeline transforming `notion-export/` and German overrides into application content and AI corpus artifacts.
+- Contains: CLI (`cli.ts`), orchestrator (`run.ts`), parsers/splitters (`discover.ts`, `split.ts`, `experience.ts`, `profile.ts`, `csv.ts`, `merge.ts`), sanitizers/rewriters (`clean.ts`, `slug.ts`, `assets.ts`, `links.ts`), override loader (`overrides.ts`, `overrides/de/`), output emitters (`write.ts`, `llms.ts`, `corpus.ts`, `report.ts`), and PII allowlist (`contact-allowlist.json`).
+- Key files: `importer/cli.ts`, `importer/run.ts`, `importer/corpus.ts`, `importer/llms.ts`, `importer/overrides.ts`, `importer/contact-allowlist.json`.
 
-#### **app/ — Frontend UI Layer**
+**`schemas/`:**
+- Purpose: Dependency-free (Zod v4 only) schema contracts shared by `importer/`, `content.config.ts`, `app/`, `server/`, and `evals/`.
+- Contains: `schemas/content-frontmatter.ts`, `schemas/assistant.ts`.
 
-**Purpose:** Vue 3 components, pages, and layouts for the portfolio
+**`server/`:**
+- Purpose: Conditional Nitro serverless endpoints and assistant runtime modules. Handlers are intentionally kept outside `server/api/` so `nuxt.config.ts` registers them only when required API keys exist.
+- Contains:
+  - `server/assistant/`: `chat.ts`, `generate.ts`, `guardrails.ts`, `prompt.ts`, `provider.ts`, `citations.ts`, `corpus.generated.ts`.
+  - `server/emails/`: `send.ts`.
+  - `server/tsconfig.json`.
 
-**Key subdirectories:**
-- `pages/` — File-based routing (Nuxt convention)
-  - `[...slug].vue` — Catch-all handler for all content routes
-  - `articles/` — Article collection (optional prefix route)
-- `../../markuswagner.cloud/components` — Vue components organized by feature domain
-  - `layout/` — Reusable layout components (navbar, footer)
-  - `content/` — Full-page section components (Home, Works, About, etc.)
-  - `home/`, `about/`, `project/`, `settings/` — Feature-specific sub-components
-- `composables/` — Reusable composition functions (Vue 3 composables)
-- `utils/` — Non-reactive utility functions
-- `assets/` — Static styles and icons
+**`i18n/`:**
+- Purpose: Static UI localization catalogs for English and German.
+- Contains: `i18n/i18n.config.ts`, `i18n/locales/messages.ts`, and domain JSON files (`contact.json`, `cv.json`, `global.json`, `legal.json`, `navigation.json`, `writing.json`) under `i18n/locales/en/` and `i18n/locales/de/`.
 
-#### **server/ — Backend Layer**
+**`public/`:**
+- Purpose: Static files copied verbatim to `.output/public/`.
+- Contains: Importer-managed media (`public/notion/`), generated LLM discovery files (`public/llms.txt`, `public/llms-full.txt`), generated CV PDFs (`public/cv/markus-wagner-cv-{en,de}.pdf`), signature SVGs (`public/assets/`), OG image (`public/og.png`), and favicons/webmanifest.
 
-**Purpose:** Nitro server handlers, API endpoints, and routes
+**`scripts/`:**
+- Purpose: Build helpers, static server for Playwright, CV PDF generation, and shell verification gates.
+- Contains: `scripts/generate-cv-pdf.mjs`, `scripts/serve-static.mjs`, `scripts/check-idempotent.sh`, `scripts/check-leftovers.sh`, `scripts/check-phase4.sh`, `scripts/check-phase5.sh`, `scripts/check-phase6.sh`.
 
-**Key subdirectories:**
-- `api/` — API endpoint handlers (H3 convention: `{route}.ts`)
-  - Becomes `/api/{route}` endpoints
-- `emails/` — Email-specific handlers
-  - `send.ts` — Contact form email via Resend
-- `routes/` — Server routes (XML, RSS, etc.)
-  - `sitemap.xml.ts` — Generates `/sitemap.xml`
-
-#### **content/ — Content Data Layer**
-
-**Purpose:** Markdown-driven content source with Zod schema validation
-
-**Key subdirectories:**
-- `en/` and `fr/` — Language-prefixed content
-  - `{order}.{name}.md` — Numbered page files (1.index.md, 2.works.md, etc.)
-  - `articles/` — Blog post collection
-  - `projects/` — Project JSON data
-  - `faq.json`, `stack.json` — Configuration/data files
-- Collections defined in `content.config.ts`
-
-#### **i18n/ — Internationalization**
-
-**Purpose:** Multi-language support (English, French)
-
-**Strategy:** Prefix routing (`/en/...`, `/fr/...`)
-
-#### **Configuration Files**
-
-**Core:**
-- `nuxt.config.ts` — Nuxt framework configuration
-  - Modules: @nuxt/ui, @nuxtjs/i18n, @nuxt/content, Resend, etc.
-  - Routes: Prerender `/` home
-  - Dev tools: Enabled
-  - Tailwind CSS v4
-
-- `content.config.ts` — @nuxt/content schema definitions
-  - Collections: content_en, content_fr, articles_en, articles_fr, projects_en, projects_fr, stack, faq_en, faq_fr
-  - Zod validation for all collections
-
-- `app/app.config.ts` — Runtime app configuration
-  - Profile: name, email, phone, picture
-  - Socials: GitHub, Twitter, LinkedIn, etc.
-  - SEO metadata
-
-**Tooling:**
-- `tsconfig.json` — TypeScript configuration
-- `eslint.config.mjs` — ESLint rules and plugins
-- `.editorconfig` — Editor formatting consistency
-- `renovate.json` — Automated dependency updates
-- `.env.example` — Environment variable template
-
----
-
-### **markuswagner.cloud/ (Starter Template)**
-
-#### **app/ — Minimal Frontend**
-
-**Purpose:** Simple landing page with Nuxt UI components
-
-**Structure:**
-- `pages/index.vue` — Single landing page (/)
-- `../../markuswagner.cloud/components` — Minimal components (AppLogo, TemplateMenu)
-- `app.vue` — Root component (UHeader, UMain, UFooter wrapper)
-- `app.config.ts` — Basic SEO setup
-- `assets/css/main.css` — Tailwind styling
-
-#### **Configuration Files**
-
-**Core:**
-- `nuxt.config.ts` — Minimal Nuxt setup
-  - Modules: @nuxt/ui only (no content, no i18n)
-  - Routing: Default file-based
-
-**Tooling:**
-- Same as my-canvas (tsconfig.json, eslint.config.mjs, etc.)
-
----
-
-## Naming Conventions
-
-### **Files**
-
-**Vue Components:**
-- **PascalCase:** `Navbar.vue`, `ProjectCard.vue`, `LanguageToggle.vue`
-- Location determines scope: `../../markuswagner.cloud/components` is global, `../../markuswagner.cloud/components` is feature-scoped
-
-**Composables:**
-- **camelCase with `use` prefix:** `useClipboard.ts`, `useNavigation.ts`
-- Stored in `app/composables/`
-
-**Utils:**
-- **camelCase with `use` prefix (or no prefix):** `useString.ts`, `useNavigation.ts`
-- Stored in `app/utils/`
-
-**Server Endpoints:**
-- **kebab-case or camelCase:** `send.ts` (in `server/emails/`), `hello.ts` (in `server/api/`)
-- Becomes route: `server/emails/send.ts` → POST `/api/emails/send` (Nitro convention)
-
-**Content Pages:**
-- **Numbered with prefix:** `1.index.md`, `2.works.md`, `3.writing.md`, etc.
-- Number controls menu order
-- Becomes route: `content/en/1.index.md` → `/en/`
-
-**Content Articles:**
-- **kebab-case:** `launch-your-portfolio.md`, `not-an-impostor.md`
-- Becomes route: `content/en/articles/launch-your-portfolio.md` → `/en/articles/launch-your-portfolio`
-
-### **Directories**
-
-**Component Folders:**
-- **PascalCase (feature-based):** `../../markuswagner.cloud/components`, `../../markuswagner.cloud/components`, `../../markuswagner.cloud/components`
-- **Purpose: Organize by scope and feature domain**
-
-**Content Folders:**
-- **lowercase or kebab-case:** `content/en/`, `content/en/articles/`
-- **Language then section: en/articles/, fr/projects/**
-
-**TypeScript/Server:**
-- **lowercase or camelCase:** `server/api/`, `server/emails/`, `app/composables/`
-
----
+**`tests/` & `evals/`:**
+- Purpose: Automated Vitest unit/contract tests, Playwright E2E suites, and Promptfoo AI grounding evaluations.
+- Contains:
+  - `tests/assistant/`: Unit/spec tests for corpus, citations, guardrails, `llms.txt`, Markdown sanitization, and PII screening.
+  - `tests/importer/`: Unit/integration tests for CSV, schema, merging, overrides, experience/profile splitting, and idempotency.
+  - `tests/e2e/`: Playwright browser tests against `.output/public` (`portfolio.spec.ts`, `navigation-and-i18n.spec.ts`, `journeys-and-interactions.spec.ts`, `themes.spec.ts`, `motion.spec.ts`, `background.spec.ts`, `catalog-seo-a11y.spec.ts`, `phase6.spec.ts`, `phase7.spec.ts`, `helpers.ts`).
+  - `evals/`: `promptfooconfig.yaml`, `reference-dataset.yaml`, `generate-grounded-answer.ts`.
 
 ## Key File Locations
 
-### **Entry Points**
+**Entry Points:**
+- `app/app.vue`: Root Vue shell and route-loading overlay
+- `app/layouts/default.vue`: Persistent chrome, i18n SEO `<head>`, and `<AssistantDrawer>`
+- `app/pages/[...slug].vue`: Catch-all renderer for localized MDC pages (`/en`, `/de`, `/about`, `/contact`)
+- `importer/cli.ts`: CLI entry point for `pnpm import:notion`
+- `server/assistant/chat.ts`: Conditional `POST /api/assistant` streaming Nitro handler
+- `server/emails/send.ts`: Conditional `POST /api/emails/send` Resend Nitro handler
 
-| Path | Purpose |
-|------|---------|
-| `my-canvas/app/app.vue` | Root Vue component (all pages render here) |
-| `markuswagner.cloud/app/app.vue` | Simple root component (single page) |
-| `my-canvas/nuxt.config.ts` | Nuxt framework bootstrap and module loading |
-| `markuswagner.cloud/nuxt.config.ts` | Minimal Nuxt setup |
+**Configuration:**
+- `nuxt.config.ts`: Modules, i18n, MDC, runtimeConfig, prerender routes, conditional Nitro hooks
+- `content.config.ts`: Nuxt Content v3 collection registry (12 imported + 2 MDC page collections)
+- `app/app.config.ts`: Profile metadata, SEO defaults, Nuxt UI palette & prose styling
+- `i18n/i18n.config.ts` & `i18n/locales/messages.ts`: Localization wiring
+- `eslint.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`: Linting, TS project refs, and test runners
+- `.github/workflows/deploy.yml` & `.github/workflows/pages.yml`: CI verification + Vercel and GitHub Pages deployment pipelines
 
-### **Page & Routing**
+**Core Logic:**
+- `schemas/content-frontmatter.ts` & `schemas/assistant.ts`: Shared Zod v4 data contracts
+- `app/composables/useImported.ts`: Allowlisted Nuxt Content queries with EN fallback & `hasFallback` tracking
+- `app/composables/usePortfolioAssistant.ts` & `app/utils/assistantMarkdown.ts`: Client AI chat + Markdown AST sanitization
+- `app/composables/usePortfolioTheme.ts` & `app/utils/themes.ts`: 5-theme palette engine
+- `importer/run.ts`: Notion ETL orchestration
+- `server/assistant/prompt.ts`, `guardrails.ts`, `citations.ts`, `provider.ts`: Server AI pipeline
 
-| Path | Route |
-|------|-------|
-| `my-canvas/app/pages/[...slug].vue` | `/en/*` and `/fr/*` (catch-all) |
-| `markuswagner.cloud/app/pages/index.vue` | `/` (single page) |
-| `my-canvas/server/routes/sitemap.xml.ts` | `/sitemap.xml` |
+**Testing:**
+- `tests/importer/*.test.ts`: Vitest importer & schema tests
+- `tests/assistant/*.{test,spec}.ts`: Vitest assistant guardrail, citation, corpus, and sanitization tests
+- `tests/e2e/*.spec.ts`: Playwright E2E tests served via `scripts/serve-static.mjs`
+- `evals/promptfooconfig.yaml`: Promptfoo AI grounding evaluation suite
 
-### **Configuration**
+## Naming Conventions
 
-| Path | Purpose |
-|------|---------|
-| `my-canvas/app/app.config.ts` | Profile, socials, UI theming |
-| `markuswagner.cloud/app/app.config.ts` | Basic SEO |
-| `my-canvas/content.config.ts` | @nuxt/content collection schemas |
-| `my-canvas/i18n/i18n.config.ts` | Locale strategy (prefix) |
-| `my-canvas/i18n/locales/en.json` | English message catalog |
+**Files:**
+- Vue components: `PascalCase.vue` inside feature directories (`app/components/experience/TimelineItem.vue`, `app/components/project/ImportedList.vue`)
+- Vue pages: `kebab-case.vue` or Nuxt dynamic bracket syntax (`app/pages/experience.vue`, `app/pages/works/[slug].vue`, `app/pages/[...slug].vue`)
+- Composables: `useCamelCase.ts` (`app/composables/useImported.ts`, `app/composables/usePortfolioTheme.ts`)
+- Client-only Nuxt plugins: `kebab-case.client.ts` (`app/plugins/aos-refresh.client.ts`, `app/plugins/route-loading.client.ts`)
+- Utilities, schemas, importer, server modules: `camelCase.ts` or `kebab-case.ts` (`app/utils/assistantMarkdown.ts`, `schemas/content-frontmatter.ts`, `server/assistant/corpus.generated.ts`)
+- Hand-authored MDC pages: numeric order prefix `<n>.<slug>.md` (`content/en/1.index.md`, `content/en/4.about.md`, `content/en/5.contact.md`)
+- Imported content records: slugified `kebab-case.md` (`content/en/project/apollo-kpi-dashboard.md`, `content/en/experience/dtad-gmbh-2023-11.md`)
+- Unit tests: `*.test.ts` (importer & citations) and `*.spec.ts` (assistant specs & Playwright E2E)
 
-### **Core Logic**
-
-| Path | Purpose |
-|------|---------|
-| `my-canvas/app/composables/useClipboard.ts` | Copy-to-clipboard utility |
-| `my-canvas/app/utils/useNavigation.ts` | Navigation helpers |
-| `my-canvas/app/utils/useString.ts` | String utilities |
-| `my-canvas/server/emails/send.ts` | Resend email handler |
-| `my-canvas/server/api/hello.ts` | Demo API endpoint |
-
-### **Styling**
-
-| Path | Purpose |
-|------|---------|
-| `my-canvas/app/assets/style/main.css` | Global Tailwind + custom styles |
-| `markuswagner.cloud/app/assets/css/main.css` | Simple Tailwind |
-
----
+**Directories:**
+- All source directories use lowercase singular or domain `kebab-case`: `app/components/project/`, `app/components/experience/`, `content/en/project/`, `importer/overrides/de/`
+- Generated Nuxt Content collections use `<type>_<locale>` (e.g., `project_en`, `experience_de`, `content_en`)
 
 ## Where to Add New Code
 
-### **New Page / Content Route (my-canvas)**
+**New Route / Page:**
+- Dedicated Vue page: `app/pages/<route>.vue` (automatically localized at `/en/<route>` and `/de/<route>` via `@nuxtjs/i18n`)
+- Hand-authored MDC page: add matching `content/en/<n>.<slug>.md` and `content/de/<n>.<slug>.md` (and optional MDC block component in `app/components/content/<Name>.vue`)
+- Prerendering: add static seed routes to `nitro.prerender.routes` in `nuxt.config.ts` if not reachable by link crawling
+- Tests: add E2E coverage in `tests/e2e/`
 
-**Add to:** `content/en/{order}.{name}.md` (then `content/fr/{order}.{name}.md`)
+**New Portfolio Content or German Translation:**
+- Never hand-edit files inside `content/{en,de}/{experience,education,skills,certifications,project,profile}/` — they are deleted and rewritten by `pnpm import:notion`.
+- New German translation for an imported record: add `importer/overrides/de/<type>/<id>.md` matching an existing English record ID, then run `pnpm import:notion`.
+- New UI copy keys: add matching keys to `i18n/locales/en/<domain>.json` and `i18n/locales/de/<domain>.json` (and wire any new JSON file in `i18n/locales/messages.ts`).
+- New frontmatter field: update `schemas/content-frontmatter.ts` first, then importer extraction in `importer/`, then UI rendering in `app/`.
 
-**Example:** New "Services" page
-```
-content/en/3.5.services.md   # Will become /en/services route
-content/fr/3.5.services.md   # Will become /fr/services route
-```
+**New UI Component:**
+- Feature-specific component: `app/components/<domain>/<ComponentName>.vue` (auto-imported as `<DomainComponentName />`)
+- Shared UI primitive: `app/components/<ComponentName>.vue`
+- Custom SVG icon: drop SVG into `app/assets/icons/<name>.svg` and reference as `custom:<name>` via `<UIcon>`
 
-**Then:**
-- Add component if page needs custom layout: `app/components/content/Services.vue`
-- Update navigation: Modify `useNavigation.ts` or add route metadata to markdown frontmatter
+**New Composable, Plugin, or Utility:**
+- Reactive composable: `app/composables/use<Name>.ts`
+- Pure helper: `app/utils/<name>.ts`
+- Client-only plugin: `app/plugins/<name>.client.ts`
 
-### **New Component (my-canvas)**
-
-**Location depends on scope:**
-- **Global, used in many pages:** `app/components/{ComponentName}.vue`
-- **Feature-specific (e.g., home page only):** `app/components/home/{ComponentName}.vue`
-- **Layout-scoped (navbar, footer):** `app/components/layout/{ComponentName}.vue`
-- **Content section wrapper:** `app/components/content/{SectionName}.vue`
-
-**Example:**
-```
-app/components/home/TestimonialCard.vue    # Home-specific
-app/components/project/Review.vue          # Project-specific
-app/components/layout/Sidebar.vue          # Shared layout
-```
-
-### **New Composable / Utility (my-canvas)**
-
-**Composable (reactive/stateful):**
-- **Location:** `app/composables/use{Name}.ts`
-- **Example:** `app/composables/useFormValidation.ts`
-
-**Utility (pure functions):**
-- **Location:** `app/utils/{name}.ts` or `app/utils/use{Name}.ts`
-- **Example:** `app/utils/formatDate.ts`, `app/utils/useNavigation.ts`
-
-### **New Server Endpoint (my-canvas)**
-
-**Type: API Endpoint**
-- **Location:** `server/api/{name}.ts`
-- **Route:** `/api/{name}` (auto-generated by Nitro)
-- **Example:** `server/api/projects.ts` → GET `/api/projects`
-
-**Type: Custom Route**
-- **Location:** `server/routes/{path}.{ext}.ts`
-- **Example:** `server/routes/robots.txt.ts` → GET `/robots.txt`
-
-### **New Server Email Handler (my-canvas)**
-
-**Location:** `server/emails/{event}.ts`
-
-**Hook in nuxt.config.ts:**
-```typescript
-hooks: {
-  'nitro:config': (config) => {
-    config.handlers?.push({
-      method: 'post',
-      route: '/api/emails/newsletter',
-      handler: '~~/server/emails/newsletter.ts',
-    })
-  },
-}
-```
-
-### **New Page (markuswagner.cloud)**
-
-**Location:** `app/pages/{name}.vue` (or `app/pages/{name}/index.vue`)
-
-**Example:** New about page
-```
-app/pages/about.vue           # Route: /about
-app/pages/projects/index.vue  # Route: /projects
-```
-
-### **New i18n Translation String (my-canvas)**
-
-**Location:** `i18n/locales/{locale}.json`
-
-**Add key-value pair:**
-```json
-{
-  "nav.services": "Services",
-  "nav.services_fr": "Services"
-}
-```
-
-**Use in component:**
-```vue
-<script setup>
-const { t } = useI18n()
-</script>
-<template>
-  <span>{{ t('nav.services') }}</span>
-</template>
-```
-
----
+**New Server Endpoint or AI Assistant Capability:**
+- Conditional API handler: place under `server/<feature>/<handler>.ts` (not `server/api/` if static builds must omit it) and register conditionally in `nuxt.config.ts` `hooks['nitro:config']`
+- Request/response schema: add Zod v4 schema in `schemas/<feature>.ts`
+- New AI provider: add a `case` branch in `server/assistant/provider.ts` (`createAssistantModel`)
+- Tests: add Vitest tests in `tests/assistant/` or `tests/importer/`
 
 ## Special Directories
 
-### **Generated Directories (Do Not Commit)**
+**`notion-export/`:**
+- Purpose: Authoritative read-only Notion Markdown/CSV/asset export for Markus Wagner's portfolio.
+- Generated: No (upstream manual export).
+- Committed: Yes. Never modify directly; transform via `importer/`.
 
-| Directory | Generated By | Purpose | Committed? |
-|-----------|-------------|---------|-----------|
-| `.nuxt/` | Nuxt | Build cache and type definitions | No |
-| `.vitehub/` | ViteHub | Dev server artifacts | No |
-| `node_modules/` | pnpm | Installed dependencies | No |
+**`content/{en,de}/{experience,education,skills,certifications,project,profile}/`:**
+- Purpose: Importer-owned localized Markdown collections consumed by `@nuxt/content`.
+- Generated: Yes (`pnpm import:notion`).
+- Committed: Yes. Overwritten on every importer run (`resetGenerated()`).
 
-### **Generated Directories (Shared Artifacts)**
+**`public/notion/`, `public/llms.txt`, `public/llms-full.txt`, `server/assistant/corpus.generated.ts`, `import-report.md`:**
+- Purpose: Deterministic importer outputs (copied portfolio media, LLM discovery docs, compiled assistant corpus + route allowlist, import audit report).
+- Generated: Yes (`pnpm import:notion`).
+- Committed: Yes. Verify determinism with `pnpm check:idempotent`.
 
-| Directory | Contents | Committed? |
-|-----------|----------|-----------|
-| `.data/` | Local runtime data | No (but config may be) |
-| `.config/` | Runtime configuration | May contain tracked config files |
+**`public/cv/`:**
+- Purpose: Pre-generated printable A4 CV PDFs (`markus-wagner-cv-en.pdf`, `markus-wagner-cv-de.pdf`).
+- Generated: Yes (`pnpm generate && pnpm generate:cv`).
+- Committed: Yes.
 
-### **Static Assets Directory**
+**`.nuxt/`, `.output/`, `.data/`, `dist/`:**
+- Purpose: Nuxt build/typegen cache, Nitro prerender output (`.output/public`, symlinked by `dist`), and local Nuxt Content SQLite cache (`.data/content/contents.sqlite`).
+- Generated: Yes (`nuxt prepare` / `nuxt dev` / `nuxt generate`).
+- Committed: No (gitignored in `.gitignore`).
 
-| Path | Purpose |
-|------|---------|
-| `public/` | Favicon, logo, manifest, og-images (copied to build root) |
-
----
-
-## Development vs. Production Structure
-
-### **Development**
-
-- Run `pnpm install` in `my-canvas/` and `markuswagner.cloud/`
-- Dev server watches `app/`, `server/`, `content/`, `i18n/`
-- Changes to `.vue`, `.ts`, `.md` files trigger HMR
-- `.nuxt/` is rebuilt on every significant change
-
-### **Production**
-
-- Build output: `.output/` (Nitro precompiled server + SSR bundle)
-- Static content: Prerendered HTML from `content/` collections
-- Deployment:
-  - `my-canvas`: Vercel, Netlify, or Docker (via Dockerfile)
-  - `markuswagner.cloud`: Same deployment options
+**`my-canvas/`, `markuswagner.cloud/`, `src/`, `.venv/`:**
+- Purpose: Non-runtime workspace artifacts (`my-canvas/` is an untouched upstream template reference; `markuswagner.cloud/` holds leftover `.nuxt/` and `node_modules/`; `src/` + `pyproject.toml` + `.venv/` are an unused Python `uv` scaffold).
+- Generated: Partially (`.nuxt/`, `node_modules/`, `.venv/`).
+- Committed: Keep untouched unless explicitly cleaning up workspace leftovers.
 
 ---
 
-*Structure analysis: 2026-12-06*
+*Structure analysis: 2026-12-21*

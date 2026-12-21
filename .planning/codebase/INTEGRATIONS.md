@@ -1,193 +1,124 @@
+---
+last_mapped_commit: 3c1402b356da8650a89e4dd4d4fcb46656c40a68
+last_mapped_at: 2026-12-21
+---
 # External Integrations
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-21
 
 ## APIs & External Services
 
-**Email Delivery:**
-- Resend - Email service for contact form submissions
-  - SDK/Client: `resend` (6.39.0, `my-canvas/package.json`)
-  - Auth: `NUXT_PRIVATE_RESEND_API_KEY` (environment variable)
-  - Endpoint: `POST /api/emails/send` (`my-canvas/server/emails/send.ts`)
-  - Usage: Receives contact form data and sends to configured recipient
+**Generative AI (LLM Inference):**
+- Google Gemini API (default model: `gemini-2.5-flash`) - Powers the grounded bilingual AI portfolio assistant (`POST /api/assistant` in `server/assistant/chat.ts`) and Promptfoo structured evaluations (`server/assistant/generate.ts`)
+  - SDK/Client: `ai` ^7.1.14 + `@ai-sdk/google` ^4.0.145 (`createGoogle` isolated in `server/assistant/provider.ts`), `@ai-sdk/vue` ^4.0.204 (`useChat` in `app/composables/usePortfolioAssistant.ts`)
+  - Auth: `NUXT_PRIVATE_AI_API_KEY` (server-only via `runtimeConfig.aiApiKey`)
+  - Config: `NUXT_PRIVATE_AI_PROVIDER` (default `google`; commented drop-in stubs for `mistral` and `openai` exist in `server/assistant/provider.ts`), `NUXT_PRIVATE_AI_MODEL` (default `gemini-2.5-flash`)
+  - Safeguards: 15s `AbortSignal.timeout`, `maxOutputTokens: 700`, `temperature: 0.2`, `thinkingBudget: 0` for Google, per-IP sliding-window rate limiter (`server/assistant/guardrails.ts`), and server-side citation allowlist stream filter (`server/assistant/citations.ts`)
+  - Fallback: Route `/api/assistant` is omitted at build/Nitro config time when `NUXT_PRIVATE_AI_API_KEY` is unset (`nuxt.config.ts`); `app/components/AssistantDrawer.vue` renders links to CV, Contact, `/llms.txt`, and `/llms-full.txt`
 
-**Analytics & Monitoring:**
-- Vercel Analytics - Performance and usage metrics
-  - Package: `@vercel/analytics` (2.0.1, markuswagner.cloud)
-  - Module: `@vercel/analytics/nuxt`
-  - Tracking: Automatically sends user interaction events
+**Transactional Email:**
+- Resend - Delivers contact form submissions from `POST /api/emails/send` (`server/emails/send.ts`)
+  - SDK/Client: `resend` 6.39.0 (`new Resend(process.env.NUXT_PRIVATE_RESEND_API_KEY)`)
+  - Auth: `NUXT_PRIVATE_RESEND_API_KEY` (server-only)
+  - Config: `NUXT_CONTACT_TO` (default `jobsearch@markuswagner.cloud`), `NUXT_CONTACT_FROM` (default `Markus Wagner <jobsearch@markuswagner.cloud>`)
+  - Fallback: Route `/api/emails/send` is only registered in `nuxt.config.ts` when `NUXT_PRIVATE_RESEND_API_KEY` is present; `app/components/content/Contact.vue` disables the submit button and exposes a tooltip plus direct `mailto:` link
 
-- Vercel Speed Insights - Real-world performance metrics
-  - Package: `@vercel/speed-insights` (2.1.1, markuswagner.cloud)
-  - Module: `@vercel/speed-insights/nuxt`
-  - Tracking: Collects Core Web Vitals data
+**Scheduling / Booking:**
+- Calendly - Popup booking widget invoked from the Contact page (`showPopupWidget('https://calendly.com/mwa93')` in `app/components/content/Contact.vue`)
+  - SDK/Client: `nuxt-calendly` 0.1.21 (registered in `nuxt.config.ts`)
+  - Auth: Public booking URL (no API key required)
 
-**Git Integration:**
-- GitHub - Source control and Nuxt Studio CMS backing
-  - Used for: Repository hosting and CMS content storage
-  - Studio Configuration: `my-canvas/nuxt.config.ts` line 103-108
-  - Studio Repo: owner: `HugoRCD`, repo: `canvas`, branch: `main`
-  - Auth: `STUDIO_GITHUB_CLIENT_ID`, `STUDIO_GITHUB_CLIENT_SECRET` (env vars, see `.env.example`)
+**Icons & Typography:**
+- Iconify API - Icon resolution (`provider: 'iconify'` with `clientBundle.scan: true` in `nuxt.config.ts`) alongside local custom SVGs in `app/assets/icons/`
+- `@nuxt/fonts` (bundled via `@nuxt/ui`) - Resolves `Geist` and `Newsreader` web fonts referenced in `app/assets/style/main.css`
 
-**CMS & Content Management:**
-- Nuxt Studio - Headless CMS for content editing
-  - Package: `nuxt-studio` (1.8.2)
-  - Admin route: `/admin`
-  - GitHub backing for versioning
-  - Both applications support Studio integration
+**Content Source (Offline, Non-API):**
+- Notion Export - Offline filesystem export stored in `notion-export/` (no live Notion API calls at build or runtime); transformed deterministically by `pnpm import:notion` (`importer/cli.ts`, `importer/run.ts`) into `content/en/`, `content/de/`, `public/notion/`, `public/llms.txt`, `public/llms-full.txt`, and `server/assistant/corpus.generated.ts`
+
+**AI Evaluation Runner (Dev/Manual):**
+- Promptfoo (`evals/promptfooconfig.yaml`) - Runs `evals/generate-grounded-answer.ts` against `evals/reference-dataset.yaml` with deterministic JS assertions and LLM-judge rubrics (requires `NUXT_PRIVATE_AI_API_KEY` and judge provider credentials when executed)
 
 ## Data Storage
 
 **Databases:**
-- SQLite (via better-sqlite3)
-  - Package: `better-sqlite3` (12.11.1, `my-canvas` only)
-  - File-based local database
-  - Used for: Persistent data storage (portfolio/canvas app)
-  - No external database service required
+- Local SQLite (`.data/content/contents.sqlite`) - Managed by `@nuxt/content` 3.17.0 at build/dev time to index Markdown collections (`content.config.ts`)
+  - Connection: Local filesystem (`.data/content/`, gitignored)
+  - Client: `better-sqlite3` 12.11.1 (compiled via `pnpm rebuild better-sqlite3` in CI)
+- No external production database (PostgreSQL, MySQL, MongoDB, etc.) is connected
 
 **File Storage:**
-- Local filesystem only
-  - Markdown files stored in `my-canvas/content/[locale]/` and `my-canvas/content/[locale]/articles/`
-  - Portfolio source: `notion-export/` directory
+- Local filesystem / static repository assets only:
+  - Imported Notion images in `public/notion/`
+  - Playwright-generated A4 CV PDFs in `public/cv/markus-wagner-cv-{en,de}.pdf` (`scripts/generate-cv-pdf.mjs`)
+  - Generated machine-readable LLM artifacts in `public/llms.txt` and `public/llms-full.txt` (`importer/llms.ts`)
+  - Static Open Graph image `public/og.png` (`app/components/FolioMeta.vue`)
 
-**Static Content:**
-- @nuxt/content (3.17.0) - File-based markdown/JSON storage
-  - Location: `my-canvas/content/`
-  - Supports: Multilingual content (en, fr)
-  - Fetched via Nuxt Content API
-
-## Caching
-
-**Browser/CDN Caching:**
-- Vercel Edge caching (inferred from deployment)
-- Nuxt prerendering configured in `my-canvas/nuxt.config.ts`:
-  - Routes: `/en`, `/fr`
-  - `autoSubfolderIndex: false`
-  - `crawlLinks: true`
-
-**Data Fetching:**
-- No explicit Redis/Memcached detected
-- Nitro layer caching available via `defineCachedEventHandler` and `defineCachedFunction`
+**Caching:**
+- In-memory `Map` (`memoryStore`) for `/api/assistant` per-IP sliding-window rate limiting (`server/assistant/guardrails.ts` — comment notes Nitro `useStorage('cache')` is intended for production but not wired yet)
+- Implicit LLM prompt prefix caching structured in `server/assistant/prompt.ts` (immutable rules + corpus prefix before dynamic routes)
+- Browser `localStorage` for user theme selection (`app/plugins/theme.client.ts`, `app/composables/usePortfolioTheme.ts`) and `i18n_redirected` cookie for locale preference (`nuxt.config.ts`)
 
 ## Authentication & Identity
 
 **Auth Provider:**
-- GitHub OAuth (for Nuxt Studio CMS only)
-  - Implementation: GitHub OAuth flow for Studio admin access
-  - Env vars required: `STUDIO_GITHUB_CLIENT_ID`, `STUDIO_GITHUB_CLIENT_SECRET`
-  - Public users: No auth required (public portfolio sites)
-
-**Session Management:**
-- None required for public sites
-- Studio admin access controlled by GitHub identity
+- None (public portfolio site with no user accounts, login flows, or session auth)
+- Contact privacy boundary: PII allowlist enforced at import time via `importer/contact-allowlist.json` (only `jobsearch@markuswagner.cloud` and public LinkedIn URL are permitted in generated content and assistant responses)
 
 ## Monitoring & Observability
 
 **Error Tracking:**
-- Not detected - No explicit error tracking service (Sentry, Rollbar, etc.)
-- Vercel platform provides built-in error reporting
+- None (no Sentry, Datadog, or external error tracker detected)
+
+**Analytics & Performance Telemetry:**
+- Vercel Web Analytics (`@vercel/analytics` ^2.0.1) - Registered as a Nuxt module in `nuxt.config.ts` (serves `/_vercel/insights/script.js` on Vercel; stubbed to empty JS in `scripts/serve-static.mjs` for local E2E runs)
+- Vercel Speed Insights (`@vercel/speed-insights` ^2.1.1) - Registered as a Nuxt module in `nuxt.config.ts` (serves `/_vercel/speed-insights/script.js` on Vercel; stubbed in `scripts/serve-static.mjs`)
 
 **Logs:**
-- Application logs: stdout/stderr (Nuxt default)
-- Server logs: Captured by Nitro runtime
-- Production logs: Vercel platform logs
-
-**Performance Tracking:**
-- Vercel Speed Insights (real user metrics)
-- Vercel Analytics (page views, interaction tracking)
+- Standard stdout/stderr via `console.log` / `console.error` in scripts and importer (`importer/cli.ts`, `scripts/generate-cv-pdf.mjs`, `scripts/serve-static.mjs`); Nitro/Vercel platform logs for server routes; `server/emails/send.ts` returns `{ error }` directly on caught Resend exceptions
 
 ## CI/CD & Deployment
 
 **Hosting:**
-- Vercel (inferred from @vercel analytics packages and integration patterns)
-- Nuxt 4 SSR support with Node.js runtime
+- **Vercel (Production & PR Previews):** Primary full-stack deployment at `https://markuswagner.cloud` (`.vercel/project.json` and `.vercel/repo.json` present locally, gitignored)
+- **GitHub Pages (Static Mirror):** Parallel static site deployment at `https://clouddevcrusader.github.io/my-new-homepage/` using `NITRO_PRESET=github_pages`
 
 **CI Pipeline:**
-- GitHub Actions (likely, based on GitHub repo usage)
-- Not detected in repo root (no .github/workflows present, except template in my-canvas)
-- Builds triggered on push/PR to main branch (standard Vercel integration)
-
-**Build & Deploy:**
-- Vercel auto-deploys on git push
-- Build command: `nuxt build` (from package.json scripts)
-- Output: `.output/server/index.mjs` for server-side rendering
+- GitHub Actions:
+  - `.github/workflows/deploy.yml` - Triggered on `push` to `main` and `pull_request` to `main`. Runs `pnpm install --frozen-lockfile`, `pnpm rebuild better-sqlite3`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm generate`, Playwright Chromium install, `pnpm test:e2e`, and deploys via `vercel pull` / `vercel build` / `vercel deploy --prebuilt` (preview on PR, `--prod` on `main`)
+  - `.github/workflows/pages.yml` - Triggered on `push` to `main` and `workflow_dispatch`. Configures Pages via `actions/configure-pages@v5`, builds static bundle with `NITRO_PRESET=github_pages`, verifies required artifacts (`.nojekyll`, `index.html`, `404.html`, `en/index.html`, `de/index.html`, `llms.txt`, `llms-full.txt`), and deploys via `actions/deploy-pages@v4`
 
 ## Environment Configuration
 
-**Required Environment Variables (my-canvas):**
-- `NUXT_PRIVATE_RESEND_API_KEY` - Resend email API key (required for `/api/emails/send`)
+**Required env vars:**
+- None strictly required for static builds (all server integrations degrade gracefully when unset)
+- **For full-stack features (Vercel runtime / local `.env.local`):**
+  - `NUXT_PRIVATE_RESEND_API_KEY` - Enables `POST /api/emails/send`
+  - `NUXT_CONTACT_TO` - Optional override for contact recipient email
+  - `NUXT_CONTACT_FROM` - Optional override for contact sender header
+  - `NUXT_PRIVATE_AI_API_KEY` - Enables `POST /api/assistant` and Promptfoo evals
+  - `NUXT_PRIVATE_AI_PROVIDER` - Optional provider override (default: `google`)
+  - `NUXT_PRIVATE_AI_MODEL` - Optional model override (default: `gemini-2.5-flash`)
+- **For build/deploy target customization:**
+  - `NITRO_PRESET` - Set to `github_pages` in `.github/workflows/pages.yml`
+  - `NUXT_APP_BASE_URL` - Base URL path (set to GitHub Pages `base_path` in `pages.yml`, defaults to `/`)
+  - `NUXT_PUBLIC_SITE_URL` - Canonical origin for SEO and i18n (defaults to `https://markuswagner.cloud`)
+- **For GitHub Actions Vercel deployment (`.github/workflows/deploy.yml`):**
+  - `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
 
-**Required Environment Variables (Nuxt Studio):**
-- `STUDIO_GITHUB_CLIENT_ID` - GitHub OAuth client ID
-- `STUDIO_GITHUB_CLIENT_SECRET` - GitHub OAuth client secret
-
-**Optional Environment Variables:**
-- `NUXT_NO_SSR` - Disable server-side rendering (Nuxt default)
-- `NUXT_COMPONENT_ISLANDS` - Enable component islands hydration
-
-**Env File Location:**
-- `.env.example` present in `my-canvas/` for reference
-- Actual `.env` file (not committed) contains secrets
-- **Note:** `.env*` files are excluded from version control
+**Secrets location:**
+- Local development: `.env.local` and `.vercel/.env.development.local` (present locally, gitignored; `.env.example` exists as a committed template)
+- Production / Preview: Vercel project environment variables (pulled during CI via `vercel pull`) and GitHub Actions repository secrets (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`)
+- GitHub Pages builds intentionally inject zero API secrets
 
 ## Webhooks & Callbacks
 
-**Incoming Webhooks:**
-- Not detected
+**Incoming:**
+- None (no webhook receivers detected; only user-initiated `POST /api/emails/send` and `POST /api/assistant` endpoints)
+- Note: `@nuxtjs/mcp-toolkit` 0.24.6 is listed in `nuxt.config.ts` `modules`, though no custom MCP tool/resource handlers exist under `server/mcp/`
 
-**Outgoing Callbacks:**
-- Resend email sending via `POST /api/emails/send` endpoint
-  - Handler: `my-canvas/server/emails/send.ts`
-  - Triggered by: Contact form submission
-  - Receives: `email`, `subject`, `message`, `phone`, `fullname`
-  - Sends to: `contact@hrcd.fr` via Resend
-
-## Content APIs
-
-**Nuxt Studio API:**
-- Preview API: `https://api.nuxt.studio` (configured in `my-canvas/nuxt.config.ts`, line 51)
-- Dev mode: `true` (enables local preview)
-- Branch: `main` (synced with GitHub repo)
-
-**Nuxt Content API:**
-- File-based JSON/markdown parsing
-- Mounted at `/content/` route (implicit)
-- Multi-locale support via `content/[locale]/` structure
-
-## Third-Party Scripts
-
-**Google Analytics / Tracking:**
-- Vercel Analytics handles tracking (no manual Google Analytics setup detected)
-
-**Font Loading:**
-- @nuxt/fonts (if used, not explicitly listed but pattern available)
-- Fallback: System fonts via Tailwind
-
-**Icon Loading:**
-- Iconify CDN (remote icon serving)
-- Lucide icons via @iconify-json/lucide
-- Simple Icons via @iconify-json/simple-icons
-- Custom icons from `my-canvas/app/assets/icons/`
-
-## API Rate Limiting
-
-**Resend:**
-- No explicit rate limiting configured in code
-- Relies on Resend's default API quotas (verify in Resend dashboard)
-
-## Security & Secrets Management
-
-**Secret Storage:**
-- Environment variables via `.env` (development) and Vercel environment (production)
-- Secrets listed in `my-canvas/.env.example`:
-  - `NUXT_PRIVATE_RESEND_API_KEY`
-  - `STUDIO_GITHUB_CLIENT_ID`
-  - `STUDIO_GITHUB_CLIENT_SECRET`
-
-**Key Naming Convention:**
-- `NUXT_PRIVATE_*` - Server-only secrets (not exposed to client)
-- `STUDIO_*` - Nuxt Studio-specific configuration
+**Outgoing:**
+- None (no outbound webhook dispatchers; Resend and Gemini API calls are synchronous request/response or streaming per user request)
 
 ---
 
-*Integration audit: 2026-12-06*
+*Integration audit: 2026-12-21*
