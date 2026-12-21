@@ -41,6 +41,7 @@ function scrollToTop() {
       class="rounded-full transition-[opacity,background-color,color] duration-200 focus-inset-ring"
       :class="isScrolling ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'"
       :tabindex="isScrolling ? undefined : -1"
+      :aria-hidden="!isScrolling ? 'true' : undefined"
       @click="scrollToTop"
     />
   </div>

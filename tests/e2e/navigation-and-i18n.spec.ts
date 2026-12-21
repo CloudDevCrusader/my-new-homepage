@@ -96,14 +96,16 @@ test.describe('Root redirect, primary SPA navigation & responsive chrome', () =>
   test('scroll-to-top button appears only after scrolling and returns viewport to top', async ({ page }) => {
     await page.goto('/en/cv', { waitUntil: 'networkidle' })
 
-    const scrollBtn = page.getByRole('button', { name: 'scroll to top button' })
+    const scrollBtn = page.getByTestId('scroll-to-top')
     await expect(scrollBtn).toHaveCSS('opacity', '0')
     await expect(scrollBtn).toHaveCSS('pointer-events', 'none')
+    await expect(scrollBtn).toHaveAttribute('aria-hidden', 'true')
 
     await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }))
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(400)
     await expect(scrollBtn).toHaveCSS('opacity', '1')
     await expect(scrollBtn).toHaveCSS('pointer-events', 'auto')
+    await expect(scrollBtn).not.toHaveAttribute('aria-hidden', 'true')
 
     await scrollBtn.click()
     await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThanOrEqual(5)

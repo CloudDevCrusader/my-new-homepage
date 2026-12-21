@@ -294,10 +294,11 @@ test.describe('accessible interactive states (ANIM-02)', () => {
 
     await page.goto('/en/cv', { waitUntil: 'networkidle' })
 
-    const scrollButton = page.getByRole('button', { name: 'scroll to top button' })
+    const scrollButton = page.getByTestId('scroll-to-top')
     await expect(scrollButton).toHaveCSS('opacity', '0')
     await expect(scrollButton).toHaveCSS('pointer-events', 'none')
     await expect(scrollButton).toHaveAttribute('tabindex', '-1')
+    await expect(scrollButton).toHaveAttribute('aria-hidden', 'true')
 
     // Hidden means out of the tab order: the first Tab must skip the control.
     await expect(page.getByTestId('language-toggle').locator('a, button').first()).toBeAttached()
@@ -317,6 +318,8 @@ test.describe('accessible interactive states (ANIM-02)', () => {
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(800)
       await expect(scrollButton).toHaveCSS('opacity', '1')
       await expect(scrollButton).not.toHaveAttribute('tabindex', '-1')
+      await expect(scrollButton).not.toHaveAttribute('aria-hidden', 'true')
+      await expect(scrollButton).toHaveAttribute('aria-label', 'Scroll to top')
     }
 
     await scrollDown()
