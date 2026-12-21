@@ -524,6 +524,25 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     test.skip(testInfo.project.name === 'no-js', 'requires the client router')
     test.skip(testInfo.project.name === 'mobile', 'uses the desktop navbar')
 
+    await page.addInitScript(() => {
+      const anyWindow = window as unknown as {
+        __vtReadyCount?: number
+        __maskShowCount?: number
+      }
+      anyWindow.__vtReadyCount = 0
+      anyWindow.__maskShowCount = 0
+      const orig = document.startViewTransition?.bind(document)
+      if (orig) {
+        document.startViewTransition = ((arg: Parameters<typeof document.startViewTransition>[0]) => {
+          const vt = orig(arg)
+          vt.ready.then(() => {
+            anyWindow.__vtReadyCount = (anyWindow.__vtReadyCount ?? 0) + 1
+          }).catch(() => {})
+          return vt
+        }) as typeof document.startViewTransition
+      }
+    })
+
     // Hold the route payload so the in-flight window is observable.
     await page.route('**/en/about/**', async (route) => {
       await new Promise(resolve => setTimeout(resolve, 1200))
@@ -535,11 +554,63 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     })
 
     await page.goto('/en', { waitUntil: 'networkidle' })
+
+    // Observe opacity-100 class toggles directly so the check works under both
+    // desktop and reduced-motion (where duration-0 never fires transitionstart).
+    await page.evaluate(() => {
+      const anyWindow = window as unknown as { __maskShowCount?: number }
+      const mask = document.querySelector('[data-route-mask]')
+      if (!mask)
+        throw new Error('[data-route-mask] not found')
+      let wasVisible = mask.classList.contains('opacity-100')
+      const observer = new MutationObserver(() => {
+        const isVisible = mask.classList.contains('opacity-100')
+        if (isVisible && !wasVisible) {
+          anyWindow.__maskShowCount = (anyWindow.__maskShowCount ?? 0) + 1
+        }
+        wasVisible = isVisible
+      })
+      observer.observe(mask, { attributes: true, attributeFilter: ['class'] })
+    })
+
     await page.locator('nav a[href="/en/about"]').first().click()
 
     await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '1', { timeout: 3_000 })
     await page.waitForURL(/en\/about/, { timeout: 5_000 })
     await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '0', { timeout: 3_000 })
+
+    // When the route mask covered a slow navigation, the View Transition must
+    // be skipped so the mask is never snapshotted and animated twice.
+    const slowStats = await page.evaluate(() => {
+      const anyWindow = window as unknown as { __vtReadyCount?: number, __maskShowCount?: number }
+      return {
+        vtReadyCount: anyWindow.__vtReadyCount ?? 0,
+        maskShowCount: anyWindow.__maskShowCount ?? 0,
+      }
+    })
+    expect(slowStats.maskShowCount, 'slow navigation must toggle the route mask visible at least once').toBeGreaterThanOrEqual(1)
+    if (testInfo.project.name === 'desktop') {
+      expect(slowStats.vtReadyCount, 'slow navigation covered by the route mask must skip the overlapping View Transition').toBe(0)
+    }
+
+    // Warm/prefetch /en/works before measuring so the fast navigation check does
+    // not flake on cold payload/chunk fetches under CI load.
+    const worksLink = page.locator('nav a[href="/en/works"]').first()
+    await worksLink.hover()
+    await page.waitForLoadState('networkidle')
+
+    // A fast subsequent navigation must not flash the route mask at all.
+    await page.evaluate(() => {
+      const anyWindow = window as unknown as { __maskShowCount?: number }
+      anyWindow.__maskShowCount = 0
+    })
+    await worksLink.click()
+    await page.waitForURL(/\/en\/works\/?$/, { timeout: 5_000 })
+    await page.waitForTimeout(250)
+    const fastMaskShows = await page.evaluate(
+      () => (window as unknown as { __maskShowCount?: number }).__maskShowCount ?? 0,
+    )
+    expect(fastMaskShows, 'fast navigation must not flash the route mask on top of the View Transition').toBe(0)
   })
 
   test('route mask is static and non-blocking under reduced motion', async ({ page }, testInfo) => {
@@ -672,7 +743,16 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
       await expect(page).toHaveURL(/\/en\/experience\/?$/)
       await expect(page.locator('ol > li[data-aos="fade-up"]')).toHaveCount(articleCount)
 
+      // Above-the-fold timeline item must already be settled so AOS does not
+      // play a second showing animation on top of the route View Transition.
+      const firstItem = page.locator('[data-aos-id="timeline-item-0"]')
+      await expect(firstItem).toHaveClass(/aos-no-transition/)
+      await expect(firstItem).toHaveCSS('opacity', '1')
+      await expect(firstItem).toHaveCSS('transform', 'none')
+
+      // Below-the-fold timeline items still reveal on scroll via AOS.
       const target = page.locator('[data-aos-id="timeline-item-2"]')
+      await expect(target).not.toHaveClass(/aos-no-transition/)
       await target.scrollIntoViewIfNeeded()
       await expect(target).toHaveClass(/aos-animate/)
       await expect.poll(
