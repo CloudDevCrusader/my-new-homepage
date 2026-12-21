@@ -1,6 +1,12 @@
 import { KNOWN_ROUTE_PATHS } from './server/assistant/corpus.generated'
 
+const isGithubPages = process.env.NITRO_PRESET === 'github_pages' || process.env.NITRO_PRESET === 'github-pages'
+const appBaseUrl = process.env.NUXT_APP_BASE_URL || '/'
+const hasSubpathBase = appBaseUrl !== '/'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://markuswagner.cloud'
+
 export default defineNuxtConfig({
+
   modules: [
     '@vueuse/nuxt',
     '@nuxt/ui',
@@ -22,11 +28,14 @@ export default defineNuxtConfig({
   devtools: {
     enabled: true,
   },
+  app: {
+    baseURL: appBaseUrl,
+  },
   css: ['~/assets/style/main.css', '~/assets/style/scss/app.scss'],
 
   site: {
     name: 'Markus Wagner',
-    url: 'https://markuswagner.cloud',
+    url: siteUrl,
     defaultLocale: 'en',
     indexable: true,
   },
@@ -77,7 +86,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      autoSubfolderIndex: false,
+      autoSubfolderIndex: isGithubPages,
       crawlLinks: true,
       routes: [
         '/en',
@@ -123,7 +132,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    baseUrl: 'https://markuswagner.cloud',
+    baseUrl: siteUrl,
     locales: [
       { code: 'en', name: 'English', language: 'en-US' },
       { code: 'de', name: 'Deutsch', language: 'de-DE' },
@@ -154,5 +163,7 @@ export default defineNuxtConfig({
   ogImage: {
     zeroRuntime: true,
   },
+
+  robots: hasSubpathBase ? { robotsTxt: false } : undefined,
 
 })
