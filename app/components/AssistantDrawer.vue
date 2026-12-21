@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { extractAssistantMessageText } from '~/utils/assistantMarkdown'
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
-const { enabled: assistantEnabled, input, submitQuestion, messages, status, error } = usePortfolioAssistant()
+const { enabled: assistantEnabled, input, submitQuestion, stop, regenerate, messages, status, error } = usePortfolioAssistant()
+const isBusy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
 const isOpen = ref(false)
 const showError = ref(false)
@@ -31,6 +32,19 @@ const t = (key: string) => {
 function handleSubmit() {
   showError.value = false
   submitQuestion()
+}
+
+function handlePrimaryAction() {
+  if (isBusy.value) {
+    stop()
+    return
+  }
+  handleSubmit()
+}
+
+function handleRetry() {
+  showError.value = false
+  regenerate()
 }
 
 watch(error, () => {
@@ -157,7 +171,7 @@ watch(error, () => {
                 color="error"
                 size="xs"
                 :label="t('retry')"
-                @click="handleSubmit"
+                @click="handleRetry"
               />
               <UButton
                 :to="localePath('/contact')"
@@ -235,10 +249,10 @@ watch(error, () => {
           />
           <UButton
             color="primary"
-            :disabled="status !== 'ready' || !input"
+            :disabled="!isBusy && (status !== 'ready' || !input.trim())"
             size="sm"
-            :label="status === 'streaming' ? t('stop') : t('send')"
-            @click="handleSubmit"
+            :label="isBusy ? t('stop') : t('send')"
+            @click="handlePrimaryAction"
           />
         </div>
       </template>
