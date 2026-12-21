@@ -14,7 +14,10 @@ const initials = computed(() =>
 
 <template>
   <div class="z-10 flex items-center justify-center">
-    <SpotlightButton rounded>
+    <SpotlightButton
+      as="div"
+      rounded
+    >
       <div
         class="font-newsreader relative flex items-center justify-center gap-2 transition-all duration-200"
       >

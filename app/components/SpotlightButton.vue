@@ -22,6 +22,7 @@ defineProps({
 <template>
   <component
     :is="as"
+    :type="as === 'button' ? 'button' : undefined"
     :class="`group relative inline-flex items-center overflow-hidden transition ${rounded ? 'rounded-full' : 'rounded-md px-8 py-1'} ${
       transparent ? '' : 'bg-accented'
     }`"
