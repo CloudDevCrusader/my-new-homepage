@@ -4,10 +4,17 @@ const prefersReducedMotion = usePreferredReducedMotion()
 
 const isScrolling = ref(false)
 
+function onScroll() {
+  isScrolling.value = window.scrollY > 0
+}
+
 onMounted(() => {
-  window.addEventListener('scroll', () => {
-    isScrolling.value = window.scrollY > 0
-  })
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
 })
 
 function scrollToTop() {
