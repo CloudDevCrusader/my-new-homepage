@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test'
 
 test('double animation on route change', async ({ page }) => {
   await page.route('**/en/about/**', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 2000))
     await route.continue()
   })
   await page.route('**/en/about', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 2000))
     await route.continue()
   })
 
@@ -32,7 +32,7 @@ test('double animation on route change', async ({ page }) => {
       return {
         mask: mask ? getComputedStyle(mask).opacity : 'none',
         maskClass: mask?.classList.contains('opacity-100') ? '100' : '0',
-        section: section ? `${section.className.split(' ').filter((c) => c.includes('aos') || c.includes('opacity')).join('|')}@${getComputedStyle(section).opacity}` : 'none',
+        section: section ? `${section.className.split(' ').filter(c => c.includes('aos') || c.includes('opacity')).join('|')}@${getComputedStyle(section).opacity}` : 'none',
         url: location.pathname,
       }
     })
