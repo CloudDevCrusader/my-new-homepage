@@ -132,9 +132,9 @@ watch(error, () => {
               </div>
             </div>
 
-            <!-- Decorative streaming layer: hidden from assistive tech and non-blocking. -->
+            <!-- Decorative waiting layer before first token: hidden from assistive tech and non-blocking. -->
             <div
-              v-if="status === 'streaming'"
+              v-if="status === 'submitted'"
               data-streaming-mask
               class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-default/60 backdrop-blur-[2px]"
               aria-hidden="true"
@@ -146,9 +146,24 @@ watch(error, () => {
               />
             </div>
 
-            <!-- Polite live region outside the aria-hidden layer. -->
+            <!-- Non-obscuring inline indicator while tokens stream into the response. -->
             <div
-              v-if="status === 'streaming'"
+              v-else-if="status === 'streaming'"
+              data-streaming-indicator
+              class="mt-3 flex items-center gap-2 text-xs text-muted"
+              aria-hidden="true"
+            >
+              <LoadingSpinner
+                size="sm"
+                color="primary"
+                decorative
+                :label="t('streaming')"
+              />
+            </div>
+
+            <!-- Polite live region outside the aria-hidden layers. -->
+            <div
+              v-if="isBusy"
               role="status"
               aria-live="polite"
               class="sr-only"
