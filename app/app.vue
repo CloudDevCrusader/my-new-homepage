@@ -38,7 +38,7 @@ const t = (key: string) => {
               size="sm"
               color="primary"
               decorative
-              :label="routeLoading ? t('routeLoading') : undefined"
+              :label="t('routeLoading')"
             />
           </div>
         </div>
