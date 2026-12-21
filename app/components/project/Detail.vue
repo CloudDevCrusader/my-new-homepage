@@ -6,10 +6,13 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const withBase = useAssetPath()
 
 // D-07: only render images that come from the local /notion/ asset pipeline.
 const images = computed<string[]>(() =>
-  ((props.page?.images ?? []) as string[]).filter(src => typeof src === 'string' && src.startsWith('/notion/')),
+  ((props.page?.images ?? []) as string[])
+    .filter(src => typeof src === 'string' && src.startsWith('/notion/'))
+    .map(src => withBase(src)),
 )
 const link = computed<string | undefined>(() => {
   const l = props.page?.link || props.page?.url

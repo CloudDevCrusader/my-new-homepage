@@ -4,6 +4,7 @@ import { extractAssistantMessageText } from '~/utils/assistantMarkdown'
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
+const withBase = useAssetPath()
 const { enabled: assistantEnabled, input, submitQuestion, stop, regenerate, messages, status, error } = usePortfolioAssistant()
 const isBusy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
@@ -227,7 +228,7 @@ watch(error, () => {
               label="Contact"
             />
             <UButton
-              to="/llms.txt"
+              :to="withBase('/llms.txt')"
               external
               target="_blank"
               rel="noopener"
@@ -237,7 +238,7 @@ watch(error, () => {
               label="llms.txt"
             />
             <UButton
-              to="/llms-full.txt"
+              :to="withBase('/llms-full.txt')"
               external
               target="_blank"
               rel="noopener"

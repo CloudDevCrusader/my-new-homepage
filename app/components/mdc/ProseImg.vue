@@ -6,6 +6,8 @@ const props = defineProps<{
   height?: string | number
 }>()
 
+const withBase = useAssetPath()
+
 const safeSrc = computed<string | undefined>(() => {
   const raw = props.src?.trim() ?? ''
   if (!raw)
@@ -17,7 +19,7 @@ const safeSrc = computed<string | undefined>(() => {
   if (/^(?:javascript|vbscript|data|file):/i.test(normalized) || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(normalized))
     return undefined
 
-  return raw
+  return raw.startsWith('/') ? withBase(raw) : raw
 })
 </script>
 

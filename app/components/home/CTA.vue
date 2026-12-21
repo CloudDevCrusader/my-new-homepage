@@ -1,9 +1,10 @@
 <script setup lang="ts">
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
+const withBase = useAssetPath()
 
 const pdfLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
-const pdfHref = computed(() => `/cv/markus-wagner-cv-${pdfLocale.value}.pdf`)
+const pdfHref = computed(() => withBase(`/cv/markus-wagner-cv-${pdfLocale.value}.pdf`))
 </script>
 
 <template>

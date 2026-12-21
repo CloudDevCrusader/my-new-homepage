@@ -6,6 +6,7 @@ const props = defineProps<{
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
+const withBase = useAssetPath()
 
 const { data: projects } = await useAsyncData(`imported-list-${locale.value}-${props.kind}`, () =>
   queryImportedProjects(locale.value, props.kind),
@@ -15,7 +16,8 @@ function slugOf(p: { path: string }) {
   return p.path.split('/').filter(Boolean).pop() as string
 }
 function firstImage(p: { images?: string[] }) {
-  return (p.images ?? []).find(src => src.startsWith('/notion/'))
+  const src = (p.images ?? []).find(s => s.startsWith('/notion/'))
+  return src ? withBase(src) : undefined
 }
 </script>
 

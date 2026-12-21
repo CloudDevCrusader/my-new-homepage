@@ -8,9 +8,10 @@ type ContentDoc = ImportedPage & { body?: { type: string, value: unknown[] } }
 const { locale, t } = useI18n()
 const appConfig = useAppConfig()
 const localePath = useLocalePath()
+const withBase = useAssetPath()
 
 const pdfLocale = computed(() => (locale.value === 'de' ? 'de' : 'en'))
-const pdfHref = computed(() => `/cv/markus-wagner-cv-${pdfLocale.value}.pdf`)
+const pdfHref = computed(() => withBase(`/cv/markus-wagner-cv-${pdfLocale.value}.pdf`))
 
 const { data: cvData } = await useAsyncData(`cv-page-${locale.value}`, async () => {
   const [profile, experience, projects, skills, education, certifications] = await Promise.all([

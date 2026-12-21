@@ -4,10 +4,12 @@ const props = defineProps<{
   compact?: boolean
 }>()
 
+const withBase = useAssetPath()
+
 // D-07: only render logos served from the local /notion/ asset pipeline.
 const logo = computed<string | undefined>(() => {
   const src = props.role.logo
-  return typeof src === 'string' && src.startsWith('/notion/') ? src : undefined
+  return typeof src === 'string' && src.startsWith('/notion/') ? withBase(src) : undefined
 })
 
 // Open-ended roles (no `to`) render only their start date — no placeholder text.
