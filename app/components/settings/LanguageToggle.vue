@@ -68,8 +68,15 @@ const handleFocusOut = (event: FocusEvent) => {
   const next = event.relatedTarget as Node | null
   if (next && wrapperRef.value?.contains(next))
     return
+  if (open.value)
+    open.value = false
   resumeHideTimer()
 }
+
+onClickOutside(wrapperRef, () => {
+  if (open.value)
+    open.value = false
+})
 
 const handleKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape' && open.value) {
@@ -101,20 +108,21 @@ onUnmounted(() => {
     @keydown="handleKeydown"
   >
     <!-- Full selector shown briefly on first visit -->
-    <ClientOnly v-if="showSelector">
-      <div class="flex items-center gap-3 rounded-lg border border-default bg-elevated/90 px-3 py-1 backdrop-blur-xl">
-        <NuxtLink
-          v-for="locale in locales"
-          :key="locale.code"
-          class="cursor-pointer select-none text-highlighted"
-          :to="switchLocalePath(locale.code)"
-          :aria-label="locale.code === 'en' ? $t('global.switch_english') : $t('global.switch_german')"
-          :title="t(locale.code === 'en' ? 'global.language_english' : 'global.language_german')"
-        >
-          <span class="font-semibold text-lg">{{ flagFor(locale.code) }}</span>
-        </NuxtLink>
-      </div>
-    </ClientOnly>
+    <div
+      v-if="showSelector"
+      class="flex items-center gap-3 rounded-lg border border-default bg-elevated/90 px-3 py-1 backdrop-blur-xl"
+    >
+      <NuxtLink
+        v-for="locale in locales"
+        :key="locale.code"
+        class="cursor-pointer select-none text-highlighted"
+        :to="switchLocalePath(locale.code)"
+        :aria-label="locale.code === 'en' ? $t('global.switch_english') : $t('global.switch_german')"
+        :title="t(locale.code === 'en' ? 'global.language_english' : 'global.language_german')"
+      >
+        <span class="font-semibold text-lg">{{ flagFor(locale.code) }}</span>
+      </NuxtLink>
+    </div>
 
     <!-- Compact triangle trigger after the delay; pulls the menu out -->
     <ClientOnly v-else>
@@ -130,14 +138,14 @@ onUnmounted(() => {
           :aria-label="open ? t('global.language_close') : t('global.language_open')"
           :aria-expanded="open"
           :aria-controls="menuId"
-          :ui="{ leadingIcon: open ? 'rotate-180 transition-transform' : 'transition-transform' }"
+          :ui="{ leadingIcon: open ? 'rotate-180 transition-transform motion-reduce:transition-none' : 'transition-transform motion-reduce:transition-none' }"
           @click="toggleMenu"
         />
 
         <div
           :id="menuId"
-          class="absolute right-full mr-1 top-1/2 -translate-y-1/2 shrink-0 overflow-hidden rounded-lg border border-default bg-elevated/90 px-2 py-1 backdrop-blur-xl transition-[max-width,opacity] duration-300 ease-out"
-          :class="open ? 'max-w-[180px] opacity-100' : 'invisible pointer-events-none max-w-0 opacity-0'"
+          class="absolute right-full mr-1 top-1/2 -translate-y-1/2 origin-right shrink-0 overflow-hidden rounded-lg border border-default bg-elevated/90 px-2 py-1 backdrop-blur-xl transition-[transform,scale,opacity] duration-300 ease-out motion-reduce:transition-none"
+          :class="open ? 'scale-x-100 opacity-100' : 'invisible pointer-events-none scale-x-95 opacity-0'"
         >
           <div class="flex items-center gap-2">
             <NuxtLink
