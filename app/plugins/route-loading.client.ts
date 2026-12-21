@@ -79,7 +79,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       && pendingFullPath !== to.fullPath
     if (isSuperseded)
       return
-    cancelTimer()
     if (failure || to.path === from.path)
       clear()
   })
