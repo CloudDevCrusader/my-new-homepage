@@ -25,6 +25,15 @@
   }
 }
 
+/* Above-the-fold AOS sections on client-side route changes are already revealed
+   by the View Transition (or route mask); skip the second AOS fade-up while
+   leaving below-the-fold sections to animate on scroll. */
+[data-aos].aos-no-transition {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 @theme static {
   --color-dracula-50: #f6f2ff;
   --color-dracula-100: #ede5ff;
@@ -578,34 +587,4 @@ html {
   ::view-transition-new(*) {
     animation: none !important;
   }
-}
-
-@import "tailwindcss";
-@import "@nuxt/ui";
-
-@theme {
-  --font-sans: 'Fira Code', sans-serif;
-  --font-mono: 'Fira Code', monospace;
-}
-
-@theme static {
-  --color-dracula-50: oklch(97% 0.015 297);
-  --color-dracula-100: oklch(94% 0.03 297);
-  --color-dracula-200: oklch(89% 0.058 297);
-  --color-dracula-300: oklch(82% 0.1 297);
-  --color-dracula-400: oklch(73.5% 0.148 297);
-  --color-dracula-500: oklch(63% 0.19 293);
-  --color-dracula-600: oklch(55% 0.21 292);
-  --color-dracula-700: oklch(47% 0.2 292);
-  --color-dracula-800: oklch(39% 0.16 292);
-  --color-dracula-900: oklch(32% 0.12 292);
-  --color-dracula-950: oklch(23% 0.08 292);
-}
-
-:root {
-  --ui-radius: 0.375rem;
-}
-
-.dark {
-  --ui-bg: var(--ui-color-neutral-950);
 }
