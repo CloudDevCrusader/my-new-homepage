@@ -1,4 +1,9 @@
-export type ThemeId = 'dracula' | 'emerald' | 'nord' | 'sunset' | 'daylight'
+export type ThemeId
+  = | 'dracula'
+    | 'catppuccin-mocha'
+    | 'catppuccin-macchiato'
+    | 'catppuccin-frappe'
+    | 'catppuccin-latte'
 
 export interface PortfolioThemeColors {
   primary: string
@@ -20,6 +25,10 @@ export interface PortfolioTheme {
 export const THEME_STORAGE_KEY = 'portfolio-theme'
 export const DEFAULT_THEME_ID: ThemeId = 'dracula'
 
+const LEGACY_THEME_MIGRATIONS = new Map<string, ThemeId>([
+  ['daylight', 'catppuccin-latte'],
+])
+
 export const PORTFOLIO_THEMES: readonly PortfolioTheme[] = [
   {
     id: 'dracula',
@@ -36,65 +45,79 @@ export const PORTFOLIO_THEMES: readonly PortfolioTheme[] = [
     swatches: ['#bd93f9', '#ff79c6'],
   },
   {
-    id: 'emerald',
+    id: 'catppuccin-mocha',
     colorMode: 'dark',
     colors: {
-      primary: 'emerald',
-      secondary: 'teal',
-      success: 'emerald',
+      primary: 'ctp-mocha',
+      secondary: 'pink',
+      success: 'green',
       info: 'sky',
-      warning: 'amber',
-      error: 'red',
-      neutral: 'neutral',
-    },
-    swatches: ['#34d399', '#2dd4bf'],
-  },
-  {
-    id: 'nord',
-    colorMode: 'dark',
-    colors: {
-      primary: 'nord',
-      secondary: 'sky',
-      success: 'emerald',
-      info: 'cyan',
       warning: 'amber',
       error: 'rose',
       neutral: 'slate',
     },
-    swatches: ['#88c0d0', '#5e81ac'],
+    swatches: ['#cba6f7', '#f5c2e7'],
   },
   {
-    id: 'sunset',
+    id: 'catppuccin-macchiato',
     colorMode: 'dark',
     colors: {
-      primary: 'amber',
-      secondary: 'rose',
-      success: 'emerald',
+      primary: 'ctp-macchiato',
+      secondary: 'teal',
+      success: 'green',
       info: 'sky',
-      warning: 'orange',
-      error: 'red',
-      neutral: 'stone',
+      warning: 'amber',
+      error: 'rose',
+      neutral: 'slate',
     },
-    swatches: ['#fbbf24', '#fb7185'],
+    swatches: ['#8aadf4', '#8bd5ca'],
   },
   {
-    id: 'daylight',
-    colorMode: 'light',
+    id: 'catppuccin-frappe',
+    colorMode: 'dark',
     colors: {
-      primary: 'dracula',
-      secondary: 'pink',
+      primary: 'ctp-frappe',
+      secondary: 'rose',
       success: 'green',
-      info: 'cyan',
-      warning: 'orange',
+      info: 'sky',
+      warning: 'amber',
       error: 'red',
       neutral: 'slate',
     },
-    swatches: ['#7c3aed', '#f8fafc'],
+    swatches: ['#ef9f76', '#eebebe'],
+  },
+  {
+    id: 'catppuccin-latte',
+    colorMode: 'light',
+    colors: {
+      primary: 'ctp-latte',
+      secondary: 'indigo',
+      success: 'green',
+      info: 'sky',
+      warning: 'amber',
+      error: 'rose',
+      neutral: 'slate',
+    },
+    swatches: ['#8839ef', '#7287fd'],
   },
 ] as const
 
 export function isThemeId(id?: string | null): id is ThemeId {
   return PORTFOLIO_THEMES.some(theme => theme.id === id)
+}
+
+export function resolveStoredThemeId(saved?: string | null): { id: ThemeId, migrated: boolean } | null {
+  if (!saved) {
+    return null
+  }
+  if (isThemeId(saved)) {
+    return { id: saved, migrated: false }
+  }
+  const migrated = LEGACY_THEME_MIGRATIONS.get(saved)
+  if (migrated) {
+    return { id: migrated, migrated: true }
+  }
+  return null
 }
 
 export function getThemeById(id?: string | null): PortfolioTheme {

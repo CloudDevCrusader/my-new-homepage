@@ -29,13 +29,13 @@ function selectTheme(id: ThemeId, close?: () => void) {
         :title="t('global.theme_open')"
         class="backdrop-blur-xl"
       >
-        <span class="hidden sm:inline">{{ t(`global.themes.${activeTheme.id}`) }}</span>
+        <span class="hidden xl:inline">{{ t(`global.themes.${activeTheme.id}`) }}</span>
       </UButton>
 
       <template #content="{ close }">
         <div
           data-testid="theme-picker-panel"
-          class="flex w-52 flex-col gap-1 p-2"
+          class="flex w-60 flex-col gap-1 p-2"
         >
           <p class="px-2 py-1 font-mono text-xs uppercase tracking-wider text-muted">
             {{ t('global.theme_label') }}

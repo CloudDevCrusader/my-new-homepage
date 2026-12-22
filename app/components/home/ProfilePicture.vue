@@ -1,7 +1,12 @@
 <script setup lang="ts">
 const { profile } = useAppConfig()
+const withBase = useAssetPath()
 
-const picture = computed(() => profile.picture?.trim() || '')
+const pictureSrc = computed(() => {
+  const raw = profile.picture?.trim() || ''
+  return raw ? withBase(raw) : ''
+})
+
 const initials = computed(() =>
   (profile.name || 'MW')
     .split(/\s+/)
@@ -21,14 +26,16 @@ const initials = computed(() =>
       <div
         class="font-newsreader relative flex items-center justify-center gap-2 transition-all duration-200"
       >
-        <ProseImg
-          v-if="picture"
+        <img
+          v-if="pictureSrc"
+          :src="pictureSrc"
           width="96"
-          :src="picture"
-          class="size-24 rounded-full border-2 border-default object-cover"
+          height="96"
+          decoding="async"
+          fetchpriority="high"
+          class="size-24 rounded-full border-2 border-default object-cover object-top"
           :alt="`${profile.name} Profile Picture`"
-          :aria-label="`${profile.name} Profile Picture`"
-        />
+        >
         <span
           v-else
           role="img"

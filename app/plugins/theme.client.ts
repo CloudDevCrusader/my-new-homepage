@@ -10,8 +10,12 @@ export default defineNuxtPlugin((nuxtApp) => {
       saved = null
     }
 
-    if (saved && isThemeId(saved)) {
-      setTheme(saved, { persist: false })
+    const resolved = resolveStoredThemeId(saved)
+    if (resolved) {
+      setTheme(resolved.id, { persist: resolved.migrated })
+    }
+    else if (saved !== null) {
+      setTheme(DEFAULT_THEME_ID, { persist: false })
     }
     else {
       document.documentElement.setAttribute('data-theme', themeId.value)

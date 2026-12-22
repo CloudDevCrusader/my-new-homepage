@@ -34,32 +34,32 @@ html[data-theme="dracula"] {
   --theme-aurora-opacity: 0.55;
 }
 
-html[data-theme="emerald"] {
-  --theme-aurora-1: rgb(16 185 129 / 0.45);
-  --theme-aurora-2: rgb(45 212 191 / 0.38);
-  --theme-aurora-3: rgb(163 230 53 / 0.35);
+html[data-theme="catppuccin-mocha"] {
+  --theme-aurora-1: rgb(203 166 247 / 0.44);
+  --theme-aurora-2: rgb(245 194 231 / 0.36);
+  --theme-aurora-3: rgb(116 199 236 / 0.34);
   --theme-aurora-opacity: 0.55;
 }
 
-html[data-theme="nord"] {
-  --theme-aurora-1: rgb(136 192 208 / 0.45);
-  --theme-aurora-2: rgb(129 161 193 / 0.4);
-  --theme-aurora-3: rgb(180 142 173 / 0.38);
+html[data-theme="catppuccin-macchiato"] {
+  --theme-aurora-1: rgb(138 173 244 / 0.44);
+  --theme-aurora-2: rgb(139 213 202 / 0.38);
+  --theme-aurora-3: rgb(198 160 246 / 0.34);
   --theme-aurora-opacity: 0.55;
 }
 
-html[data-theme="sunset"] {
-  --theme-aurora-1: rgb(251 191 36 / 0.4);
-  --theme-aurora-2: rgb(251 146 60 / 0.38);
-  --theme-aurora-3: rgb(251 113 133 / 0.35);
+html[data-theme="catppuccin-frappe"] {
+  --theme-aurora-1: rgb(239 159 118 / 0.42);
+  --theme-aurora-2: rgb(238 190 190 / 0.36);
+  --theme-aurora-3: rgb(186 187 241 / 0.34);
   --theme-aurora-opacity: 0.55;
 }
 
 html.light,
-html[data-theme="daylight"] {
-  --theme-aurora-1: rgb(124 58 237 / 0.2);
-  --theme-aurora-2: rgb(56 189 248 / 0.22);
-  --theme-aurora-3: rgb(244 114 182 / 0.18);
+html[data-theme="catppuccin-latte"] {
+  --theme-aurora-1: rgb(136 57 239 / 0.2);
+  --theme-aurora-2: rgb(114 135 253 / 0.22);
+  --theme-aurora-3: rgb(221 120 120 / 0.18);
   --theme-aurora-opacity: 0.6;
 }
 

@@ -23,11 +23,14 @@ const { data: profile } = await useAsyncData(`about-profile-${locale.value}`, as
     </h2>
     <Divider class="mb-8 mt-2" />
 
-    <div
-      v-if="profile"
-      class="portfolio-prose"
-    >
-      <ContentRenderer :value="profile" />
+    <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start">
+      <AboutProfilePicture class="shrink-0" />
+      <div
+        v-if="profile"
+        class="portfolio-prose flex-1"
+      >
+        <ContentRenderer :value="profile" />
+      </div>
     </div>
 
     <Divider class="my-8" />

@@ -34,12 +34,14 @@ test.describe('Core routes render cleanly with zero broken images or runtime err
 })
 
 test.describe('Design polish & UI audit regressions', () => {
-  test('home hero renders initials avatar fallback (no empty img) and compact experience teaser', async ({ page }) => {
+  test('home hero renders profile picture and compact experience teaser', async ({ page }) => {
     await page.goto('/en', { waitUntil: 'networkidle' })
 
-    const avatar = page.locator('[role="img"][aria-label="Markus Wagner"]')
+    const avatar = page.locator('img[alt="Markus Wagner Profile Picture"]')
     await expect(avatar).toBeVisible()
-    await expect(avatar).toHaveText('MW')
+    await expect(avatar).toHaveAttribute('src', /\/assets\/profile_picture_mw\.jpeg$/)
+    const naturalWidth = await avatar.evaluate(el => (el as HTMLImageElement).naturalWidth)
+    expect(naturalWidth).toBeGreaterThan(0)
 
     // Compact teaser shows at most 3 experience cards without dumping full role bodies.
     const teaserItems = page.locator('section ol > li')

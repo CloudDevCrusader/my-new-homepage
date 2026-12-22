@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 const BG = '[data-animated-background]'
 const BLOB = '[data-aurora-blob]'
 
-const THEMES = ['dracula', 'emerald', 'nord', 'sunset', 'daylight'] as const
+const THEMES = ['dracula', 'catppuccin-mocha', 'catppuccin-macchiato', 'catppuccin-frappe', 'catppuccin-latte'] as const
 type ThemeId = typeof THEMES[number]
 
 const scrollToBottom = async (page: Page) => {
@@ -78,6 +78,7 @@ test.describe('Animated background', () => {
       await expect(option).toBeVisible()
       await option.click()
       await expect(html).toHaveAttribute('data-theme', id)
+      await expect(option).toBeHidden()
     }
 
     const values: string[] = []

@@ -29,9 +29,9 @@
   "theme_label": "Theme",
   "themes": {
     "dracula": "Dracula",
-    "emerald": "Emerald",
-    "nord": "Nord",
-    "sunset": "Sunset",
-    "daylight": "Daylight"
+    "catppuccin-mocha": "Catppuccin Mocha",
+    "catppuccin-macchiato": "Catppuccin Macchiato",
+    "catppuccin-frappe": "Catppuccin Frappé",
+    "catppuccin-latte": "Catppuccin Latte"
   }
 }

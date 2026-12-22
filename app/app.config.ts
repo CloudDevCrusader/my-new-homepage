@@ -6,7 +6,7 @@ export default defineAppConfig({
     name: 'Markus Wagner',
     job: 'Software Engineer',
     email: 'jobsearch@markuswagner.cloud',
-    picture: '',
+    picture: '/assets/profile_picture_mw.jpeg',
   },
   socials: {
     linkedin: 'https://www.linkedin.com/in/markus-wagner-ab1348160/',
