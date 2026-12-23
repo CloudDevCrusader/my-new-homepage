@@ -52,7 +52,7 @@ describe('CI/CD workflow and Git hooks contracts (unit)', () => {
 
     expect(pulumiJob).toContain('cache-dependency-path: pnpm-lock.yaml')
     expect(pulumiJob).not.toContain('infrastructure/pnpm-lock.yaml')
-    expect(pulumiJob).toContain('pnpm install --frozen-lockfile --filter infrastructure...')
+    expect(pulumiJob).toContain('pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts')
     expect(pulumiJob).toContain('pnpm --filter infrastructure typecheck')
     expect(pulumiJob).toContain('pnpm --filter infrastructure test:unit')
   })

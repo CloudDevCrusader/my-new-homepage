@@ -1,11 +1,81 @@
+<div align="center">
+
+<img src="public/android-chrome-192x192.png" alt="Markus Wagner Logo" width="84" height="84" />
+
 # Markus Wagner Portfolio (`markuswagner.cloud`)
 
-Bilingual (`en` / `de`) personal portfolio, interactive CV, and grounded AI portfolio assistant for Markus Wagner.
+**Bilingual (`EN` / `DE`) personal portfolio, printable A4 CV, grounded AI portfolio assistant, and Pulumi IaC — unified in a pnpm workspace monorepo.**
 
-- **Production (Vercel):** [https://markuswagner.cloud](https://markuswagner.cloud)
-- **Static Mirror (GitHub Pages):** [https://clouddevcrusader.github.io/my-new-homepage/](https://clouddevcrusader.github.io/my-new-homepage/)
+[![Live on Vercel](https://img.shields.io/badge/Production-markuswagner.cloud-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://markuswagner.cloud)
+[![GitHub Pages](https://img.shields.io/badge/Static_Mirror-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://clouddevcrusader.github.io/my-new-homepage/)
+[![CI & Deploy](https://img.shields.io/github/actions/workflow/status/CloudDevCrusader/my-new-homepage/deploy.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20%26%20Deploy)](https://github.com/CloudDevCrusader/my-new-homepage/actions/workflows/deploy.yml)
 
-Built with **Nuxt 4.7**, **Nuxt UI v4**, **Nuxt Content v3**, **@nuxtjs/i18n**, **@nuxtjs/seo**, **Tailwind CSS v4 + SCSS design tokens**, **nuxt-aos** + custom `v-reveal` motion, **nuxt-calendly**, **Vercel AI SDK** (`ai`, `@ai-sdk/vue`, `@ai-sdk/google`), **Resend**, **Vercel Analytics & Speed Insights**, **Vitest**, **Playwright**, and **Promptfoo**.
+<br />
+
+<img src="docs/assets/portfolio-demo.gif" alt="Markus Wagner Portfolio interactive walkthrough: Home, Works, Experience, Printable CV, German locale, and AI Assistant drawer" width="880" />
+
+</div>
+
+---
+
+## Tech Stack
+
+<div align="center">
+
+### Application & UI
+[![Nuxt 4.7](https://img.shields.io/badge/Nuxt_4.7-00DC82?style=flat-square&logo=nuxtdotjs&logoColor=white)](https://nuxt.com)
+[![Vue 3](https://img.shields.io/badge/Vue_3.5-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Vite 8 + Rolldown](https://img.shields.io/badge/Vite_8_/_Rolldown-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
+[![Sass](https://img.shields.io/badge/SCSS_Tokens-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com)
+[![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-000000?style=flat-square&logo=vercel&logoColor=white)](https://sdk.vercel.ai)
+[![Google Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev)
+[![Resend](https://img.shields.io/badge/Resend-000000?style=flat-square&logo=resend&logoColor=white)](https://resend.com)
+
+### Monorepo, Infrastructure & Quality
+[![pnpm 11 Workspace](https://img.shields.io/badge/pnpm_11_Workspace-F69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io/workspaces)
+[![Node.js 24](https://img.shields.io/badge/Node.js_24-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Pulumi](https://img.shields.io/badge/Pulumi_IaC-8A3391?style=flat-square&logo=pulumi&logoColor=white)](https://www.pulumi.com)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev)
+[![ESLint](https://img.shields.io/badge/ESLint_9-4B32C3?style=flat-square&logo=eslint&logoColor=white)](https://eslint.org)
+
+</div>
+
+> Built with **Nuxt 4.7**, **Nuxt UI v4**, **Nuxt Content v3**, **@nuxtjs/i18n**, **@nuxtjs/seo**, **Tailwind CSS v4 + SCSS design tokens**, **nuxt-aos** + custom `v-reveal` motion, **nuxt-calendly**, **Vercel AI SDK** (`ai`, `@ai-sdk/vue`, `@ai-sdk/google`), **Resend**, **Vercel Web Analytics & Speed Insights**, **Pulumi** (`@pulumiverse/vercel`), **Vitest**, **Playwright**, and **Promptfoo**.
+
+---
+
+## Monorepo Architecture
+
+This repository is a **plain pnpm workspace monorepo** (`pnpm-workspace.yaml`) uniting two packages under a single root `pnpm-lock.yaml` — keeping the Nuxt app at the repo root (`.`) for zero-friction Vercel and GitHub Pages builds while managing cloud infrastructure in `infrastructure/`:
+
+```mermaid
+flowchart LR
+    subgraph WS["pnpm Workspace (single pnpm-lock.yaml)"]
+        ROOT["Root Package (.)\nmarkuswagner-cloud\nNuxt 4.7 Portfolio + Nitro API"]
+        INFRA["Workspace Package (infrastructure/)\nPulumi TypeScript IaC\n@pulumiverse/vercel"]
+    end
+
+    subgraph CI["GitHub Actions"]
+        DEPLOY["deploy.yml\n1. Pulumi Preview / Up\n2. Lint + Typecheck + Tests + E2E\n3. Vercel Preview / Prod"]
+        PAGES["pages.yml\nStatic Prerender (github_pages)\nSubpath Base URL"]
+    end
+
+    INFRA -->|"pnpm install --frozen-lockfile\n--filter infrastructure... --ignore-scripts"| DEPLOY
+    ROOT -->|"pnpm install --frozen-lockfile"| DEPLOY
+    ROOT -->|"pnpm generate"| PAGES
+    DEPLOY -->|"Pulumi Up + Vercel Deploy (main)"| VERCEL["Vercel Production\nmarkuswagner.cloud"]
+    PAGES -->|"Static Artifact"| GHPAGES["GitHub Pages Mirror\nclouddevcrusader.github.io"]
+```
+
+| Package | Path | Name | Responsibility |
+| --- | --- | --- | --- |
+| **Portfolio Web App** | `.` | `markuswagner-cloud` | Nuxt 4.7 bilingual site, Nitro API (`/api/assistant`, `/api/emails/send`), Notion importer, E2E & unit tests |
+| **Cloud Infrastructure** | `infrastructure/` | `infrastructure` | Pulumi TypeScript stack managing the Vercel project, build/runtime settings, and apex/www custom domains |
 
 ---
 
@@ -22,11 +92,24 @@ Built with **Nuxt 4.7**, **Nuxt UI v4**, **Nuxt Content v3**, **@nuxtjs/i18n**, 
   - Dedicated printable CV routes (`/en/cv`, `/de/cv`, plus `/cv` redirect) styled with `@page` and `@media print` rules.
   - Playwright-generated downloadable EN/DE PDF resumes (`pnpm generate:cv` -> `public/cv/markus-wagner-cv-{en,de}.pdf`).
 - **Grounded AI Portfolio Assistant & Machine-Readable `llms.txt`**
-  - Grounded Q&A drawer (`server/assistant/`) with strict internal citation allowlisting, prompt-injection & PII/NDA guardrails, EU AI Act Art. 50 disclosure badge, and a Promptfoo evaluation suite (`evals/`).
+  - Lazy-loaded Q&A slideover drawer (`AssistantDrawer.vue` -> `AssistantChatSlideover.vue` / `AssistantFallbackSlideover.vue`) backed by `server/assistant/` with strict internal citation allowlisting, prompt-injection & PII/NDA guardrails, EU AI Act Art. 50 disclosure badge, and a Promptfoo evaluation suite (`evals/`).
   - Static `/llms.txt` and `/llms-full.txt` artifacts for external LLM/agent discovery.
+- **Optimized Vite 8 / Rolldown Client Bundling**
+  - Explicit `vite.$client.build.rolldownOptions.output.codeSplitting` vendor/parser chunking (`vue-vendor`, `i18n-vendor`, `ui-vendor`, `mdc-parse5`, `mdc-yaml`, `mdc-markdown`, `ai-vendor`) keeping all emitted client chunks under 260 KiB minified.
+- **Infrastructure as Code (Pulumi + Vercel)**
+  - Declarative Vercel project, runtime (`nodeVersion`, fluid compute, region), and domain redirect (`markuswagner.cloud` -> `www.markuswagner.cloud`) managed via `infrastructure/vercel.ts` with Vitest unit & integration policy tests.
 - **Legal, Contact & Interactive UX**
   - Bilingual legal pages (`/en/impressum`, `/de/impressum`, `/en/datenschutz`, `/de/datenschutz`).
   - Calendly booking widget (`nuxt-calendly`), Resend-powered contact form (`/api/emails/send`) with graceful static degradation, interactive theme picker (`ThemePicker.vue`), animated canvas background (`AnimatedBackground.vue`), accessible focus rings, and `prefers-reduced-motion` support.
+
+<details>
+<summary><strong>Preview: Social / Open Graph Card</strong></summary>
+
+<p align="center">
+  <img src="public/og.png" alt="Markus Wagner Portfolio Open Graph preview" width="760" />
+</p>
+
+</details>
 
 ---
 
@@ -36,10 +119,11 @@ Built with **Nuxt 4.7**, **Nuxt UI v4**, **Nuxt Content v3**, **@nuxtjs/i18n**, 
 
 - **Node.js 24** (pinned in `.nvmrc` and `mise.toml`)
 - **pnpm 11.29.0** (matching `packageManager` in `package.json`)
+- **Pulumi CLI** *(optional, only needed for running local `pulumi preview` / `pulumi up` in `infrastructure/`)*
 
 ### Local Development
 
-Run all commands from the repository root:
+Run all commands from the repository root — a single `pnpm install` installs both the Nuxt app and `infrastructure/`:
 
 ```bash
 pnpm install
@@ -54,18 +138,24 @@ pnpm dev               # Start local Nuxt dev server (http://localhost:3000)
 
 ```text
 .
+├── pnpm-workspace.yaml    # Unified pnpm workspace ('.' + 'infrastructure') & allowBuilds policy
+├── pnpm-lock.yaml         # Single workspace lockfile for both app and infrastructure
+├── package.json           # Root Nuxt app + workspace scripts (infra:*, typecheck:all)
 ├── app/                   # Nuxt 4 application (pages, components, composables, plugins, utils, assets)
 ├── content/               # Generated localized Markdown collections (content/en, content/de)
+├── infrastructure/        # Pulumi TypeScript IaC package (vercel.ts, Pulumi.yaml, tests/)
 ├── importer/              # Offline Notion importer, corpus/llms generators & DE overrides (importer/overrides/de)
 ├── i18n/                  # Localized UI strings (i18n/locales/en, i18n/locales/de)
-├── public/                # Static assets: /notion/* media, /cv/*.pdf, /llms.txt, /llms-full.txt, HTML redirects
+├── public/                # Static assets: /notion/* media, /cv/*.pdf, /llms.txt, /llms-full.txt, og.png
 ├── schemas/               # Shared Zod frontmatter schema (schemas/content-frontmatter.ts)
 ├── scripts/               # Verification gates (check-phase4/5/6, check-idempotent, check-leftovers), PDF & static server
 ├── server/                # Nitro server routes: Resend contact endpoint (server/emails) & AI assistant (server/assistant)
 ├── tests/                 # Vitest unit/importer/assistant tests & Playwright E2E suite (tests/e2e)
 ├── evals/                 # Promptfoo grounded-answer evaluation config & reference dataset
+├── docs/                  # Architecture specs, plans, CV archive, and README visual assets (docs/assets/)
 ├── notion-export/         # Offline Notion export source of truth (read-only input for the importer)
-├── .github/workflows/     # CI & Vercel deploy (deploy.yml) + GitHub Pages static deploy (pages.yml)
+├── .githooks/             # Shared pre-commit & pre-push quality gates (activated via pnpm prepare)
+├── .github/workflows/     # CI & Pulumi + Vercel deploy (deploy.yml) + GitHub Pages static deploy (pages.yml)
 └── .planning/             # Project roadmap, phase plans, verification reports, and UI/code reviews
 ```
 
@@ -73,25 +163,46 @@ pnpm dev               # Start local Nuxt dev server (http://localhost:3000)
 
 ## Scripts
 
-All scripts defined in `package.json`:
+All workspace scripts defined in root `package.json`:
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start local Nuxt development server |
-| `pnpm build` | Build Nuxt application (client + Nitro server bundle) |
-| `pnpm generate` | Prerender static site into `.output/public` |
-| `pnpm generate:cv` | Render `/en/cv` and `/de/cv` to downloadable A4 PDFs in `public/cv/` via Playwright |
-| `pnpm preview` | Preview built output locally (`nuxt preview`) |
-| `pnpm start` | Start built Nitro Node server (`node .output/server/index.mjs`) |
-| `pnpm postinstall` | Run `nuxt prepare` to regenerate `.nuxt` types after install |
-| `pnpm typecheck` | Run TypeScript type check (`tsc --noEmit`) |
-| `pnpm lint` | Run ESLint across the repository |
-| `pnpm lint:fix` | Run ESLint with automatic fixes |
-| `pnpm test` | Run Vitest unit, importer, and assistant test suite |
-| `pnpm test:coverage` | Run Vitest suite with V8 coverage report |
-| `pnpm test:e2e` | Run Playwright E2E suite against `.output/public` (desktop + mobile) |
-| `pnpm import:notion` | Run offline Notion importer from `./notion-export/` |
-| `pnpm check:idempotent` | Assert a second `pnpm import:notion` run leaves zero git diff |
+| Command | Scope | Purpose |
+| --- | --- | --- |
+| `pnpm dev` | App (`.`) | Start local Nuxt development server |
+| `pnpm build` | App (`.`) | Build Nuxt application (client + Nitro server bundle) |
+| `pnpm generate` | App (`.`) | Prerender static site into `.output/public` |
+| `pnpm generate:cv` | App (`.`) | Render `/en/cv` and `/de/cv` to downloadable A4 PDFs in `public/cv/` via Playwright |
+| `pnpm preview` | App (`.`) | Preview built output locally (`nuxt preview`) |
+| `pnpm start` | App (`.`) | Start built Nitro Node server (`node .output/server/index.mjs`) |
+| `pnpm postinstall` | App (`.`) | Run `nuxt prepare` to regenerate `.nuxt` types after install |
+| `pnpm prepare` | Repo | Point `git config core.hooksPath` to `.githooks` |
+| `pnpm typecheck` | App (`.`) | Run TypeScript type check for the Nuxt app (`tsc --noEmit`) |
+| `pnpm typecheck:all` | Workspace | Run `typecheck` across all workspace packages (`pnpm -r typecheck`) |
+| `pnpm infra:typecheck` | Infra | Run TypeScript type check in `infrastructure/` (`pnpm --filter infrastructure typecheck`) |
+| `pnpm infra:test` | Infra | Run Pulumi unit & policy contract tests (`pnpm --filter infrastructure test:unit`) |
+| `pnpm infra:test:all` | Infra | Run all Pulumi unit + integration tests (`pnpm --filter infrastructure test:all`) |
+| `pnpm lint` | Repo | Run ESLint across the entire monorepo (app + `infrastructure/`) |
+| `pnpm lint:fix` | Repo | Run ESLint with automatic fixes |
+| `pnpm test` | App (`.`) | Run Vitest unit, importer, and assistant test suite |
+| `pnpm test:coverage` | App (`.`) | Run Vitest suite with V8 coverage report |
+| `pnpm test:e2e` | App (`.`) | Run Playwright E2E suite against `.output/public` (desktop + mobile) |
+| `pnpm import:notion` | App (`.`) | Run offline Notion importer from `./notion-export/` |
+| `pnpm check:idempotent` | App (`.`) | Assert a second `pnpm import:notion` run leaves zero git diff |
+
+---
+
+## Infrastructure as Code (`infrastructure/`)
+
+Cloud resources for Vercel (`markuswagner-cloud` project, `www.markuswagner.cloud`, and 308 apex redirect from `markuswagner.cloud`) are managed in [`infrastructure/`](infrastructure/vercel.ts) using **Pulumi** (`@pulumi/pulumi` + `@pulumiverse/vercel`):
+
+- **Unified lockfile:** `infrastructure` is a first-class pnpm workspace member sharing the root `pnpm-lock.yaml` (no nested lockfile or `pnpm-workspace.yaml`).
+- **Scoped CI install:** The `pulumi` job in `.github/workflows/deploy.yml` runs `pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts` so CI installs only Pulumi dependencies without running root `nuxt prepare` or downloading Playwright/Nuxt binaries.
+- **Local infrastructure checks:**
+
+```bash
+pnpm infra:typecheck   # TypeScript check for infrastructure/
+pnpm infra:test        # Pulumi unit, policy, and workflow/hook contract tests
+pnpm infra:test:all    # Unit + integration tests
+```
 
 ---
 
@@ -122,12 +233,24 @@ Copy `.env.example` to `.env` for local development. All variables are optional 
 
 ## Deployment
 
-This repository supports two parallel deployment targets: **GitHub Pages** (zero-cost static hosting) and **Vercel** (production full-stack hosting).
+This repository supports two parallel deployment targets: **Vercel** (production full-stack hosting provisioned via Pulumi) and **GitHub Pages** (zero-cost static mirror).
 
-### 1. GitHub Pages (Static — `.github/workflows/pages.yml`)
+### 1. Pulumi + Vercel (Production — `.github/workflows/deploy.yml`)
+
+1. **`pulumi` job:** Caches and installs scoped dependencies from root `pnpm-lock.yaml` (`pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts`), runs `pnpm --filter infrastructure typecheck` and `pnpm --filter infrastructure test:unit`, runs `pulumi preview` (commenting on same-repo PRs), and runs `pulumi up` on pushes to `main`.
+2. **`verify-and-deploy` job** *(depends on `pulumi`)*: Installs root dependencies (`pnpm install --frozen-lockfile && pnpm rebuild better-sqlite3`), runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm generate`, and `pnpm test:e2e`, then deploys a Vercel Preview on PRs or Production on `main`.
+
+- **Root Directory:** `.` (repository root)
+- **Install Command:** `pnpm install && pnpm rebuild better-sqlite3`
+- **Build Command:** `pnpm generate`
+- **Output Directory:** `.output/public`
+- **GitHub Actions secrets:** `PULUMI_ACCESS_TOKEN`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
+- **Optional Vercel runtime env vars:** Set `NUXT_PRIVATE_RESEND_API_KEY` (and optional `NUXT_CONTACT_TO` / `NUXT_CONTACT_FROM`) and `NUXT_PRIVATE_AI_API_KEY` (and optional `NUXT_PRIVATE_AI_PROVIDER` / `NUXT_PRIVATE_AI_MODEL`) in the Vercel project environment to activate `/api/emails/send` and `/api/assistant`.
+
+### 2. GitHub Pages (Static Mirror — `.github/workflows/pages.yml`)
 
 - **Triggers:** Automatic on push to `main`, plus manual `workflow_dispatch`.
-- **One-time repository setup:** In GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+- **One-time repository setup:** In GitHub, open **Settings -> Pages -> Build and deployment** and set **Source** to **GitHub Actions**.
 - **Automatic subpath & custom-domain handling:** The workflow runs `actions/configure-pages@v5` and passes:
   - `NITRO_PRESET=github_pages` (enables `.nojekyll`, subfolder `index.html` output, and `404.html`)
   - `NUXT_APP_BASE_URL=${{ steps.pages.outputs.base_path }}/` (resolves to `/my-new-homepage/` on project Pages or `/` when a custom domain is attached; disables subpath `robots.txt` generation automatically)
@@ -153,24 +276,19 @@ pnpm generate
 | Contact form submission (`POST /api/emails/send` via Resend) | Static fallback (server route disabled) | Supported when `NUXT_PRIVATE_RESEND_API_KEY` is set |
 | Live AI Portfolio Assistant (`POST /api/assistant`) | Fallback drawer with CV/Contact/`llms*.txt` links | Supported when `NUXT_PRIVATE_AI_API_KEY` is set |
 
-### 2. Vercel (Full-Stack / Production — `.github/workflows/deploy.yml`)
-
-CI runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm generate`, and `pnpm test:e2e`, then deploys preview builds on pull requests and production builds on push to `main`.
-
-- **Root Directory:** `.` (repository root / empty)
-- **Build Command:** `pnpm generate`
-- **Output Directory:** `.output/public`
-- **GitHub Actions secrets:** `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
-- **Optional Vercel runtime env vars:** Set `NUXT_PRIVATE_RESEND_API_KEY` (and optional `NUXT_CONTACT_TO` / `NUXT_CONTACT_FROM`) and `NUXT_PRIVATE_AI_API_KEY` (and optional `NUXT_PRIVATE_AI_PROVIDER` / `NUXT_PRIVATE_AI_MODEL`) in the Vercel project environment to activate `/api/emails/send` and `/api/assistant`.
-
 ---
 
-## Testing & Quality Gates
+## Testing, Git Hooks & Quality Gates
+
+Git hooks in `.githooks/` are enabled automatically via `pnpm prepare`:
+- **`.githooks/pre-commit`:** runs `pnpm lint`, `pnpm typecheck:all`, and `pnpm infra:test`.
+- **`.githooks/pre-push`:** runs `pnpm infra:test`, `pnpm test`, `pnpm generate`, and `pnpm test:e2e`.
 
 ```bash
-# Static checks & unit tests
-pnpm lint                 # ESLint
-pnpm typecheck            # TypeScript check (tsc --noEmit)
+# Static checks & unit tests (app + infrastructure)
+pnpm lint                 # ESLint across the monorepo
+pnpm typecheck:all        # TypeScript check across root + infrastructure
+pnpm infra:test           # Pulumi unit, policy & workflow contract tests
 pnpm test                 # Vitest suite (importer, schema, PII, composables, assistant)
 pnpm test:coverage        # Vitest suite with coverage report
 pnpm check:idempotent     # Verify re-running import:notion produces zero git diff

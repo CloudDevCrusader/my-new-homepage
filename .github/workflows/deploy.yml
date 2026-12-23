@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install infrastructure dependencies
-        run: pnpm install --frozen-lockfile --filter infrastructure...
+        run: pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts
 
       - name: Typecheck & test infrastructure
         run: |

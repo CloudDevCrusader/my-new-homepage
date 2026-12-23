@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.." || exit 2
 FAIL=0
 EX=(--exclude-dir=node_modules --exclude-dir=.nuxt --exclude-dir=.output --exclude-dir=.data
   --exclude-dir=dist --exclude-dir=projects --exclude-dir=articles --exclude-dir=scripts
-  --exclude-dir=notion --exclude-dir=.git --exclude-dir=.planning --exclude-dir=.gsd
+  --exclude-dir=notion --exclude-dir=.git --exclude-dir=.planning --exclude-dir=.gsd --exclude-dir=.superpowers
   --exclude-dir=.vercel --exclude-dir=.idea --exclude-dir=.vscode
   --exclude-dir=.venv --exclude-dir=my-canvas --exclude-dir=notion-export
   --exclude-dir=coverage --exclude-dir=test-results
