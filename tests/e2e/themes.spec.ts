@@ -92,6 +92,7 @@ test.describe('Multi-theme Nuxt UI & page switcher', () => {
 
     const checks: Array<{ path: string, width: number }> = [
       { path: '/en', width: 768 },
+      { path: '/de', width: 768 },
       { path: '/en', width: 1024 },
       { path: '/en', width: 1280 },
       { path: '/de', width: 1024 },

@@ -174,8 +174,13 @@ function projectChips(project: ImportedPage): string[] {
 }
 
 function printCv() {
+  trackEvent('cv_print', { locale: locale.value })
   if (import.meta.client)
     window.print()
+}
+
+function onDownloadCv() {
+  trackEvent('cv_download', { locale: pdfLocale.value })
 }
 </script>
 
@@ -201,6 +206,7 @@ function printCv() {
           size="xs"
           icon="lucide:download"
           :label="t('cv.download_pdf')"
+          @click="onDownloadCv"
         />
         <UButton
           type="button"

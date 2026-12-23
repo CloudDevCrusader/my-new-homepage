@@ -14,13 +14,9 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     '@nuxt/content',
     '@nuxt/image',
-    '@nuxt/scripts',
-    '@vercel/analytics',
-    '@vercel/speed-insights',
+    ...(!isGithubPages ? ['@vercel/analytics', '@vercel/speed-insights'] : []),
     '@nuxt/eslint',
     '@nuxtjs/mdc',
-    '@nuxtjs/mcp-toolkit',
-    '@nuxtjs/google-fonts',
     'nuxt-calendly',
     'nuxt-aos',
   ],
@@ -33,7 +29,7 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' },
     layoutTransition: { name: 'layout', mode: 'out-in' },
   },
-  css: ['~/assets/style/main.css', '~/assets/style/scss/app.scss'],
+  css: ['~/assets/style/main.css'],
 
   site: {
     name: 'Markus Wagner',
@@ -77,6 +73,49 @@ export default defineNuxtConfig({
       assistantEnabled: !!process.env.NUXT_PRIVATE_AI_API_KEY,
       // Client-side citation allowlist (mirrors KNOWN_ROUTE_PATHS; public routes only).
       assistantRoutes: [...new Set(Object.values(KNOWN_ROUTE_PATHS).flat())],
+    },
+  },
+
+  routeRules: {
+    '/_nuxt/**': {
+      headers: {
+        'cache-control': 'public, max-age=31536000, immutable',
+      },
+    },
+    '/fonts/**': {
+      headers: {
+        'cache-control': 'public, max-age=2592000, stale-while-revalidate=86400',
+      },
+    },
+    '/css/**': {
+      headers: {
+        'cache-control': 'public, max-age=86400, stale-while-revalidate=604800',
+      },
+    },
+    '/_ipx/**': {
+      headers: {
+        'cache-control': 'public, max-age=604800, stale-while-revalidate=2592000',
+      },
+    },
+    '/notion/**': {
+      headers: {
+        'cache-control': 'public, max-age=604800, stale-while-revalidate=2592000',
+      },
+    },
+    '/assets/**': {
+      headers: {
+        'cache-control': 'public, max-age=604800, stale-while-revalidate=2592000',
+      },
+    },
+    '/cv/**': {
+      headers: {
+        'cache-control': 'public, max-age=3600, stale-while-revalidate=86400',
+      },
+    },
+    '/api/**': {
+      headers: {
+        'cache-control': 'no-store',
+      },
     },
   },
 
@@ -198,13 +237,16 @@ export default defineNuxtConfig({
     easing: 'ease-out-cubic',
   },
 
-  googleFonts: {
-    families: {
-      Geist: [400, 500, 600, 700],
-      Roboto: [400, 500, 700],
+  fonts: {
+    defaults: {
+      weights: [400, 500, 600, 700],
+      styles: ['normal', 'italic'],
+      subsets: ['latin', 'latin-ext'],
     },
-    display: 'swap',
-    preload: true,
+    families: [
+      { name: 'Geist', provider: 'google', weights: [400, 500, 600, 700], preload: true },
+      { name: 'Newsreader', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal', 'italic'], preload: true },
+    ],
   },
 
   i18n: {

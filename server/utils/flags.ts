@@ -27,15 +27,37 @@ export interface FlagEntities extends Record<string, unknown> {
  * Creates a `@vercel/flags-core` client without triggering module-scope network I/O.
  * Uses `process.env.FLAGS` (SDK key) when explicitly set; otherwise relies on
  * Vercel OIDC (request-scoped on Vercel, or `VERCEL_OIDC_TOKEN` from `.env.local`).
+ *
+ * Streaming is disabled by default because `@vercel/flags-core` retries HTTP 404
+ * stream responses in the background (e.g. when Vercel Flags is not yet enabled on
+ * the project), logging `Max retry count exceeded`. On Vercel (`VERCEL=1`),
+ * header-driven revalidation stays active via `polling: true`. Outside Vercel
+ * without an SDK key, polling and metrics are disabled so local dev and static
+ * prerenders fall back immediately with no background timers.
  */
 export function createFlagsClient(
   options?: CreateClientOptions<FlagEntities>,
   sdkKey: string | undefined = process.env.FLAGS || undefined,
 ): FlagsClient<FlagEntities> {
-  if (sdkKey) {
-    return createClient<FlagEntities>(sdkKey, options)
+  const isVercel = process.env.VERCEL === '1'
+  const isPrerender = Boolean(
+    (import.meta as { prerender?: boolean }).prerender
+    || process.env.NITRO_PRESET === 'github_pages'
+    || process.env.NITRO_PRESET === 'github-pages',
+  )
+
+  const resolvedOptions: CreateClientOptions<FlagEntities> = {
+    stream: false,
+    polling: isVercel || Boolean(sdkKey),
+    disableMetrics: !isVercel,
+    ...(isPrerender ? { buildStep: true } : {}),
+    ...options,
   }
-  return createClient<FlagEntities>(options ?? {})
+
+  if (sdkKey) {
+    return createClient<FlagEntities>(sdkKey, resolvedOptions)
+  }
+  return createClient<FlagEntities>(resolvedOptions)
 }
 
 // Single module-scope client; initialized lazily on the first request-time evaluation.

@@ -18,6 +18,8 @@ const defaults: FeatureFlags = {
  * `setup`.
  */
 export async function useFeatureFlags(): Promise<FeatureFlags> {
-  const { data } = await useFetch<FeatureFlags>('/api/flags')
+  const { data } = await useFetch<FeatureFlags>('/api/flags', {
+    key: 'feature-flags',
+  })
   return data.value ?? defaults
 }

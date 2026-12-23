@@ -121,6 +121,42 @@ describe('server/utils/flags', () => {
     expect(fallback).toEqual({ 'flag-a': false, 'flag-b': 'default-b' })
   })
 
+  it('does not open a streaming connection or retry on 404 when flags are not configured', async () => {
+    const requestedUrls: string[] = []
+    const mockFetch = vi.fn(async (input: string | URL | Request) => {
+      const url = typeof input === 'string'
+        ? input
+        : input instanceof URL
+          ? input.toString()
+          : input.url
+      requestedUrls.push(url)
+      return new Response('Not Found', { status: 404, statusText: 'Not Found' })
+    }) as unknown as typeof fetch
+
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    const client = createFlagsClient({ fetch: mockFetch }, 'vf_server_test')
+    try {
+      const value = await evaluateFlag('assistant-beta', false, undefined, client)
+      expect(value).toBe(false)
+    }
+    finally {
+      await client.shutdown()
+    }
+
+    expect(requestedUrls.some(url => url.includes('/v1/stream'))).toBe(false)
+    expect(requestedUrls.some(url => url.includes('/v1/ingest'))).toBe(false)
+    const datafileRequests = requestedUrls.filter(url => url.includes('/v1/datafile'))
+    expect(datafileRequests.length).toBeGreaterThanOrEqual(1)
+    expect(datafileRequests.length).toBeLessThanOrEqual(2)
+    expect(errorSpy).not.toHaveBeenCalled()
+    expect(warnSpy).not.toHaveBeenCalled()
+
+    errorSpy.mockRestore()
+    warnSpy.mockRestore()
+  })
+
   it('skips bulkEvaluate when definitions map is empty', async () => {
     const bulkEvaluate = vi.fn()
     const client = makeMockClient({ bulkEvaluate })
@@ -129,5 +165,18 @@ describe('server/utils/flags', () => {
 
     expect(result).toEqual({})
     expect(bulkEvaluate).not.toHaveBeenCalled()
+  })
+})
+
+describe('server/api/flags.get', () => {
+  it('loads and returns default flag values when Vercel Flags is unreachable', async () => {
+    const { default: handler } = await import('../../server/api/flags.get')
+    const result = await handler({} as never)
+
+    expect(result).toEqual({
+      'new-hero': true,
+      'banner-copy': 'control',
+      'assistant-beta': false,
+    })
   })
 })

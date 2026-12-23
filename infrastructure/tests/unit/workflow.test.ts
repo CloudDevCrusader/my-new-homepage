@@ -55,6 +55,25 @@ describe('CI/CD workflow and Git hooks contracts (unit)', () => {
     expect(pulumiJob).toContain('pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts')
     expect(pulumiJob).toContain('pnpm --filter infrastructure typecheck')
     expect(pulumiJob).toContain('pnpm --filter infrastructure test:unit')
+    expect(yaml).not.toContain('secrets.VERCEL_TOKEN')
+    expect(yaml).not.toContain('secrets.VERCEL_ORG_ID')
+    expect(yaml).not.toContain('secrets.VERCEL_PROJECT_ID')
+  })
+
+  it('passes non-secret Vercel IDs via Pulumi job outputs and decrypts vercel:apiToken securely with add-mask', () => {
+    const yaml = fs.readFileSync(DEPLOY_WORKFLOW, 'utf8')
+    const pulumiJob = yaml.slice(yaml.indexOf('\n  pulumi:'), yaml.indexOf('\n  verify-and-deploy:'))
+    const verifyJob = yaml.slice(yaml.indexOf('\n  verify-and-deploy:'))
+
+    expect(pulumiJob).toContain('vercel-org-id:')
+    expect(pulumiJob).toContain('vercel-project-id:')
+    expect(pulumiJob).not.toContain('apiToken')
+
+    expect(verifyJob).toContain('VERCEL_ORG_ID: ${{ needs.pulumi.outputs.vercel-org-id }}')
+    expect(verifyJob).toContain('VERCEL_PROJECT_ID: ${{ needs.pulumi.outputs.vercel-project-id }}')
+    expect(verifyJob).toContain('pulumi config get vercel:apiToken --show-secrets')
+    expect(verifyJob).toContain('::add-mask::')
+    expect(verifyJob).toContain('--token="$VERCEL_TOKEN"')
   })
 
   it('configures executable pre-commit and pre-push hooks with required checks', () => {

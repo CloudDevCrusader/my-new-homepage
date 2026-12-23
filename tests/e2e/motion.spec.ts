@@ -1,5 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test'
 
+import { enableAssistantFlag } from './flag-helpers'
+
 const SKILLS_SECTION = '[data-aos-id="skills"]'
 
 /** Parses the ty component of a computed `matrix(...)` transform (0 for `none`). */
@@ -124,6 +126,7 @@ test.describe('accessible interactive states (ANIM-02)', () => {
   test('keyboard focus shows a 2px ring on nav, card, button and footer controls', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for :focus-visible')
 
+    await enableAssistantFlag(page)
     await page.goto('/en', { waitUntil: 'networkidle' })
 
     // Prime keyboard modality so the subsequent programmatic focus matches :focus-visible.
@@ -475,6 +478,7 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
   test('with the assistant unconfigured it shows the fallback and no streaming mask', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'no-js', 'requires the dialog and trigger to be client-rendered')
 
+    await enableAssistantFlag(page)
     await page.goto('/en')
     await page.getByTestId('assistant-trigger').click()
 

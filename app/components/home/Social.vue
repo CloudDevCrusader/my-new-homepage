@@ -50,6 +50,7 @@ const links = computed(() =>
       size="lg"
       square
       :aria-label="$t('global.social_go_to', { label: contact.label })"
+      @click="trackEvent('social_click', { type: contact.type })"
     />
   </div>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ContentDeCollectionItem, ContentEnCollectionItem } from '@nuxt/content'
+import { joinURL } from 'ufo'
 
 const { page, isWriting, noindex } = defineProps<{
   page: ContentEnCollectionItem | ContentDeCollectionItem | ImportedPage
@@ -15,39 +16,29 @@ const pageSEO = computed(() => ({
   description: isWriting ? page?.description : page?.description || seo.description,
 }))
 
-const personSchema = computed(() => ({
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  'name': profile.name,
-  'jobTitle': profile.job,
-  'url': seo.url,
-  'image': `${seo.url}${profile.picture}`,
-  'email': profile.email,
-  'sameAs': socials.linkedin ? [socials.linkedin] : [],
-}))
+const pageUrl = computed(() => joinURL(seo.url, route.path))
 
 const getTitleTemplate = (title: string | undefined) => {
   if (route.path === '/' || route.path === '/en' || route.path === '/de') return seo.title
   if (!title || title === seo.title) return seo.title
-  if (isWriting) return `${title} | ${profile.name}`
   return `${title} | ${profile.name}`
 }
 
 useSeoMeta({
   ogSiteName: seo.title,
-  ogTitle: pageSEO.value.title,
-  ogDescription: pageSEO.value.description,
-  ogType: isWriting ? 'article' : 'website',
-  ogUrl: seo.url,
+  ogTitle: () => pageSEO.value.title,
+  ogDescription: () => pageSEO.value.description,
+  ogType: () => (isWriting ? 'article' : 'website'),
+  ogUrl: () => pageUrl.value,
   author: profile.name,
-  title: pageSEO.value.title,
-  description: pageSEO.value.description,
-  twitterTitle: pageSEO.value.title,
-  twitterDescription: pageSEO.value.description,
+  title: () => pageSEO.value.title,
+  description: () => pageSEO.value.description,
+  twitterTitle: () => pageSEO.value.title,
+  twitterDescription: () => pageSEO.value.description,
   twitterCard: 'summary_large_image',
 })
 
-useHead({
+useHead(() => ({
   title: pageSEO.value.title,
   titleTemplate: getTitleTemplate,
   meta: [
@@ -57,15 +48,25 @@ useHead({
     { name: 'color-scheme', content: 'light dark' },
   ],
   link,
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify(personSchema.value),
-    },
-  ],
-})
+}))
 
-defineOgImage({ url: 'https://markuswagner.cloud/og.png', width: 1200, height: 630, alt: 'Home image' })
+useSchemaOrg([
+  definePerson({
+    name: profile.name,
+    jobTitle: profile.job,
+    url: seo.url,
+    image: joinURL(seo.url, profile.picture),
+    email: profile.email,
+    sameAs: socials.linkedin ? [socials.linkedin] : [],
+  }),
+])
+
+defineOgImage({
+  url: joinURL(seo.url, '/og.png'),
+  width: 1200,
+  height: 630,
+  alt: pageSEO.value.title || seo.title,
+})
 </script>
 
 <template>

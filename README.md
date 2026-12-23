@@ -61,7 +61,7 @@ flowchart LR
     end
 
     subgraph CI["GitHub Actions"]
-        DEPLOY["deploy.yml\n1. Pulumi Preview / Up\n2. Lint + Typecheck + Tests + E2E\n3. Vercel Preview / Prod"]
+        DEPLOY["deploy.yml\n1. Pulumi Preview / Up + Outputs\n2. Lint + Typecheck + Tests + E2E\n3. Vercel Preview / Prod"]
         PAGES["pages.yml\nStatic Prerender (github_pages)\nSubpath Base URL"]
     end
 
@@ -117,7 +117,7 @@ flowchart LR
 
 ### Prerequisites
 
-- **Node.js 24** (pinned in `.nvmrc` and `mise.toml`)
+- **Node.js 24** (pinned in `.nvmrc`)
 - **pnpm 11.29.0** (matching `packageManager` in `package.json`)
 - **Pulumi CLI** *(optional, only needed for running local `pulumi preview` / `pulumi up` in `infrastructure/`)*
 
@@ -128,6 +128,7 @@ Run all commands from the repository root — a single `pnpm install` installs b
 ```bash
 pnpm install
 cp .env.example .env   # Optional: configure Resend and/or AI Assistant keys
+pnpm env:sync          # Optional: sync VERCEL_ORG_ID, VERCEL_PROJECT_ID & VERCEL_TOKEN from Pulumi into .env
 pnpm import:notion     # Regenerate content/en, content/de, public/notion, llms*.txt, and corpus
 pnpm dev               # Start local Nuxt dev server (http://localhost:3000)
 ```
@@ -180,6 +181,7 @@ All workspace scripts defined in root `package.json`:
 | `pnpm infra:typecheck` | Infra | Run TypeScript type check in `infrastructure/` (`pnpm --filter infrastructure typecheck`) |
 | `pnpm infra:test` | Infra | Run Pulumi unit & policy contract tests (`pnpm --filter infrastructure test:unit`) |
 | `pnpm infra:test:all` | Infra | Run all Pulumi unit + integration tests (`pnpm --filter infrastructure test:all`) |
+| `pnpm env:sync` | Workspace | Sync `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, and `VERCEL_TOKEN` from Pulumi stack into local `.env` (supports `--no-token`, `--stack`, `--env-file`) |
 | `pnpm lint` | Repo | Run ESLint across the entire monorepo (app + `infrastructure/`) |
 | `pnpm lint:fix` | Repo | Run ESLint with automatic fixes |
 | `pnpm test` | App (`.`) | Run Vitest unit, importer, and assistant test suite |
@@ -210,7 +212,14 @@ pnpm infra:test:all    # Unit + integration tests
 
 Copy `.env.example` to `.env` for local development. All variables are optional — omitting server secrets cleanly disables only those server-backed features.
 
+> [!NOTE]
+> **Developer notice (`.env` sync from Pulumi):** Run `pnpm env:sync` (requires `pulumi login` or `PULUMI_ACCESS_TOKEN`) to automatically populate or refresh `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, and `VERCEL_TOKEN` in your local `.env` file from the Pulumi stack (`markuswagner/infrastructure/dev`), or pass `pnpm env:sync -- --no-token` to sync only the non-secret IDs. Keep `.env` / `.env.local` out of git, update app secrets (`NUXT_PRIVATE_RESEND_API_KEY`, `NUXT_PRIVATE_AI_API_KEY`, `FLAGS`) manually as needed, and re-run `pnpm env:sync` whenever Pulumi outputs or `vercel:apiToken` rotate.
+
 | Variable | Scope | Default | Behavior & Fallback |
+| --- | --- | --- | --- |
+| `VERCEL_ORG_ID` | Local CLI / CI | *(from Pulumi `vercelTeamId`)* | Vercel team/org ID for local `vercel` CLI commands. Synced into `.env` via `pnpm env:sync` and exported from Pulumi in CI. |
+| `VERCEL_PROJECT_ID` | Local CLI / CI | *(from Pulumi `projectId`)* | Vercel project ID for local `vercel` CLI commands. Synced into `.env` via `pnpm env:sync` and exported from Pulumi in CI. |
+| `VERCEL_TOKEN` | Local CLI / CI (secret) | *(from Pulumi `vercel:apiToken`)* | Vercel API token for `vercel pull` / `vercel deploy`. Synced into `.env` (`0600`) via `pnpm env:sync` and decrypted + masked in CI. |
 | --- | --- | --- | --- |
 | `NUXT_PRIVATE_RESEND_API_KEY` | Server-only | *(unset)* | Registers `POST /api/emails/send` via Resend. When unset, the contact form degrades gracefully without exposing a broken endpoint. |
 | `NUXT_CONTACT_TO` | Server-only | `jobsearch@markuswagner.cloud` | Recipient email address for Resend contact submissions. |
@@ -237,14 +246,14 @@ This repository supports two parallel deployment targets: **Vercel** (production
 
 ### 1. Pulumi + Vercel (Production — `.github/workflows/deploy.yml`)
 
-1. **`pulumi` job:** Caches and installs scoped dependencies from root `pnpm-lock.yaml` (`pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts`), runs `pnpm --filter infrastructure typecheck` and `pnpm --filter infrastructure test:unit`, runs `pulumi preview` (commenting on same-repo PRs), and runs `pulumi up` on pushes to `main`.
-2. **`verify-and-deploy` job** *(depends on `pulumi`)*: Installs root dependencies (`pnpm install --frozen-lockfile && pnpm rebuild better-sqlite3`), runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm generate`, and `pnpm test:e2e`, then deploys a Vercel Preview on PRs or Production on `main`.
+1. **`pulumi` job:** Caches and installs scoped dependencies from root `pnpm-lock.yaml` (`pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts`), runs `pnpm --filter infrastructure typecheck` and `pnpm --filter infrastructure test:unit`, runs `pulumi preview` (commenting on same-repo PRs) and `pulumi up` on `main`, and exports `vercel-org-id` (`vercelTeamId`) and `vercel-project-id` (`projectId`) as job outputs.
+2. **`verify-and-deploy` job** *(depends on `pulumi`)*: Installs root dependencies (`pnpm install --frozen-lockfile && pnpm rebuild better-sqlite3`), runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm generate`, and `pnpm test:e2e`, decrypts `vercel:apiToken` securely from Pulumi stack config (masked via `::add-mask::`), and deploys a Vercel Preview on same-repo PRs or Production on `main` using the Pulumi-exported `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
 
 - **Root Directory:** `.` (repository root)
 - **Install Command:** `pnpm install && pnpm rebuild better-sqlite3`
 - **Build Command:** `pnpm generate`
 - **Output Directory:** `.output/public`
-- **GitHub Actions secrets:** `PULUMI_ACCESS_TOKEN`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
+- **GitHub Actions secrets:** `PULUMI_ACCESS_TOKEN` *(sole required secret — Vercel Org ID, Project ID, and encrypted API token are sourced from Pulumi)*
 - **Optional Vercel runtime env vars:** Set `NUXT_PRIVATE_RESEND_API_KEY` (and optional `NUXT_CONTACT_TO` / `NUXT_CONTACT_FROM`) and `NUXT_PRIVATE_AI_API_KEY` (and optional `NUXT_PRIVATE_AI_PROVIDER` / `NUXT_PRIVATE_AI_MODEL`) in the Vercel project environment to activate `/api/emails/send` and `/api/assistant`.
 
 ### 2. GitHub Pages (Static Mirror — `.github/workflows/pages.yml`)

@@ -20,6 +20,9 @@ jobs:
   pulumi:
     name: Pulumi Infrastructure
     runs-on: ubuntu-latest
+    outputs:
+      vercel-org-id: ${{ steps.pulumi-outputs.outputs.vercel-org-id }}
+      vercel-project-id: ${{ steps.pulumi-outputs.outputs.vercel-project-id }}
 
     steps:
       - name: Checkout repository
@@ -57,6 +60,7 @@ jobs:
           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
 
       - name: Pulumi Deploy
+        id: pulumi-up
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: pulumi/actions@v6
         with:
@@ -65,6 +69,28 @@ jobs:
           work-dir: infrastructure
         env:
           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+
+      - name: Export Pulumi stack outputs
+        id: pulumi-outputs
+        if: >-
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        working-directory: infrastructure
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          PULUMI_UP_ORG_ID: ${{ steps.pulumi-up.outputs.vercelTeamId }}
+          PULUMI_UP_PROJECT_ID: ${{ steps.pulumi-up.outputs.projectId }}
+        run: |
+          org_id="${PULUMI_UP_ORG_ID}"
+          project_id="${PULUMI_UP_PROJECT_ID}"
+          if [ -z "$org_id" ]; then
+            org_id="$(pulumi stack output vercelTeamId --stack markuswagner/infrastructure/dev)"
+          fi
+          if [ -z "$project_id" ]; then
+            project_id="$(pulumi stack output projectId --stack markuswagner/infrastructure/dev)"
+          fi
+          echo "vercel-org-id=${org_id}" >> "$GITHUB_OUTPUT"
+          echo "vercel-project-id=${project_id}" >> "$GITHUB_OUTPUT"
 
   verify-and-deploy:
     needs: pulumi
@@ -104,6 +130,28 @@ jobs:
       - name: Run E2E tests against .output/public
         run: pnpm test:e2e
 
+      - name: Install Pulumi CLI
+        if: >-
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        uses: pulumi/actions@v6
+
+      - name: Load Vercel token from Pulumi stack config
+        if: >-
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        working-directory: infrastructure
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+        run: |
+          token="$(pulumi config get vercel:apiToken --show-secrets --stack markuswagner/infrastructure/dev)"
+          if [ -z "$token" ]; then
+            echo "::error::Failed to read vercel:apiToken from Pulumi stack config" >&2
+            exit 1
+          fi
+          echo "::add-mask::${token}"
+          echo "VERCEL_TOKEN=${token}" >> "$GITHUB_ENV"
+
       - name: Install Vercel CLI (pinned)
         if: >-
           (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
@@ -115,13 +163,12 @@ jobs:
         id: preview-deploy
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: ${{ needs.pulumi.outputs.vercel-org-id }}
+          VERCEL_PROJECT_ID: ${{ needs.pulumi.outputs.vercel-project-id }}
         run: |
-          vercel pull --yes --environment=preview
+          vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
           vercel build --yes
-          url="$(vercel deploy --prebuilt --yes)"
+          url="$(vercel deploy --prebuilt --yes --token="$VERCEL_TOKEN")"
           echo "url=${url}" >> "$GITHUB_OUTPUT"
           echo "### Vercel Preview" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL: ${url}" >> "$GITHUB_STEP_SUMMARY"
@@ -162,13 +209,12 @@ jobs:
         id: prod-deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: ${{ needs.pulumi.outputs.vercel-org-id }}
+          VERCEL_PROJECT_ID: ${{ needs.pulumi.outputs.vercel-project-id }}
         run: |
-          vercel pull --yes --environment=production
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           vercel build --prod --yes
-          url="$(vercel deploy --prebuilt --prod --yes)"
+          url="$(vercel deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN")"
           echo "url=${url}" >> "$GITHUB_OUTPUT"
           echo "### Vercel Production" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL: ${url}" >> "$GITHUB_STEP_SUMMARY"

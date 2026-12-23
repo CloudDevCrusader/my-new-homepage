@@ -1,5 +1,5 @@
 import { eventHandler } from 'h3'
-import { evaluateFlags } from '~/server/utils/flags'
+import { evaluateFlags } from '../utils/flags'
 
 /**
  * Vercel Feature Flags exposed to the client.

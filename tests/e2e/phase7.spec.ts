@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { enableAssistantFlag } from './flag-helpers'
+
 test.describe('Phase 7 — llms.txt, AI Act disclosure and unconfigured fallback', () => {
   for (const path of ['/llms.txt', '/llms-full.txt']) {
     test(`${path} serves 200 text/markdown`, async ({ request }) => {
@@ -14,12 +16,22 @@ test.describe('Phase 7 — llms.txt, AI Act disclosure and unconfigured fallback
     })
   }
 
-  test('EU AI Act Art. 50(1) AI badge is visible', async ({ page }) => {
+  for (const localePath of ['/en', '/de']) {
+    test(`AI assistant buttons are hidden by default on ${localePath}`, async ({ page }) => {
+      await page.goto(localePath, { waitUntil: 'networkidle' })
+      await expect(page.getByTestId('ai-art50-badge')).toHaveCount(0)
+      await expect(page.getByTestId('assistant-trigger')).toHaveCount(0)
+    })
+  }
+
+  test('EU AI Act Art. 50(1) AI badge is visible when assistant-beta is enabled', async ({ page }) => {
+    await enableAssistantFlag(page)
     await page.goto('/en')
     await expect(page.getByTestId('ai-art50-badge')).toBeVisible()
   })
 
   test('drawer hides the live input and shows static fallback links when unconfigured', async ({ page }) => {
+    await enableAssistantFlag(page)
     await page.goto('/en')
     await page.getByTestId('assistant-trigger').click()
 
@@ -34,6 +46,7 @@ test.describe('Phase 7 — llms.txt, AI Act disclosure and unconfigured fallback
   })
 
   test('fallback is localised on the German site', async ({ page }) => {
+    await enableAssistantFlag(page)
     await page.goto('/de')
     await page.getByTestId('assistant-trigger').click()
     await expect(page.getByTestId('assistant-fallback')).toBeVisible()

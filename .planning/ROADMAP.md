@@ -14,6 +14,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 5.1: Design polish & Playwright E2E** *(INSERTED)* - Fix UI audit blockers (containers, hero avatar, prose/links, 404, SEO/nav/hierarchy) and add browser E2E test suite (completed 2026-12-14)
 - [x] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist (completed 2026-12-14)
 - [ ] **Phase 7: AI Portfolio Assistant & `/llms.txt`** - Interactive grounded Q&A assistant ("Ask AI about Markus's portfolio/CV") + `/llms.txt` machine-readable profile
+- [ ] **Phase 9: Discovery Tour** - Interactive bilingual portfolio discovery tour built with Nuxt UI v4 primitives, triggered via a hybrid first-visit toast invite and a subtle replay button
 
 ## Phase Details
 
@@ -164,6 +165,18 @@ Plans:
 - [x] 08-03-PLAN.md — Design tokens and loading masks plus section-level reveal applications
 **UI hint**: yes
 
+### Phase 9: Discovery Tour
+**Goal**: Guide first-time and returning visitors through the portfolio's key controls and sections with an accessible, bilingual (EN/DE) discovery tour built on Nuxt UI v4 primitives, triggered via a non-blocking first-visit toast invite plus an always-available subtle replay button
+**Depends on**: Phase 8
+**Requirements**: TOUR-01, TOUR-02, TOUR-03, TOUR-04
+**Success Criteria** (what must be TRUE):
+  1. On a visitor's first visit (when no prior tour dismissal/completion is stored in `localStorage`), a non-blocking Nuxt UI toast invites them to start the discovery tour with Start and Dismiss actions, and never re-prompts once started or dismissed
+  2. A subtle, accessible trigger button lets any visitor start or replay the discovery tour at any time on desktop and mobile, and stays hidden in `@media print` and unobtrusive alongside existing chrome controls
+  3. Stepping through the tour highlights real, mounted UI controls/sections (skipping targets hidden by feature flags such as `assistant-beta` or missing on the current route) with Nuxt UI popover/card chrome, step progress, Next/Back/Skip/Done controls, keyboard navigation (Esc/Arrows), and full EN/DE i18n copy
+  4. The tour respects `prefers-reduced-motion`, degrades safely with JavaScript disabled (no broken markup or stuck overlays), causes zero layout shift or console errors, and is covered by unit + Playwright E2E tests
+**Plans**: TBD
+**UI hint**: yes
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -177,3 +190,4 @@ Plans:
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
 | 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
+| 9. Discovery Tour | 0/TBD | Not started | — |

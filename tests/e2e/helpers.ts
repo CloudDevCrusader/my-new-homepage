@@ -156,10 +156,12 @@ export async function switchLanguageViaToggle(page: Page, targetHref: string): P
 
   // Wait for ClientOnly hydration inside LanguageToggle (either initial link bar or collapsed menu button).
   await expect(toggle.locator('a, button').first()).toBeAttached()
+  // Hover to pause the 3s auto-collapse timer before checking visibility / clicking.
+  await toggle.hover()
 
   const targetLink = toggle.locator(`a[href="${targetHref}"]`).first()
   if (!(await targetLink.isVisible())) {
-    const openMenuButton = toggle.getByRole('button', { name: 'Open language menu' })
+    const openMenuButton = toggle.getByRole('button', { name: /Open language menu|Sprachmenü öffnen/ })
     await expect(openMenuButton).toBeVisible()
     await openMenuButton.click()
   }

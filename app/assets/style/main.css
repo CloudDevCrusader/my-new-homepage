@@ -98,7 +98,7 @@
 
 @theme {
   --font-newsreader: "Newsreader", serif;
-  --font-geist: "Geist", "Roboto", sans-serif;
+  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
   --focus-ring: #ffffff;
 }
 

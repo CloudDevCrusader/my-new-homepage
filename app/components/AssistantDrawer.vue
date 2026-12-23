@@ -6,6 +6,7 @@ const isOpen = ref(false)
 const hasOpened = ref(false)
 
 function openDrawer() {
+  trackEvent('assistant_open', { enabled: assistantEnabled })
   hasOpened.value = true
   isOpen.value = true
 }

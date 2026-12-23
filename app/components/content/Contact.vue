@@ -42,11 +42,18 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       subject: '',
     }
     toast.add({ title: t('contact.success'), color: 'success' })
+    trackEvent('contact_submit', { status: 'success' })
   }
   catch {
     toast.add({ title: t('contact.error'), color: 'error' })
+    trackEvent('contact_submit', { status: 'error' })
   }
   loading.value = false
+}
+
+function openCalendly() {
+  trackEvent('calendly_open', { source: 'contact' })
+  showPopupWidget('https://calendly.com/mwa93')
 }
 </script>
 
@@ -178,7 +185,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UButton
           color="primary"
           icon="lucide:calendar"
-          @click="showPopupWidget('https://calendly.com/mwa93')"
+          @click="openCalendly"
         >
           {{ $t('contact.schedule') }}
         </UButton>

@@ -2,9 +2,11 @@
 // Validates input, enforces rate limits, streams grounded answers with
 // citation allowlist filtering, and degrades cleanly when unconfigured.
 import { streamText, convertToModelMessages, createUIMessageStreamResponse, type UIMessageChunk } from 'ai'
+import { createError, defineEventHandler, readBody } from 'h3'
 import type { H3Event } from 'h3'
 
-import { assistantRequestSchema } from '../../../schemas/assistant'
+import { assistantRequestSchema } from '../../schemas/assistant'
+import { evaluateFlag } from '../utils/flags'
 import { createAssistantModel, getAssistantRuntimeConfig } from './provider'
 import { buildSystemPrompt } from './prompt'
 import { enforceRateLimit, trimAndValidateMessages } from './guardrails'
@@ -52,7 +54,13 @@ export default defineEventHandler(async (event: H3Event) => {
   // 1. Rate limiting (per-IP sliding window)
   enforceRateLimit(event)
 
-  // 2. Check if assistant is configured
+  // 2. Feature flag gate (fail closed to false when unreachable)
+  const flagEnabled = await evaluateFlag('assistant-beta', false)
+  if (!flagEnabled) {
+    throw createError({ statusCode: 404, statusMessage: 'Assistant is disabled' })
+  }
+
+  // 3. Check if assistant is configured
   const config = getAssistantRuntimeConfig(event)
   if (!config.aiApiKey) {
     return createError({ statusCode: 503, statusMessage: 'Assistant not configured' })

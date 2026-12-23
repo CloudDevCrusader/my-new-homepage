@@ -47,6 +47,12 @@
 - [x] **ANIM-03**: Design polish pass unifying typography, spacing, color and components across locales and page types
 - [x] **ANIM-04**: Loading mask for assistant responses and route transitions, matching the design system, with reduced-motion/accessibility handling
 
+### Discovery tour
+- [ ] **TOUR-01**: Hybrid trigger: non-blocking first-visit Nuxt UI toast invite (persisted in `localStorage` so it prompts once) plus a subtle always-available trigger/replay button
+- [ ] **TOUR-02**: Interactive multi-step discovery tour built on Nuxt UI v4 primitives (`UPopover`/`UCard`/`UButton`/`UKbd`/`UProgress`/`useToast`) with zero third-party tour libraries, spotlighting mounted portfolio controls/sections and dynamically skipping feature-flagged or absent targets
+- [ ] **TOUR-03**: Full bilingual EN/DE localization, keyboard navigation (Escape/ArrowLeft/ArrowRight), focus management, `prefers-reduced-motion` support, print hiding, and safe no-JS/SSR degradation
+- [ ] **TOUR-04**: Automated unit and Playwright E2E test coverage verifying first-visit toast persistence, button replay, step progression, keyboard dismissal, and zero regressions on existing routes
+
 ## v2 (deferred)
 - DE translation content (translation workflow undecided)
 - Tag filtering from skill to project
@@ -70,5 +76,6 @@
 | CV-01, CV-02, LEGAL-01, LEGAL-02 | Phase 6: CV, legal, publish gate | Complete |
 | ANIM-01, ANIM-03, ANIM-04 | Phase 8: Motion & design polish | Complete |
 | ANIM-02 | Phase 8: Motion & design polish | Complete |
+| TOUR-01, TOUR-02, TOUR-03, TOUR-04 | Phase 9: Discovery Tour | Planned |
 
-Coverage: 29/29 v1 requirements mapped, no orphans.
+Coverage: 33/33 requirements mapped, no orphans.
