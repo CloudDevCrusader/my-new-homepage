@@ -174,7 +174,19 @@ Plans:
   2. A subtle, accessible trigger button lets any visitor start or replay the discovery tour at any time on desktop and mobile, and stays hidden in `@media print` and unobtrusive alongside existing chrome controls
   3. Stepping through the tour highlights real, mounted UI controls/sections (skipping targets hidden by feature flags such as `assistant-beta` or missing on the current route) with Nuxt UI popover/card chrome, step progress, Next/Back/Skip/Done controls, keyboard navigation (Esc/Arrows), and full EN/DE i18n copy
   4. The tour respects `prefers-reduced-motion`, degrades safely with JavaScript disabled (no broken markup or stuck overlays), causes zero layout shift or console errors, and is covered by unit + Playwright E2E tests
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+**Wave 1**
+- [ ] 09-01-PLAN.md — Feature flag (`discovery-tour` default `false`), pure tour engine, EN/DE i18n namespace & Vitest unit suite (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 09-02-PLAN.md — Tracer: shared tour composable, ClientOnly spotlight overlay & bottom-left mobile/print-safe toaster shell (wave 2)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 09-03-PLAN.md — Flag-gated replay trigger (`TourTrigger`), reactive zero-step empty notice & full keyboard, focus-trap/restore, `<UKbd>`, `ResizeObserver`/AOS settle, live locale sync, reduced-motion & print hardening (wave 3)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 09-04-PLAN.md — Playwright flag helpers, `reduced-motion`/`no-js` config, 4-profile flag-off/flag-on E2E suite & full zero-regression CI gate (wave 4)
 **UI hint**: yes
 
 ## Progress
@@ -190,4 +202,4 @@ Plans:
 | 6. CV, legal, publish gate | 4/4 | Complete    | 2026-12-14 |
 | 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
-| 9. Discovery Tour | 0/TBD | Not started | — |
+| 9. Discovery Tour | 0/4 | Planned | — |

@@ -547,12 +547,11 @@ const { startTour, isOpen } = useDiscoveryTour()
 |---|-------|---------|---------------|
 | A1 | At `1280px` width on `/de` with `catppuccin-macchiato` active, `SettingsThemePicker` (~185px) + `gap-1.5` (6px) + square `TourTrigger` (~28px) does not overlap the centered `/de` navbar. | Common Pitfalls (#6), Architecture Patterns | Low — mitigated immediately by adding an explicit Playwright bounding-box overlap assertion at 768px, 1024px, and 1280px on `/en` and `/de` in `tests/e2e/discovery-tour.spec.ts`. If it were ever tight on `/de`, `ThemePicker`'s label breakpoint can simply stay `xl:` or `TourTrigger` remains compact `size="sm" square`. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Toast behavior on initial visit to legal/CV pages (`/en/cv`, `/en/impressum`, `/en/datenschutz`)**
+1. **Toast behavior on initial visit to legal/CV pages (`/en/cv`, `/en/impressum`, `/en/datenschutz`)** — **RESOLVED:** When `flags['discovery-tour']` is `true` (per D-06; default `false`), `<TourOverlay />` mounts inside `<ClientOnly>` in `app/layouts/default.vue` and triggers the first-visit invite toast on any non-error `default.vue` route (excluding `app/error.vue` 404s and suppressed under `@media print`). Dynamic target filtering (`resolveMountedSteps()`) resolves the 4–6 mounted steps on whichever route the visitor lands on, and the `bottom-left` toaster viewport (`bottom-20 sm:bottom-4 max-w-[calc(100%-6rem)] sm:max-w-none print:hidden`) stays clear of `/en/cv` Print CV, `/en/contact` controls, mobile navigation, and right-hand FABs.
    - What we know: Placing `<TourOverlay />` in `app/layouts/default.vue` shows the first-visit toast on any regular page (excluding `error.vue` 404s) and hides it in `@media print`.
-   - What's unclear: Should the first-visit invite toast show on all `default.vue` routes, or only on home (`/en`, `/de`)?
-   - Recommendation: Show on any non-error `default.vue` route on first visit (since a recruiter clicking a shared `/en/works` or `/en/cv` link is still a first-time visitor, and dynamic target filtering ensures the tour works cleanly on every route with 4–6 mounted steps). Confirm it does not interfere with `/en/cv` `Print CV` or `/en/contact` `h1` click tests (guaranteed by `bottom-left` placement).
+   - Decision locked for planning: Show on any non-error `default.vue` route on first visit when `flags['discovery-tour']` is enabled; persist `'dismissed'` on Dismiss/Close/Start so reload never re-prompts.
 
 ## Environment Availability
 

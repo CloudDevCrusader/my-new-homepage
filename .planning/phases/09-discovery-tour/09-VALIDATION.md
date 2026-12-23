@@ -38,9 +38,10 @@ created: "2026-12-23"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 09-01-01 | 01 | 1 | TOUR-01, TOUR-02, TOUR-03 | T-09-01, T-09-02, T-09-03 | Strict `localStorage` schema validation, `try/catch` storage guard, zero `v-html` | unit | `pnpm test tests/unit/discoveryTour.test.ts` | ❌ W0 | ⬜ pending |
-| 09-02-01 | 02 | 2 | TOUR-01, TOUR-02, TOUR-03 | T-09-01 | Safe Nuxt UI rendering, toast clearance, focus management, keyboard nav, reduced-motion & print guards | e2e | `pnpm exec playwright test tests/e2e/discovery-tour.spec.ts` | ❌ W0 | ⬜ pending |
-| 09-03-01 | 03 | 3 | TOUR-04 | — | Full E2E + regression gate across desktop, mobile, reduced-motion, no-js | e2e | `pnpm exec playwright test tests/e2e/discovery-tour.spec.ts` | ❌ W0 | ⬜ pending |
+| 09-01-01 | 01 | 1 | TOUR-01, TOUR-02, TOUR-03 | T-09-01, T-09-SC | Default-off `discovery-tour` flag, strict `localStorage` schema validation, EN/DE i18n parity | unit | `pnpm test tests/unit/discoveryTour.test.ts tests/server/flags.test.ts` | ❌ W0 | ⬜ pending |
+| 09-02-01 | 02 | 2 | TOUR-01, TOUR-02, TOUR-03 | T-09-02, T-09-03, T-09-SC | `try/catch` storage guard, zero raw HTML rendering, bottom-left mobile/print-safe toaster shell | build + unit | `pnpm test tests/unit/discoveryTour.test.ts tests/server/flags.test.ts && pnpm generate` | ❌ W0 | ⬜ pending |
+| 09-03-01 | 03 | 3 | TOUR-01, TOUR-02, TOUR-03 | T-09-04, T-09-05, T-09-SC | Flag-gated `TourTrigger`, reactive zero-step notice, focus trap/restore, keyboard nav, observer/timer teardown, reduced-motion & print guards | build + unit | `pnpm test && pnpm generate` | ❌ W0 | ⬜ pending |
+| 09-04-01 | 04 | 4 | TOUR-04 | T-09-06, T-09-SC | Targeted 4-project Phase 9 Playwright E2E per task + full repository zero-regression gate at plan level | e2e | `pnpm exec playwright test tests/e2e/discovery-tour.spec.ts` | ❌ W0 | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 

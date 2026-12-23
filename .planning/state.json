@@ -46,13 +46,18 @@
     {
       "number": "8",
       "name": "Motion & Design Polish",
+      "status": "complete"
+    },
+    {
+      "number": "9",
+      "name": "Discovery Tour",
       "status": "in_progress"
     }
   ],
   "next": {
     "command": "/gsd-progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Phase 9 of 9 · 89% · ready to verify"
+    "reason": "Phase 9 of 10 · 82% · ready to verify"
   },
-  "updated_at": "2026-12-18T06:45:17.609Z"
+  "updated_at": "2026-12-23T22:02:54.298Z"
 }

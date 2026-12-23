@@ -26,6 +26,10 @@ Deliver an interactive, bilingual (EN/DE) portfolio discovery tour built using t
   - Respects `prefers-reduced-motion` (no animated scroll/spotlight transitions under reduce).
   - Hidden in `@media print` (`print:hidden`) and client-only so SSR/static prerender and no-JS environments render cleanly with zero hydration mismatch.
   - Existing Playwright E2E suites must not be broken by the first-visit toast or tour trigger (toast is non-blocking and dismissible, does not cover nav/CTAs, and causes no layout shift).
+- **D-06 (Feature flag gating — `discovery-tour`, default `false`):**
+  - Gate the entire Discovery Tour feature behind a Vercel feature flag named `'discovery-tour'` defaulting to `false` in `server/api/flags.get.ts` and `app/composables/useFeatureFlags.ts` (matching the existing `'assistant-beta'` pattern).
+  - When `flags['discovery-tour']` is `false` (default), do NOT render the replay trigger button, do NOT render the tour overlay, and do NOT fire the first-visit toast invitation (keeping production visitors and existing E2E suites completely unaffected until the flag is enabled).
+  - Update `tests/server/flags.test.ts` and `tests/e2e/flag-helpers.ts` (adding a helper to enable `'discovery-tour'` in both `/api/flags` and prerendered `_payload.json`), and test both flag-off (hidden) and flag-on (full tour) paths in Playwright E2E.
 
 ### Agent's Discretion
 - Exact placement of the subtle tour replay button (e.g., adjacent to `ThemePicker` / `LanguageToggle` in `default.vue` or inside the navbar/footer) so it harmonizes with existing fixed controls on both desktop and 375px mobile without overlapping.
