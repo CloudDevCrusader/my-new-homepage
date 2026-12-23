@@ -57,30 +57,32 @@ watch(fullSrc, (nextSrc) => {
           @click="closeModal()"
         />
 
-        <LoadingSpinner
-          v-if="isLoading"
-          decorative
-          size="md"
-          color="primary"
-          class="pointer-events-none absolute"
-        />
-
         <figure
           class="flex max-h-full max-w-full flex-col items-center justify-center"
           @click.stop
         >
-          <img
-            v-if="fullSrc"
-            ref="imgEl"
-            :src="fullSrc"
-            :alt="activeImage?.alt ?? ''"
-            data-testid="image-lightbox-img"
-            decoding="async"
-            class="max-h-[88dvh] max-w-[94vw] rounded-lg object-contain shadow-2xl transition-opacity duration-150 motion-reduce:transition-none"
-            :class="isLoading ? 'opacity-0' : 'opacity-100'"
-            @load="isLoading = false"
-            @error="isLoading = false"
-          >
+          <div class="grid place-items-center">
+            <USkeleton
+              v-if="isLoading"
+              as="span"
+              data-testid="image-lightbox-skeleton"
+              role="presentation"
+              aria-hidden="true"
+              class="pointer-events-none col-start-1 row-start-1 h-[55dvh] w-[min(88vw,48rem)] max-w-full animate-pulse rounded-xl motion-reduce:animate-none print:animate-none"
+            />
+            <img
+              v-if="fullSrc"
+              ref="imgEl"
+              :src="fullSrc"
+              :alt="activeImage?.alt ?? ''"
+              data-testid="image-lightbox-img"
+              decoding="async"
+              class="col-start-1 row-start-1 max-h-[88dvh] max-w-[94vw] rounded-lg object-contain shadow-2xl transition-opacity duration-150 motion-reduce:transition-none"
+              :class="isLoading ? 'opacity-0' : 'opacity-100'"
+              @load="isLoading = false"
+              @error="isLoading = false"
+            >
+          </div>
           <figcaption
             v-if="activeImage?.alt"
             class="mt-3 max-w-[90vw] truncate rounded-full bg-black/65 px-3 py-1 text-center text-xs text-white/90"
