@@ -19,7 +19,9 @@ const t = (key: string) => {
     class="font-geist text-default transition-colors duration-300 selection:bg-primary/30 selection:text-highlighted"
   >
     <Body>
-      <UApp>
+      <UApp
+        :toaster="{ position: 'bottom-left', ui: { viewport: 'bottom-20 sm:bottom-4 max-w-[calc(100%-6rem)] sm:max-w-none print:hidden' } }"
+      >
         <LayoutAnimatedBackground />
         <LayoutScrollToTop class="print:hidden" />
         <NuxtLayout>

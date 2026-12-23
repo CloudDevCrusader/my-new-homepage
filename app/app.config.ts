@@ -27,7 +27,9 @@ export default defineAppConfig({
       neutral: 'slate',
     },
     toaster: {
-      position: 'bottom-left',
+      defaultVariants: {
+        position: 'bottom-left',
+      },
     },
     card: {
       defaultVariants: {
