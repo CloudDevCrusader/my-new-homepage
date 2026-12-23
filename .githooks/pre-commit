@@ -4,13 +4,10 @@ set -eu
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
-echo "Running pre-commit checks: eslint + typecheck..."
+echo "Running pre-commit checks: eslint + typecheck + pulumi unit tests..."
 
 pnpm lint
-pnpm typecheck
-
-if [ -f "infrastructure/package.json" ]; then
-  pnpm --dir infrastructure exec tsc --noEmit
-fi
+pnpm typecheck:all
+pnpm infra:test
 
 echo "Pre-commit checks passed."

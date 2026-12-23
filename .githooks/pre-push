@@ -4,8 +4,9 @@ set -eu
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
-echo "Running pre-push checks: vitest + e2e..."
+echo "Running pre-push checks: pulumi unit tests + vitest + e2e..."
 
+pnpm infra:test
 pnpm test
 pnpm generate
 pnpm test:e2e

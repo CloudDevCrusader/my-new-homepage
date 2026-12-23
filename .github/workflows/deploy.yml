@@ -33,13 +33,15 @@ jobs:
         with:
           node-version: 24
           cache: 'pnpm'
-          cache-dependency-path: infrastructure/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install infrastructure dependencies
-        run: pnpm --dir infrastructure install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --filter infrastructure...
 
-      - name: Typecheck infrastructure
-        run: pnpm --dir infrastructure exec tsc --noEmit
+      - name: Typecheck & test infrastructure
+        run: |
+          pnpm --filter infrastructure typecheck
+          pnpm --filter infrastructure test:unit
 
       - name: Pulumi Preview
         if: >-
