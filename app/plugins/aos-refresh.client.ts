@@ -19,9 +19,8 @@ export default defineNuxtPlugin({
   setup(nuxtApp) {
     const router = useRouter()
     let interactive = false
-    let isClientNav = false
     let isPopstate = false
-    let targetHasHash = false
+    let activeNav: { targetScrollY: number, pageFinished: boolean, transitionFinished: boolean } | null = null
 
     window.addEventListener('popstate', () => {
       isPopstate = true
@@ -31,24 +30,7 @@ export default defineNuxtPlugin({
       interactive = true
     })
 
-    router.beforeEach((to, from) => {
-      if (!interactive || to.path === from.path)
-        return
-      isClientNav = true
-      targetHasHash = Boolean(to.hash)
-    })
-
-    nuxtApp.hook('page:finish', () => {
-      if (!isClientNav) {
-        nextTick(() => AOS.refreshHard())
-        return
-      }
-
-      const targetScrollY = (!isPopstate && !targetHasHash) ? 0 : window.scrollY
-      isClientNav = false
-      isPopstate = false
-      targetHasHash = false
-
+    const settleAndRefresh = (targetScrollY: number) => {
       const viewportBottom = targetScrollY + window.innerHeight
       const elements = document.querySelectorAll<HTMLElement>('[data-aos]')
 
@@ -62,17 +44,52 @@ export default defineNuxtPlugin({
         }
       }
 
-      // Re-index below-the-fold sections after Nuxt's scrollBehavior finishes
-      // (router.options runs scrollTo inside page:loading:end -> rAF), so
-      // navigating from a scrolled page does not prematurely reveal items below
-      // the fold on the new route.
-      nuxtApp.hooks.hookOnce('page:loading:end', () => {
+      requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            AOS.refreshHard()
-          })
+          AOS.refreshHard()
         })
       })
+    }
+
+    router.beforeEach((to, from) => {
+      if (!interactive || to.path === from.path)
+        return
+      const targetHasHash = Boolean(to.hash)
+      const targetScrollY = (!isPopstate && !targetHasHash) ? 0 : window.scrollY
+      isPopstate = false
+      activeNav = { targetScrollY, pageFinished: false, transitionFinished: false }
+    })
+
+    const clearNav = () => {
+      activeNav = null
+    }
+
+    nuxtApp.hook('app:error', clearNav)
+    router.onError(clearNav)
+
+    nuxtApp.hook('page:finish', () => {
+      if (!activeNav) {
+        nextTick(() => AOS.refreshHard())
+        return
+      }
+      activeNav.pageFinished = true
+      const { targetScrollY } = activeNav
+      if (activeNav.transitionFinished)
+        activeNav = null
+      nextTick(() => settleAndRefresh(targetScrollY))
+    })
+
+    // With `pageTransition: { mode: 'out-in' }`, `page:finish` can resolve
+    // while the previous page is still leaving. Re-settle once the leave
+    // transition finishes and the entering page is mounted into the DOM.
+    nuxtApp.hook('page:transition:finish', () => {
+      if (!activeNav)
+        return
+      activeNav.transitionFinished = true
+      const { targetScrollY } = activeNav
+      if (activeNav.pageFinished)
+        activeNav = null
+      nextTick(() => settleAndRefresh(targetScrollY))
     })
   },
 })

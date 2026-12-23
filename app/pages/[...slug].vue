@@ -24,9 +24,14 @@ const toast = useToast()
 defineShortcuts({
   meta_o: {
     usingInput: true,
-    handler: () => {
-      copy(profile.email!)
-      toast.add({ title: t('global.email_copied'), color: 'success' })
+    handler: async () => {
+      try {
+        await copy(profile.email!)
+        toast.add({ title: t('global.email_copied'), color: 'success' })
+      }
+      catch {
+        toast.add({ title: t('global.errors.copy_failed'), color: 'error', icon: 'lucide:alert-circle' })
+      }
     },
   },
 })

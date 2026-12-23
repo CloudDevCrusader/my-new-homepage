@@ -1,14 +1,43 @@
 <script setup lang="ts">
-defineProps({
-  error: {
-    type: Object,
-    required: true,
-  },
-})
+import type { NuxtError } from '#app'
+
+const props = defineProps<{
+  error: Partial<NuxtError>
+}>()
 
 const route = useRoute()
 
-const homePath = computed(() => (route.path === '/de' || route.path.startsWith('/de/') ? '/de' : '/en'))
+const isGerman = computed(() => route.path === '/de' || route.path.startsWith('/de/'))
+const isNotFound = computed(() => props.error?.statusCode === 404)
+const homePath = computed(() => (isGerman.value ? '/de' : '/en'))
+
+const statusMessage = computed(() => {
+  if (props.error?.statusMessage)
+    return props.error.statusMessage
+  if (props.error?.message)
+    return props.error.message
+  if (isNotFound.value)
+    return 'Page not found'
+  return isGerman.value ? 'Etwas ist schiefgelaufen' : 'Something went wrong'
+})
+
+const errorDescription = computed(() => {
+  if (isNotFound.value) {
+    return isGerman.value
+      ? 'Die gesuchte Seite konnte leider nicht gefunden werden.'
+      : 'Sorry, we couldn’t find the page you’re looking for.'
+  }
+  return isGerman.value
+    ? 'Ein unerwarteter Fehler hat das Laden dieser Seite verhindert.'
+    : 'An unexpected error prevented this page from rendering properly.'
+})
+
+const reloadLabel = computed(() => (isGerman.value ? 'Seite neu laden' : 'Reload page'))
+
+function reloadPage() {
+  if (import.meta.client)
+    window.location.reload()
+}
 
 function handleError() {
   clearError({ redirect: homePath.value })
@@ -24,9 +53,9 @@ function goBack() {
   <UApp>
     <UError
       :error="{
-        statusCode: error.statusCode,
-        statusMessage: error.message,
-        message: 'Sorry, we couldn’t find the page you’re looking for.',
+        statusCode: error.statusCode ?? 500,
+        statusMessage,
+        message: errorDescription,
       }"
       :redirect="homePath"
       :clear="false"
@@ -37,9 +66,19 @@ function goBack() {
     >
       <template #links>
         <UButton
-          :to="homePath"
+          v-if="!isNotFound"
+          type="button"
           color="primary"
           variant="solid"
+          size="md"
+          icon="lucide:rotate-cw"
+          :label="reloadLabel"
+          @click="reloadPage"
+        />
+        <UButton
+          :to="homePath"
+          :color="isNotFound ? 'primary' : 'neutral'"
+          :variant="isNotFound ? 'solid' : 'outline'"
           size="md"
           label="Go back home"
           @click.prevent="handleError"
@@ -47,7 +86,7 @@ function goBack() {
         <UButton
           type="button"
           color="neutral"
-          variant="outline"
+          :variant="isNotFound ? 'outline' : 'ghost'"
           size="md"
           label="Go back"
           @click="goBack"

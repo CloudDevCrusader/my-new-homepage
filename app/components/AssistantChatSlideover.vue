@@ -6,6 +6,7 @@ const isOpen = defineModel<boolean>('open', { default: false })
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
+const toast = useToast()
 const { input, submitQuestion, stop, regenerate, messages, status, error } = usePortfolioAssistant()
 const isBusy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
@@ -50,6 +51,12 @@ watch(error, () => {
   if (error.value) {
     showError.value = true
     errorMessage.value = error.value?.message ?? t('errorTitle')
+    toast.add({
+      title: t('errorTitle'),
+      description: errorMessage.value !== t('errorTitle') ? errorMessage.value : undefined,
+      color: 'error',
+      icon: 'lucide:alert-circle',
+    })
   }
 })
 </script>
