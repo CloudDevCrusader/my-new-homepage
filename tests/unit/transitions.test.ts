@@ -103,6 +103,13 @@ describe('Nuxt page and layout transitions configuration', () => {
     expect(plugin).not.toContain('page:view-transition:start')
   })
 
+  it('defers AOS settling until page:transition:finish for transitioned routes and clears activeNav on navigation failure', () => {
+    const plugin = fs.readFileSync(path.join(ROOT, 'app/plugins/aos-refresh.client.ts'), 'utf8')
+    expect(plugin).toContain('pageTransition !== false')
+    expect(plugin).toContain('router.afterEach')
+    expect(plugin).toMatch(/if\s*\(\s*activeNav\.hasTransition\s*&&\s*!activeNav\.transitionFinished\s*\)/)
+  })
+
   it('ensures every page in app/pages/ renders a single unconditional root element for Vue <Transition>', () => {
     const pageFiles = listVueFiles(path.join(ROOT, 'app/pages'))
     expect(pageFiles.length).toBeGreaterThan(0)

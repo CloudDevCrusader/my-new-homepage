@@ -20,7 +20,12 @@ export default defineNuxtPlugin({
     const router = useRouter()
     let interactive = false
     let isPopstate = false
-    let activeNav: { targetScrollY: number, pageFinished: boolean, transitionFinished: boolean } | null = null
+    let activeNav: {
+      targetScrollY: number
+      hasTransition: boolean
+      pageFinished: boolean
+      transitionFinished: boolean
+    } | null = null
 
     window.addEventListener('popstate', () => {
       isPopstate = true
@@ -57,12 +62,22 @@ export default defineNuxtPlugin({
       const targetHasHash = Boolean(to.hash)
       const targetScrollY = (!isPopstate && !targetHasHash) ? 0 : window.scrollY
       isPopstate = false
-      activeNav = { targetScrollY, pageFinished: false, transitionFinished: false }
+      activeNav = {
+        targetScrollY,
+        hasTransition: to.meta.pageTransition !== false,
+        pageFinished: false,
+        transitionFinished: false,
+      }
     })
 
     const clearNav = () => {
       activeNav = null
     }
+
+    router.afterEach((_to, _from, failure) => {
+      if (failure)
+        clearNav()
+    })
 
     nuxtApp.hook('app:error', clearNav)
     router.onError(clearNav)
@@ -73,22 +88,25 @@ export default defineNuxtPlugin({
         return
       }
       activeNav.pageFinished = true
+      // With `pageTransition: { mode: 'out-in' }`, `page:finish` can resolve
+      // while the outgoing page is still playing its leave transition. Wait for
+      // `page:transition:finish` so visible leaving sections are never stripped
+      // of `.aos-animate` mid-fade-out.
+      if (activeNav.hasTransition && !activeNav.transitionFinished)
+        return
       const { targetScrollY } = activeNav
-      if (activeNav.transitionFinished)
-        activeNav = null
+      activeNav = null
       nextTick(() => settleAndRefresh(targetScrollY))
     })
 
-    // With `pageTransition: { mode: 'out-in' }`, `page:finish` can resolve
-    // while the previous page is still leaving. Re-settle once the leave
-    // transition finishes and the entering page is mounted into the DOM.
     nuxtApp.hook('page:transition:finish', () => {
       if (!activeNav)
         return
       activeNav.transitionFinished = true
+      if (!activeNav.pageFinished)
+        return
       const { targetScrollY } = activeNav
-      if (activeNav.pageFinished)
-        activeNav = null
+      activeNav = null
       nextTick(() => settleAndRefresh(targetScrollY))
     })
   },

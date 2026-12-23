@@ -20,6 +20,7 @@ const CHUNK_ERROR_PATTERNS = [
   /Importing a module script failed/i,
   /error loading dynamically imported module/i,
   /Loading(?: CSS)? chunk [\w-]+ failed/i,
+  /Unable to preload CSS for/i,
 ]
 
 interface ErrorLike {
@@ -29,6 +30,7 @@ interface ErrorLike {
   statusCode?: unknown
   status?: unknown
   fatal?: unknown
+  __nuxt_error?: unknown
   type?: unknown
   to?: unknown
   from?: unknown
@@ -104,7 +106,12 @@ export function classifyClientError(err: unknown, source: ErrorSource): Classifi
     return { kind: 'ignore', isChunkError: false, key: 'ignore:router-nav', message: '' }
   }
 
-  if (statusCode === 404 && (source === 'app' || source === 'router')) {
+  const isNuxtPageNotFound = statusCode === 404 && (
+    source === 'app'
+    || source === 'router'
+    || (source === 'vue' && Boolean(record?.__nuxt_error))
+  )
+  if (isNuxtPageNotFound) {
     return { kind: 'ignore', isChunkError: false, key: 'ignore:404', message }
   }
 

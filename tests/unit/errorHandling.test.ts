@@ -19,6 +19,7 @@ describe('isChunkLoadError', () => {
     expect(isChunkLoadError(new Error('Importing a module script failed.'))).toBe(true)
     expect(isChunkLoadError(new Error('error loading dynamically imported module: /_nuxt/page.js'))).toBe(true)
     expect(isChunkLoadError(new Error('Loading chunk 42 failed.'))).toBe(true)
+    expect(isChunkLoadError(new Error('Unable to preload CSS for /_nuxt/entry.css'))).toBe(true)
   })
 
   it('returns false for ordinary errors and non-error values', () => {
@@ -62,6 +63,9 @@ describe('classifyClientError', () => {
   it('ignores 404 app/router errors and cancelled/duplicated router failures', () => {
     expect(classifyClientError({ statusCode: 404, statusMessage: 'Page not found' }, 'app').kind).toBe('ignore')
     expect(classifyClientError({ statusCode: 404 }, 'router').kind).toBe('ignore')
+    expect(classifyClientError({ statusCode: 404, statusMessage: 'Page not found', __nuxt_error: true }, 'vue').kind).toBe('ignore')
+    expect(classifyClientError({ statusCode: 404, message: 'API endpoint missing' }, 'vue').kind).toBe('recoverable')
+    expect(classifyClientError({ statusCode: 404, message: 'API endpoint missing' }, 'rejection').kind).toBe('recoverable')
     expect(classifyClientError({ type: 8, to: {}, from: {} }, 'router').kind).toBe('ignore')
     expect(classifyClientError({ type: 16, to: {}, from: {} }, 'router').kind).toBe('ignore')
   })
