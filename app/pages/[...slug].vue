@@ -33,14 +33,16 @@ defineShortcuts({
 </script>
 
 <template>
-  <div v-if="page">
-    <FolioMeta
-      :page
-      :is-writing="route.path.includes('/writing/')"
-    />
-    <ContentRenderer
-      :dir="localeProperties?.dir ?? 'ltr'"
-      :value="page"
-    />
+  <div>
+    <template v-if="page">
+      <FolioMeta
+        :page
+        :is-writing="route.path.includes('/writing/')"
+      />
+      <ContentRenderer
+        :dir="localeProperties?.dir ?? 'ltr'"
+        :value="page"
+      />
+    </template>
   </div>
 </template>

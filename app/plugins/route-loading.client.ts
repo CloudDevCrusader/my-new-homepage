@@ -4,15 +4,9 @@ import { isNavigationFailure, NavigationFailureType } from 'vue-router'
 //
 // Nuxt 4.7 emits `page:start` from the page Suspense's onPending callback,
 // which runs after the route payload has resolved, so it is too late to cover
-// a slow navigation. Drive the flag from the vue-router guards instead, with
-// two safeguards so the route mask and View Transitions never double-animate:
-//
-// 1. Wait SHOW_DELAY_MS before showing the mask so fast/prefetched navigations
-//    play only the View Transition with no spinner flash.
-// 2. When a slow navigation does show the mask, skip the View Transition on
-//    `page:view-transition:start` so the old/new snapshots never bake in and
-//    cross-fade a second copy of the mask; instead the new page mounts under
-//    the mask and reveals once when `page:finish` / `page:loading:end` clears it.
+// a slow navigation. Drive the flag from the vue-router guards instead, waiting
+// SHOW_DELAY_MS before showing the mask so fast/prefetched navigations play
+// only the Vue page transition with no spinner flash.
 const SHOW_DELAY_MS = 150
 
 export default defineNuxtPlugin((nuxtApp) => {
@@ -39,13 +33,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   nuxtApp.hook('app:mounted', () => {
     interactive = true
-  })
-
-  nuxtApp.hook('page:view-transition:start', (transition) => {
-    cancelTimer()
-    if (loading.value) {
-      transition.skipTransition()
-    }
   })
 
   nuxtApp.hook('page:finish', clear)

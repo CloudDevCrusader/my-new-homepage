@@ -31,6 +31,8 @@ export default defineNuxtConfig({
   },
   app: {
     baseURL: appBaseUrl,
+    pageTransition: { name: 'page', mode: 'out-in' },
+    layoutTransition: { name: 'layout', mode: 'out-in' },
   },
   css: ['~/assets/style/main.css', '~/assets/style/scss/app.scss'],
 
@@ -77,10 +79,6 @@ export default defineNuxtConfig({
       // Client-side citation allowlist (mirrors KNOWN_ROUTE_PATHS; public routes only).
       assistantRoutes: [...new Set(Object.values(KNOWN_ROUTE_PATHS).flat())],
     },
-  },
-
-  experimental: {
-    viewTransition: true,
   },
 
   compatibilityDate: '2025-01-05',

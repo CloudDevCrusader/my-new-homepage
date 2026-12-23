@@ -527,25 +527,6 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     test.skip(testInfo.project.name === 'no-js', 'requires the client router')
     test.skip(testInfo.project.name === 'mobile', 'uses the desktop navbar')
 
-    await page.addInitScript(() => {
-      const anyWindow = window as unknown as {
-        __vtReadyCount?: number
-        __maskShowCount?: number
-      }
-      anyWindow.__vtReadyCount = 0
-      anyWindow.__maskShowCount = 0
-      const orig = document.startViewTransition?.bind(document)
-      if (orig) {
-        document.startViewTransition = ((arg: Parameters<typeof document.startViewTransition>[0]) => {
-          const vt = orig(arg)
-          vt.ready.then(() => {
-            anyWindow.__vtReadyCount = (anyWindow.__vtReadyCount ?? 0) + 1
-          }).catch(() => {})
-          return vt
-        }) as typeof document.startViewTransition
-      }
-    })
-
     // Hold the route payload so the in-flight window is observable.
     await page.route('**/en/about/**', async (route) => {
       await new Promise(resolve => setTimeout(resolve, 1200))
@@ -582,19 +563,10 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     await page.waitForURL(/en\/about/, { timeout: 5_000 })
     await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '0', { timeout: 3_000 })
 
-    // When the route mask covered a slow navigation, the View Transition must
-    // be skipped so the mask is never snapshotted and animated twice.
-    const slowStats = await page.evaluate(() => {
-      const anyWindow = window as unknown as { __vtReadyCount?: number, __maskShowCount?: number }
-      return {
-        vtReadyCount: anyWindow.__vtReadyCount ?? 0,
-        maskShowCount: anyWindow.__maskShowCount ?? 0,
-      }
-    })
-    expect(slowStats.maskShowCount, 'slow navigation must toggle the route mask visible at least once').toBeGreaterThanOrEqual(1)
-    if (testInfo.project.name === 'desktop') {
-      expect(slowStats.vtReadyCount, 'slow navigation covered by the route mask must skip the overlapping View Transition').toBe(0)
-    }
+    const slowMaskShows = await page.evaluate(
+      () => (window as unknown as { __maskShowCount?: number }).__maskShowCount ?? 0,
+    )
+    expect(slowMaskShows, 'slow navigation must toggle the route mask visible at least once').toBeGreaterThanOrEqual(1)
 
     // Warm/prefetch /en/works before measuring so the fast navigation check does
     // not flake on cold payload/chunk fetches under CI load.
@@ -613,16 +585,33 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     const fastMaskShows = await page.evaluate(
       () => (window as unknown as { __maskShowCount?: number }).__maskShowCount ?? 0,
     )
-    expect(fastMaskShows, 'fast navigation must not flash the route mask on top of the View Transition').toBe(0)
+    expect(fastMaskShows, 'fast navigation must not flash the route mask on top of the page transition').toBe(0)
   })
 
-  test('route mask is static and non-blocking under reduced motion', async ({ page }, testInfo) => {
+  test('route mask and page/layout transitions are static under reduced motion', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'reduced-motion', 'requires the reduced-motion emulation')
 
     await page.goto('/en', { waitUntil: 'networkidle' })
     const mask = page.locator('[data-route-mask]')
     await expect(mask).toHaveCSS('transition-duration', '0s')
     await expect(mask.locator('span').first()).toHaveCSS('animation-name', 'none')
+
+    const transitionDurations = await page.evaluate(() => {
+      const probe = (cls: string) => {
+        const el = document.createElement('div')
+        el.className = cls
+        document.body.appendChild(el)
+        const duration = getComputedStyle(el).transitionDuration
+        el.remove()
+        return duration
+      }
+      return {
+        page: probe('page-enter-active'),
+        layout: probe('layout-enter-active'),
+      }
+    })
+    expect(transitionDurations.page).toBe('0s')
+    expect(transitionDurations.layout).toBe('0s')
   })
 })
 

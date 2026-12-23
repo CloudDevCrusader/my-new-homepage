@@ -13,9 +13,8 @@ function documentTop(el: HTMLElement): number {
 
 export default defineNuxtPlugin({
   name: 'aos-refresh',
-  // Register before Nuxt's view-transitions plugin so `page:finish` settles
-  // above-the-fold `[data-aos]` elements BEFORE `::view-transition-new(root)`
-  // is captured — preventing a second AOS fade-up on top of the route change.
+  // Settle above-the-fold `[data-aos]` elements on `page:finish` so entering
+  // routes revealed by the Vue page transition do not play a second AOS fade-up.
   enforce: 'pre',
   setup(nuxtApp) {
     const router = useRouter()
