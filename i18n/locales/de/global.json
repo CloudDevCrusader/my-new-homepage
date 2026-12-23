@@ -38,5 +38,18 @@
     "catppuccin-macchiato": "Catppuccin Macchiato",
     "catppuccin-frappe": "Catppuccin Frappé",
     "catppuccin-latte": "Catppuccin Latte"
+  },
+  "errors": {
+    "title": "Etwas ist schiefgelaufen",
+    "fatal_title": "Ein kritischer Fehler ist aufgetreten",
+    "chunk_title": "App-Update verfügbar",
+    "default_message": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "fatal_message": "Auf der Seite ist ein schwerwiegender Fehler aufgetreten. Bitte laden Sie die Seite neu.",
+    "chunk_message": "Eine benötigte Ressource konnte nicht geladen werden. Laden Sie die Seite neu, um die aktuelle Version zu erhalten.",
+    "reload": "Seite neu laden",
+    "copy_failed": "E-Mail konnte nicht in die Zwischenablage kopiert werden",
+    "page_not_found": "Die gesuchte Seite konnte leider nicht gefunden werden.",
+    "unexpected_title": "Etwas ist schiefgelaufen",
+    "unexpected_message": "Ein unerwarteter Fehler hat das Laden dieser Seite verhindert."
   }
 }

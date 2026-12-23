@@ -38,5 +38,18 @@
     "catppuccin-macchiato": "Catppuccin Macchiato",
     "catppuccin-frappe": "Catppuccin Frappé",
     "catppuccin-latte": "Catppuccin Latte"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "fatal_title": "A critical error occurred",
+    "chunk_title": "App update available",
+    "default_message": "An unexpected error occurred. Please try again.",
+    "fatal_message": "The page encountered a fatal issue and may not work properly until reloaded.",
+    "chunk_message": "A required resource failed to load. Reload the page to get the latest version.",
+    "reload": "Reload page",
+    "copy_failed": "Could not copy email to clipboard",
+    "page_not_found": "Sorry, we couldn’t find the page you’re looking for.",
+    "unexpected_title": "Something went wrong",
+    "unexpected_message": "An unexpected error prevented this page from rendering properly."
   }
 }
