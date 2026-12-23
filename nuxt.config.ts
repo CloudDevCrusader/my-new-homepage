@@ -20,6 +20,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxtjs/mdc',
     '@nuxtjs/mcp-toolkit',
+    '@nuxtjs/google-fonts',
     'auto-skeleton-vue/nuxt',
     'nuxt-calendly',
     'nuxt-aos',
@@ -198,6 +199,15 @@ export default defineNuxtConfig({
     duration: 600,
     offset: 50,
     easing: 'ease-out-cubic',
+  },
+
+  googleFonts: {
+    families: {
+      Geist: [400, 500, 600, 700],
+      Roboto: [400, 500, 700],
+    },
+    display: 'swap',
+    preload: true,
   },
 
   i18n: {

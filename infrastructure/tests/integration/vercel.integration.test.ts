@@ -16,14 +16,12 @@ interface PulumiCheckpointResource {
   type: string
   id?: string
   protect?: boolean
+  outputs?: Record<string, unknown>
 }
 
 interface PulumiPreviewStep {
   op: string
   urn: string
-  newState?: {
-    outputs?: Record<string, unknown>
-  }
 }
 
 interface PulumiPreviewJson {
@@ -67,7 +65,7 @@ describe('Pulumi Vercel stack (integration)', () => {
     expect(config['vercel:apiToken']).toMatchObject({ secret: true })
   }, 30_000)
 
-  it('tracks protected Vercel project and domain resources in stack state', async () => {
+  it('tracks protected Vercel project and verified custom domains in stack state', async () => {
     const exported = await runPulumiJson<{
       deployment: { resources: PulumiCheckpointResource[] }
     }>(['stack', 'export', '--stack', 'dev'])
@@ -86,12 +84,38 @@ describe('Pulumi Vercel stack (integration)', () => {
     expect(project).toMatchObject({
       id: 'prj_kasZEVrIaWq8lVarGBlMympwwXAo',
       protect: true,
+      outputs: {
+        name: 'markuswagner-cloud',
+        framework: 'nuxtjs',
+        nodeVersion: '26.x',
+        gitRepository: {
+          type: 'github',
+          repo: 'CloudDevCrusader/my-new-homepage',
+          productionBranch: 'main',
+        },
+      },
     })
+
     expect(wwwDomain).toMatchObject({
+      id: 'www.markuswagner.cloud',
       protect: true,
+      outputs: {
+        domain: 'www.markuswagner.cloud',
+        verified: true,
+        misconfigured: false,
+      },
     })
+
     expect(apexDomain).toMatchObject({
+      id: 'markuswagner.cloud',
       protect: true,
+      outputs: {
+        domain: 'markuswagner.cloud',
+        verified: true,
+        misconfigured: false,
+        redirect: 'www.markuswagner.cloud',
+        redirectStatusCode: 308,
+      },
     })
   }, 30_000)
 

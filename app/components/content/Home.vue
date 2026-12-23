@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const flags = await useFeatureFlags()
+</script>
+
 <template>
   <section class="relative overflow-x-clip pt-12">
     <!-- grid -->
@@ -13,8 +17,8 @@
       <HomeProfilePicture />
 
       <div class="z-20 flex flex-col items-center justify-center">
-        <!-- hero: intro + allowlisted contact -->
-        <HomeIntro />
+        <!-- hero: intro + allowlisted contact (toggled by `new-hero` flag) -->
+        <HomeIntro v-if="flags['new-hero']" />
 
         <div class="mt-12 flex w-full max-w-3xl flex-col gap-10 lg:mt-16">
           <!-- skills -->

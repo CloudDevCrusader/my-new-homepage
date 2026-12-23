@@ -8,11 +8,22 @@ const { page, isWriting, noindex } = defineProps<{
 }>()
 
 const route = useRoute()
-const { link, seo, profile } = useAppConfig()
+const { link, seo, profile, socials } = useAppConfig()
 
 const pageSEO = computed(() => ({
   title: isWriting ? page?.title : page?.title || seo.title,
   description: isWriting ? page?.description : page?.description || seo.description,
+}))
+
+const personSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  'name': profile.name,
+  'jobTitle': profile.job,
+  'url': seo.url,
+  'image': `${seo.url}${profile.picture}`,
+  'email': profile.email,
+  'sameAs': socials.linkedin ? [socials.linkedin] : [],
 }))
 
 const getTitleTemplate = (title: string | undefined) => {
@@ -46,6 +57,12 @@ useHead({
     { name: 'color-scheme', content: 'light dark' },
   ],
   link,
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(personSchema.value),
+    },
+  ],
 })
 
 defineOgImage({ url: 'https://markuswagner.cloud/og.png', width: 1200, height: 630, alt: 'Home image' })

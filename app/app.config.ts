@@ -12,8 +12,8 @@ export default defineAppConfig({
     linkedin: 'https://www.linkedin.com/in/markus-wagner-ab1348160/',
   },
   seo: {
-    title: 'Markus Wagner | Portfolio',
-    description: 'Portfolio of Markus Wagner, software engineer.',
+    title: 'Markus Wagner | Software Engineer & Cloud Engineer',
+    description: 'Markus Wagner is a software engineer and cloud engineer based in Germany. Portfolio of projects, experience, and writing on cloud infrastructure, full-stack development, and AI.',
     url: 'https://markuswagner.cloud',
   },
   ui: {
