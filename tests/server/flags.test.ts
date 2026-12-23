@@ -177,6 +177,7 @@ describe('server/api/flags.get', () => {
       'new-hero': true,
       'banner-copy': 'control',
       'assistant-beta': false,
+      'discovery-tour': false,
     })
   })
 })

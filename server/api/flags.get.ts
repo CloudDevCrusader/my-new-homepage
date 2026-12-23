@@ -16,5 +16,6 @@ export default eventHandler(async () => {
     'new-hero': true,
     'banner-copy': 'control',
     'assistant-beta': false,
+    'discovery-tour': false,
   })
 })

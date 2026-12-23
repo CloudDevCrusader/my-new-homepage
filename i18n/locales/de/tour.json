@@ -1,0 +1,50 @@
+{
+  "trigger_label": "Portfolio-Tour starten",
+  "trigger_tooltip": "Kurze Tour starten",
+  "toast": {
+    "title": "Neu hier? Kurze Tour starten",
+    "description": "Entdecken Sie Designs, Sprachwechsel, ausgewählte Projekte und Terminbuchung in 30 Sekunden.",
+    "start": "Tour starten",
+    "dismiss": "Schließen"
+  },
+  "controls": {
+    "step_counter": "Schritt {current} von {total}",
+    "prev": "Vorheriger Schritt",
+    "next": "Nächster Schritt",
+    "finish": "Tour beenden",
+    "skip": "Tour überspringen",
+    "close": "Tour schließen",
+    "kbd_navigate": "Navigieren",
+    "kbd_close": "Schließen"
+  },
+  "empty": {
+    "title": "Auf dieser Seite gibt es nichts hervorzuheben",
+    "description": "Öffnen Sie die Startseite, um die vollständige Portfolio-Tour zu starten."
+  },
+  "steps": {
+    "navigation": {
+      "title": "Navigation",
+      "description": "Wechseln Sie über die schwebende Leiste direkt zwischen Startseite, Erfahrung & Projekten, Über mich, Lebenslauf und Kontakt."
+    },
+    "theme": {
+      "title": "Farbdesigns",
+      "description": "Wählen Sie zwischen Dracula und vier Catppuccin-Paletten, inklusive eines hellen Designs."
+    },
+    "language": {
+      "title": "Sprachwechsel",
+      "description": "Wechseln Sie zwischen Englisch und Deutsch, ohne die aktuelle Seite zu verlassen."
+    },
+    "projects": {
+      "title": "Ausgewählte Projekte & Artikel",
+      "description": "Entdecken Sie Kundenprojekte, eigene Entwicklungen und Fachartikel."
+    },
+    "calendly": {
+      "title": "Gespräch vereinbaren",
+      "description": "Buchen Sie jederzeit direkt über Calendly ein kurzes Kennenlerngespräch."
+    },
+    "assistant": {
+      "title": "KI-Portfolio-Assistent",
+      "description": "Stellen Sie Fragen zu Markus' Erfahrung, Skills und Projekten mit fundierten Antworten."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "trigger_label": "Start portfolio tour",
+  "trigger_tooltip": "Take a quick tour",
+  "toast": {
+    "title": "New here? Take a quick tour",
+    "description": "Explore themes, language switching, featured work, and quick booking in 30 seconds.",
+    "start": "Start tour",
+    "dismiss": "Dismiss"
+  },
+  "controls": {
+    "step_counter": "Step {current} of {total}",
+    "prev": "Previous step",
+    "next": "Next step",
+    "finish": "Finish tour",
+    "skip": "Skip tour",
+    "close": "Close tour",
+    "kbd_navigate": "Navigate",
+    "kbd_close": "Close"
+  },
+  "empty": {
+    "title": "Nothing to highlight on this page",
+    "description": "Open the home page to start the full portfolio tour."
+  },
+  "steps": {
+    "navigation": {
+      "title": "Navigation",
+      "description": "Jump between Home, Experience & Projects, About, CV, and Contact from one floating bar."
+    },
+    "theme": {
+      "title": "Color themes",
+      "description": "Switch between Dracula and four Catppuccin palettes, including a light theme."
+    },
+    "language": {
+      "title": "Language switcher",
+      "description": "Toggle between English and German while staying on the same page."
+    },
+    "projects": {
+      "title": "Featured work & writing",
+      "description": "Browse selected company engagements, personal builds, and technical articles."
+    },
+    "calendly": {
+      "title": "Book a quick call",
+      "description": "Schedule an intro call directly via Calendly from anywhere on the site."
+    },
+    "assistant": {
+      "title": "AI portfolio assistant",
+      "description": "Ask questions about Markus's experience, skills, and projects with grounded answers."
+    }
+  }
+}
