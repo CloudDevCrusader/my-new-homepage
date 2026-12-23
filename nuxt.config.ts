@@ -105,7 +105,76 @@ export default defineNuxtConfig({
     },
   },
 
+  vite: {
+    $client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              includeDependenciesRecursively: false,
+              groups: [
+                {
+                  name: 'vue-vendor',
+                  tags: ['$initial'],
+                  test: /node_modules[\\/](?:@vue|vue|vue-router|unhead|@unhead)[\\/]/,
+                  priority: 30,
+                },
+                {
+                  name: 'i18n-vendor',
+                  tags: ['$initial'],
+                  test: /node_modules[\\/](?:vue-i18n|@intlify|@nuxtjs[\\/]i18n)[\\/]/,
+                  priority: 25,
+                },
+                {
+                  name: 'ui-vendor',
+                  tags: ['$initial'],
+                  test: /node_modules[\\/](?:@nuxt[\\/]ui|reka-ui|tailwind-merge|tailwind-variants|@floating-ui|@iconify|@nuxt[\\/]icon)[\\/]/,
+                  priority: 25,
+                },
+                {
+                  name: 'mdc-parse5',
+                  test: /node_modules[\\/]parse5[\\/]/,
+                  priority: 20,
+                },
+                {
+                  name: 'mdc-yaml',
+                  test: /node_modules[\\/]yaml[\\/]/,
+                  priority: 20,
+                },
+                {
+                  name: 'mdc-markdown',
+                  test: /node_modules[\\/](?:@nuxtjs[\\/]mdc[\\/]dist[\\/]runtime[\\/]parser|remark-|rehype-|micromark|mdast-|hast-|unist-|unified|vfile|entities)/,
+                  priority: 20,
+                },
+                {
+                  name: 'ai-vendor',
+                  test: /node_modules[\\/](?:@ai-sdk|ai)[\\/]/,
+                  priority: 20,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
+
   hooks: {
+    // Workaround for @nuxt/vite-builder@4.7.x setting deprecated css.devSourcemap with Vite 8.4+
+    // (upstream nuxt/nuxt#37334). Remove once Nuxt migrates to dev.sourcemap.css.
+    'vite:extendConfig': (config) => {
+      if (config.css?.devSourcemap !== undefined) {
+        const cssSourcemap = config.css.devSourcemap
+        delete config.css.devSourcemap
+        config.dev ??= {}
+        if (config.dev.sourcemap === undefined) {
+          config.dev.sourcemap = { css: cssSourcemap }
+        }
+        else if (typeof config.dev.sourcemap === 'object') {
+          config.dev.sourcemap.css ??= cssSourcemap
+        }
+      }
+    },
     'nitro:config': (config) => {
       if (process.env.NUXT_PRIVATE_RESEND_API_KEY) {
         config.handlers?.push({

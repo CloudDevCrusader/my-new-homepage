@@ -1,5 +1,4 @@
 import type { MDCElement, MDCNode, MDCRoot } from '@nuxtjs/mdc'
-import { createMarkdownParser } from '@nuxtjs/mdc/runtime'
 
 const FORBIDDEN_TAGS = new Set([
   'script',
@@ -65,7 +64,8 @@ const ALLOWED_PROPS_BY_TAG: Record<string, Set<string>> = {
 
 const SAFE_SHIKI_STYLE_RE = /^(?:--shiki-[a-z0-9-]+:\s*[^;{}()<>]+;?\s*)+$/i
 
-type MarkdownParser = Awaited<ReturnType<typeof createMarkdownParser>>
+type CreateMarkdownParser = typeof import('@nuxtjs/mdc/runtime')['createMarkdownParser']
+type MarkdownParser = Awaited<ReturnType<CreateMarkdownParser>>
 
 let plainParserPromise: Promise<MarkdownParser> | null = null
 let highlightedParserPromise: Promise<MarkdownParser> | null = null
@@ -191,7 +191,8 @@ export function sanitizeAssistantAst(root: MDCRoot, allowedRoutes: Set<string>):
   }
 }
 
-function getParser(highlight: boolean): Promise<MarkdownParser> {
+async function getParser(highlight: boolean): Promise<MarkdownParser> {
+  const { createMarkdownParser } = await import('@nuxtjs/mdc/runtime')
   const baseOptions = {
     remark: {
       plugins: {

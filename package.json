@@ -11,6 +11,7 @@
     "generate:cv": "node scripts/generate-cv-pdf.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "prepare": "git config core.hooksPath .githooks || true",
     "typecheck": "tsc --noEmit",
     "start": "node .output/server/index.mjs",
     "lint": "eslint .",

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
-
 const { locale } = useI18n()
 const { activeTheme } = usePortfolioTheme()
 const routeLoading = useState<boolean>('route-loading', () => false)
@@ -21,7 +19,7 @@ const t = (key: string) => {
     class="font-geist text-default transition-colors duration-300 selection:bg-primary/30 selection:text-highlighted"
   >
     <Body>
-      <UApp :locale="locales[locale]">
+      <UApp>
         <LayoutAnimatedBackground />
         <LayoutScrollToTop class="print:hidden" />
         <NuxtLayout>
