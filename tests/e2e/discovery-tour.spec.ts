@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 import { enableDiscoveryTourFlag } from './flag-helpers'
-import { assertNoHorizontalOverflow, attachPageDiagnostics } from './helpers'
+import { assertNoHorizontalOverflow, attachPageDiagnostics, switchLanguageViaToggle } from './helpers'
 
 const TOUR_STORAGE_KEY = 'portfolio-discovery-tour'
 
@@ -232,5 +232,175 @@ test.describe('Discovery Tour — desktop breakpoint non-overlap (D-02)', () => 
       expect(boxesOverlap(triggerBox!, navBox!), `tour-trigger overlaps navbar on ${path} at ${width}px`).toBe(false)
       expect(boxesOverlap(triggerBox!, themeBox!), `tour-trigger overlaps theme picker on ${path} at ${width}px`).toBe(false)
     }
+  })
+})
+
+test.describe('Discovery Tour — bilingual EN/DE & live toast locale sync (D-05)', () => {
+  test('German invite toast and tour controls render localized copy without overflow', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for the tour dialog')
+
+    await enableDiscoveryTourFlag(page)
+    await page.goto('/de', { waitUntil: 'networkidle' })
+
+    const toast = toastByTitle(page, 'Neu hier? Kurze Tour starten')
+    await expect(toast).toBeVisible()
+    await toast.getByRole('button', { name: 'Tour starten', exact: true }).click()
+
+    const dialog = page.getByTestId('tour-dialog')
+    await expect(dialog).toBeVisible()
+    await expect(page.getByTestId('tour-step-counter')).toHaveText('Schritt 1 von 5')
+    await expect(page.getByTestId('tour-btn-next')).toContainText('Nächster Schritt')
+    await expect(page.getByTestId('tour-btn-skip')).toContainText('Tour überspringen')
+    await expect(page.getByTestId('tour-btn-prev')).toHaveCount(0)
+    await assertNoHorizontalOverflow(page, 'German tour open on /de')
+
+    await page.getByTestId('tour-btn-next').click()
+    await expect(page.getByTestId('tour-step-counter')).toHaveText('Schritt 2 von 5')
+    await expect(page.getByTestId('tour-btn-prev')).toContainText('Vorheriger Schritt')
+
+    for (let step = 3; step <= 5; step += 1) {
+      await page.getByTestId('tour-btn-next').click()
+      await expect(page.getByTestId('tour-step-counter')).toHaveText(`Schritt ${step} von 5`)
+    }
+    await expect(page.getByTestId('tour-btn-next')).toContainText('Tour beenden')
+    await assertNoHorizontalOverflow(page, 'German tour final step on /de')
+
+    await page.getByTestId('tour-btn-skip').click()
+    await expect(dialog).toHaveCount(0)
+  })
+
+  test('open English invite toast updates in place to German on locale switch without duplicating', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for the invite toast and locale switch')
+
+    await enableDiscoveryTourFlag(page)
+    await page.goto('/en', { waitUntil: 'networkidle' })
+
+    await expect(toastByTitle(page, 'New here? Take a quick tour')).toBeVisible()
+
+    await switchLanguageViaToggle(page, '/de')
+
+    await expect(toastByTitle(page, 'Neu hier? Kurze Tour starten')).toBeVisible()
+    await expect(toastByTitle(page, 'New here? Take a quick tour')).toHaveCount(0)
+    await expect(page.locator('[data-slot="viewport"] li[data-slot="base"]')).toHaveCount(1)
+  })
+})
+
+test.describe('Discovery Tour — keyboard navigation, focus trap & focus restoration (D-05)', () => {
+  test('arrow keys step, Tab is trapped in the dialog, Escape closes and restores focus to the replay trigger', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for keyboard interaction')
+
+    await enableDiscoveryTourFlag(page)
+    await page.goto('/en', { waitUntil: 'networkidle' })
+
+    const toast = toastByTitle(page, 'New here? Take a quick tour')
+    await expect(toast).toBeVisible()
+    await toast.getByRole('button', { name: 'Start tour', exact: true }).click()
+
+    const dialog = page.getByTestId('tour-dialog')
+    await expect(dialog).toBeVisible()
+    await expect(page.locator('h1')).toHaveCount(1)
+
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByTestId('tour-step-counter')).toHaveText('Step 2 of 5')
+    await page.keyboard.press('ArrowLeft')
+    await expect(page.getByTestId('tour-step-counter')).toHaveText('Step 1 of 5')
+
+    for (let i = 0; i < 6; i += 1) {
+      await page.keyboard.press('Tab')
+      const focusInside = await page.evaluate(() => {
+        const dialogEl = document.querySelector('[data-testid="tour-dialog"]')
+        return dialogEl !== null && dialogEl.contains(document.activeElement)
+      })
+      expect(focusInside, `Tab ${i + 1} must keep focus inside the tour dialog`).toBe(true)
+    }
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+
+    // The invite toast button is long detached, so focus falls back to the
+    // always-available replay trigger instead of document.body.
+    await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute('data-testid'))).toBe('tour-trigger')
+
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('[role="status"][aria-live="polite"]')).toHaveCount(1)
+  })
+})
+
+test.describe('Discovery Tour — reduced-motion profile (D-05)', () => {
+  test('spotlight and trigger have zero transition duration and the spotlight tracks the projects target', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'reduced-motion', 'requires the reduced-motion emulation')
+
+    const diagnostics = attachPageDiagnostics(page)
+    await enableDiscoveryTourFlag(page)
+    await page.goto('/en', { waitUntil: 'networkidle' })
+
+    await page.getByTestId('tour-trigger').click()
+    await expect(page.getByTestId('tour-dialog')).toBeVisible()
+
+    await expect(page.getByTestId('tour-spotlight')).toHaveCSS('transition-duration', '0s')
+    await expect(page.getByTestId('tour-trigger')).toHaveCSS('transition-duration', '0s')
+
+    // Step through to the below-the-fold projects target (step 4 of 5 on home).
+    for (let step = 2; step <= 4; step += 1) {
+      await page.getByTestId('tour-btn-next').click()
+      await expect(page.getByTestId('tour-step-counter')).toHaveText(`Step ${step} of 5`)
+    }
+
+    await expect.poll(async () => {
+      const spotlightBox = await page.getByTestId('tour-spotlight').boundingBox()
+      const targetBox = await page.locator('[data-aos-id="projects"]').boundingBox()
+      return spotlightBox !== null && targetBox !== null && boxesOverlap(spotlightBox, targetBox)
+    }).toBe(true)
+
+    diagnostics.assertClean('reduced-motion tour')
+  })
+})
+
+test.describe('Discovery Tour — no-JS graceful degradation (D-05)', () => {
+  for (const path of ['/en', '/de']) {
+    test(`renders zero tour markup with JavaScript disabled on ${path}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== 'no-js', 'requires the javaScriptEnabled false project')
+
+      await page.goto(path, { waitUntil: 'networkidle' })
+
+      await expect(page.getByTestId('tour-trigger')).toHaveCount(0)
+      await expect(page.getByTestId('tour-dialog')).toHaveCount(0)
+      await expect(page.getByTestId('tour-backdrop')).toHaveCount(0)
+      await expect(page.locator('h1').first()).toBeVisible()
+    })
+  }
+})
+
+test.describe('Discovery Tour — print media & 404 isolation (D-05)', () => {
+  test('print media hides the trigger, backdrop, and dialog', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'desktop print emulation check')
+
+    await enableDiscoveryTourFlag(page)
+    await page.goto('/en', { waitUntil: 'networkidle' })
+
+    await page.getByTestId('tour-trigger').click()
+    await expect(page.getByTestId('tour-dialog')).toBeVisible()
+
+    await page.emulateMedia({ media: 'print' })
+
+    await expect(page.getByTestId('tour-trigger')).not.toBeVisible()
+    await expect(page.getByTestId('tour-backdrop')).not.toBeVisible()
+    await expect(page.getByTestId('tour-dialog')).not.toBeVisible()
+  })
+
+  test('404 error page renders no tour invite toast or trigger', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for diagnostics')
+
+    const diagnostics = attachPageDiagnostics(page, { allow404Document: true })
+    await enableDiscoveryTourFlag(page)
+
+    const response = await page.goto('/en/non-existent-tour-check', { waitUntil: 'networkidle' })
+    expect(response?.status()).toBe(404)
+
+    await expect(page.getByTestId('tour-trigger')).toHaveCount(0)
+    await expect(toastByTitle(page, 'New here? Take a quick tour')).toHaveCount(0)
+    await expect(toastByTitle(page, 'Neu hier? Kurze Tour starten')).toHaveCount(0)
+
+    diagnostics.assertClean('404 tour isolation')
   })
 })

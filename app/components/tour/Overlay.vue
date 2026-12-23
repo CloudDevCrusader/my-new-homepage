@@ -220,7 +220,9 @@ function cleanupTracking() {
   if (import.meta.client) {
     window.removeEventListener('scroll', onViewportChange, { capture: true })
     window.removeEventListener('resize', onViewportChange)
-    window.removeEventListener('keydown', onKeydown)
+    // The keydown listener is modal-scoped (attached/removed by the isOpen
+    // watcher and onUnmounted), never step-scoped — removing it here would
+    // kill keyboard navigation after the first step change.
     if (activeTargetEl) {
       activeTargetEl.removeEventListener('transitionend', onTargetTransitionEnd)
     }
@@ -353,6 +355,9 @@ watch(isOpen, async (open, wasOpen) => {
     scheduleSettleMeasures()
   }
   else if (!open && wasOpen) {
+    if (import.meta.client) {
+      window.removeEventListener('keydown', onKeydown)
+    }
     cleanupTracking()
     restoreFocus()
   }
@@ -414,6 +419,9 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (import.meta.client) {
+    window.removeEventListener('keydown', onKeydown)
+  }
   cleanupTracking()
 })
 </script>

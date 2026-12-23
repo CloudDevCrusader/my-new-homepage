@@ -6,18 +6,36 @@ const props = defineProps<{
 }>()
 
 const route = useRoute()
+const router = useRouter()
+const toast = useToast()
+
+onMounted(() => {
+  // The default layout can briefly mount before a page-level createError(404)
+  // replaces the app with this error screen; its TourOverlay may already have
+  // queued the discovery-tour invite toast in the shared toast state. Error
+  // screens must never show it (09-02 design decision), so remove it here.
+  toast.remove(TOUR_INVITE_TOAST_ID)
+})
 
 const isGerman = computed(() => route.path === '/de' || route.path.startsWith('/de/'))
 const isNotFound = computed(() => props.error?.statusCode === 404)
 const homePath = computed(() => (isGerman.value ? '/de' : '/en'))
 
+useHead(() => ({
+  htmlAttrs: {
+    lang: isGerman.value ? 'de' : 'en',
+  },
+}))
+
 const statusMessage = computed(() => {
+  if (isNotFound.value && (!props.error?.statusMessage || props.error.statusMessage === 'Page not found'))
+    return isGerman.value ? 'Seite nicht gefunden' : 'Page not found'
   if (props.error?.statusMessage)
     return props.error.statusMessage
   if (props.error?.message)
     return props.error.message
   if (isNotFound.value)
-    return 'Page not found'
+    return isGerman.value ? 'Seite nicht gefunden' : 'Page not found'
   return isGerman.value ? 'Etwas ist schiefgelaufen' : 'Something went wrong'
 })
 
@@ -33,6 +51,8 @@ const errorDescription = computed(() => {
 })
 
 const reloadLabel = computed(() => (isGerman.value ? 'Seite neu laden' : 'Reload page'))
+const homeLabel = computed(() => (isGerman.value ? 'Zurück zur Startseite' : 'Go back home'))
+const backLabel = computed(() => (isGerman.value ? 'Zurück' : 'Go back'))
 
 function reloadPage() {
   if (import.meta.client)
@@ -43,9 +63,13 @@ function handleError() {
   clearError({ redirect: homePath.value })
 }
 
-function goBack() {
-  clearError()
-  useRouter().back()
+async function goBack() {
+  if (import.meta.client && window.history.length > 1) {
+    await clearError()
+    router.back()
+    return
+  }
+  await clearError({ redirect: homePath.value })
 }
 </script>
 
@@ -83,7 +107,7 @@ function goBack() {
           :variant="isNotFound ? 'solid' : 'outline'"
           size="md"
           icon="lucide:home"
-          label="Go back home"
+          :label="homeLabel"
           @click.prevent="handleError"
         />
         <UButton
@@ -94,7 +118,7 @@ function goBack() {
           leading-icon="lucide:arrow-left"
           class="group"
           :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:-translate-x-1 motion-reduce:transition-none' }"
-          label="Go back"
+          :label="backLabel"
           @click="goBack"
         />
       </template>
