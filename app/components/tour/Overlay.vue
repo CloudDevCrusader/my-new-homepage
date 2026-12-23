@@ -1,0 +1,365 @@
+<script setup lang="ts">
+const { t, locale } = useI18n()
+const toast = useToast()
+const prefersReducedMotion = usePreferredReducedMotion()
+
+const {
+  isOpen,
+  stepIndex,
+  currentStep,
+  totalSteps,
+  hasPrev,
+  isLastStep,
+  emptyNoticeCount,
+  startTour,
+  nextStep,
+  prevStep,
+  closeTour,
+  markDismissed,
+  shouldShowInvite,
+} = useDiscoveryTour()
+
+const dialogRef = ref<HTMLElement | null>(null)
+const inviteToastOpen = ref(false)
+const targetRect = ref<TourRect | null>(null)
+const cardPosition = ref<TourCardPosition>({
+  top: TOUR_VIEWPORT_MARGIN,
+  left: TOUR_VIEWPORT_MARGIN,
+  placement: 'bottom',
+})
+
+let settleTimer: ReturnType<typeof setTimeout> | null = null
+
+const spotlightStyle = computed(() => {
+  if (!targetRect.value) {
+    return {
+      top: '0px',
+      left: '0px',
+      width: '0px',
+      height: '0px',
+      boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.62)',
+    }
+  }
+
+  const pad = TOUR_SPOTLIGHT_PADDING
+  return {
+    top: `${targetRect.value.top - pad}px`,
+    left: `${targetRect.value.left - pad}px`,
+    width: `${targetRect.value.width + pad * 2}px`,
+    height: `${targetRect.value.height + pad * 2}px`,
+    boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.62)',
+  }
+})
+
+const dialogStyle = computed(() => ({
+  top: `${cardPosition.value.top}px`,
+  left: `${cardPosition.value.left}px`,
+}))
+
+function buildInviteToastOptions() {
+  return {
+    'title': t('tour.toast.title'),
+    'description': t('tour.toast.description'),
+    'icon': 'lucide:compass',
+    'color': 'primary' as const,
+    'type': 'background' as const,
+    'duration': 0,
+    'progress': false,
+    'actions': [
+      {
+        label: t('tour.toast.start'),
+        color: 'primary' as const,
+        variant: 'solid' as const,
+        icon: 'lucide:play',
+        onClick: () => {
+          markDismissed()
+          inviteToastOpen.value = false
+          toast.remove(TOUR_INVITE_TOAST_ID)
+          startTour()
+        },
+      },
+      {
+        label: t('tour.toast.dismiss'),
+        color: 'neutral' as const,
+        variant: 'ghost' as const,
+        onClick: () => {
+          markDismissed()
+          inviteToastOpen.value = false
+          toast.remove(TOUR_INVITE_TOAST_ID)
+        },
+      },
+    ],
+    'onUpdate:open': (open: boolean) => {
+      if (!open) {
+        inviteToastOpen.value = false
+        if (!isOpen.value && shouldShowInvite()) {
+          markDismissed()
+        }
+      }
+    },
+  }
+}
+
+function clearSettleTimer() {
+  if (settleTimer !== null) {
+    clearTimeout(settleTimer)
+    settleTimer = null
+  }
+}
+
+function measureCurrentTarget(shouldScroll: boolean) {
+  if (!import.meta.client || !isOpen.value || !currentStep.value) {
+    return
+  }
+
+  const el = document.querySelector(currentStep.value.selector)
+  if (!el) {
+    return
+  }
+
+  if (shouldScroll) {
+    el.scrollIntoView({
+      block: 'center',
+      behavior: prefersReducedMotion.value === 'reduce' ? 'auto' : 'smooth',
+    })
+  }
+
+  const rect = el.getBoundingClientRect()
+  const nextRect: TourRect = {
+    top: rect.top,
+    left: rect.left,
+    width: rect.width,
+    height: rect.height,
+  }
+  targetRect.value = nextRect
+
+  const dialogBox = dialogRef.value?.getBoundingClientRect()
+  const fallbackWidth = Math.min(384, window.innerWidth - TOUR_VIEWPORT_MARGIN * 2)
+  const cardSize: TourSize = {
+    width: dialogBox && dialogBox.width > 0 ? dialogBox.width : fallbackWidth,
+    height: dialogBox && dialogBox.height > 0 ? dialogBox.height : 220,
+  }
+  const viewport: TourViewport = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }
+
+  cardPosition.value = computeTourCardPosition(
+    nextRect,
+    cardSize,
+    viewport,
+    currentStep.value.placement,
+  )
+}
+
+function onViewportChange() {
+  measureCurrentTarget(false)
+}
+
+function attachViewportListeners() {
+  if (!import.meta.client) {
+    return
+  }
+  window.addEventListener('scroll', onViewportChange, { passive: true })
+  window.addEventListener('resize', onViewportChange, { passive: true })
+}
+
+function detachViewportListeners() {
+  if (!import.meta.client) {
+    return
+  }
+  window.removeEventListener('scroll', onViewportChange)
+  window.removeEventListener('resize', onViewportChange)
+}
+
+watch(isOpen, async (open, wasOpen) => {
+  if (open && !wasOpen) {
+    inviteToastOpen.value = false
+    toast.remove(TOUR_INVITE_TOAST_ID)
+    if (shouldShowInvite()) {
+      markDismissed()
+    }
+    attachViewportListeners()
+    await nextTick()
+    measureCurrentTarget(true)
+    await nextTick()
+    measureCurrentTarget(false)
+    clearSettleTimer()
+    if (prefersReducedMotion.value !== 'reduce') {
+      settleTimer = setTimeout(() => {
+        measureCurrentTarget(false)
+      }, 350)
+    }
+  }
+  else if (!open && wasOpen) {
+    clearSettleTimer()
+    detachViewportListeners()
+  }
+})
+
+watch(currentStep, async (step) => {
+  if (!isOpen.value || !step) {
+    return
+  }
+  await nextTick()
+  measureCurrentTarget(true)
+  await nextTick()
+  measureCurrentTarget(false)
+  clearSettleTimer()
+  if (prefersReducedMotion.value !== 'reduce') {
+    settleTimer = setTimeout(() => {
+      measureCurrentTarget(false)
+    }, 350)
+  }
+})
+
+watch(emptyNoticeCount, (count, previous) => {
+  if (count > previous) {
+    toast.add({
+      id: 'discovery-tour-empty',
+      title: t('tour.empty.title'),
+      description: t('tour.empty.description'),
+      icon: 'lucide:compass',
+      color: 'neutral',
+      duration: 5000,
+    })
+  }
+})
+
+watch(locale, () => {
+  if (inviteToastOpen.value) {
+    toast.update(TOUR_INVITE_TOAST_ID, buildInviteToastOptions())
+  }
+})
+
+onMounted(() => {
+  if (shouldShowInvite() && !window.matchMedia?.('print').matches) {
+    inviteToastOpen.value = true
+    toast.add({
+      id: TOUR_INVITE_TOAST_ID,
+      ...buildInviteToastOptions(),
+    })
+  }
+})
+
+onUnmounted(() => {
+  clearSettleTimer()
+  detachViewportListeners()
+})
+</script>
+
+<template>
+  <Teleport to="body">
+    <template v-if="isOpen && currentStep">
+      <div
+        data-testid="tour-backdrop"
+        aria-hidden="true"
+        class="fixed inset-0 z-[80] overflow-hidden print:hidden"
+      >
+        <div
+          data-testid="tour-spotlight"
+          class="pointer-events-none fixed rounded-xl ring-2 ring-primary transition-[top,left,width,height] duration-200 ease-out motion-reduce:transition-none motion-reduce:duration-0"
+          :style="spotlightStyle"
+        />
+      </div>
+
+      <div
+        ref="dialogRef"
+        data-testid="tour-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="discovery-tour-title"
+        aria-describedby="discovery-tour-description"
+        tabindex="-1"
+        class="fixed z-[85] w-[min(24rem,calc(100vw-2rem))] print:hidden"
+        :style="dialogStyle"
+      >
+        <UCard
+          variant="outline"
+          class="shadow-2xl"
+          :ui="{ body: 'p-4 sm:p-4 space-y-4' }"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 space-y-1">
+              <p
+                data-testid="tour-step-counter"
+                aria-live="polite"
+                class="text-xs font-semibold leading-snug text-muted"
+              >
+                {{ t('tour.controls.step_counter', { current: stepIndex + 1, total: totalSteps }) }}
+              </p>
+              <h2
+                id="discovery-tour-title"
+                class="text-base font-semibold leading-tight text-highlighted"
+              >
+                {{ t(currentStep.titleKey) }}
+              </h2>
+            </div>
+
+            <UButton
+              data-testid="tour-btn-close"
+              icon="lucide:x"
+              color="neutral"
+              variant="ghost"
+              size="xs"
+              square
+              :aria-label="t('tour.controls.close')"
+              @click="closeTour()"
+            />
+          </div>
+
+          <UProgress
+            :model-value="stepIndex + 1"
+            :max="totalSteps"
+            size="xs"
+            color="primary"
+          />
+
+          <p
+            id="discovery-tour-description"
+            class="text-sm font-normal leading-normal text-toned"
+          >
+            {{ t(currentStep.descriptionKey) }}
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <UButton
+              data-testid="tour-btn-skip"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              @click="closeTour()"
+            >
+              {{ t('tour.controls.skip') }}
+            </UButton>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <UButton
+                v-if="hasPrev"
+                data-testid="tour-btn-prev"
+                color="neutral"
+                variant="subtle"
+                size="sm"
+                icon="lucide:arrow-left"
+                @click="prevStep()"
+              >
+                {{ t('tour.controls.prev') }}
+              </UButton>
+
+              <UButton
+                data-testid="tour-btn-next"
+                color="primary"
+                variant="solid"
+                size="sm"
+                :trailing-icon="isLastStep ? 'lucide:check' : 'lucide:arrow-right'"
+                @click="nextStep()"
+              >
+                {{ isLastStep ? t('tour.controls.finish') : t('tour.controls.next') }}
+              </UButton>
+            </div>
+          </div>
+        </UCard>
+      </div>
+    </template>
+  </Teleport>
+</template>

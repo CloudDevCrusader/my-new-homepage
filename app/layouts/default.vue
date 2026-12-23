@@ -16,6 +16,7 @@ useHead(() => ({
     <LayoutNavbar class="fixed bottom-0 left-1/2 z-50 -translate-x-1/2 sm:bottom-auto sm:top-0 print:hidden" />
     <ClientOnly>
       <AssistantDrawer v-if="flags['assistant-beta']" />
+      <TourOverlay v-if="flags['discovery-tour']" />
     </ClientOnly>
     <LayoutCalendlyButton :offset-for-assistant="Boolean(flags['assistant-beta'])" />
     <main class="portfolio-main flex-1 sm:mt-12 print:mt-0">
