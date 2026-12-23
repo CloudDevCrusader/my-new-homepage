@@ -1,3 +1,7 @@
+packages:
+  - '.'
+  - 'infrastructure'
+
 shamefullyHoist: true
 ignoreWorkspaceRootCheck: true
 overrides:
@@ -6,6 +10,7 @@ overrides:
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
+  protobufjs: false
   vue-demi: false
   sharp: true
   unrs-resolver: false

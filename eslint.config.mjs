@@ -17,7 +17,6 @@ export default createConfigForNuxt({
       '.planning/**',
       '.gsd/**',
       '.vercel/**',
-      '.turbo/**',
       '.venv/**',
       'coverage/**',
       'test-results/**',

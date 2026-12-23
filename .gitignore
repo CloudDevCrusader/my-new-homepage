@@ -3,9 +3,6 @@
 .fleet
 .DS_Store
 
-# Turborepo
-.turbo
-
 # Nuxt dev/build outputs
 .output
 .nuxt

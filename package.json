@@ -13,6 +13,10 @@
     "postinstall": "nuxt prepare",
     "prepare": "git config core.hooksPath .githooks || true",
     "typecheck": "tsc --noEmit",
+    "typecheck:all": "pnpm -r typecheck",
+    "infra:typecheck": "pnpm --filter infrastructure typecheck",
+    "infra:test": "pnpm --filter infrastructure test:unit",
+    "infra:test:all": "pnpm --filter infrastructure test:all",
     "start": "node .output/server/index.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -60,7 +64,6 @@
     "promptfoo": "^0.128.0",
     "sass-embedded": "^1.109.0",
     "tsx": "^4.23.16",
-    "turbo": "^2.11.16",
     "vitest": "^5.1.2"
   }
 }

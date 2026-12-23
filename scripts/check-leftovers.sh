@@ -9,7 +9,7 @@ FAIL=0
 EX=(--exclude-dir=node_modules --exclude-dir=.nuxt --exclude-dir=.output --exclude-dir=.data
   --exclude-dir=dist --exclude-dir=projects --exclude-dir=articles --exclude-dir=scripts
   --exclude-dir=notion --exclude-dir=.git --exclude-dir=.planning --exclude-dir=.gsd
-  --exclude-dir=.vercel --exclude-dir=.idea --exclude-dir=.turbo --exclude-dir=.vscode
+  --exclude-dir=.vercel --exclude-dir=.idea --exclude-dir=.vscode
   --exclude-dir=.venv --exclude-dir=my-canvas --exclude-dir=notion-export
   --exclude-dir=coverage --exclude-dir=test-results
   --exclude=pnpm-lock.yaml --exclude=03-02-PLAN.md --exclude=03-03-PLAN.md '--exclude=*.pdf')
