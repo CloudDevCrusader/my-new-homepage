@@ -144,7 +144,7 @@ jobs:
         env:
           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
         run: |
-          token="$(pulumi config get vercel:apiToken --show-secrets --stack markuswagner/infrastructure/dev)"
+          token="$(pulumi config get vercel:apiToken --stack markuswagner/infrastructure/dev)"
           if [ -z "$token" ]; then
             echo "::error::Failed to read vercel:apiToken from Pulumi stack config" >&2
             exit 1

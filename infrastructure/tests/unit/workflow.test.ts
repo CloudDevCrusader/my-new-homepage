@@ -71,7 +71,7 @@ describe('CI/CD workflow and Git hooks contracts (unit)', () => {
 
     expect(verifyJob).toContain('VERCEL_ORG_ID: ${{ needs.pulumi.outputs.vercel-org-id }}')
     expect(verifyJob).toContain('VERCEL_PROJECT_ID: ${{ needs.pulumi.outputs.vercel-project-id }}')
-    expect(verifyJob).toContain('pulumi config get vercel:apiToken --show-secrets')
+    expect(verifyJob).toContain('pulumi config get vercel:apiToken')
     expect(verifyJob).toContain('::add-mask::')
     expect(verifyJob).toContain('--token="$VERCEL_TOKEN"')
   })
