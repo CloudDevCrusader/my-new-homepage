@@ -107,7 +107,7 @@ function isActive(to: string) {
                 v-if="rawPictureSrc"
                 :src="rawPictureSrc"
                 :alt="`${profile.name} Profile Picture`"
-                :thumb-width="80"
+                :thumb-width="192"
                 :quality="75"
                 :zoomable="false"
                 img-class="size-full object-cover object-top"

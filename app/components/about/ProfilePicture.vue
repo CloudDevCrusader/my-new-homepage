@@ -13,7 +13,7 @@ const rawPictureSrc = computed(() => profile.picture?.trim() || '')
       mode="after"
       from="rgba(255,255,255,0.1)"
       :size="400"
-      class="group w-64 rounded-2xl border border-default bg-elevated p-2 pb-4"
+      class="group w-64 rounded-2xl border border-default bg-elevated p-2 pb-4 after:pointer-events-none"
     >
       <div class="relative">
         <ZoomableImage
