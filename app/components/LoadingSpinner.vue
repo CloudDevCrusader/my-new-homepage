@@ -22,15 +22,12 @@ const SIZE_CLASSES: Record<SpinnerSize, string> = {
 }
 
 const COLOR_CLASSES: Record<SpinnerColor, string> = {
-  primary: 'text-primary',
-  secondary: 'text-secondary',
-  neutral: 'text-default',
-  muted: 'text-muted',
-  inverted: 'text-inverted',
+  primary: 'bg-primary',
+  secondary: 'bg-secondary',
+  neutral: 'bg-elevated',
+  muted: 'bg-muted',
+  inverted: 'bg-inverted',
 }
-
-const appConfig = useAppConfig()
-const iconName = computed(() => appConfig.ui?.icons?.loading || 'lucide:loader')
 </script>
 
 <template>
@@ -40,11 +37,11 @@ const iconName = computed(() => appConfig.ui?.icons?.loading || 'lucide:loader')
     :aria-live="props.decorative ? undefined : 'polite'"
     :aria-hidden="props.decorative ? 'true' : undefined"
   >
-    <UIcon
-      :name="iconName"
-      mode="css"
+    <USkeleton
+      as="span"
+      role="presentation"
       aria-hidden="true"
-      class="shrink-0 animate-spin motion-reduce:animate-none print:animate-none"
+      class="inline-block shrink-0 animate-pulse rounded-full motion-reduce:animate-none print:animate-none"
       :class="[SIZE_CLASSES[props.size], COLOR_CLASSES[props.color]]"
     />
     <span
