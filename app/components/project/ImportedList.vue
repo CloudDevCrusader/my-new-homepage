@@ -6,7 +6,6 @@ const props = defineProps<{
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
-const withBase = useAssetPath()
 
 const { data: projects } = await useAsyncData(`imported-list-${locale.value}-${props.kind}`, () =>
   queryImportedProjects(locale.value, props.kind),
@@ -16,8 +15,7 @@ function slugOf(p: { path: string }) {
   return p.path.split('/').filter(Boolean).pop() as string
 }
 function firstImage(p: { images?: string[] }) {
-  const src = (p.images ?? []).find(s => s.startsWith('/notion/'))
-  return src ? withBase(src) : undefined
+  return (p.images ?? []).find(s => s.startsWith('/notion/'))
 }
 </script>
 
@@ -44,12 +42,14 @@ function firstImage(p: { images?: string[] }) {
             v-if="firstImage(p)"
             #header
           >
-            <img
+            <ZoomableImage
               :src="firstImage(p)"
               :alt="p.title"
-              loading="lazy"
-              class="aspect-video w-full rounded-lg border border-default object-cover"
-            >
+              :thumb-width="640"
+              :quality="75"
+              :zoomable="false"
+              img-class="aspect-video w-full rounded-lg border border-default object-cover"
+            />
           </template>
           <div class="flex flex-col gap-2">
             <h2 class="font-newsreader text-xl italic text-highlighted">

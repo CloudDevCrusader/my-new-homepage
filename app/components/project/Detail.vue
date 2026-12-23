@@ -6,13 +6,11 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const withBase = useAssetPath()
 
 // D-07: only render images that come from the local /notion/ asset pipeline.
 const images = computed<string[]>(() =>
   ((props.page?.images ?? []) as string[])
-    .filter(src => typeof src === 'string' && src.startsWith('/notion/'))
-    .map(src => withBase(src)),
+    .filter(src => typeof src === 'string' && src.startsWith('/notion/')),
 )
 const link = computed<string | undefined>(() => {
   const l = props.page?.link || props.page?.url
@@ -120,14 +118,17 @@ const backLabel = computed(() =>
         v-if="images.length"
         class="portfolio-grid"
       >
-        <img
+        <ZoomableImage
           v-for="src in images"
           :key="src"
           :src="src"
           :alt="page.title"
-          loading="lazy"
-          class="aspect-video w-full rounded-lg border border-default bg-elevated object-cover"
-        >
+          :thumb-width="640"
+          :quality="75"
+          zoomable
+          wrapper-class="w-full overflow-hidden rounded-lg"
+          img-class="aspect-video w-full rounded-lg border border-default bg-elevated object-cover"
+        />
       </div>
 
       <div class="portfolio-prose">

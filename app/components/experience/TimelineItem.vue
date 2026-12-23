@@ -4,8 +4,6 @@ const props = defineProps<{
   compact?: boolean
 }>()
 
-const withBase = useAssetPath()
-
 // Logos drawn in pure white on transparent backgrounds require a dark badge plate
 // even in light themes (e.g. Catppuccin Latte); dark/white-backed logos sit on a clean
 // white plate so every logo remains crisp across all dark and light themes.
@@ -16,7 +14,7 @@ const DARK_BADGE_LOGOS = new Set([
 // D-07: only render logos served from the local /notion/ asset pipeline.
 const logo = computed<string | undefined>(() => {
   const src = props.role.logo
-  return typeof src === 'string' && src.startsWith('/notion/') ? withBase(src) : undefined
+  return typeof src === 'string' && src.startsWith('/notion/') ? src : undefined
 })
 
 const isDarkBadgeLogo = computed<boolean>(() =>
@@ -55,12 +53,15 @@ const kindLabel = computed<string>(() => {
               : 'border-black/10 bg-white dark:border-white/15',
           ]"
         >
-          <img
+          <ZoomableImage
             :src="logo"
             :alt="role.company ?? role.title"
-            decoding="async"
-            class="max-h-full max-w-full object-contain"
-          >
+            :thumb-width="192"
+            :quality="80"
+            loading="eager"
+            :zoomable="false"
+            img-class="max-h-full max-w-full object-contain"
+          />
         </div>
 
         <div class="flex min-w-0 flex-1 flex-col gap-3">

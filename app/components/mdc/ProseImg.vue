@@ -5,33 +5,16 @@ const props = defineProps<{
   width?: string | number
   height?: string | number
 }>()
-
-const withBase = useAssetPath()
-
-const safeSrc = computed<string | undefined>(() => {
-  const raw = props.src?.trim() ?? ''
-  if (!raw)
-    return undefined
-
-  const normalized = stripControlAndSpace(raw)
-  if (/^https?:\/\//i.test(normalized) || raw.startsWith('//'))
-    return undefined
-  if (/^(?:javascript|vbscript|data|file):/i.test(normalized) || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(normalized))
-    return undefined
-
-  return raw.startsWith('/') ? withBase(raw) : raw
-})
 </script>
 
 <template>
-  <img
-    v-if="safeSrc"
-    :src="safeSrc"
-    :alt="props.alt ?? ''"
-    :width="props.width"
-    :height="props.height"
-    loading="lazy"
-    decoding="async"
-    class="my-3 max-w-full rounded-lg border border-default object-contain"
-  >
+  <ZoomableImage
+    :src="props.src"
+    :alt="props.alt"
+    :thumb-width="800"
+    :quality="75"
+    zoomable
+    wrapper-class="my-3 inline-block max-w-full rounded-lg"
+    img-class="max-w-full rounded-lg border border-default object-contain"
+  />
 </template>

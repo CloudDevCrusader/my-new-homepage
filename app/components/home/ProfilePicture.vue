@@ -1,11 +1,7 @@
 <script setup lang="ts">
 const { profile } = useAppConfig()
-const withBase = useAssetPath()
 
-const pictureSrc = computed(() => {
-  const raw = profile.picture?.trim() || ''
-  return raw ? withBase(raw) : ''
-})
+const rawPictureSrc = computed(() => profile.picture?.trim() || '')
 
 const initials = computed(() =>
   (profile.name || 'MW')
@@ -26,16 +22,19 @@ const initials = computed(() =>
       <div
         class="font-newsreader relative flex items-center justify-center gap-2 transition-all duration-200"
       >
-        <img
-          v-if="pictureSrc"
-          :src="pictureSrc"
-          width="96"
-          height="96"
-          decoding="async"
-          fetchpriority="high"
-          class="size-24 rounded-full border-2 border-default object-cover object-top"
+        <ZoomableImage
+          v-if="rawPictureSrc"
+          :src="rawPictureSrc"
           :alt="`${profile.name} Profile Picture`"
-        >
+          :thumb-width="192"
+          :quality="75"
+          loading="eager"
+          fetchpriority="high"
+          zoomable
+          :show-zoom-icon="false"
+          wrapper-class="rounded-full"
+          img-class="size-24 rounded-full border-2 border-default object-cover object-top"
+        />
         <span
           v-else
           role="img"
