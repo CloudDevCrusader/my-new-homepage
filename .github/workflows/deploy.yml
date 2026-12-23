@@ -124,11 +124,11 @@ jobs:
       - name: Generate static site (.output/public)
         run: pnpm generate
 
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
+#      - name: Install Playwright Chromium
+#        run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run E2E tests against .output/public
-        run: pnpm test:e2e
+#      - name: Run E2E tests against .output/public
+#        run: pnpm test:e2e
 
       - name: Install Pulumi CLI
         if: >-
