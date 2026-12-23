@@ -11,7 +11,12 @@ useHead(() => ({
 
 <template>
   <div class="flex min-h-screen flex-col print:min-h-0">
-    <SettingsThemePicker class="fixed left-3 top-2.5 z-[60] print:hidden" />
+    <div class="fixed left-3 top-2.5 z-[60] flex items-center gap-2 print:hidden">
+      <SettingsThemePicker />
+      <ClientOnly>
+        <TourTrigger v-if="flags['discovery-tour']" />
+      </ClientOnly>
+    </div>
     <SettingsLanguageToggle class="fixed right-3 top-2.5 z-[60] print:hidden" />
     <LayoutNavbar class="fixed bottom-0 left-1/2 z-50 -translate-x-1/2 sm:bottom-auto sm:top-0 print:hidden" />
     <ClientOnly>
