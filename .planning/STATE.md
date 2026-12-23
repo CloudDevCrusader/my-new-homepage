@@ -5,10 +5,10 @@ current_phase_name: Motion & Design Polish
 current_plan: 3
 status: verifying
 stopped_at: Completed 08-03-PLAN.md
-last_updated: "2026-12-23T03:48:51.540Z"
-last_activity: 2026-12-21
+last_updated: "2026-12-23T04:10:16.513Z"
+last_activity: 2026-12-23
 last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
-state_head: 34391199666ff8238ab4a71efdc3f938b3595fa4
+state_head: 8abbf4b9f314750661d952c9580ba0fe658dd5cf
 progress:
   total_phases: 9
   completed_phases: 8
@@ -32,7 +32,7 @@ Phase: 8 (Motion & Design Polish) — EXECUTING
 Current Plan: 3
 Total Plans in Phase: 3
 Status: Phase complete — ready for verification
-Last activity: 2026-12-23 - Completed quick task 261223-6gm: update gray-matter. checkout translations. Improve wording and the german translation as well
+Last activity: 2026-12-23 - Completed quick task 261223-671: Fullscreen image lightbox with click-to-zoom full-quality originals and IPX WebP thumbnails
 
 Progress: [█████████░] 89% (7/7 v1 phases complete)
 
@@ -115,6 +115,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | 261220-sp6 | Flatten folder hierarchy: move content of markuswagner.cloud to root folder | 2026-12-20 | b26d464 | complete | [261220-sp6-flatten-folder-hierarchy-move-content-of](./quick/261220-sp6-flatten-folder-hierarchy-move-content-of/) |
 | 261221-5ap | add github pages deployment and rework README.md | 2026-12-21 | 1946c1b | complete | [261221-5ap-add-github-pages-deployment-and-rework-r](./quick/261221-5ap-add-github-pages-deployment-and-rework-r/) |
 | 261223-6gm | update gray-matter. checkout translations. Improve wording and the german translation as well | 2026-12-23 | 3439119 | — | [261223-6gm-update-gray-matter-checkout-translations](./quick/261223-6gm-update-gray-matter-checkout-translations/) |
+| 261223-671 | Fullscreen image lightbox with click-to-zoom full-quality originals and IPX WebP thumbnails | 2026-12-23 | 8abbf4b | complete | [261223-671-clicking-on-images-should-open-the-click](./quick/261223-671-clicking-on-images-should-open-the-click/) |
 
 ### Pending Todos
 
