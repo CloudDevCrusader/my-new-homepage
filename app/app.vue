@@ -25,6 +25,9 @@ const t = (key: string) => {
         <NuxtLayout>
           <NuxtPage />
         </NuxtLayout>
+        <ClientOnly>
+          <ImageLightbox />
+        </ClientOnly>
         <div
           data-route-mask
           aria-hidden="true"

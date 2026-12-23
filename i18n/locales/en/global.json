@@ -25,6 +25,11 @@
   "language_german": "Deutsch",
   "social_go_to": "Go to {label}",
   "project_link": "{title} project link",
+  "lightbox_open": "Open full-size image",
+  "lightbox_open_with_alt": "Open full-size image: {alt}",
+  "lightbox_close": "Close full-size image",
+  "lightbox_title": "Full-size image preview",
+  "lightbox_description": "Viewing full-resolution image. Press Escape or click the close button to exit.",
   "theme_open": "Switch theme",
   "theme_label": "Theme",
   "themes": {

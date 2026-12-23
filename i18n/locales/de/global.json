@@ -25,6 +25,11 @@
   "language_german": "Deutsch",
   "social_go_to": "Zu {label} wechseln",
   "project_link": "{title} Projektlink",
+  "lightbox_open": "Bild in voller Größe öffnen",
+  "lightbox_open_with_alt": "Bild in voller Größe öffnen: {alt}",
+  "lightbox_close": "Vollbildansicht schließen",
+  "lightbox_title": "Bildvorschau in voller Größe",
+  "lightbox_description": "Bild in voller Auflösung. Escape drücken oder Schließen klicken zum Beenden.",
   "theme_open": "Design wechseln",
   "theme_label": "Design",
   "themes": {
