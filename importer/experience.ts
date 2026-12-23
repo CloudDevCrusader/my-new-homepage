@@ -41,10 +41,26 @@ export function splitExperience(text: string): RoleChunk[] {
   })
   if (!starts.length) return []
   const preamble = lines.slice(0, starts[0]).join('\n').trim()
+  const leadingBanners = new Map<number, string>()
+  if (preamble) leadingBanners.set(0, preamble)
+
+  // In Notion, each role's banner image sits immediately above its `## YYYY-MM` heading.
+  // Claim any trailing standalone image line right before the next role heading so each
+  // role owns its own banner rather than inheriting the next company's photo.
+  const ends = starts.map((_, idx) => (idx + 1 < starts.length ? starts[idx + 1]! : lines.length))
+  for (let idx = 0; idx + 1 < starts.length; idx++) {
+    let tail = ends[idx]! - 1
+    while (tail > starts[idx]! && !lines[tail]!.trim()) tail--
+    if (tail > starts[idx]! && IMG.test(lines[tail]!)) {
+      leadingBanners.set(idx + 1, lines[tail]!.trim())
+      ends[idx] = tail
+    }
+  }
+
   const chunks: RoleChunk[] = []
   const seen = new Set<string>()
   starts.forEach((start, idx) => {
-    const end = idx + 1 < starts.length ? starts[idx + 1]! : lines.length
+    const end = ends[idx]!
     const block = lines.slice(start, end)
     const from = DATE_H2.exec(block[0]!)![1]!
     const used = new Set<number>([0])
@@ -85,7 +101,8 @@ export function splitExperience(text: string): RoleChunk[] {
     const rest = block.filter((_, n) => !used.has(n))
     // description bullets (between logo and position) stay first, then Core Business / Tasks.
     let body = rest.join('\n').replace(/\n{3,}/g, '\n\n').trim()
-    if (idx === 0 && preamble) body = `${preamble}\n\n${body}`
+    const banner = leadingBanners.get(idx)
+    if (banner) body = body ? `${banner}\n\n${body}` : banner
     const id = slug(`${comp.company} ${from}`)
     if (seen.has(id)) throw new Error(`Duplicate experience id ${id}`)
     seen.add(id)

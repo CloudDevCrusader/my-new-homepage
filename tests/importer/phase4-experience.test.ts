@@ -83,4 +83,28 @@ describe('experience timeline data contract (SECT-03, D-02)', () => {
       expect(role.body, role.file).not.toMatch(/src="https?:\/\/|!\[[^\]]*\]\(https?:\/\//)
     }
   })
+
+  it('pairs each experience role with its own banner image from the export', () => {
+    const byId = new Map(roles.map(r => [String(r.data.id), r.body]))
+    expect(byId.get('wirl-ingenieure-co-kg-2025-06')).toContain('/notion/riddle-rush-responsive-showcase.svg')
+    expect(byId.get('wirl-ingenieure-co-kg-2025-06')).not.toContain('/notion/office.jpg')
+    expect(byId.get('compoundio-technology-holding-gmbh-2023-07')).toContain('/notion/office.jpg')
+    expect(byId.get('dtad-gmbh-2023-11')).toContain('/notion/oip.jpg')
+    expect(byId.get('alarm-it-factory-2023-05')).toContain('/notion/de-sps-2024-grafik-website-neu-1200x720.png')
+    expect(byId.get('zoi-techcon-gmbh-2018-09')).toContain('/notion/inside-zoi.jpg')
+    expect(byId.get('netvico-gmbh-2016-05')).toContain('/notion/netvico-referenz-stuttgarter-kickers-4.jpg')
+    expect(byId.get('friedie-gmbh-2015-10')).toContain('/notion/fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg')
+    expect(byId.get('mediverbund-ag-2015-07')).toContain('/notion/mediverbun-health-auf-hand-shutterstock-marketing-scaled.jpg')
+    expect(byId.get('k-k-information-services-2012-09')).toContain('/notion/k-k-information-services-gmbh-wissintra-ng-image.png')
+  })
+
+  it('deduplicates byte-identical images within certifications and project pages', () => {
+    const certs = fs.readFileSync(path.join(out, 'content/en/certifications/certifications.md'), 'utf8')
+    const certImgs = certs.match(/!\[[^\]]*\]\(\/notion\/[^)]+\)/g) ?? []
+    expect(certImgs).toHaveLength(2)
+
+    const tutorial = fs.readFileSync(path.join(out, 'content/en/project/tutorialtranslator-net.md'), 'utf8')
+    const tutorialImgs = tutorial.match(/!\[[^\]]*\]\(\/notion\/[^)]+\)/g) ?? []
+    expect(tutorialImgs).toHaveLength(1)
+  })
 })

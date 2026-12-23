@@ -6,11 +6,22 @@ const props = defineProps<{
 
 const withBase = useAssetPath()
 
+// Logos drawn in pure white on transparent backgrounds require a dark badge plate
+// even in light themes (e.g. Catppuccin Latte); dark/white-backed logos sit on a clean
+// white plate so every logo remains crisp across all dark and light themes.
+const DARK_BADGE_LOGOS = new Set([
+  '/notion/white-1024x258.png',
+])
+
 // D-07: only render logos served from the local /notion/ asset pipeline.
 const logo = computed<string | undefined>(() => {
   const src = props.role.logo
   return typeof src === 'string' && src.startsWith('/notion/') ? withBase(src) : undefined
 })
+
+const isDarkBadgeLogo = computed<boolean>(() =>
+  typeof props.role.logo === 'string' && DARK_BADGE_LOGOS.has(props.role.logo),
+)
 
 // Open-ended roles (no `to`) render only their start date — no placeholder text.
 const range = computed<string>(() => {
@@ -35,12 +46,19 @@ const kindLabel = computed<string>(() => {
       <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div
           v-if="logo"
-          class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-default bg-muted p-2"
+          data-testid="experience-logo-badge"
+          :data-badge-tone="isDarkBadgeLogo ? 'dark' : 'light'"
+          :class="[
+            'flex h-14 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border p-2 sm:h-16',
+            isDarkBadgeLogo
+              ? 'border-white/15 bg-[#181825]'
+              : 'border-black/10 bg-white dark:border-white/15',
+          ]"
         >
           <img
             :src="logo"
             :alt="role.company ?? role.title"
-            loading="lazy"
+            decoding="async"
             class="max-h-full max-w-full object-contain"
           >
         </div>

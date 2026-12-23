@@ -72,13 +72,16 @@ describe('splitExperience', () => {
     expect(roles[1]!.data.company).not.toMatch(/http|\(|\)/)
   })
 
-  it('keeps all content, including preamble and trailing images', () => {
+  it('assigns each role its own leading banner image instead of leaving it on the previous role', () => {
     const all = roles.map(r => r.body).join('\n')
     for (const s of ['Core A', 'Task A', 'Core B', 'Task B', 'Intro bullet', '/notion/hero.svg', '/notion/office.jpg']) {
       expect(all).toContain(s)
     }
     expect(roles[0]!.body).toContain('### Core Business')
     expect(roles[0]!.body).not.toContain('Full Stack Cloud-Developer')
+    expect(roles[0]!.body).toContain('/notion/hero.svg')
+    expect(roles[0]!.body).not.toContain('/notion/office.jpg')
+    expect(roles[1]!.body).toContain('/notion/office.jpg')
   })
 
   it('throws on duplicate ids', () => {

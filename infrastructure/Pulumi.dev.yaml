@@ -1,0 +1,7 @@
+config:
+  vercel:team: team_eQj5qdeVCVpD1xLz3Urrs5Dq
+  infrastructure:vercelProjectId: prj_kasZEVrIaWq8lVarGBlMympwwXAo
+  infrastructure:vercelProjectName: markuswagner-cloud
+  infrastructure:vercelTeamSlug: cloudcrusaders-projects
+  vercel:apiToken:
+    secure: AAABALGNVa7hjBUfXln0ov7NVQScxzwuDO0WRxAqHg8CrevaUzseILtrKZHtIU2yeJiN5ocJVwM=

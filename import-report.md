@@ -1,4 +1,4 @@
-import:notion wrote 24 page(s), 28 asset(s)
+import:notion wrote 24 page(s), 26 asset(s)
 dropped orphan-csv: Company Projects.csv (orphan CSV, no pages)
 dropped orphan-csv: Personal Projects and Articles.csv (orphan CSV, no pages)
 dropped orphan-csv: Projects.csv (orphan CSV, no pages)

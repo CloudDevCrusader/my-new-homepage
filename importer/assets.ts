@@ -1,4 +1,6 @@
 // Rewrites local image refs to /notion/<sanitised> and records assets to copy.
+import { createHash } from 'node:crypto'
+import fs from 'node:fs'
 import path from 'node:path'
 import { nfc, resolveAsset, sanitiseSegment } from './slug'
 
@@ -36,4 +38,26 @@ export function rewriteAssets(body: string, pageDir: string, ctx: AssetCtx): str
       REMOTE.test(ref) ? m : `${a}${register(ref, pageDir, ctx)}${c}`)
     .replace(/(<img\b[^>]*?\bsrc=")([^"]+)(")/g, (m, a: string, ref: string, c: string) =>
       REMOTE.test(ref) ? m : `${a}${register(ref, pageDir, ctx)}${c}`)
+}
+
+const STANDALONE_NOTION_IMG = /^\s*!\[[^\]]*\]\((\/notion\/[^)\s]+)\)\s*$/
+
+/** Remove duplicate standalone `/notion/` images on a single page when their bytes match an earlier image. */
+export function dedupePageImages(body: string, ctx: AssetCtx): string {
+  const seenHashes = new Set<string>()
+  const kept: string[] = []
+  for (const line of body.replace(/\r\n?/g, '\n').split('\n')) {
+    const match = STANDALONE_NOTION_IMG.exec(line)
+    if (match) {
+      const dest = match[1]!.slice('/notion/'.length)
+      const src = ctx.assets.get(dest)
+      const key = src
+        ? createHash('sha256').update(fs.readFileSync(src)).digest('hex')
+        : dest
+      if (seenHashes.has(key)) continue
+      seenHashes.add(key)
+    }
+    kept.push(line)
+  }
+  return kept.join('\n')
 }

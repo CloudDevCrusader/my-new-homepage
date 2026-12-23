@@ -23,5 +23,3 @@ logo: /notion/logo.png
 ### My Tasks
 
 - Since this is a freelancing job, everything has been done by me. Anything but the design, that has been outsourced and orchestrated by me.
-
-![office.jpg](/notion/office.jpg)

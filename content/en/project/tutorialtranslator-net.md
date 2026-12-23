@@ -15,8 +15,6 @@ tags:
 
 ![Untitled](/notion/personal-projects-and-articles/tutorialtranslator-net/untitled.png)
 
-![Untitled](/notion/personal-projects-and-articles/tutorialtranslator-net/untitled.png)
-
 ## Challenge
 
 Silver Oak is an all-American icon known for making exceptional wine and crafting experiences for its guests. It has a strong, dedicated fan following, and its rich winemaking tradition has solidified the brand as a staple in both Sonoma and Napa Valley, where it has built a name for itself through its innovative processes, sustainable practices, breathtaking facilities, and superb wines.
@@ -52,5 +50,3 @@ Increased customer retention
 ## View Live Site:
 
 [Silver Oak Cabernet Sauvignon Wines, Napa and Alexander Valley](https://www.silveroak.com/)
-
-![Untitled](/notion/personal-projects-and-articles/tutorialtranslator-net/untitled-1.png)

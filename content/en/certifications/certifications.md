@@ -10,6 +10,4 @@ order: 1
 
 ![aws-business-accredited.png](/notion/aws-business-accredited.png)
 
-![aws-business-accredited.png](/notion/aws-business-accredited-1.png)
-
 ---

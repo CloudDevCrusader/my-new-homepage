@@ -47,6 +47,25 @@ test.describe('Design polish & UI audit regressions', () => {
     const teaserItems = page.locator('section ol > li')
     await expect(teaserItems).toHaveCount(3)
     await expect(teaserItems.first().locator('.portfolio-prose')).toHaveCount(0)
+
+    // All 3 experience teaser logos load eagerly with high-contrast badge plates.
+    const badges = page.locator('[data-testid="experience-logo-badge"]')
+    await expect(badges).toHaveCount(3)
+    await expect(badges.nth(0)).toHaveAttribute('data-badge-tone', 'light')
+    await expect(badges.nth(1)).toHaveAttribute('data-badge-tone', 'dark')
+    await expect(badges.nth(2)).toHaveAttribute('data-badge-tone', 'light')
+    for (let i = 0; i < 3; i++) {
+      const img = badges.nth(i).locator('img')
+      await expect(img).not.toHaveAttribute('loading', 'lazy')
+      const loaded = await img.evaluate(el => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)
+      expect(loaded, `experience teaser logo #${i}`).toBe(true)
+    }
+  })
+
+  test('about page renders deduplicated certification badges', async ({ page }) => {
+    await page.goto('/en/about', { waitUntil: 'networkidle' })
+    const certImgs = page.locator('[data-aos-id="certifications"] img')
+    await expect(certImgs).toHaveCount(2)
   })
 
   test('works, writing, and detail pages use a centered max-width container', async ({ page }, testInfo) => {

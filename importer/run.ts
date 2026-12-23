@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
-import { registerAsset, rewriteAssets, type AssetCtx } from './assets'
+import { dedupePageImages, registerAsset, rewriteAssets, type AssetCtx } from './assets'
 import { clean } from './clean'
 import { checkInternalLinks } from './links'
 import { parseCsv } from './csv'
@@ -77,14 +77,14 @@ export function runImport(opts: RunOptions): RunResult {
     if (c.type === 'experience') {
       const rewritten = rewriteAssets(c.body, root.exportDir, ctx)
       for (const r of splitExperience(rewritten)) {
-        pages.push({ type: 'experience', data: r.data, body: clean(r.body) })
+        pages.push({ type: 'experience', data: r.data, body: clean(dedupePageImages(r.body, ctx)) })
       }
       continue
     }
     pages.push({
       type: c.type,
       data: { id: c.id, title: c.title, type: c.type, order: c.order },
-      body: clean(rewriteAssets(c.body, root.exportDir, ctx)),
+      body: clean(dedupePageImages(rewriteAssets(c.body, root.exportDir, ctx), ctx)),
     })
   }
 
@@ -135,7 +135,7 @@ export function runImport(opts: RunOptions): RunResult {
     pages.push({
       type: 'project',
       data,
-      body: clean(rewriteAssets(header.rest, path.dirname(p.file), ctx)),
+      body: clean(dedupePageImages(rewriteAssets(header.rest, path.dirname(p.file), ctx), ctx)),
     })
   }
 
@@ -171,6 +171,29 @@ export function runImport(opts: RunOptions): RunResult {
     overrides.get(page.type)?.get(String(page.data.id)) ?? fallbackOverride,
   ))
   writeCorpusManifest(opts.out, pages, deCorpusPages)
+
+  const referenced = new Set<string>()
+  const collectRefs = (text: string) => {
+    for (const match of text.matchAll(/\/notion\/[^\s)"'\]]+/g)) {
+      referenced.add(match[0].slice('/notion/'.length))
+    }
+  }
+  for (const page of [...pages, ...dePages]) {
+    collectRefs(page.body)
+    if (typeof page.data.logo === 'string' && page.data.logo.startsWith('/notion/')) {
+      referenced.add(page.data.logo.slice('/notion/'.length))
+    }
+    if (Array.isArray(page.data.images)) {
+      for (const img of page.data.images) {
+        if (typeof img === 'string' && img.startsWith('/notion/')) {
+          referenced.add(img.slice('/notion/'.length))
+        }
+      }
+    }
+  }
+  for (const dest of [...ctx.assets.keys()]) {
+    if (!referenced.has(dest)) ctx.assets.delete(dest)
+  }
 
   for (const [dest, src] of [...ctx.assets].sort()) copyAsset(opts.out, dest, src)
   const unmatchedCsvRows = [...csvNames].filter(([k]) => !matched.has(k)).map(([, n]) => n).sort()

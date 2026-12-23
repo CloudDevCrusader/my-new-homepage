@@ -12,8 +12,6 @@ Clean, allowlisted Markdown corpus of all imported portfolio records. Zero PII e
 
 ![aws-business-accredited.png](/notion/aws-business-accredited.png)
 
-![aws-business-accredited.png](/notion/aws-business-accredited-1.png)
-
 ---
 
 ---
@@ -64,8 +62,6 @@ Primary school certificate (Grundschulabschluss)
 
 - Since this is a freelancing job, everything has been done by me. Anything but the design, that has been outsourced and orchestrated by me.
 
-![office.jpg](/notion/office.jpg)
-
 ---
 
 ## Full Stack Cloud-Developer — Compoundio Technology Holding GmbH
@@ -73,6 +69,8 @@ Primary school certificate (Grundschulabschluss)
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** compoundio-technology-holding-gmbh-2023-07
+
+![office.jpg](/notion/office.jpg)
 
 - Backend in Python with FastAPI running in Docker/Kubernetes or simple/cheaer in Google Cloud Run. The Frontend is in React
 
@@ -85,8 +83,6 @@ Primary school certificate (Grundschulabschluss)
 
 - Document “existing” codebase, create a deployment pipeline and run the existing stack in GCP.
 
-![](/notion/oip.jpg)
-
 ---
 
 ## Full Stack Cloud-Developer — DTAD GmbH
@@ -94,6 +90,8 @@ Primary school certificate (Grundschulabschluss)
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** dtad-gmbh-2023-11
+
+![](/notion/oip.jpg)
 
 ### Core Business
 
@@ -105,8 +103,6 @@ Primary school certificate (Grundschulabschluss)
 - [S](http://ASP.net)upport/Replacing the old monolithic Java Application that have been developed with Spring-Boot
 - The internal web application “Curator”, that is being developed on AWS with the latest serverless technologies and used by colleagues to collect data on a MongoDB Cluster with the support of the OpenAI API + Web Scraping Technologies
 
-![DE_SPS-2024_Grafik-Website_neu-1200x720.png](/notion/de-sps-2024-grafik-website-neu-1200x720.png)
-
 ---
 
 ## Full Stack Cloud-Developer — Alarm IT Factory
@@ -114,6 +110,8 @@ Primary school certificate (Grundschulabschluss)
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** alarm-it-factory-2023-05
+
+![DE_SPS-2024_Grafik-Website_neu-1200x720.png](/notion/de-sps-2024-grafik-website-neu-1200x720.png)
 
 ### Core Business
 
@@ -126,8 +124,6 @@ Primary school certificate (Grundschulabschluss)
 - Transforming the existing C# [ASP.net](http://ASP.net) application from an on-premise solution to a running system in Microsoft Azure and later than rewrite the software as a cloud native SaaS application
 - Mainly worked on the project for Daimler. Due to their policy enforcement, there was a need for a clean implementation for the integration of the Login Process, which is based oAuth/JWT Authorization.
 
-![inside.zoi.jpg](/notion/inside-zoi.jpg)
-
 ---
 
 ## Full Stack Cloud-Developer — zoi TechCon GmbH
@@ -135,6 +131,8 @@ Primary school certificate (Grundschulabschluss)
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** zoi-techcon-gmbh-2018-09
+
+![inside.zoi.jpg](/notion/inside-zoi.jpg)
 
 <aside>
 💡
@@ -157,8 +155,6 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - Providing Cloud Solutions
 - Consulting the customer, for a nice result
 
-![netvico-Referenz-Stuttgarter-Kickers_4.jpg](/notion/netvico-referenz-stuttgarter-kickers-4.jpg)
-
 ---
 
 ## Full Stack Developer — netvico GmbH
@@ -166,6 +162,8 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** netvico-gmbh-2016-05
+
+![netvico-Referenz-Stuttgarter-Kickers_4.jpg](/notion/netvico-referenz-stuttgarter-kickers-4.jpg)
 
 ### Core Business
 
@@ -177,8 +175,6 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - Special projects, like a Promo Raffle for easyJet.
 - I took a bit over and was some months lead of the software development, due to a lot of leavings in short term, I had in the end only 2 fresh finished students in my team, and I was trying to create the new reworked version, but also maintain all the customized versions, because they had an SLA Contract.
 
-![fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg](/notion/fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg)
-
 ---
 
 ## Full Stack Developer — Friedie GmbH
@@ -186,6 +182,8 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** friedie-gmbh-2015-10
+
+![fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg](/notion/fridie-programmierer-quc7uuli2ybyidvxnkljr2tbbthwz05fugjagqa6q0.jpg)
 
 ### Core Business
 
@@ -197,8 +195,6 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - Special projects, like a Promo Truck for Brother or a piece for CES Las Vegas for NXP Semiconductors.
 - Or a Touchtable for an  Expo in Germany
 
-![mediverbun-Health-auf-Hand_shutterstock_marketing-scaled.jpg](/notion/mediverbun-health-auf-hand-shutterstock-marketing-scaled.jpg)
-
 ---
 
 ## Full Stack Developer — Mediverbund AG
@@ -207,12 +203,12 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - **Type:** experience
 - **ID:** mediverbund-ag-2015-07
 
+![mediverbun-Health-auf-Hand_shutterstock_marketing-scaled.jpg](/notion/mediverbun-health-auf-hand-shutterstock-marketing-scaled.jpg)
+
 ### Core Business
 
 - Calculating how much money each doctor will receive from the insurance.  These doctors are all “Family Doctors”, Private patient will be billed a complete different.
 - Only military has a higher “confidential” grade. We had special trainings, e.g. if you get caught not locking your pc, when you are not using it can cost you a fine 2,5 million €
-
-![k_k_information_services_gmbh_wissintra_ng_image.png](/notion/k-k-information-services-gmbh-wissintra-ng-image.png)
 
 ---
 
@@ -221,6 +217,8 @@ This job was really special for me. Zoi was just a half year old and 40 colleagu
 - **Route:** https://markuswagner.cloud/en/experience
 - **Type:** experience
 - **ID:** k-k-information-services-2012-09
+
+![k_k_information_services_gmbh_wissintra_ng_image.png](/notion/k-k-information-services-gmbh-wissintra-ng-image.png)
 
 ### Core Business
 
