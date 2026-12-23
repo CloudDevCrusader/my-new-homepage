@@ -46,7 +46,6 @@
     "@vueuse/core": "14.4.0",
     "@vueuse/nuxt": "14.4.0",
     "ai": "^7.1.14",
-    "auto-skeleton-vue": "^1.0.1",
     "h3": "^2.1.1",
     "nuxt": "4.7.0",
     "nuxt-aos": "1.2.6",

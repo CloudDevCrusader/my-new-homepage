@@ -21,7 +21,6 @@ export default defineNuxtConfig({
     '@nuxtjs/mdc',
     '@nuxtjs/mcp-toolkit',
     '@nuxtjs/google-fonts',
-    'auto-skeleton-vue/nuxt',
     'nuxt-calendly',
     'nuxt-aos',
   ],
