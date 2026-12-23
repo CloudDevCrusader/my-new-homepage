@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const toast = useToast()
+const route = useRoute()
 const prefersReducedMotion = usePreferredReducedMotion()
 
 const {
@@ -28,7 +29,16 @@ const cardPosition = ref<TourCardPosition>({
   placement: 'bottom',
 })
 
-let settleTimer: ReturnType<typeof setTimeout> | null = null
+// Focus management
+const previousActiveElement = ref<HTMLElement | null>(null)
+
+// Live tracking
+const resizeObserver = ref<ResizeObserver | null>(null)
+const settleTimers = ref<ReturnType<typeof setTimeout>[]>([])
+const rafId = ref<number | null>(null)
+let activeTargetEl: Element | null = null
+
+const isReducedMotion = computed(() => prefersReducedMotion.value === 'reduce')
 
 const spotlightStyle = computed(() => {
   if (!targetRect.value) {
@@ -56,7 +66,7 @@ const dialogStyle = computed(() => ({
   left: `${cardPosition.value.left}px`,
 }))
 
-function buildInviteToastOptions() {
+function buildInviteToastPayload() {
   return {
     'title': t('tour.toast.title'),
     'description': t('tour.toast.description'),
@@ -90,20 +100,23 @@ function buildInviteToastOptions() {
       },
     ],
     'onUpdate:open': (open: boolean) => {
-      if (!open) {
+      if (!open && !isOpen.value && shouldShowInvite()) {
         inviteToastOpen.value = false
-        if (!isOpen.value && shouldShowInvite()) {
-          markDismissed()
-        }
+        markDismissed()
       }
     },
   }
 }
 
-function clearSettleTimer() {
-  if (settleTimer !== null) {
-    clearTimeout(settleTimer)
-    settleTimer = null
+function clearSettleTimers() {
+  settleTimers.value.forEach(timer => clearTimeout(timer))
+  settleTimers.value = []
+}
+
+function cancelRaf() {
+  if (rafId.value !== null) {
+    cancelAnimationFrame(rafId.value)
+    rafId.value = null
   }
 }
 
@@ -117,118 +130,276 @@ function measureCurrentTarget(shouldScroll: boolean) {
     return
   }
 
+  activeTargetEl = el
+
   if (shouldScroll) {
     el.scrollIntoView({
       block: 'center',
-      behavior: prefersReducedMotion.value === 'reduce' ? 'auto' : 'smooth',
+      inline: 'nearest',
+      behavior: isReducedMotion.value ? 'auto' : 'smooth',
     })
   }
 
-  const rect = el.getBoundingClientRect()
-  const nextRect: TourRect = {
-    top: rect.top,
-    left: rect.left,
-    width: rect.width,
-    height: rect.height,
-  }
-  targetRect.value = nextRect
+  // Measure inside requestAnimationFrame for accuracy after scroll
+  cancelRaf()
+  rafId.value = requestAnimationFrame(() => {
+    const rect = el.getBoundingClientRect()
+    const nextRect: TourRect = {
+      top: rect.top,
+      left: rect.left,
+      width: rect.width,
+      height: rect.height,
+    }
+    targetRect.value = nextRect
 
-  const dialogBox = dialogRef.value?.getBoundingClientRect()
-  const fallbackWidth = Math.min(384, window.innerWidth - TOUR_VIEWPORT_MARGIN * 2)
-  const cardSize: TourSize = {
-    width: dialogBox && dialogBox.width > 0 ? dialogBox.width : fallbackWidth,
-    height: dialogBox && dialogBox.height > 0 ? dialogBox.height : 220,
-  }
-  const viewport: TourViewport = {
-    width: window.innerWidth,
-    height: window.innerHeight,
-  }
+    const dialogBox = dialogRef.value?.getBoundingClientRect()
+    const fallbackWidth = Math.min(384, window.innerWidth - TOUR_VIEWPORT_MARGIN * 2)
+    const cardSize: TourSize = {
+      width: dialogBox && dialogBox.width > 0 ? dialogBox.width : fallbackWidth,
+      height: dialogBox && dialogBox.height > 0 ? dialogBox.height : 220,
+    }
+    const viewport: TourViewport = {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    }
 
-  cardPosition.value = computeTourCardPosition(
-    nextRect,
-    cardSize,
-    viewport,
-    currentStep.value.placement,
-  )
+    cardPosition.value = computeTourCardPosition(
+      nextRect,
+      cardSize,
+      viewport,
+      currentStep.value!.placement,
+    )
+    rafId.value = null
+  })
 }
 
 function onViewportChange() {
   measureCurrentTarget(false)
 }
 
-function attachViewportListeners() {
-  if (!import.meta.client) {
+function onTargetTransitionEnd() {
+  measureCurrentTarget(false)
+}
+
+function attachTracking() {
+  if (!import.meta.client || !isOpen.value || !currentStep.value) {
     return
   }
-  window.addEventListener('scroll', onViewportChange, { passive: true })
+
+  const el = document.querySelector(currentStep.value.selector)
+  if (!el) {
+    return
+  }
+
+  activeTargetEl = el
+
+  // ResizeObserver on the active target (handles LanguageToggle 3s auto-collapse)
+  if (resizeObserver.value) {
+    resizeObserver.value.disconnect()
+  }
+  resizeObserver.value = new ResizeObserver(() => {
+    measureCurrentTarget(false)
+  })
+  resizeObserver.value.observe(el)
+
+  // Passive scroll with capture + resize listeners
+  window.addEventListener('scroll', onViewportChange, { passive: true, capture: true })
   window.addEventListener('resize', onViewportChange, { passive: true })
+
+  // transitionend on the active target (AOS animations)
+  el.addEventListener('transitionend', onTargetTransitionEnd)
 }
 
-function detachViewportListeners() {
+function cleanupTracking() {
+  if (resizeObserver.value) {
+    resizeObserver.value.disconnect()
+    resizeObserver.value = null
+  }
+  cancelRaf()
+  clearSettleTimers()
+  if (import.meta.client) {
+    window.removeEventListener('scroll', onViewportChange, { capture: true })
+    window.removeEventListener('resize', onViewportChange)
+    window.removeEventListener('keydown', onKeydown)
+    if (activeTargetEl) {
+      activeTargetEl.removeEventListener('transitionend', onTargetTransitionEnd)
+    }
+  }
+  activeTargetEl = null
+}
+
+function scheduleSettleMeasures() {
+  clearSettleTimers()
+  if (isReducedMotion.value) {
+    return
+  }
+  // AOS fade-up is 600ms; schedule re-measures at 350ms and 700ms
+  settleTimers.value.push(setTimeout(() => measureCurrentTarget(false), 350))
+  settleTimers.value.push(setTimeout(() => measureCurrentTarget(false), 700))
+}
+
+function getFocusableElements(): HTMLElement[] {
+  if (!dialogRef.value) {
+    return []
+  }
+  const selector = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+  return Array.from(dialogRef.value.querySelectorAll<HTMLElement>(selector))
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (!isOpen.value) {
+    return
+  }
+
+  switch (event.key) {
+    case 'Escape':
+      event.preventDefault()
+      event.stopPropagation()
+      closeTour()
+      break
+    case 'ArrowRight':
+      event.preventDefault()
+      nextStep()
+      break
+    case 'ArrowLeft':
+      event.preventDefault()
+      prevStep()
+      break
+    case 'Tab': {
+      const focusable = getFocusableElements()
+      if (focusable.length === 0) {
+        event.preventDefault()
+        return
+      }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement as HTMLElement
+
+      if (event.shiftKey) {
+        if (active === first || !dialogRef.value?.contains(active)) {
+          event.preventDefault()
+          last.focus()
+        }
+      }
+      else {
+        if (active === last || !dialogRef.value?.contains(active)) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
+      break
+    }
+  }
+}
+
+function restoreFocus() {
   if (!import.meta.client) {
     return
   }
-  window.removeEventListener('scroll', onViewportChange)
-  window.removeEventListener('resize', onViewportChange)
+
+  nextTick(() => {
+    const prev = previousActiveElement.value
+    const isToastElement = prev?.closest('[role="alert"], [role="status"], [data-state="closed"], [aria-roledescription="toast"]')
+    const isValidTarget = prev
+      && prev.isConnected
+      && prev !== document.body
+      && prev !== document.documentElement
+      && !isToastElement
+
+    if (isValidTarget) {
+      prev.focus()
+    }
+    else {
+      // Fall back to the replay trigger button
+      document.querySelector<HTMLElement>('[data-testid="tour-trigger"]')?.focus()
+    }
+    previousActiveElement.value = null
+  })
 }
 
+// Watch isOpen for open/close transitions
 watch(isOpen, async (open, wasOpen) => {
   if (open && !wasOpen) {
+    // Capture the previously focused element
+    previousActiveElement.value = document.activeElement as HTMLElement | null
+
+    // Dismiss the invite toast immediately
     inviteToastOpen.value = false
     toast.remove(TOUR_INVITE_TOAST_ID)
     if (shouldShowInvite()) {
       markDismissed()
     }
-    attachViewportListeners()
+
+    // Attach keyboard listener only while open
+    window.addEventListener('keydown', onKeydown)
+
+    // Attach live tracking
+    attachTracking()
+
+    // Focus the primary CTA or dialog container
     await nextTick()
+    const nextBtn = document.querySelector<HTMLElement>('[data-testid="tour-btn-next"]')
+    if (nextBtn) {
+      nextBtn.focus()
+    }
+    else {
+      dialogRef.value?.focus()
+    }
+
+    // Initial measurement with scroll
     measureCurrentTarget(true)
     await nextTick()
     measureCurrentTarget(false)
-    clearSettleTimer()
-    if (prefersReducedMotion.value !== 'reduce') {
-      settleTimer = setTimeout(() => {
-        measureCurrentTarget(false)
-      }, 350)
-    }
+    scheduleSettleMeasures()
   }
   else if (!open && wasOpen) {
-    clearSettleTimer()
-    detachViewportListeners()
+    cleanupTracking()
+    restoreFocus()
   }
 })
 
+// Watch step changes for live tracking
 watch(currentStep, async (step) => {
   if (!isOpen.value || !step) {
     return
   }
+  cleanupTracking()
+  attachTracking()
   await nextTick()
   measureCurrentTarget(true)
   await nextTick()
   measureCurrentTarget(false)
-  clearSettleTimer()
-  if (prefersReducedMotion.value !== 'reduce') {
-    settleTimer = setTimeout(() => {
-      measureCurrentTarget(false)
-    }, 350)
-  }
+  scheduleSettleMeasures()
 })
 
+// Reactive zero-step empty-state notification from every entry point
 watch(emptyNoticeCount, (count, previous) => {
   if (count > previous) {
     toast.add({
       id: 'discovery-tour-empty',
       title: t('tour.empty.title'),
       description: t('tour.empty.description'),
-      icon: 'lucide:compass',
+      icon: 'lucide:info',
       color: 'neutral',
-      duration: 5000,
+      type: 'background',
     })
   }
 })
 
+// Live EN/DE toast locale sync
 watch(locale, () => {
-  if (inviteToastOpen.value) {
-    toast.update(TOUR_INVITE_TOAST_ID, buildInviteToastOptions())
+  const hasOpenInvite = toast.toasts.value.some(
+    item => item.id === TOUR_INVITE_TOAST_ID && item.open !== false,
+  )
+  if (hasOpenInvite) {
+    toast.update(TOUR_INVITE_TOAST_ID, buildInviteToastPayload())
+  }
+})
+
+// Close tour on route change
+watch(() => route.fullPath, () => {
+  if (isOpen.value) {
+    closeTour()
   }
 })
 
@@ -237,14 +408,13 @@ onMounted(() => {
     inviteToastOpen.value = true
     toast.add({
       id: TOUR_INVITE_TOAST_ID,
-      ...buildInviteToastOptions(),
+      ...buildInviteToastPayload(),
     })
   }
 })
 
 onUnmounted(() => {
-  clearSettleTimer()
-  detachViewportListeners()
+  cleanupTracking()
 })
 </script>
 
@@ -321,6 +491,28 @@ onUnmounted(() => {
           >
             {{ t(currentStep.descriptionKey) }}
           </p>
+
+          <!-- Keyboard shortcut hints (desktop only) -->
+          <div class="hidden sm:flex items-center gap-3 text-xs font-semibold leading-snug text-muted">
+            <span class="flex items-center gap-1">
+              <UKbd
+                value="arrowleft"
+                size="sm"
+              />
+              <UKbd
+                value="arrowright"
+                size="sm"
+              />
+              <span>{{ t('tour.controls.kbd_navigate') }}</span>
+            </span>
+            <span class="flex items-center gap-1">
+              <UKbd
+                value="escape"
+                size="sm"
+              />
+              <span>{{ t('tour.controls.kbd_close') }}</span>
+            </span>
+          </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <UButton
