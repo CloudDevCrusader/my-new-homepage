@@ -119,14 +119,10 @@ watch(error, () => {
         <div
           v-if="status === 'submitted'"
           data-streaming-mask
-          class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-default/60 backdrop-blur-[2px]"
+          class="pointer-events-none absolute inset-0 flex items-start justify-start rounded-lg bg-default/60 p-3 backdrop-blur-[2px]"
           aria-hidden="true"
         >
-          <LoadingSpinner
-            size="md"
-            color="primary"
-            decorative
-          />
+          <AssistantChatSkeleton />
         </div>
 
         <!-- Non-obscuring inline indicator while tokens stream into the response. -->
