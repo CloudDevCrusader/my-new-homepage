@@ -1,9 +1,9 @@
 {
   "title": "Artikel",
-  "description": "Ein paar Gedanken zu Themen, die mir am Herzen liegen",
-  "empty": "Noch keine Artikel, aber bald gibt es welche!",
-  "not_found": "Kein Artikel entspricht Ihrer Suche",
-  "not_found_description": "Wir haben keinen passenden Artikel gefunden. Versuchen Sie es mit anderen Suchbegriffen.",
+  "description": "Eine Auswahl meiner Artikel",
+  "empty": "Noch keine Artikel – schauen Sie bald wieder vorbei!",
+  "not_found": "Kein Artikel gefunden",
+  "not_found_description": "Wir konnten den gesuchten Artikel nicht finden.",
   "back_link": "Zurück zur Artikelliste",
   "readingTime": "Min. Lesezeit",
   "share": "Artikel teilen",

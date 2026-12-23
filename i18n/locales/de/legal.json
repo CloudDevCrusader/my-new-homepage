@@ -2,7 +2,7 @@
   "footer_nav_label": "Fußzeilen-Navigation",
   "impressum_title": "Impressum",
   "datenschutz_title": "Datenschutz",
-  "draft_notice": "Vorab-Entwurf vor Veröffentlichung: Bitte alle [OWNER TODO: ...]-Platzhalter durch geprüfte Angaben ersetzen und diesen Hinweis vor dem Livegang entfernen.",
+  "draft_notice": "Entwurf vor Veröffentlichung: Bitte alle [OWNER TODO: ...]-Platzhalter durch geprüfte Angaben ersetzen und diesen Hinweis vor dem Livegang entfernen.",
   "back_to_home": "Zurück zur Startseite",
   "see_datenschutz": "Datenschutzerklärung",
   "see_impressum": "Impressum",

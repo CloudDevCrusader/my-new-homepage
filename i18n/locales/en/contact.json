@@ -1,7 +1,7 @@
 {
   "title": "Contact me",
   "description": "Let's talk about your ideas, projects or anything else",
-  "fullname": "Fullname",
+  "fullname": "Full name",
   "email": "Email",
   "phone": "Phone",
   "subject": "Subject of your message",
@@ -10,7 +10,7 @@
   "schedule": "Schedule a call",
   "disabled": "You must set your resend API key",
   "success": "Your message has been sent successfully",
-  "error": "Oups, an error occurred while sending your message",
+  "error": "Oops, an error occurred while sending your message",
   "budget": "Budget",
   "subject_types": {
     "project": "Talk about a project",
