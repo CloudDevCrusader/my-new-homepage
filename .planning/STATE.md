@@ -5,10 +5,10 @@ current_phase_name: Motion & Design Polish
 current_plan: 3
 status: verifying
 stopped_at: Completed 08-03-PLAN.md
-last_updated: "2026-12-23T04:10:16.513Z"
+last_updated: "2026-12-23T04:37:58.846Z"
 last_activity: 2026-12-23
 last_activity_desc: 08-01 complete - v-reveal tracer shipped (5b91353); lint/typecheck/139 Vitest green, full e2e 0 failures; advanced to plan 2
-state_head: 8abbf4b9f314750661d952c9580ba0fe658dd5cf
+state_head: a4a08482252aa24ae7012415c5491320d7d52609
 progress:
   total_phases: 9
   completed_phases: 8
@@ -32,7 +32,7 @@ Phase: 8 (Motion & Design Polish) — EXECUTING
 Current Plan: 3
 Total Plans in Phase: 3
 Status: Phase complete — ready for verification
-Last activity: 2026-12-23 - Completed quick task 261223-671: Fullscreen image lightbox with click-to-zoom full-quality originals and IPX WebP thumbnails
+Last activity: 2026-12-23 - Completed quick task 261223-7l3: Remove unused auto-skeleton-vue dependency and dead root SkeletonAsyncLoader in favor of Nuxt UI USkeleton
 
 Progress: [█████████░] 89% (7/7 v1 phases complete)
 
@@ -116,6 +116,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | 261221-5ap | add github pages deployment and rework README.md | 2026-12-21 | 1946c1b | complete | [261221-5ap-add-github-pages-deployment-and-rework-r](./quick/261221-5ap-add-github-pages-deployment-and-rework-r/) |
 | 261223-6gm | update gray-matter. checkout translations. Improve wording and the german translation as well | 2026-12-23 | 3439119 | — | [261223-6gm-update-gray-matter-checkout-translations](./quick/261223-6gm-update-gray-matter-checkout-translations/) |
 | 261223-671 | Fullscreen image lightbox with click-to-zoom full-quality originals and IPX WebP thumbnails | 2026-12-23 | 8abbf4b | complete | [261223-671-clicking-on-images-should-open-the-click](./quick/261223-671-clicking-on-images-should-open-the-click/) |
+| 261223-6qw | use the skeletion loader from nuxt ui as loading spinner | 2026-12-23 | b8cfab2 | — | [261223-6qw-use-the-skeletion-loader-from-nuxt-ui-as](./quick/261223-6qw-use-the-skeletion-loader-from-nuxt-ui-as/) |
+| 261223-7l3 | Remove unused auto-skeleton-vue dependency and dead root SkeletonAsyncLoader in favor of Nuxt UI USkeleton | 2026-12-23 | a4a0848 | complete | [261223-7l3-remove-unused-auto-skeleton-vue-dependen](./quick/261223-7l3-remove-unused-auto-skeleton-vue-dependen/) |
 
 ### Pending Todos
 
@@ -136,6 +138,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-18T06:45:18.390Z
-Stopped at: Completed 08-03-PLAN.md
-Resume file: None
+Last session: 2026-12-23T05:24:05+01:00
+Stopped at: Session resumed, proceeding to Phase 8 UAT verification (08-UAT.md)
+Resume file: .planning/phases/08-motion-design-polish/08-UAT.md
