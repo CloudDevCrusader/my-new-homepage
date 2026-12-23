@@ -55,7 +55,7 @@ test.describe('Client error toasts, fatal reload recovery, and page transitions'
     await page.route('**/api/flags', route => route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ 'new-hero': true, 'banner-copy': 'control', 'assistant-beta': false }),
+      body: JSON.stringify({ 'new-hero': true, 'banner-copy': 'control', 'assistant-beta': false, 'discovery-tour': false }),
     }))
 
     const response = await page.goto('/en/this-page-does-not-exist', { waitUntil: 'networkidle' })
