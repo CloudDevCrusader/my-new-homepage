@@ -120,19 +120,25 @@ useSeoMeta({
 
     <USeparator />
 
-    <nav class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
-      <NuxtLinkLocale
-        to="/datenschutz"
-        class="underline underline-offset-4 transition-colors hover:text-highlighted"
-      >
-        {{ t('legal.see_datenschutz') }}
-      </NuxtLinkLocale>
-      <NuxtLinkLocale
-        to="/"
-        class="transition-colors hover:text-highlighted"
-      >
-        {{ t('legal.back_to_home') }}
-      </NuxtLinkLocale>
+    <nav class="flex flex-wrap items-center justify-between gap-4">
+      <UButton
+        :to="$localePath('/datenschutz')"
+        variant="link"
+        color="neutral"
+        trailing-icon="lucide:arrow-right"
+        class="group px-0"
+        :ui="{ trailingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none' }"
+        :label="t('legal.see_datenschutz')"
+      />
+      <UButton
+        :to="$localePath('/')"
+        variant="link"
+        color="neutral"
+        leading-icon="lucide:arrow-left"
+        class="group px-0"
+        :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:-translate-x-1 motion-reduce:transition-none' }"
+        :label="t('legal.back_to_home')"
+      />
     </nav>
   </section>
 </template>

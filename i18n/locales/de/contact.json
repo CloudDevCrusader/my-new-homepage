@@ -8,7 +8,27 @@
   "message": "Nachricht",
   "submit": "Senden",
   "schedule": "Termin vereinbaren",
-  "disabled": "Der Resend-API-Schlüssel ist nicht konfiguriert",
+  "disabled": "Das Kontaktformular ist derzeit nicht aktiv. Bitte schreiben Sie mir direkt per E-Mail oder vereinbaren Sie unten einen Termin.",
+  "placeholders": {
+    "fullname": "Max Mustermann",
+    "email": "max{'@'}beispiel.de",
+    "phone": "+49 123 4567890",
+    "message": "Lassen Sie uns zusammenarbeiten!"
+  },
+  "validation": {
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "message": "Die Nachricht muss mindestens 10 Zeichen enthalten",
+    "subject": "Der Betreff muss mindestens 5 Zeichen enthalten",
+    "fullname": "Der Name muss mindestens 3 Zeichen enthalten"
+  },
+  "direct_title": "Direktkontakt",
+  "form_title": "Nachricht senden",
+  "form_subtitle": "Teilen Sie kurz mit, worum es bei Ihrem Projekt, Ihrer Rolle oder Frage geht.",
+  "call_title": "Kurzes Kennenlerngespräch",
+  "call_description": "Lieber direkt sprechen? Wählen Sie einfach einen passenden Termin.",
+  "channels_title": "Direkte Kanäle",
+  "linkedin_label": "Auf LinkedIn vernetzen",
+  "location_note": "Standort Deutschland · Remote & Hybrid · Antwort meist innerhalb von 24 Std.",
   "success": "Ihre Nachricht wurde erfolgreich gesendet",
   "error": "Beim Senden Ihrer Nachricht ist ein Fehler aufgetreten",
   "budget": "Budget",

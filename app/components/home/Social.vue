@@ -37,20 +37,25 @@ const links = computed(() =>
     v-if="links.length"
     class="my-7 flex items-center justify-center gap-6 sm:gap-10"
   >
-    <UButton
+    <UTooltip
       v-for="contact in links"
       :key="contact.type"
-      :to="contact.href"
-      external
-      :target="contact.type === 'email' || contact.type === 'phone' ? undefined : '_blank'"
-      :rel="contact.type === 'email' || contact.type === 'phone' ? undefined : 'noopener noreferrer'"
-      :icon="iconByType[contact.type]"
-      color="neutral"
-      variant="ghost"
-      size="lg"
-      square
-      :aria-label="$t('global.social_go_to', { label: contact.label })"
-      @click="trackEvent('social_click', { type: contact.type })"
-    />
+      :text="contact.label"
+    >
+      <UButton
+        :to="contact.href"
+        external
+        :target="contact.type === 'email' || contact.type === 'phone' ? undefined : '_blank'"
+        :rel="contact.type === 'email' || contact.type === 'phone' ? undefined : 'noopener noreferrer'"
+        :icon="iconByType[contact.type]"
+        color="neutral"
+        variant="ghost"
+        size="lg"
+        square
+        class="transition-[transform,color,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:text-primary motion-safe:active:scale-95 motion-reduce:transition-none"
+        :aria-label="$t('global.social_go_to', { label: contact.label })"
+        @click="trackEvent('social_click', { type: contact.type })"
+      />
+    </UTooltip>
   </div>
 </template>

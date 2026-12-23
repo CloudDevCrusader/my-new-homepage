@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{
   reveal: true,
 })
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const { data: roles } = await useAsyncData(
   `experience-timeline-${locale.value}-${props.limit ?? 'all'}`,
@@ -32,10 +32,10 @@ const { data: roles } = await useAsyncData(
       :key="role.path"
       :data-aos="props.reveal ? 'fade-up' : undefined"
       :data-aos-id="props.reveal ? `timeline-item-${index}` : undefined"
-      class="relative"
+      class="group/item relative"
     >
       <span
-        class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-primary/60 bg-default shadow-[0_0_12px_var(--ui-primary)]"
+        class="absolute -left-[1.875rem] top-6 size-3 -translate-y-1/2 rounded-full border border-primary/60 bg-default shadow-[0_0_12px_var(--ui-primary)] transition-[transform,background-color] duration-200 motion-reduce:transition-none motion-safe:group-hover/item:scale-125 group-hover/item:bg-primary"
         aria-hidden="true"
       />
       <ExperienceTimelineItem
@@ -44,10 +44,9 @@ const { data: roles } = await useAsyncData(
       />
     </li>
   </ol>
-  <p
+  <UEmpty
     v-else
-    class="text-sm text-muted"
-  >
-    No experience entries available yet.
-  </p>
+    icon="lucide:briefcase"
+    :title="t('global.experience_empty')"
+  />
 </template>

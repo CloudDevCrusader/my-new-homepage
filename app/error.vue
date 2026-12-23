@@ -72,6 +72,8 @@ function goBack() {
           variant="solid"
           size="md"
           icon="lucide:rotate-cw"
+          class="group"
+          :ui="{ leadingIcon: 'transition-transform duration-300 motion-safe:group-hover:rotate-180 motion-reduce:transition-none' }"
           :label="reloadLabel"
           @click="reloadPage"
         />
@@ -80,6 +82,7 @@ function goBack() {
           :color="isNotFound ? 'primary' : 'neutral'"
           :variant="isNotFound ? 'solid' : 'outline'"
           size="md"
+          icon="lucide:home"
           label="Go back home"
           @click.prevent="handleError"
         />
@@ -88,6 +91,9 @@ function goBack() {
           color="neutral"
           :variant="isNotFound ? 'outline' : 'ghost'"
           size="md"
+          leading-icon="lucide:arrow-left"
+          class="group"
+          :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:-translate-x-1 motion-reduce:transition-none' }"
           label="Go back"
           @click="goBack"
         />

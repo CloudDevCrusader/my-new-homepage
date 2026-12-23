@@ -154,21 +154,21 @@ test.describe('End-to-end user content journeys', () => {
 
 test.describe('Contact form controls & keyboard shortcut interactions', () => {
   test('EN and DE contact pages expose accessible form fields, disabled static submit state, and mailto fallback', async ({ page }) => {
-    for (const { route, submitLabel } of [
-      { route: '/en/contact', submitLabel: 'Send' },
-      { route: '/de/contact', submitLabel: 'Senden' },
+    for (const { route, submitLabel, messagePlaceholder } of [
+      { route: '/en/contact', submitLabel: 'Send', messagePlaceholder: 'Let\'s work together!' },
+      { route: '/de/contact', submitLabel: 'Senden', messagePlaceholder: 'Lassen Sie uns zusammenarbeiten!' },
     ]) {
       await page.goto(route, { waitUntil: 'networkidle' })
 
       await expect(page.locator('input[autocomplete="name"]')).toBeVisible()
       await expect(page.locator('input[autocomplete="email"]')).toBeVisible()
       await expect(page.locator('input[autocomplete="tel"]')).toBeVisible()
-      await expect(page.getByPlaceholder('Let\'s work together!')).toBeVisible()
+      await expect(page.getByPlaceholder(messagePlaceholder)).toBeVisible()
 
       // Fill inputs to verify reactive v-model bindings accept user input cleanly.
       await page.locator('input[autocomplete="name"]').fill('Jane Recruiter')
       await page.locator('input[autocomplete="email"]').fill('jane@example.com')
-      await page.getByPlaceholder('Let\'s work together!').fill('Hello Markus, let us discuss a cloud architecture project.')
+      await page.getByPlaceholder(messagePlaceholder).fill('Hello Markus, let us discuss a cloud architecture project.')
 
       await expect(page.locator('input[autocomplete="name"]')).toHaveValue('Jane Recruiter')
       await expect(page.locator('input[autocomplete="email"]')).toHaveValue('jane@example.com')

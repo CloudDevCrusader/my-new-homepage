@@ -16,12 +16,12 @@ const flags = await useFeatureFlags()
           <!-- skills -->
           <HomeSkills />
 
-          <Divider />
+          <USeparator />
 
           <!-- experience teaser -->
           <HomeExperienceTeaser />
 
-          <Divider />
+          <USeparator />
 
           <!-- featured projects -->
           <HomeProjects />

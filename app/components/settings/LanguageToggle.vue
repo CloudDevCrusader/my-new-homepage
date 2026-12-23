@@ -100,7 +100,7 @@ onUnmounted(() => {
   <div
     ref="wrapperRef"
     data-testid="language-toggle"
-    class="fixed right-1 z-[60] top-1 flex items-center gap-1 print:hidden"
+    class="flex items-center gap-1 print:hidden"
     @focusin="handleFocusIn"
     @focusout="handleFocusOut"
     @mouseenter="pauseHideTimer"
@@ -110,53 +110,58 @@ onUnmounted(() => {
     <!-- Full selector shown briefly on first visit -->
     <div
       v-if="showSelector"
-      class="flex items-center gap-3 rounded-lg border border-default bg-elevated/90 px-3 py-1 backdrop-blur-xl"
+      class="flex items-center gap-1 rounded-lg border border-default bg-elevated/90 p-1 shadow-sm backdrop-blur-xl"
     >
       <NuxtLink
         v-for="locale in locales"
         :key="locale.code"
-        class="cursor-pointer select-none text-highlighted"
+        class="flex cursor-pointer select-none items-center justify-center rounded-md px-2 py-1 text-highlighted transition-[background-color,transform] duration-200 motion-reduce:transition-none hover:bg-accented motion-safe:active:scale-95 focus-inset-ring"
+        :class="locale.code === current ? 'bg-primary/15 ring-1 ring-primary/40' : ''"
+        :aria-current="locale.code === current ? 'true' : undefined"
         :to="switchLocalePath(locale.code)"
         :aria-label="locale.code === 'en' ? $t('global.switch_english') : $t('global.switch_german')"
         :title="t(locale.code === 'en' ? 'global.language_english' : 'global.language_german')"
       >
-        <span class="font-semibold text-lg">{{ flagFor(locale.code) }}</span>
+        <span class="text-base font-semibold leading-none">{{ flagFor(locale.code) }}</span>
       </NuxtLink>
     </div>
 
-    <!-- Compact triangle trigger after the delay; pulls the menu out -->
+    <!-- Compact trigger after the delay; pulls the menu out to the left -->
     <ClientOnly v-else>
       <div class="relative inline-block">
         <UButton
           id="language-trigger"
           ref="triggerRef"
           color="neutral"
-          variant="ghost"
+          variant="subtle"
           size="sm"
           square
-          icon="lucide:chevron-right"
+          icon="lucide:chevron-left"
+          class="backdrop-blur-xl transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none"
           :aria-label="open ? t('global.language_close') : t('global.language_open')"
           :aria-expanded="open"
           :aria-controls="menuId"
-          :ui="{ leadingIcon: open ? 'rotate-180 transition-transform motion-reduce:transition-none' : 'transition-transform motion-reduce:transition-none' }"
+          :ui="{ leadingIcon: open ? 'rotate-180 transition-transform duration-200 motion-reduce:transition-none' : 'transition-transform duration-200 motion-reduce:transition-none' }"
           @click="toggleMenu"
         />
 
         <div
           :id="menuId"
-          class="absolute right-full mr-1 top-1/2 -translate-y-1/2 origin-right shrink-0 overflow-hidden rounded-lg border border-default bg-elevated/90 px-2 py-1 backdrop-blur-xl transition-[transform,scale,opacity] duration-300 ease-out motion-reduce:transition-none"
-          :class="open ? 'scale-x-100 opacity-100' : 'invisible pointer-events-none scale-x-95 opacity-0'"
+          class="absolute right-full top-1/2 mr-1.5 -translate-y-1/2 origin-right shrink-0 overflow-hidden rounded-lg border border-default bg-elevated/95 p-1 shadow-md backdrop-blur-xl transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none"
+          :class="open ? 'scale-100 opacity-100' : 'invisible pointer-events-none scale-95 opacity-0'"
         >
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1">
             <NuxtLink
               v-for="locale in locales"
               :key="locale.code"
-              class="cursor-pointer select-none text-highlighted focus-inset-ring"
+              class="flex cursor-pointer select-none items-center justify-center rounded-md px-2 py-1 text-highlighted transition-[background-color,transform] duration-200 motion-reduce:transition-none hover:bg-accented motion-safe:active:scale-95 focus-inset-ring"
+              :class="locale.code === current ? 'bg-primary/15 ring-1 ring-primary/40' : ''"
+              :aria-current="locale.code === current ? 'true' : undefined"
               :to="switchLocalePath(locale.code)"
               :aria-label="locale.code === 'en' ? $t('global.switch_english') : $t('global.switch_german')"
               :title="t(locale.code === 'en' ? 'global.language_english' : 'global.language_german')"
             >
-              <span class="font-semibold text-lg">{{ flagFor(locale.code) }}</span>
+              <span class="text-base font-semibold leading-none">{{ flagFor(locale.code) }}</span>
             </NuxtLink>
           </div>
         </div>

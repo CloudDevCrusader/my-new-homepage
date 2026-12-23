@@ -67,7 +67,7 @@ function openLightbox() {
     :data-full-src="rawResolvedSrc"
     :aria-label="triggerLabel"
     :class="[
-      'group/zoom relative block cursor-zoom-in p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70',
+      'group/zoom relative block cursor-zoom-in p-0 text-left focus-inset-ring',
       props.wrapperClass,
     ]"
     @click="openLightbox"
@@ -99,7 +99,7 @@ function openLightbox() {
     <span
       v-if="props.showZoomIcon"
       aria-hidden="true"
-      class="pointer-events-none absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white opacity-0 shadow-sm backdrop-blur-xs transition-opacity duration-150 group-hover/zoom:opacity-100 group-focus-visible/zoom:opacity-100 motion-reduce:transition-none"
+      class="pointer-events-none absolute right-2 bottom-2 flex size-7 scale-90 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white opacity-0 shadow-sm backdrop-blur-xs transition-[opacity,transform] duration-200 group-hover/zoom:scale-100 group-hover/zoom:opacity-100 group-focus-visible/zoom:scale-100 group-focus-visible/zoom:opacity-100 motion-reduce:scale-100 motion-reduce:transition-none"
     >
       <UIcon
         name="lucide:maximize-2"

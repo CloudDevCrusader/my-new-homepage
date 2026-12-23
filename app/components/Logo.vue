@@ -1,20 +1,16 @@
 <script setup lang="ts">
-defineProps({
-  isText: {
-    type: Boolean,
-    default: true,
-  },
-})
+const { profile } = useAppConfig()
+const { t } = useI18n()
 </script>
 
 <template>
   <NuxtLinkLocale
     to="/"
     class="flex shrink-0 items-center"
-    aria-label="Go back to home page"
+    :aria-label="t('global.back_to_home')"
   >
-    <span class="text-lg font-semibold text-highlighted transition-colors hover:text-primary">
-      Markus Wagner
+    <span class="text-lg font-semibold text-highlighted transition-colors duration-200 hover:text-primary">
+      {{ profile.name }}
     </span>
   </NuxtLinkLocale>
 </template>

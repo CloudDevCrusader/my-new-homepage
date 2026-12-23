@@ -117,6 +117,12 @@ export default defineNuxtConfig({
         'cache-control': 'no-store',
       },
     },
+    '/works': { redirect: '/en/experience#example-projects' },
+    '/writing': { redirect: '/en/experience#example-projects' },
+    '/en/works': { redirect: '/en/experience#example-projects' },
+    '/en/writing': { redirect: '/en/experience#example-projects' },
+    '/de/works': { redirect: '/de/experience#example-projects' },
+    '/de/writing': { redirect: '/de/experience#example-projects' },
   },
 
   compatibilityDate: '2025-01-05',
@@ -128,16 +134,18 @@ export default defineNuxtConfig({
       routes: [
         '/en',
         '/de',
-        '/en/works',
-        '/en/writing',
+        '/en/experience',
         '/en/cv',
         '/en/impressum',
         '/en/datenschutz',
-        '/de/works',
-        '/de/writing',
+        '/de/experience',
         '/de/cv',
         '/de/impressum',
         '/de/datenschutz',
+        '/en/works',
+        '/en/writing',
+        '/de/works',
+        '/de/writing',
       ],
     },
   },
@@ -283,5 +291,9 @@ export default defineNuxtConfig({
   },
 
   robots: hasSubpathBase ? { robotsTxt: false } : undefined,
+
+  schemaOrg: {
+    enabled: false,
+  },
 
 })

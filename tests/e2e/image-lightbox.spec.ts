@@ -109,7 +109,7 @@ test.describe('Image lightbox & thumbnail optimization', () => {
     await expect(dialog).toBeVisible()
 
     const lightboxImg = page.getByTestId('image-lightbox-img')
-    await expect(lightboxImg).toHaveAttribute('src', /\/assets\/profile_picture_mw\.jpeg$/)
+    await expect(lightboxImg).toHaveAttribute('src', /\/assets\/profile_picture_mw\.png$/)
     await expect(lightboxImg).not.toHaveAttribute('src', /\/_ipx\//)
     await waitForImgLoaded(lightboxImg)
     const fullPortraitWidth = await lightboxImg.evaluate(el => (el as HTMLImageElement).naturalWidth)
@@ -124,7 +124,7 @@ test.describe('Image lightbox & thumbnail optimization', () => {
     await expect(aboutTrigger).toBeVisible()
     await aboutTrigger.click()
     await expect(dialog).toBeVisible()
-    await expect(lightboxImg).toHaveAttribute('src', /\/assets\/profile_picture_mw\.jpeg$/)
+    await expect(lightboxImg).toHaveAttribute('src', /\/assets\/profile_picture_mw\.png$/)
     await page.getByTestId('image-lightbox-close').click()
     await expect(dialog).toBeHidden()
 

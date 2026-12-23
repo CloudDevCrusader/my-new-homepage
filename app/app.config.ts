@@ -6,7 +6,7 @@ export default defineAppConfig({
     name: 'Markus Wagner',
     job: 'Software Engineer',
     email: 'jobsearch@markuswagner.cloud',
-    picture: '/assets/profile_picture_mw.jpeg',
+    picture: '/assets/profile_picture_mw.png',
   },
   socials: {
     linkedin: 'https://www.linkedin.com/in/markus-wagner-ab1348160/',
@@ -27,7 +27,7 @@ export default defineAppConfig({
       neutral: 'slate',
     },
     toaster: {
-      position: 'top-right',
+      position: 'bottom-left',
     },
     card: {
       defaultVariants: {

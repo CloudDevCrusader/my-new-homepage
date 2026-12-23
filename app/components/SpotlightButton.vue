@@ -33,17 +33,20 @@ defineProps({
     >
       <div
         data-testid="spotlight-spinner"
-        class="absolute size-[100cqw] motion-safe:animate-spin motion-reduce:animate-none bg-[conic-gradient(from_0_at_50%_50%,rgba(255,255,255,0.5)_0deg,transparent_60deg,transparent_300deg,rgba(255,255,255,0.5)_360deg)] opacity-0 transition-[opacity] duration-300 group-hover:opacity-100"
+        class="absolute size-[100cqw] motion-safe:animate-spin motion-reduce:animate-none bg-[conic-gradient(from_0_at_50%_50%,var(--theme-spotlight-highlight)_0deg,transparent_60deg,transparent_300deg,var(--theme-spotlight-highlight)_360deg)] opacity-0 transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100"
       />
     </div>
 
     <div
-      class="absolute inset-0.5 bg-elevated sm:bg-elevated/80 sm:backdrop-blur-md"
-      :class="`${transparent ? '' : 'bg-accented'} ${rounded ? 'rounded-full' : 'rounded-md'}`"
+      class="absolute inset-0.5 sm:backdrop-blur-md"
+      :class="[
+        transparent ? 'bg-elevated sm:bg-elevated/80' : 'bg-accented',
+        rounded ? 'rounded-full' : 'rounded-md',
+      ]"
     />
 
     <div
-      class="absolute bottom-0 left-1/2 h-1/3 w-4/5 origin-bottom -translate-x-1/2 bg-white/10 opacity-50 blur-md transition-[opacity,transform] duration-500 group-hover:opacity-100 group-hover:scale-y-125"
+      class="absolute bottom-0 left-1/2 h-1/3 w-4/5 origin-bottom -translate-x-1/2 bg-[var(--theme-spotlight-glow)] opacity-50 blur-md transition-[opacity,transform] duration-500 motion-reduce:transition-none group-hover:opacity-100 motion-safe:group-hover:scale-y-125"
       :class="rounded ? 'rounded-full' : 'rounded-md'"
     />
 

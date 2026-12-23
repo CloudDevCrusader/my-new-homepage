@@ -8,7 +8,27 @@
   "message": "Message",
   "submit": "Send",
   "schedule": "Schedule a call",
-  "disabled": "You must set your resend API key",
+  "disabled": "Direct form submission is currently unavailable. Please reach out via email or schedule a call below.",
+  "placeholders": {
+    "fullname": "Jane Doe",
+    "email": "jane{'@'}example.com",
+    "phone": "+49 123 4567890",
+    "message": "Let's work together!"
+  },
+  "validation": {
+    "email": "Please enter a valid email address",
+    "message": "Message must be at least 10 characters",
+    "subject": "Subject must be at least 5 characters",
+    "fullname": "Name must be at least 3 characters"
+  },
+  "direct_title": "Direct contact",
+  "form_title": "Send a message",
+  "form_subtitle": "Share a few details about your project, role, or question.",
+  "call_title": "Book a quick intro call",
+  "call_description": "Prefer a direct conversation? Pick a time slot that works for you.",
+  "channels_title": "Direct channels",
+  "linkedin_label": "Connect on LinkedIn",
+  "location_note": "Based in Germany · Remote & Hybrid · Replies typically within 24h",
   "success": "Your message has been sent successfully",
   "error": "Oops, an error occurred while sending your message",
   "budget": "Budget",

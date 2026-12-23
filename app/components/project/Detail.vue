@@ -21,28 +21,42 @@ const linkLabel = computed<string>(() => {
     return ''
   try {
     const host = new URL(link.value).hostname.replace(/^www\./, '')
-    return `Open on ${host}`
+    return t('global.open_on_host', { host })
   }
   catch {
-    return 'Open external link'
+    return t('global.open_external')
   }
 })
 const backLabel = computed(() =>
   props.backTo === '/writing' ? t('navigation.writing') : t('navigation.works'),
 )
+const breadcrumbItems = computed(() => {
+  const items: Array<{ label: string, to?: string, icon?: string }> = [
+    { label: t('navigation.home'), to: localePath('/'), icon: 'lucide:home' },
+  ]
+  if (props.backTo) {
+    items.push({ label: backLabel.value, to: localePath(props.backTo) })
+  }
+  items.push({ label: props.page.title })
+  return items
+})
 </script>
 
 <template>
   <article class="portfolio-shell">
-    <UButton
-      v-if="backTo"
-      :to="localePath(backTo)"
-      variant="link"
-      color="neutral"
-      leading-icon="lucide:arrow-left"
-      class="w-fit px-0"
-      :label="backLabel"
-    />
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <UBreadcrumb :items="breadcrumbItems" />
+      <UButton
+        v-if="backTo"
+        :to="localePath(backTo)"
+        variant="link"
+        color="neutral"
+        leading-icon="lucide:arrow-left"
+        class="group w-fit px-0"
+        :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:-translate-x-1 motion-reduce:transition-none' }"
+        :label="backLabel"
+      />
+    </div>
 
     <header class="flex flex-col gap-3">
       <h1 class="font-newsreader italic text-white-shadow text-4xl text-highlighted">
@@ -102,7 +116,8 @@ const backLabel = computed(() =>
         variant="subtle"
         size="sm"
         trailing-icon="lucide:external-link"
-        class="w-fit"
+        class="group w-fit transition-[transform,box-shadow,background-color] duration-200 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
+        :ui="{ trailingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none' }"
         :label="linkLabel"
       />
     </header>
@@ -126,8 +141,8 @@ const backLabel = computed(() =>
           :thumb-width="640"
           :quality="75"
           zoomable
-          wrapper-class="w-full overflow-hidden rounded-lg"
-          img-class="aspect-video w-full rounded-lg border border-default bg-elevated object-cover"
+          wrapper-class="w-full overflow-hidden rounded-lg border border-default"
+          img-class="aspect-video w-full bg-elevated object-cover transition-transform duration-300 motion-reduce:transition-none motion-safe:group-hover/zoom:scale-[1.03]"
         />
       </div>
 

@@ -30,17 +30,26 @@ const range = computed<string>(() => {
   return from || to
 })
 
+const { t } = useI18n()
+
 const kindLabel = computed<string>(() => {
   const kind = props.role.kind
   if (!kind)
     return ''
-  return kind === 'part-time' ? 'Part-time' : kind.charAt(0).toUpperCase() + kind.slice(1)
+  if (kind === 'part-time')
+    return t('global.part_time')
+  if (kind === 'freelance')
+    return t('global.freelance')
+  return kind.charAt(0).toUpperCase() + kind.slice(1)
 })
 </script>
 
 <template>
   <article>
-    <UCard variant="subtle">
+    <UCard
+      variant="subtle"
+      class="transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-elevated hover:shadow-md hover:shadow-primary/5"
+    >
       <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div
           v-if="logo"

@@ -11,7 +11,7 @@ const ROOT = path.resolve(import.meta.dirname, '../..')
 describe('sanitizeLocalImageSrc', () => {
   it('accepts clean local asset paths and trims surrounding whitespace', () => {
     expect(sanitizeLocalImageSrc('/notion/office.jpg')).toBe('/notion/office.jpg')
-    expect(sanitizeLocalImageSrc('  /assets/profile_picture_mw.jpeg  ')).toBe('/assets/profile_picture_mw.jpeg')
+    expect(sanitizeLocalImageSrc('  /assets/profile_picture_mw.png  ')).toBe('/assets/profile_picture_mw.png')
     expect(sanitizeLocalImageSrc('/notion/image.png?v=1#hash')).toBe('/notion/image.png?v=1#hash')
     expect(sanitizeLocalImageSrc('relative/image.png')).toBe('relative/image.png')
   })
@@ -43,7 +43,8 @@ describe('sanitizeLocalImageSrc', () => {
 describe('isOptimizableRasterImage', () => {
   it('returns true for root-relative raster image extensions (case-insensitive, ignoring query/hash)', () => {
     expect(isOptimizableRasterImage('/notion/photo.jpg')).toBe(true)
-    expect(isOptimizableRasterImage('/assets/profile_picture_mw.jpeg')).toBe(true)
+    expect(isOptimizableRasterImage('/notion/portrait.jpeg')).toBe(true)
+    expect(isOptimizableRasterImage('/assets/profile_picture_mw.png')).toBe(true)
     expect(isOptimizableRasterImage('/notion/screen.PNG')).toBe(true)
     expect(isOptimizableRasterImage('/notion/shot.webp?v=2')).toBe(true)
     expect(isOptimizableRasterImage('/notion/hero.AVIF#top')).toBe(true)

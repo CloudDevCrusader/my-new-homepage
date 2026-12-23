@@ -22,7 +22,8 @@ const localePath = useLocalePath()
       variant="link"
       color="primary"
       trailing-icon="lucide:arrow-right"
-      class="w-fit px-0 font-newsreader italic text-base"
+      class="group w-fit px-0 font-newsreader text-base italic"
+      :ui="{ trailingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none' }"
       :label="`${t('global.see_more')} ${t('navigation.experience')}`"
     />
   </section>

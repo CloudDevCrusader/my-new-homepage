@@ -39,7 +39,7 @@ test.describe('Design polish & UI audit regressions', () => {
 
     const avatar = page.locator('img[alt="Markus Wagner Profile Picture"]')
     await expect(avatar).toBeVisible()
-    await expect(avatar).toHaveAttribute('src', /\/assets\/profile_picture_mw\.jpeg$/)
+    await expect(avatar).toHaveAttribute('src', /\/assets\/profile_picture_mw\.png$/)
     const naturalWidth = await avatar.evaluate(el => (el as HTMLImageElement).naturalWidth)
     expect(naturalWidth).toBeGreaterThan(0)
 

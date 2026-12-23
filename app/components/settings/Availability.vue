@@ -30,8 +30,8 @@ defineProps({
 
 <template>
   <div
-    class="flex items-center rounded-full"
-    :class="{ 'border border-default bg-elevated/80 px-5 py-2 backdrop-blur-3xl': background }"
+    class="flex items-center rounded-full transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none"
+    :class="{ 'border border-default bg-elevated/80 px-5 py-2 shadow-sm backdrop-blur-3xl hover:border-accented': background }"
   >
     <span class="relative flex size-3">
       <span

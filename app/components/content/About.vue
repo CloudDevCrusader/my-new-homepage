@@ -8,20 +8,22 @@ const { data: profile } = await useAsyncData(`about-profile-${locale.value}`, as
 </script>
 
 <template>
-  <section class="mx-auto mt-4 flex max-w-4xl flex-col p-7 sm:mt-20 text-[var(--ui-text-toned)]">
-    <h1 class="font-newsreader italic text-white-shadow text-center text-4xl">
-      <slot
-        name="title"
-        mdc-unwrap="p"
-      />
-    </h1>
-    <h2 class="text-center text-lg font-extralight italic text-muted">
-      <slot
-        name="subtitle"
-        mdc-unwrap="p"
-      />
-    </h2>
-    <Divider class="mb-8 mt-2" />
+  <section class="portfolio-shell text-toned">
+    <header class="flex flex-col gap-2 text-center">
+      <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted">
+        <slot
+          name="title"
+          mdc-unwrap="p"
+        />
+      </h1>
+      <p class="text-base italic text-muted sm:text-lg">
+        <slot
+          name="subtitle"
+          mdc-unwrap="p"
+        />
+      </p>
+    </header>
+    <USeparator />
 
     <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start">
       <AboutProfilePicture class="shrink-0" />
@@ -33,7 +35,7 @@ const { data: profile } = await useAsyncData(`about-profile-${locale.value}`, as
       </div>
     </div>
 
-    <Divider class="my-8" />
+    <USeparator />
 
     <AboutCertifications />
   </section>

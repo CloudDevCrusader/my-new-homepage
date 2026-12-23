@@ -56,4 +56,39 @@ test.describe('Portfolio tag filtering and per-page SEO metadata', () => {
     expect(jsonLd).toContain('Person')
     expect(jsonLd).toContain('Markus Wagner')
   })
+
+  test('navbar always shows avatar and applies glow and zoom to the active page', async ({ page }) => {
+    await page.goto('/en', { waitUntil: 'networkidle' })
+
+    // Avatar is visible immediately at y=0 on root pages as well as subpages.
+    const avatar = page.getByTestId('navbar-avatar')
+    await expect(avatar).toBeVisible()
+    await expect(avatar.locator('img')).toBeVisible()
+
+    const homeLink = page.locator('nav[aria-label="Primary"] a#home')
+    const worksLink = page.locator('nav[aria-label="Primary"] a#works')
+
+    await expect(homeLink).toHaveAttribute('aria-current', 'page')
+    const homeStyle = await homeLink.evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { transform: s.transform, boxShadow: s.boxShadow }
+    })
+    expect(homeStyle.boxShadow).not.toBe('none')
+    expect(homeStyle.transform).not.toBe('none')
+
+    const inactiveStyle = await worksLink.evaluate(el => getComputedStyle(el).transform)
+    expect(inactiveStyle).toBe('none')
+
+    // Navigating shifts glow and zoom to the new active route while keeping the avatar visible.
+    await worksLink.click()
+    await expect(page).toHaveURL(/\/en\/works\/?$/)
+    await expect(avatar).toBeVisible()
+    await expect(worksLink).toHaveAttribute('aria-current', 'page')
+    const activeWorksStyle = await worksLink.evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { transform: s.transform, boxShadow: s.boxShadow }
+    })
+    expect(activeWorksStyle.boxShadow).not.toBe('none')
+    expect(activeWorksStyle.transform).not.toBe('none')
+  })
 })

@@ -53,7 +53,7 @@ watch(fullSrc, (nextSrc) => {
           size="lg"
           square
           :aria-label="t('global.lightbox_close')"
-          class="fixed right-4 top-4 z-10 rounded-full border border-white/25 bg-black/75 text-white shadow-lg transition-colors hover:bg-black/95"
+          class="fixed right-4 top-4 z-10 rounded-full border border-white/25 bg-black/75 text-white shadow-lg transition-[transform,background-color] duration-200 hover:bg-black/95 motion-safe:hover:scale-105 motion-safe:active:scale-95 motion-reduce:transition-none"
           @click="closeModal()"
         />
 
@@ -77,15 +77,16 @@ watch(fullSrc, (nextSrc) => {
               :alt="activeImage?.alt ?? ''"
               data-testid="image-lightbox-img"
               decoding="async"
-              class="col-start-1 row-start-1 max-h-[88dvh] max-w-[94vw] rounded-lg object-contain shadow-2xl transition-opacity duration-150 motion-reduce:transition-none"
-              :class="isLoading ? 'opacity-0' : 'opacity-100'"
+              class="col-start-1 row-start-1 max-h-[88dvh] max-w-[94vw] rounded-lg object-contain shadow-2xl transition-[opacity,transform] duration-200 ease-out motion-reduce:scale-100 motion-reduce:transition-none"
+              :class="isLoading ? 'scale-[0.98] opacity-0' : 'scale-100 opacity-100'"
               @load="isLoading = false"
               @error="isLoading = false"
             >
           </div>
           <figcaption
             v-if="activeImage?.alt"
-            class="mt-3 max-w-[90vw] truncate rounded-full bg-black/65 px-3 py-1 text-center text-xs text-white/90"
+            class="mt-3 max-w-[90vw] truncate rounded-full bg-black/65 px-3 py-1 text-center text-xs text-white/90 transition-opacity duration-200 motion-reduce:transition-none"
+            :class="isLoading ? 'opacity-0' : 'opacity-100'"
           >
             {{ activeImage.alt }}
           </figcaption>

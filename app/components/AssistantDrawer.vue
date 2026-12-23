@@ -13,8 +13,8 @@ function openDrawer() {
 </script>
 
 <template>
-  <div class="assistant-drawer print:hidden">
-    <div class="fixed bottom-20 right-6 z-[70] flex flex-col items-end gap-1 sm:bottom-6">
+  <div class="print:hidden">
+    <div class="fixed bottom-20 right-6 z-[60] flex flex-col items-end gap-1 sm:bottom-6">
       <UBadge
         color="primary"
         variant="subtle"
@@ -31,6 +31,7 @@ function openDrawer() {
         square
         icon="lucide:bot"
         aria-label="Open AI assistant"
+        class="rounded-full shadow-lg backdrop-blur-xl transition-[transform,box-shadow,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-xl motion-safe:active:scale-95 motion-reduce:transition-none"
         @click="openDrawer"
       />
     </div>
@@ -45,12 +46,3 @@ function openDrawer() {
     />
   </div>
 </template>
-
-<style scoped>
-.assistant-drawer {
-  position: fixed;
-  bottom: 6rem;
-  right: 1.5rem;
-  z-index: 70;
-}
-</style>

@@ -13,9 +13,19 @@ useSeoMeta({
 
 <template>
   <section class="portfolio-shell">
-    <h1 class="font-newsreader italic text-white-shadow text-4xl">
-      {{ t('navigation.writing') }}
-    </h1>
+    <header class="flex flex-wrap items-baseline gap-3">
+      <h1 class="font-newsreader italic text-white-shadow text-4xl text-highlighted">
+        {{ t('navigation.writing') }}
+      </h1>
+      <UBadge
+        v-if="projects?.rows.length"
+        :label="String(projects.rows.length)"
+        color="primary"
+        variant="subtle"
+        size="sm"
+        class="font-mono"
+      />
+    </header>
     <USeparator />
     <ProjectImportedList
       kind="personal"

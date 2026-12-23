@@ -38,6 +38,17 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
+const personSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  'name': profile.name,
+  'jobTitle': profile.job,
+  'url': seo.url,
+  'image': joinURL(seo.url, profile.picture),
+  'email': profile.email,
+  'sameAs': socials.linkedin ? [socials.linkedin] : [],
+}))
+
 useHead(() => ({
   title: pageSEO.value.title,
   titleTemplate: getTitleTemplate,
@@ -48,18 +59,14 @@ useHead(() => ({
     { name: 'color-scheme', content: 'light dark' },
   ],
   link,
+  script: [
+    {
+      key: 'person-jsonld',
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(personSchema.value),
+    },
+  ],
 }))
-
-useSchemaOrg([
-  definePerson({
-    name: profile.name,
-    jobTitle: profile.job,
-    url: seo.url,
-    image: joinURL(seo.url, profile.picture),
-    email: profile.email,
-    sameAs: socials.linkedin ? [socials.linkedin] : [],
-  }),
-])
 
 defineOgImage({
   url: joinURL(seo.url, '/og.png'),

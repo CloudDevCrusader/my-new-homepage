@@ -114,8 +114,10 @@ function firstImage(p: { images?: string[] }) {
       </UButton>
     </div>
 
-    <ul
+    <TransitionGroup
       v-if="filteredProjects.length"
+      name="list-fade"
+      tag="ul"
       class="portfolio-grid"
     >
       <li
@@ -130,25 +132,34 @@ function firstImage(p: { images?: string[] }) {
         >
           <UCard
             variant="subtle"
-            class="h-full transition-colors group-hover:bg-elevated group-hover:ring-accented"
+            class="h-full transition-[transform,background-color,box-shadow] duration-200 motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 group-hover:bg-elevated group-hover:ring-accented group-hover:shadow-lg group-hover:shadow-primary/10"
           >
             <template
               v-if="firstImage(p)"
               #header
             >
-              <ZoomableImage
-                :src="firstImage(p)"
-                :alt="p.title"
-                :thumb-width="640"
-                :quality="75"
-                :zoomable="false"
-                img-class="aspect-video w-full rounded-lg border border-default object-cover"
-              />
+              <div class="overflow-hidden rounded-lg border border-default">
+                <ZoomableImage
+                  :src="firstImage(p)"
+                  :alt="p.title"
+                  :thumb-width="640"
+                  :quality="75"
+                  :zoomable="false"
+                  img-class="aspect-video w-full object-cover transition-transform duration-300 motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]"
+                />
+              </div>
             </template>
             <div class="flex flex-col gap-2">
-              <h2 class="font-newsreader text-xl italic text-highlighted">
-                {{ p.title }}
-              </h2>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-newsreader text-lg italic text-highlighted transition-colors duration-200 motion-reduce:transition-none group-hover:text-primary sm:text-xl">
+                  {{ p.title }}
+                </h2>
+                <UIcon
+                  name="lucide:arrow-up-right"
+                  class="mt-1 size-4 shrink-0 text-muted transition-[transform,color] duration-200 motion-reduce:transition-none motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 group-hover:text-primary"
+                  aria-hidden="true"
+                />
+              </div>
               <p
                 v-if="p.description"
                 class="line-clamp-3 text-xs leading-relaxed text-toned"
@@ -174,18 +185,23 @@ function firstImage(p: { images?: string[] }) {
           </UCard>
         </NuxtLink>
       </li>
-    </ul>
-    <p
+    </TransitionGroup>
+    <UEmpty
       v-else
-      class="text-sm text-muted"
-    >
-      {{ t('global.filter_empty') }}
-    </p>
+      icon="lucide:search-x"
+      :title="t('global.filter_empty')"
+      :actions="[{
+        label: t('global.filter_reset'),
+        color: 'primary',
+        variant: 'subtle',
+        icon: 'lucide:rotate-ccw',
+        onClick: () => selectTag(null),
+      }]"
+    />
   </div>
-  <p
+  <UEmpty
     v-else
-    class="text-sm text-muted"
-  >
-    No entries available yet.
-  </p>
+    icon="lucide:folder-open"
+    :title="t('global.entries_empty')"
+  />
 </template>

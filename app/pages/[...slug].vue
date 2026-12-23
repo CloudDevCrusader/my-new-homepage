@@ -23,7 +23,7 @@ const toast = useToast()
 
 defineShortcuts({
   meta_o: {
-    usingInput: true,
+    usingInput: false,
     handler: async () => {
       try {
         await copy(profile.email!)

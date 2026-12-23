@@ -27,7 +27,8 @@ function selectTheme(id: ThemeId, close?: () => void) {
         icon="lucide:palette"
         :aria-label="t('global.theme_open')"
         :title="t('global.theme_open')"
-        class="backdrop-blur-xl"
+        class="group backdrop-blur-xl transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none"
+        :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:rotate-12 motion-reduce:transition-none' }"
       >
         <span class="hidden xl:inline">{{ t(`global.themes.${activeTheme.id}`) }}</span>
       </UButton>
@@ -48,12 +49,13 @@ function selectTheme(id: ThemeId, close?: () => void) {
             :color="activeTheme.id === theme.id ? 'primary' : 'neutral'"
             :variant="activeTheme.id === theme.id ? 'subtle' : 'ghost'"
             size="sm"
-            class="justify-between"
+            class="justify-between transition-colors duration-150 motion-reduce:transition-none"
             @click="selectTheme(theme.id, close)"
           >
             <span class="flex items-center gap-2">
               <span
-                class="inline-flex size-3.5 shrink-0 rounded-full ring-1 ring-inset ring-black/20 dark:ring-white/20"
+                class="inline-flex size-3.5 shrink-0 rounded-full ring-1 ring-inset ring-default transition-transform duration-150 motion-reduce:transition-none"
+                :class="activeTheme.id === theme.id ? 'scale-110' : ''"
                 :style="{ background: `linear-gradient(135deg, ${theme.swatches[0]} 50%, ${theme.swatches[1]} 50%)` }"
                 aria-hidden="true"
               />

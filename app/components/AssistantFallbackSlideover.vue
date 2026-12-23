@@ -52,6 +52,7 @@ const t = (key: string) => {
             color="neutral"
             variant="outline"
             size="sm"
+            icon="lucide:file-text"
             label="CV"
           />
           <UButton
@@ -59,6 +60,7 @@ const t = (key: string) => {
             color="neutral"
             variant="outline"
             size="sm"
+            icon="lucide:mail"
             label="Contact"
           />
           <UButton
@@ -69,6 +71,7 @@ const t = (key: string) => {
             color="neutral"
             variant="outline"
             size="sm"
+            icon="lucide:file-code-2"
             label="llms.txt"
           />
           <UButton
@@ -79,6 +82,7 @@ const t = (key: string) => {
             color="neutral"
             variant="outline"
             size="sm"
+            icon="lucide:file-code-2"
             label="llms-full.txt"
           />
         </div>

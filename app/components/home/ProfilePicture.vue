@@ -19,21 +19,19 @@ const initials = computed(() =>
       as="div"
       rounded
     >
-      <div
-        class="font-newsreader relative flex items-center justify-center gap-2 transition-all duration-200"
-      >
+      <div class="font-newsreader relative flex items-center justify-center gap-2">
         <ZoomableImage
           v-if="rawPictureSrc"
           :src="rawPictureSrc"
-          :alt="`${profile.name} Profile Picture`"
+          :alt="profile.name"
           :thumb-width="192"
           :quality="75"
           loading="eager"
           fetchpriority="high"
           zoomable
           :show-zoom-icon="false"
-          wrapper-class="rounded-full"
-          img-class="size-24 rounded-full border-2 border-default object-cover object-top"
+          wrapper-class="overflow-hidden rounded-full"
+          img-class="size-24 rounded-full border-2 border-default object-cover object-top transition-transform duration-300 motion-safe:group-hover/zoom:scale-[1.04] motion-reduce:transition-none"
         />
         <span
           v-else

@@ -5,6 +5,7 @@ import type { FormSubmitEvent } from '#ui/types'
 const { profile } = useAppConfig()
 const { t } = useI18n()
 const { showPopupWidget } = useCalendly()
+const { copy } = useClipboard()
 const toast = useToast()
 
 const isResendEnabled = useRuntimeConfig().public.resend
@@ -17,15 +18,21 @@ const state = ref({
   subject: '',
 })
 
-const schema = z.object({
-  email: z.string().email('Invalid email'),
-  message: z.string().min(10, 'Message is too short'),
-  subject: z.string().min(5, 'Subject is too short'),
-  fullname: z.string().min(3, 'Name is too short'),
-})
-type Schema = z.output<typeof schema>
+const schema = computed(() => z.object({
+  email: z.string().email(t('contact.validation.email')),
+  message: z.string().min(10, t('contact.validation.message')),
+  subject: z.string().min(5, t('contact.validation.subject')),
+  fullname: z.string().min(3, t('contact.validation.fullname')),
+}))
+type Schema = {
+  email: string
+  message: string
+  subject: string
+  fullname: string
+}
 
 const loading = ref(false)
+const copied = ref(false)
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   loading.value = true
@@ -51,6 +58,22 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   loading.value = false
 }
 
+async function copyEmail() {
+  if (!profile.email)
+    return
+  try {
+    await copy(profile.email)
+    copied.value = true
+    toast.add({ title: t('global.email_copied'), color: 'success' })
+    setTimeout(() => {
+      copied.value = false
+    }, 2000)
+  }
+  catch {
+    toast.add({ title: t('global.errors.copy_failed'), color: 'error', icon: 'lucide:alert-circle' })
+  }
+}
+
 function openCalendly() {
   trackEvent('calendly_open', { source: 'contact' })
   showPopupWidget('https://calendly.com/mwa93')
@@ -58,138 +81,175 @@ function openCalendly() {
 </script>
 
 <template>
-  <section class="mx-auto mt-4 flex max-w-4xl flex-col p-7 sm:mt-20">
-    <h1 class="font-newsreader italic text-white-shadow text-center text-4xl">
-      <slot
-        name="title"
-        mdc-unwrap="p"
+  <section class="portfolio-shell">
+    <header class="flex flex-col gap-2 text-center">
+      <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted">
+        <slot
+          name="title"
+          mdc-unwrap="p"
+        />
+      </h1>
+      <p class="text-base italic text-muted sm:text-lg">
+        <slot
+          name="subtitle"
+          mdc-unwrap="p"
+        />
+      </p>
+    </header>
+    <USeparator />
+
+    <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <UAlert
+        v-if="!isResendEnabled"
+        color="info"
+        variant="subtle"
+        icon="lucide:info"
+        :description="$t('contact.disabled')"
       />
-    </h1>
-    <h2 class="text-center text-lg font-extralight italic text-muted">
-      <slot
-        name="subtitle"
-        mdc-unwrap="p"
-      />
-    </h2>
-    <Divider class="mb-8 mt-2" />
-    <div class="flex flex-col sm:items-center sm:justify-between">
-      <UForm
-        :state
-        :schema
-        class="flex w-full max-w-[40rem] flex-col gap-3"
-        @submit="onSubmit"
-      >
-        <UFormField
-          label="Full name"
-          name="fullname"
-          required
-        >
-          <UInput
-            v-model="state.fullname"
-            type="text"
-            autocomplete="name"
-            class="w-full"
-            placeholder="John Doe"
-          />
-        </UFormField>
 
-        <UFormField
-          label="Email"
-          name="email"
-          required
+      <UCard variant="subtle">
+        <UForm
+          :state
+          :schema
+          class="flex w-full flex-col gap-4"
+          @submit="onSubmit"
         >
-          <UInput
-            v-model="state.email"
-            autocomplete="email"
-            class="w-full"
-            placeholder="john.doe@gmail.com"
-          />
-        </UFormField>
-
-        <UFormField
-          label="Phone"
-          name="phone"
-        >
-          <UInput
-            v-model="state.phone"
-            autocomplete="tel"
-            class="w-full"
-            placeholder="123-456-7890"
-          />
-        </UFormField>
-
-        <UFormField
-          label="Subject"
-          name="subject"
-          required
-        >
-          <UInput
-            v-model="state.subject"
-            class="w-full"
-            :placeholder="$t('contact.subject')"
-          />
-        </UFormField>
-
-        <UFormField
-          label="Message"
-          name="message"
-          required
-        >
-          <UTextarea
-            v-model="state.message"
-            autoresize
-            class="w-full"
-            :rows="4"
-            placeholder="Let's work together!"
-          />
-        </UFormField>
-        <div class="flex justify-center">
-          <UTooltip
-            :disabled="isResendEnabled"
-            :text="$t('contact.disabled')"
+          <UFormField
+            :label="$t('contact.fullname')"
+            name="fullname"
+            required
           >
+            <UInput
+              v-model="state.fullname"
+              type="text"
+              autocomplete="name"
+              icon="lucide:user"
+              class="w-full"
+              :placeholder="$t('contact.placeholders.fullname')"
+            />
+          </UFormField>
+
+          <UFormField
+            :label="$t('contact.email')"
+            name="email"
+            required
+          >
+            <UInput
+              v-model="state.email"
+              type="email"
+              autocomplete="email"
+              icon="lucide:mail"
+              class="w-full"
+              :placeholder="$t('contact.placeholders.email')"
+            />
+          </UFormField>
+
+          <UFormField
+            :label="$t('contact.phone')"
+            name="phone"
+          >
+            <UInput
+              v-model="state.phone"
+              type="tel"
+              autocomplete="tel"
+              icon="lucide:phone"
+              class="w-full"
+              :placeholder="$t('contact.placeholders.phone')"
+            />
+          </UFormField>
+
+          <UFormField
+            :label="$t('contact.subject')"
+            name="subject"
+            required
+          >
+            <UInput
+              v-model="state.subject"
+              icon="lucide:message-square"
+              class="w-full"
+              :placeholder="$t('contact.subject')"
+            />
+          </UFormField>
+
+          <UFormField
+            :label="$t('contact.message')"
+            name="message"
+            required
+          >
+            <UTextarea
+              v-model="state.message"
+              autoresize
+              class="w-full"
+              :rows="4"
+              :placeholder="$t('contact.placeholders.message')"
+            />
+          </UFormField>
+
+          <div class="flex justify-center pt-1">
             <UButton
               :loading
               :disabled="!isResendEnabled"
               color="primary"
               type="submit"
+              trailing-icon="lucide:send"
               block
+              class="group transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none"
+              :ui="{ trailingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none' }"
             >
               {{ $t("contact.submit") }}
             </UButton>
-          </UTooltip>
-        </div>
-      </UForm>
-      <Divider class="my-10" />
-      <div class="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
-        <div class="flex flex-col gap-3">
-          <dd class="flex items-center gap-3 text-muted">
+          </div>
+        </UForm>
+      </UCard>
+
+      <USeparator />
+
+      <UCard
+        variant="subtle"
+        data-aos="fade-up"
+        data-aos-id="contact-direct"
+      >
+        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div class="flex flex-wrap items-center gap-2 text-muted">
             <UIcon
               name="heroicons-envelope"
-              class="size-6"
+              class="size-5 shrink-0 text-primary"
               aria-hidden="true"
             />
+            <NuxtLink
+              :to="`mailto:${profile.email}`"
+              class="cursor-pointer text-sm font-medium text-toned transition-colors duration-200 hover:text-highlighted"
+            >
+              {{ profile.email }}
+            </NuxtLink>
             <UTooltip
               :text="$t('global.email')"
               :kbds="['⌘', 'O']"
             >
-              <NuxtLink
-                :to="`mailto:${profile.email}`"
-                class="cursor-pointer transition-colors duration-300 hover:text-highlighted"
-              >
-                {{ profile.email }}
-              </NuxtLink>
+              <UButton
+                type="button"
+                size="xs"
+                color="neutral"
+                variant="ghost"
+                square
+                :icon="copied ? 'lucide:check' : 'lucide:copy'"
+                :aria-label="$t('global.email')"
+                class="transition-colors duration-150"
+                :class="copied ? 'text-success' : ''"
+                @click="copyEmail"
+              />
             </UTooltip>
-          </dd>
+          </div>
+          <UButton
+            color="primary"
+            icon="lucide:calendar"
+            class="group transition-[transform,box-shadow,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/25 motion-reduce:transition-none"
+            @click="openCalendly"
+          >
+            {{ $t('contact.schedule') }}
+          </UButton>
         </div>
-        <UButton
-          color="primary"
-          icon="lucide:calendar"
-          @click="openCalendly"
-        >
-          {{ $t('contact.schedule') }}
-        </UButton>
-      </div>
+      </UCard>
     </div>
   </section>
 </template>

@@ -1,6 +1,10 @@
+<script setup lang="ts">
+const { profile } = useAppConfig()
+</script>
+
 <template>
-  <div class="mt-6 pb-20">
-    <Divider />
+  <div class="mt-8 pb-24 sm:pb-6">
+    <USeparator />
     <footer class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-6">
       <Logo />
       <nav
@@ -9,25 +13,25 @@
       >
         <NuxtLinkLocale
           to="/cv"
-          class="transition-colors hover:text-highlighted"
+          class="transition-colors duration-200 hover:text-primary"
         >
           {{ $t('navigation.cv') }}
         </NuxtLinkLocale>
         <NuxtLinkLocale
           to="/impressum"
-          class="transition-colors hover:text-highlighted"
+          class="transition-colors duration-200 hover:text-primary"
         >
           {{ $t('legal.impressum_title') }}
         </NuxtLinkLocale>
         <NuxtLinkLocale
           to="/datenschutz"
-          class="transition-colors hover:text-highlighted"
+          class="transition-colors duration-200 hover:text-primary"
         >
           {{ $t('legal.datenschutz_title') }}
         </NuxtLinkLocale>
       </nav>
       <span class="text-center text-sm text-muted">
-        © {{ new Date().getFullYear() }}, Markus Wagner - {{ $t("global.all_rights_reserved") }}.
+        © {{ new Date().getFullYear() }}, {{ profile.name }} - {{ $t("global.all_rights_reserved") }}.
       </span>
     </footer>
   </div>

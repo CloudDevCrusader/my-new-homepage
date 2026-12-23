@@ -29,7 +29,8 @@ function openCalendly() {
       icon="lucide:calendar"
       :aria-label="t('contact.schedule')"
       :title="t('contact.schedule')"
-      class="rounded-full shadow-lg backdrop-blur-xl focus-inset-ring"
+      class="group rounded-full shadow-lg backdrop-blur-xl transition-[transform,box-shadow,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/25 motion-safe:active:scale-95 motion-reduce:transition-none focus-inset-ring"
+      :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:scale-110 motion-reduce:transition-none' }"
       @click="openCalendly"
     >
       <span class="hidden sm:inline">{{ t('contact.schedule') }}</span>

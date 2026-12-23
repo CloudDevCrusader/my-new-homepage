@@ -32,7 +32,7 @@ function slugOf(path: string) {
 
     <ul
       v-if="featured?.length"
-      class="flex w-full flex-col gap-3"
+      class="flex w-full flex-col gap-2"
     >
       <li
         v-for="item in featured"
@@ -40,14 +40,25 @@ function slugOf(path: string) {
       >
         <NuxtLinkLocale
           :to="`${item.base}/${slugOf(item.project.path)}`"
-          class="flex flex-col gap-1 rounded-lg px-4 py-2 transition-colors hover:bg-elevated sm:flex-row sm:items-center sm:gap-2"
+          class="group flex flex-col gap-1 rounded-lg border border-transparent px-4 py-2.5 transition-[background-color,border-color,color] duration-200 motion-reduce:transition-none hover:border-default hover:bg-elevated focus-inset-ring sm:flex-row sm:items-center sm:gap-2"
         >
-          <span class="font-medium text-highlighted sm:whitespace-nowrap">{{ item.project.title }}</span>
-          <USeparator class="mx-2 hidden flex-1 sm:block" />
-          <span
-            v-if="item.project.tags?.length"
-            class="text-sm text-muted sm:whitespace-nowrap"
-          >{{ item.project.tags.slice(0, 3).join(' · ') }}</span>
+          <span class="font-medium text-highlighted transition-colors duration-200 motion-reduce:transition-none group-hover:text-primary sm:whitespace-nowrap">
+            {{ item.project.title }}
+          </span>
+          <USeparator class="mx-2 hidden flex-1 opacity-60 transition-opacity duration-200 motion-reduce:transition-none group-hover:opacity-100 sm:block" />
+          <div class="flex items-center gap-2 sm:shrink-0">
+            <span
+              v-if="item.project.tags?.length"
+              class="text-sm text-muted sm:whitespace-nowrap"
+            >
+              {{ item.project.tags.slice(0, 3).join(' · ') }}
+            </span>
+            <UIcon
+              name="lucide:arrow-up-right"
+              class="hidden size-4 shrink-0 -translate-x-1 text-primary opacity-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none motion-reduce:translate-x-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:inline-block"
+              aria-hidden="true"
+            />
+          </div>
         </NuxtLinkLocale>
       </li>
     </ul>
@@ -58,7 +69,8 @@ function slugOf(path: string) {
         variant="link"
         color="primary"
         trailing-icon="lucide:arrow-right"
-        class="px-0 font-newsreader italic text-base"
+        class="group px-0 font-newsreader text-base italic"
+        :ui="{ trailingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none' }"
         :label="`${t('global.see_more')} ${t('navigation.works')}`"
       />
       <UButton
@@ -66,7 +78,8 @@ function slugOf(path: string) {
         variant="link"
         color="primary"
         trailing-icon="lucide:arrow-right"
-        class="px-0 font-newsreader italic text-base"
+        class="group px-0 font-newsreader text-base italic"
+        :ui="{ trailingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none' }"
         :label="`${t('global.see_more')} ${t('navigation.writing')}`"
       />
     </div>

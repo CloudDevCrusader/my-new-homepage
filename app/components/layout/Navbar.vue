@@ -1,17 +1,10 @@
 <script setup lang="ts">
-defineProps({
-  isText: {
-    type: Boolean,
-    default: false,
-  },
-})
-
 const navigation = getNavigation('home') as Record<string, Navigation>
 
 const route = useRoute()
 const localePath = useLocalePath()
 const { t } = useI18n()
-const { profile } = useAppConfig()
+const { profile, global: globalConfig } = useAppConfig()
 
 const rawPictureSrc = computed(() => profile.picture?.trim() || '')
 
@@ -24,8 +17,6 @@ const initials = computed(() =>
     .join(''),
 )
 
-// Avatar is hidden on root pages (/en, /de, /) and only appears once scrolled.
-const isRoot = computed(() => ['/', '/en', '/de'].includes(route.path))
 const isScrolled = ref(false)
 
 function onScroll() {
@@ -41,105 +32,153 @@ onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
 })
 
-const showAvatar = computed(() => !isRoot.value && isScrolled.value)
-
 function isActive(to: string) {
   const target = localePath(to)
   if (to === '/')
     return route.path === target
+  if (to === '/experience') {
+    const worksTarget = localePath('/works')
+    const writingTarget = localePath('/writing')
+    return (
+      route.path === target
+      || route.path.startsWith(`${target}/`)
+      || route.path === worksTarget
+      || route.path.startsWith(`${worksTarget}/`)
+      || route.path === writingTarget
+      || route.path.startsWith(`${writingTarget}/`)
+    )
+  }
   return route.path === target || route.path.startsWith(`${target}/`)
 }
 </script>
 
 <template>
-  <div class="my-2 flex w-max max-w-[100vw] items-center justify-center px-3">
+  <div class="my-2 flex w-max max-w-full items-center justify-center px-2 pb-[env(safe-area-inset-bottom)] sm:px-3 sm:pb-0">
     <header
-      class="max-w-full rounded-full transition-all duration-300"
-      :class="isScrolled ? 'bg-default/80 backdrop-blur-md border border-default shadow-lg' : 'border-transparent'"
+      class="nav-shell group/nav relative max-w-full rounded-full border transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none"
+      :class="isScrolled
+        ? 'border-accented/90 bg-default/90 shadow-xl shadow-black/25 backdrop-blur-xl'
+        : 'border-default/80 bg-default/75 shadow-lg shadow-black/15 backdrop-blur-xl'"
     >
-      <SpotlightButton
-        as="div"
-        rounded
-        transparent
-        :animate="false"
-        class="border border-default"
+      <!-- Ambient glass & spotlight glow clipped cleanly inside the pill -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
       >
-        <nav
-          aria-label="Primary"
-          class="z-10 flex h-[48px] max-w-full items-center justify-center gap-0.5 p-1 transition-[height,padding,gap] duration-300 ease-in-out sm:h-[44px] sm:gap-1.5"
-        >
-          <NuxtLink
-            v-for="item in navigation"
-            :id="item.key"
-            :key="item.key"
-            :aria-label="t(`navigation.${item.key}`)"
-            :title="t(`navigation.${item.key}`)"
-            :aria-current="isActive(item.to) ? 'page' : undefined"
-            :class="[
-              isActive(item.to)
-                ? 'border-default bg-elevated text-highlighted shadow-sm'
-                : 'text-muted hover:text-highlighted',
-            ]"
-            :to="localePath(item.to)"
-            class="flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 focus-inset-ring transition-[background-color,border-color,color] duration-200 ease-in-out hover:border-default hover:bg-elevated/60 sm:px-3.5"
-          >
-            <UIcon
-              :name="item.icon"
-              class="size-5 shrink-0 sm:size-4"
-              aria-hidden="true"
-            />
-            <span class="hidden text-xs font-medium lg:inline">
-              {{ t(`navigation.${item.key}`) }}
-            </span>
-          </NuxtLink>
+        <div class="absolute inset-0 rounded-full ring-1 ring-inset ring-white/10" />
+        <div
+          class="absolute bottom-0 left-1/2 h-1/2 w-4/5 origin-bottom -translate-x-1/2 rounded-full bg-[var(--theme-spotlight-glow)] opacity-45 blur-md transition-[opacity,transform] duration-500 motion-reduce:transition-none group-hover/nav:opacity-75"
+        />
+      </div>
 
-          <!-- Avatar: circular, non-root pages only, appears on scroll, floats -->
-          <div
-            v-if="showAvatar"
-            class="ml-2 flex shrink-0"
-          >
-            <NuxtLink
-              :to="localePath('/about')"
-              aria-label="View profile"
-              class="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-default overflow-hidden transition-all duration-300 group hover:scale-110 hover:shadow-lg hover:shadow-primary/20 animate-float"
+      <nav
+        aria-label="Primary"
+        class="relative z-10 flex h-12 max-w-full items-center justify-center gap-0.5 px-1.5 py-1 transition-[height,padding,gap] duration-300 ease-out motion-reduce:transition-none sm:h-11 sm:gap-1 sm:px-2"
+      >
+        <!-- Always-visible profile avatar anchor -->
+        <NuxtLink
+          :to="localePath('/about')"
+          aria-label="View profile"
+          :title="profile.name"
+          data-testid="navbar-avatar"
+          class="nav-avatar group relative mr-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border-2 transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none focus-inset-ring sm:mr-1 sm:size-8"
+          :class="isActive('/about')
+            ? 'nav-avatar-active border-primary/80'
+            : 'border-default/90 hover:border-primary/70'"
+        >
+          <span class="flex size-full items-center justify-center overflow-hidden rounded-full">
+            <ZoomableImage
+              v-if="rawPictureSrc"
+              :src="rawPictureSrc"
+              :alt="profile.name"
+              :thumb-width="192"
+              :quality="75"
+              :zoomable="false"
+              img-class="size-full object-cover object-top"
+            />
+            <span
+              v-else
+              role="img"
+              :aria-label="profile.name"
+              class="flex size-full items-center justify-center bg-elevated font-newsreader text-xs italic tracking-tight text-highlighted"
             >
-              <ZoomableImage
-                v-if="rawPictureSrc"
-                :src="rawPictureSrc"
-                :alt="`${profile.name} Profile Picture`"
-                :thumb-width="192"
-                :quality="75"
-                :zoomable="false"
-                img-class="size-full object-cover object-top"
-              />
-              <span
-                v-else
-                role="img"
-                :aria-label="profile.name"
-                class="flex size-full items-center justify-center bg-elevated font-newsreader text-xs italic tracking-tight text-highlighted"
-              >
-                {{ initials }}
-              </span>
-            </NuxtLink>
-          </div>
-        </nav>
-      </SpotlightButton>
+              {{ initials }}
+            </span>
+          </span>
+          <span
+            v-if="globalConfig?.available"
+            aria-hidden="true"
+            class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-default bg-success"
+          />
+        </NuxtLink>
+
+        <span
+          aria-hidden="true"
+          class="mx-0.5 h-5 w-px shrink-0 bg-default/80 sm:mx-1"
+        />
+
+        <NuxtLink
+          v-for="item in navigation"
+          :id="item.key"
+          :key="item.key"
+          :aria-label="t(`navigation.${item.key}`)"
+          :title="t(`navigation.${item.key}`)"
+          :aria-current="isActive(item.to) ? 'page' : undefined"
+          :class="[
+            isActive(item.to)
+              ? 'nav-item-active z-10 text-highlighted motion-safe:scale-[1.07]'
+              : 'border-transparent text-muted hover:border-default/80 hover:bg-elevated/70 hover:text-highlighted',
+          ]"
+          :to="localePath(item.to)"
+          class="relative flex items-center gap-1.5 rounded-full border px-2 py-1.5 focus-inset-ring transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out motion-reduce:transition-none sm:px-3"
+        >
+          <UIcon
+            :name="item.icon"
+            class="size-4 shrink-0 transition-[color,filter] duration-200 motion-reduce:transition-none sm:size-4"
+            :class="isActive(item.to) ? 'nav-icon-active text-primary' : undefined"
+            aria-hidden="true"
+          />
+          <span class="hidden text-xs font-medium md:inline">
+            {{ t(`navigation.${item.key}`) }}
+          </span>
+          <span
+            v-if="isActive(item.to)"
+            aria-hidden="true"
+            class="nav-active-indicator pointer-events-none absolute -bottom-[1px] left-1/2 h-[2px] w-3/5 -translate-x-1/2 rounded-full bg-primary"
+          />
+        </NuxtLink>
+      </nav>
     </header>
   </div>
 </template>
 
 <style scoped>
-.animate-float {
-  animation: float 4s ease-in-out infinite;
+.nav-item-active {
+  border-color: color-mix(in srgb, var(--ui-primary) 55%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ui-primary) 22%, var(--ui-bg-elevated)),
+    color-mix(in srgb, var(--ui-primary) 10%, var(--ui-bg-elevated))
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ui-primary) 35%, transparent),
+    0 0 16px -2px color-mix(in srgb, var(--ui-primary) 60%, transparent),
+    0 0 28px -6px color-mix(in srgb, var(--ui-primary) 35%, transparent),
+    inset 0 1px 0 0 color-mix(in srgb, white 22%, transparent);
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
+.nav-icon-active {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ui-primary) 75%, transparent));
+}
+
+.nav-active-indicator {
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ui-primary) 80%, transparent);
+}
+
+.nav-avatar:hover,
+.nav-avatar-active {
+  box-shadow:
+    0 0 12px -1px color-mix(in srgb, var(--ui-primary) 50%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--ui-primary) 30%, transparent);
 }
 </style>

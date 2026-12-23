@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const { data: education } = await useAsyncData(`about-education-${locale.value}`, () =>
   queryImportedList('education', locale.value),
@@ -18,37 +18,43 @@ const { data: certifications } = await useAsyncData(`about-certifications-${loca
   >
     <section
       v-if="education?.length"
-      class="flex flex-col gap-3"
+      class="flex flex-col gap-4"
     >
-      <h2 class="font-newsreader text-3xl italic text-white-shadow">
-        Education
+      <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
+        {{ t('cv.sections.education') }}
       </h2>
-      <div class="flex flex-col gap-6">
-        <div
+      <div class="flex flex-col gap-4">
+        <UCard
           v-for="entry in education"
           :key="entry.path"
-          class="portfolio-prose portfolio-prose--compact"
+          variant="subtle"
+          class="transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-elevated hover:shadow-sm"
         >
-          <ContentRenderer :value="entry" />
-        </div>
+          <div class="portfolio-prose portfolio-prose--compact">
+            <ContentRenderer :value="entry" />
+          </div>
+        </UCard>
       </div>
     </section>
 
     <section
       v-if="certifications?.length"
-      class="flex flex-col gap-3"
+      class="flex flex-col gap-4"
     >
-      <h2 class="font-newsreader text-3xl italic text-white-shadow">
-        Certifications
+      <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
+        {{ t('cv.sections.certifications') }}
       </h2>
-      <div class="flex flex-col gap-6">
-        <div
+      <div class="flex flex-col gap-4">
+        <UCard
           v-for="entry in certifications"
           :key="entry.path"
-          class="portfolio-prose portfolio-prose--compact"
+          variant="subtle"
+          class="transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-elevated hover:shadow-sm"
         >
-          <ContentRenderer :value="entry" />
-        </div>
+          <div class="portfolio-prose portfolio-prose--compact">
+            <ContentRenderer :value="entry" />
+          </div>
+        </UCard>
       </div>
     </section>
   </div>

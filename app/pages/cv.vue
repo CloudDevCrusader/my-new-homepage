@@ -154,7 +154,11 @@ function formatRange(role: ImportedPage): string {
 function formatKind(kind?: string): string {
   if (!kind)
     return ''
-  return kind === 'part-time' ? 'Part-time' : kind.charAt(0).toUpperCase() + kind.slice(1)
+  if (kind === 'part-time')
+    return t('global.part_time')
+  if (kind === 'freelance')
+    return t('global.freelance')
+  return kind.charAt(0).toUpperCase() + kind.slice(1)
 }
 
 function slugOf(page: { path: string }): string {
@@ -185,7 +189,7 @@ function onDownloadCv() {
 </script>
 
 <template>
-  <div class="mx-auto mt-4 flex max-w-4xl flex-col gap-6 p-7 sm:mt-20 print:m-0 print:max-w-none print:p-0">
+  <div class="portfolio-shell print:m-0 print:max-w-none print:p-0">
     <!-- Screen-only CV toolbar (hidden in print/PDF) -->
     <UCard
       variant="subtle"
@@ -205,6 +209,8 @@ function onDownloadCv() {
           variant="solid"
           size="xs"
           icon="lucide:download"
+          class="group transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:shadow-sm"
+          :ui="{ leadingIcon: 'transition-transform duration-200 motion-safe:group-hover:translate-y-0.5 motion-reduce:transition-none' }"
           :label="t('cv.download_pdf')"
           @click="onDownloadCv"
         />
@@ -289,7 +295,7 @@ function onDownloadCv() {
           >
             <UCard
               variant="subtle"
-              class="cv-item"
+              class="cv-item transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-elevated hover:shadow-sm print:transition-none"
               :ui="{ body: 'flex flex-col gap-2.5 p-5 sm:p-5 print:p-3.5' }"
             >
               <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -337,28 +343,28 @@ function onDownloadCv() {
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.projects') }}
         </h2>
-        <ul class="grid gap-3.5 sm:grid-cols-2 print:grid-cols-2 print:gap-2.5">
+        <ul class="grid gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-2.5">
           <li
             v-for="project in selectedProjects"
             :key="project.path"
           >
             <UCard
               variant="subtle"
-              class="cv-item h-full"
+              class="cv-item group h-full transition-[transform,background-color,box-shadow] duration-200 motion-reduce:transition-none motion-safe:hover:-translate-y-0.5 hover:bg-elevated hover:shadow-md print:transform-none print:transition-none"
               :ui="{ body: 'flex h-full flex-col gap-2 p-4 sm:p-4 print:p-3' }"
             >
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="text-sm font-semibold text-highlighted">
                   <NuxtLink
                     :to="localePath(`/works/${slugOf(project)}`)"
-                    class="underline-offset-4 hover:underline"
+                    class="underline-offset-4 transition-colors duration-200 group-hover:text-primary hover:underline"
                   >
                     {{ project.title }}
                   </NuxtLink>
                 </h3>
                 <span
                   v-if="projectMeta(project)"
-                  class="cv-muted font-mono text-[0.7rem] text-muted"
+                  class="cv-muted font-mono text-xs text-muted"
                 >
                   {{ projectMeta(project) }}
                 </span>

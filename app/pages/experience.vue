@@ -13,9 +13,19 @@ useSeoMeta({
 
 <template>
   <section class="portfolio-shell">
-    <h1 class="font-newsreader italic text-white-shadow text-4xl">
-      {{ t('navigation.experience') }}
-    </h1>
+    <header class="flex flex-wrap items-baseline gap-3">
+      <h1 class="font-newsreader italic text-white-shadow text-4xl text-highlighted">
+        {{ t('navigation.experience') }}
+      </h1>
+      <UBadge
+        v-if="experience?.rows.length"
+        :label="String(experience.rows.length)"
+        color="primary"
+        variant="subtle"
+        size="sm"
+        class="font-mono"
+      />
+    </header>
     <USeparator />
     <ExperienceTimeline />
   </section>
