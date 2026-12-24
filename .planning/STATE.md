@@ -122,6 +122,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | 261223-671 | Fullscreen image lightbox with click-to-zoom full-quality originals and IPX WebP thumbnails | 2026-12-23 | 8abbf4b | complete | [261223-671-clicking-on-images-should-open-the-click](./quick/261223-671-clicking-on-images-should-open-the-click/) |
 | 261223-6qw | use the skeletion loader from nuxt ui as loading spinner | 2026-12-23 | b8cfab2 | — | [261223-6qw-use-the-skeletion-loader-from-nuxt-ui-as](./quick/261223-6qw-use-the-skeletion-loader-from-nuxt-ui-as/) |
 | 261223-7l3 | Remove unused auto-skeleton-vue dependency and dead root SkeletonAsyncLoader in favor of Nuxt UI USkeleton | 2026-12-23 | a4a0848 | complete | [261223-7l3-remove-unused-auto-skeleton-vue-dependen](./quick/261223-7l3-remove-unused-auto-skeleton-vue-dependen/) |
+| 20261224-add-command-palette | Add commands to command palette: onboarding tour, theme switcher, language switcher (Cmd/Ctrl+K) | 2026-12-24 | f23d486 | complete ✓ | [20261224-add-command-palette](./quick/20261224-add-command-palette/) |
 
 ### Pending Todos
 

@@ -61,6 +61,16 @@
     "catppuccin-frappe": "Catppuccin Frappé",
     "catppuccin-latte": "Catppuccin Latte"
   },
+  "command_palette": {
+    "tour": "Start tour",
+    "tour_hint": "Guided introduction to the portfolio",
+    "theme": "Change theme",
+    "theme_hint": "Pick a color theme",
+    "theme_active": "Active theme",
+    "language": "Change language",
+    "language_hint": "Switch the site language",
+    "language_active": "Active language"
+  },
   "errors": {
     "title": "Something went wrong",
     "fatal_title": "A critical error occurred",
