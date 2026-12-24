@@ -1,17 +1,17 @@
 ---
 status: complete
-files_reviewed: 21
+files_reviewed: 11
 critical: 0
-warning: 6
-info: 5
+warning: 3
+info: 8
 total: 11
 ---
 
-# Code Review — Phase 09: Discovery Tour
+# Code Review — Phase 09: Discovery Tour (Incremental)
 
 ## Summary
 
-Standard-depth review of 21 source files covering the discovery tour feature, feature flag infrastructure, i18n bundles, and associated tests. No critical security vulnerabilities or data-loss bugs found. Six warnings and five informational findings.
+Standard-depth incremental review of 11 source files: app config, layout components (Navbar, CommandPalette, ContentSearch), experience TimelineItem, content search composable, default layout, CV page, router options, and EN/DE global locale bundles. No critical security vulnerabilities found. Three warnings and eight informational findings.
 
 ## Critical Findings
 
@@ -19,78 +19,97 @@ None.
 
 ## Warning Findings
 
-### W-01: Boolean coercion of runtime config string value
-**File:** `app/components/AssistantDrawer.vue:4`
+### WR-001: Locale label key mismatch — `language_en`/`language_de` vs `language_english`/`language_german`
+**File:** `app/components/layout/CommandPalette.vue:131`
 ```ts
-const assistantEnabled = Boolean(useRuntimeConfig().public.assistantEnabled)
+label: t(`global.language_${locale.code}`),
 ```
-If `assistantEnabled` is set via environment variable (e.g. `NUXT_PUBLIC_ASSISTANT_ENABLED=false`), Nuxt delivers it as the string `'false'`, and `Boolean('false')` evaluates to `true`. The feature would be incorrectly enabled. Parse explicitly: `useRuntimeConfig().public.assistantEnabled === true || useRuntimeConfig().public.assistantEnabled === 'true'`.
+The locale JSON files (`i18n/locales/{en,de}/global.json`) define `language_english` and `language_german` as keys. With locale codes `en`/`de` (matching the directory names), this constructs `global.language_en` and `global.language_de`, which do not exist. Users will see raw key names instead of translated language labels in the command palette. Fix: either rename the JSON keys to `language_en`/`language_de`, or map the locale code to the full language name before constructing the key.
 
-### W-02: Hardcoded EN/DE strings bypass i18n system
-**File:** `app/error.vue:30-59`
-The `statusMessage`, `errorDescription`, `reloadLabel`, `homeLabel`, and `backLabel` computeds use hardcoded ternary strings (`isGerman.value ? '...' : '...'`) instead of the project's i18n system (`useI18n().t()`). Every other user-facing string in the app uses translation keys. This creates inconsistency and makes adding languages harder. Migrate to i18n keys in `i18n/locales/{en,de}/`.
-
-### W-03: Hardcoded aria-labels and button text not localized
-**File:** `app/components/AssistantDrawer.vue:22,29,35`
+### WR-002: Score badge checks `item.to` but search index uses `id`
+**File:** `app/components/layout/ContentSearch.vue:147`
 ```html
-aria-label="AI assistant"
-label="AI"
-aria-label="Open AI assistant"
+v-if="searchStats.isSearching && typeof item.to === 'string' && searchStats.scoresById.has(item.to)"
 ```
-These strings are not passed through `t()`. German users would see English aria-labels, harming screen reader accessibility. Use i18n keys following the pattern established in `TourTrigger.vue` and `CalendlyButton.vue`.
+`searchStats.scoresById` is populated from Fuse results keyed by `res.item.id` (the `ContentSearchSection.id` field). The template slot checks `item.to`, but `ContentSearchSection` has no `to` property — it has `id`. Unless `UContentSearch` internally maps `id` → `to` on its items, the score badge will never render. Verify the `UContentSearch` item shape or use `item.id` consistently.
 
-### W-04: Fragile Nuxt devalue payload manipulation in test helpers
-**File:** `tests/e2e/flag-helpers.ts:40-100`
-The `enableFeatureFlags()` function navigates Nuxt's internal devalue serialization format with hardcoded index arithmetic:
+### WR-003: Hardcoded EN/DE strings bypass i18n system
+**File:** `app/components/layout/ContentSearch.vue:10-22`
 ```ts
-const root = payload[0] as { data?: number } | undefined
-const dataWrapper = typeof root?.data === 'number' ? payload[root.data] : undefined
-const dataMapIdx = Array.isArray(dataWrapper) ? (dataWrapper[1] as number) : undefined
-```
-This depends on Nuxt internals that can change between versions. The nested try/catch blocks (lines 75-98) can silently swallow real errors, causing tests to pass without the flag actually being enabled. Consider a more robust approach: a test-only API endpoint, or querying the flag state from the page after load.
-
-### W-05: Stale spotlight position when target element is removed from DOM
-**File:** `app/components/tour/Overlay.vue:135-140`
-In `measureCurrentTarget()`, when `document.querySelector(currentStep.value.selector)` returns `null`, the function returns early without clearing `targetRect.value`. The spotlight remains at the last known position, potentially highlighting empty space. While `resolveDomSteps()` filters invalid steps at tour start, DOM mutations during the tour (e.g. content loading, route-level changes) could orphan a step's target. Clear `targetRect.value = null` when the element is not found.
-
-### W-06: Inefficient translation function recreates object on every call
-**File:** `app/app.vue:8-14`
-```ts
-const t = (key: string) => {
-  const strings: Record<string, Record<string, string>> = {
-    routeLoading: { en: 'Loading page', de: 'Seite wird geladen' },
+const copy = computed(() => {
+  const isDe = locale.value === 'de'
+  return {
+    searchLabel: isDe ? 'Suchen' : 'Search',
+    placeholder: isDe ? 'Seiten, Projekte, Erfahrung durchsuchen...' : 'Search pages, projects, experience...',
+    description: isDe ? 'Durchsuche Portfolio-Seiten...' : 'Search across portfolio pages...',
+    pagesGroup: isDe ? 'Seiten' : 'Pages',
   }
-  return strings[key]?.[locale.value] ?? strings[key]?.en ?? key
-}
+})
 ```
-The `strings` object is reconstructed on every invocation. Move it outside the function as a module-level constant. Additionally, this local `t()` duplicates the i18n system — consider using `useI18n().t()` with proper translation keys instead.
+All user-facing strings are hardcoded ternaries instead of using `useI18n().t()` with keys from the locale bundles. This is inconsistent with the rest of the codebase (e.g. `CommandPalette.vue` uses `t()`) and makes adding languages harder. The previous phase review (W-02) flagged the same pattern in `error.vue`. Migrate to i18n keys in `i18n/locales/{en,de}/`.
 
 ## Info Findings
 
-### I-01: Hardcoded personal information in app config
-**File:** `app/app.config.ts:3-8`
-Name, email, LinkedIn URL, and SEO metadata are hardcoded. This is intentional for a personal portfolio site but should be documented as such. Consider moving to runtime config for easier deployment across environments.
+### IN-001: `as never` cast bypasses type checking on collection query options
+**File:** `app/composables/useContentSearchIndex.ts:50`
+```ts
+const opts = extraFields ? { extraFields } as never : undefined
+```
+The `as never` cast suppresses TypeScript checking on the options object passed to `queryCollectionSearchSections`. If the Nuxt Content API changes its options signature, this will fail silently at runtime. Use a proper type or the API's exported options type instead.
 
-### I-02: Hardcoded Calendly URL
-**File:** `app/components/layout/CalendlyButton.vue:5`
-`const CALENDLY_URL = 'https://calendly.com/mwa93'` is hardcoded. Acceptable for a personal site, but runtime config would allow environment-specific values.
+### IN-002: `kind` field accessed via ad-hoc type cast
+**File:** `app/composables/useContentSearchIndex.ts:155`
+```ts
+const isPersonal = (section as ContentSearchSection & { kind?: string }).kind === 'personal'
+```
+`ContentSearchSection` does not declare `kind`, but project sections may carry it as an extra field. The inline cast is fragile — if the field is renamed or typed differently, the check silently breaks. Consider adding `kind?: string` to `ContentSearchSection` or a dedicated `ProjectSearchSection` type.
 
-### I-03: No cache control headers on flags endpoint
-**File:** `server/api/flags.get.ts:15-21`
-The `/api/flags` endpoint returns feature flag values without `Cache-Control` headers. Since flags are evaluated server-side on every request, this adds latency. Consider short-lived caching (e.g. `max-age=60`) since flag values don't change per-request for anonymous users.
+### IN-003: `getNavigation` result type-asserted
+**File:** `app/components/layout/Navbar.vue:1`
+```ts
+const navigation = getNavigation('home') as Record<string, Navigation>
+```
+Type assertion on the return value of `getNavigation`. If the actual return type differs from `Record<string, Navigation>`, runtime errors may occur when iterating. Verify the actual return type of `getNavigation` and use it directly.
 
-### I-04: memoryStatus not cached from localStorage on first access
-**File:** `app/composables/useDiscoveryTour.ts:44-52`
-`isPersisted()` and `shouldShowInvite()` each call `readRawState()` which reads localStorage. On initial load, `memoryStatus.value` is `null`, causing repeated localStorage reads. Consider lazy-initializing `memoryStatus` from localStorage on first access to avoid redundant reads.
+### IN-004: Unsound type predicate in `projectMeta`
+**File:** `app/pages/cv.vue:197`
+```ts
+const parts = [project.date, project.milestone].filter(
+  (part, index, list): part is string => Boolean(part) && list.indexOf(part) === index,
+)
+```
+The type predicate `part is string` claims that `Boolean(part)` implies `part` is a string. This is unsound — `Boolean(42)` is `true` but `42` is not a string. If `date` or `milestone` is ever a non-string truthy value, `parts.join(' · ')` may produce unexpected output. Use `typeof part === 'string' && part.length > 0` instead.
 
-### I-05: Shell variable interpolation in Playwright webServer command
-**File:** `playwright.config.ts:50`
-`command: \`PORT=${PORT} node scripts/serve-static.mjs\`` uses shell interpolation. Works on macOS/Linux but may fail on Windows. Consider using `cross-env` or passing the port as a CLI argument for cross-platform compatibility.
+### IN-005: Command ID contains regex-special character `?`
+**File:** `app/components/layout/CommandPalette.vue:175`
+```ts
+buildHelpCommand('?'),
+```
+Creates a command with `id: 'help-?'` and `data-testid: 'command-help-?'`. The `?` character is special in CSS selectors and some test frameworks. While `data-testid` attributes handle it fine in Playwright, it may cause issues with CSS selector-based tests. Consider using `help-question` or `help-slash` instead.
+
+### IN-006: `hookOnce('page:loading:end')` promise may never resolve
+**File:** `app/router.options.ts:120`
+```ts
+nuxtApp.hooks.hookOnce('page:loading:end', () => { ... })
+```
+The returned Promise only resolves inside the `page:loading:end` hook callback. If this hook does not fire (e.g. navigation cancelled, instant load without transition), the scroll behavior Promise hangs indefinitely. The `page:loading:end` hook is reliable in Nuxt 3 for normal navigations, but a fallback timeout or immediate `doScroll()` call would be more defensive.
+
+### IN-007: Unnecessary optional chaining on always-defined computed
+**File:** `app/components/layout/ContentSearch.vue:139-140`
+```html
+:files="searchData?.files ?? []"
+:navigation="searchData?.navigation ?? []"
+```
+`searchData` is a `computed` that always returns an object — it is never `undefined` or `null`. The `?.` and `?? []` are redundant. Simplify to `:files="searchData.files"` and `:navigation="searchData.navigation"`.
+
+### IN-008: Hardcoded personal information in app config
+**File:** `app/app.config.ts:3-16`
+Name, email, LinkedIn URL, and SEO metadata are hardcoded. This is intentional for a personal portfolio site (consistent with the previous review's I-01), but runtime config would allow environment-specific values for staging/deployments.
 
 ## Positive Observations
 
-- **`app/utils/discoveryTour.ts`**: Excellent security practices — `parseTourState()` uses `hasOwnProperty` checks, allowlists keys, and prevents prototype pollution. Thoroughly tested in `tests/unit/discoveryTour.test.ts`.
-- **`app/components/tour/Overlay.vue`**: Strong accessibility implementation — focus trap, focus restoration, ARIA attributes, keyboard navigation, and reduced-motion support.
-- **`tests/unit/discoveryTour.test.ts`**: Comprehensive test coverage including security tests for prototype pollution and i18n parity checks.
-- **`app/composables/useDiscoveryTour.ts`**: Clean state management with proper readonly exposure and defensive localStorage handling.
-- **i18n bundles**: EN/DE parity is verified by automated tests.
+- **`app/pages/cv.vue`**: Excellent security practice in `safeHref()` (T-06-01) — enforces per-type URL scheme allowlist (`mailto:`, `tel:`, `https?://`) before rendering contact links. `target="_blank"` is always paired with `rel="noopener noreferrer"`.
+- **`app/components/experience/TimelineItem.vue`**: Logo `src` is validated to start with `/notion/` (D-07), preventing arbitrary external image injection. Dark-badge logo handling is well-documented.
+- **`app/router.options.ts`**: `findFragmentTarget()` handles hashbang (`#!`) format, URI decoding errors, and nested ID resolution with longest-match-first sorting. Reduced-motion preference is respected via `prefers-reduced-motion`.
+- **`i18n/locales/{en,de}/global.json`**: EN/DE key parity is exact — both files have identical key structures across all 60+ keys including nested `themes`, `command_palette`, and `errors` objects.
+- **`app/components/layout/Navbar.vue`**: Scroll listener uses `{ passive: true }` and is properly removed in `onUnmounted`. Initials fallback for avatar is robust.
