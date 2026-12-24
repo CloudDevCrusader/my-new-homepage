@@ -13,6 +13,7 @@ useHead(() => ({
   <div class="flex min-h-screen flex-col print:min-h-0">
     <div class="fixed left-3 top-2.5 z-[60] flex items-center gap-2 print:hidden">
       <SettingsThemePicker />
+      <LayoutContentSearch />
       <ClientOnly>
         <TourTrigger v-if="flags['discovery-tour']" />
       </ClientOnly>

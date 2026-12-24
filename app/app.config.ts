@@ -31,6 +31,12 @@ export default defineAppConfig({
         position: 'bottom-left',
       },
     },
+    modal: {
+      slots: {
+        overlay: 'z-[70]',
+        content: 'z-[75]',
+      },
+    },
     card: {
       defaultVariants: {
         variant: 'subtle',
