@@ -80,11 +80,10 @@ async function querySectionsWithFallback<T extends ContentSearchSection>(
  * sections (headline + content), keyed by their navigable id/path.
  */
 export function useContentSearchIndex() {
-  const locale = useLocale()
+  const { locale, t } = useI18n()
   const localePath = useLocalePath()
-  const { t } = useI18n()
 
-  const { data } = await useAsyncData(
+  const { data } = useAsyncData(
     () => `content-search-index-${locale.value}`,
     async () => {
       const safeLocale = locale.value === 'de' ? 'de' : 'en'
