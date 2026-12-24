@@ -32,6 +32,8 @@ const range = computed<string>(() => {
 
 const { t } = useI18n()
 
+const slug = computed(() => props.role.path.split('/').filter(Boolean).pop() ?? '')
+
 const kindLabel = computed<string>(() => {
   const kind = props.role.kind
   if (!kind)
@@ -45,7 +47,10 @@ const kindLabel = computed<string>(() => {
 </script>
 
 <template>
-  <article>
+  <article
+    :id="!compact && slug ? slug : undefined"
+    class="scroll-mt-24"
+  >
     <UCard
       variant="subtle"
       class="transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-elevated hover:shadow-md hover:shadow-primary/5"

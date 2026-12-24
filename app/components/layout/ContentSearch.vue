@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import type { Collections, ContentNavigationItem } from '@nuxt/content'
+import Fuse from 'fuse.js'
+
+const RESULT_LIMIT = 42
+const FUSE_THRESHOLD = 0.2
 
 interface SearchSection {
   id: string
@@ -35,6 +39,11 @@ const copy = computed(() => {
 
 function basePathOf(id: string): string {
   return id.split('#')[0] ?? id
+}
+
+function withHashbang(path: string, hash?: string): string {
+  const cleanHash = hash?.replace(/^!?/, '')
+  return cleanHash ? `${path}#!${cleanHash}` : path
 }
 
 function flattenLeafNav(items: ContentNavigationItem[], validPaths: Set<string>): ContentNavigationItem[] {
@@ -122,6 +131,13 @@ const { data: searchData } = await useAsyncData(
     ])
 
     const contentBasePaths = new Set(contentSections.map(section => basePathOf(section.id)))
+    const mappedContentSections: SearchSection[] = contentSections.map((section) => {
+      const [rawPath, hash] = section.id.split('#')
+      return {
+        ...section,
+        id: withHashbang(rawPath ?? section.id, hash),
+      }
+    })
     const pagesNav: ContentNavigationItem[] = [
       ...flattenLeafNav(contentNav, contentBasePaths),
       {
@@ -136,7 +152,7 @@ const { data: searchData } = await useAsyncData(
         const [, hash] = section.id.split('#')
         const anchor = hash ? `${prefix}-${hash}` : prefix
         return {
-          id: `${cvPath}#${anchor}`,
+          id: withHashbang(cvPath, anchor),
           title: section.title,
           titles: [cvLabel, ...section.titles],
           level: Math.max(2, section.level + 1),
@@ -180,7 +196,7 @@ const { data: searchData } = await useAsyncData(
       }
 
       return {
-        id: hash ? `${targetPath}#${hash}` : targetPath,
+        id: withHashbang(targetPath, hash),
         title: section.title,
         titles: section.titles,
         level: section.level,
@@ -193,7 +209,7 @@ const { data: searchData } = await useAsyncData(
       const slug = (rawPath ?? '').replace(/^\/experience\//, '')
       const anchor = hash ? `${slug}-${hash}` : slug
       return {
-        id: `${experiencePath}#${anchor}`,
+        id: withHashbang(experiencePath, anchor),
         title: section.title,
         titles: section.titles,
         level: section.level,
@@ -240,7 +256,7 @@ const { data: searchData } = await useAsyncData(
     }
 
     const files: SearchSection[] = [
-      ...contentSections,
+      ...mappedContentSections,
       ...cvSections,
       ...mappedProjects,
       ...mappedExperience,
@@ -250,6 +266,74 @@ const { data: searchData } = await useAsyncData(
   },
   { watch: [locale] },
 )
+
+const fuseInstance = computed(() =>
+  new Fuse(searchData.value?.files ?? [], {
+    keys: ['title', 'content'],
+    includeScore: true,
+    ignoreLocation: true,
+    threshold: FUSE_THRESHOLD,
+  }),
+)
+
+const searchStats = computed(() => {
+  const totalCount = searchData.value?.files.length ?? 0
+  const query = searchTerm.value.trim()
+  if (!query) {
+    return {
+      isSearching: false,
+      hitCount: 0,
+      totalCount,
+      hitSharePercent: 0,
+      topMatchPercent: null as number | null,
+      scoresById: new Map<string, number>(),
+    }
+  }
+
+  const results = fuseInstance.value.search(query)
+  const hitCount = results.length
+  const limited = results.slice(0, RESULT_LIMIT)
+  const scoresById = new Map<string, number>()
+
+  for (const res of limited) {
+    const percent = Math.max(1, Math.min(100, Math.round((1 - (res.score ?? 0)) * 100)))
+    scoresById.set(res.item.id, percent)
+  }
+
+  const hitSharePercent = totalCount > 0 ? Math.round((hitCount / totalCount) * 100) : 0
+  const topMatchPercent = limited.length > 0 ? (scoresById.get(limited[0]!.item.id) ?? null) : null
+
+  return {
+    isSearching: true,
+    hitCount,
+    totalCount,
+    hitSharePercent,
+    topMatchPercent,
+    scoresById,
+  }
+})
+
+const statsLabel = computed(() => {
+  const { isSearching, hitCount, totalCount, hitSharePercent } = searchStats.value
+  const isDe = locale.value === 'de'
+  if (isSearching) {
+    return isDe
+      ? `${hitCount} / ${totalCount} Treffer (${hitSharePercent}%)`
+      : `${hitCount} / ${totalCount} results (${hitSharePercent}%)`
+  }
+  return isDe
+    ? `${totalCount} durchsuchbare Abschnitte`
+    : `${totalCount} indexed sections`
+})
+
+const bestMatchLabel = computed(() => {
+  const top = searchStats.value.topMatchPercent
+  if (top === null)
+    return ''
+  return locale.value === 'de'
+    ? `Bester Treffer: ${top}%`
+    : `Best match: ${top}%`
+})
 </script>
 
 <template>
@@ -268,11 +352,56 @@ const { data: searchData } = await useAsyncData(
       v-model:search-term="searchTerm"
       :files="searchData?.files ?? []"
       :navigation="searchData?.navigation ?? []"
-      :fuse="{ resultLimit: 42, fuseOptions: { threshold: 0.2 } }"
+      :fuse="{ resultLimit: RESULT_LIMIT, fuseOptions: { threshold: FUSE_THRESHOLD, ignoreLocation: true } }"
       :color-mode="false"
       :title="copy.searchLabel"
       :description="copy.description"
       :placeholder="copy.placeholder"
-    />
+    >
+      <template #item-trailing="{ item }">
+        <UBadge
+          v-if="searchStats.isSearching && typeof item.to === 'string' && searchStats.scoresById.has(item.to)"
+          :label="`${searchStats.scoresById.get(item.to)}%`"
+          color="primary"
+          variant="subtle"
+          size="xs"
+          data-testid="search-item-score"
+          class="font-mono tabular-nums"
+        />
+      </template>
+
+      <template #footer>
+        <div
+          data-testid="search-results-summary"
+          class="flex w-full items-center justify-between gap-3 px-2 py-1 text-xs text-muted"
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            <UBadge
+              :label="statsLabel"
+              :color="searchStats.isSearching ? 'primary' : 'neutral'"
+              variant="subtle"
+              size="xs"
+              class="font-mono tabular-nums"
+            />
+            <span
+              v-if="searchStats.isSearching && bestMatchLabel"
+              class="font-mono tabular-nums text-toned"
+            >
+              {{ bestMatchLabel }}
+            </span>
+          </div>
+          <div class="hidden items-center gap-1 sm:flex">
+            <UKbd
+              value="meta"
+              size="sm"
+            />
+            <UKbd
+              value="k"
+              size="sm"
+            />
+          </div>
+        </div>
+      </template>
+    </UContentSearch>
   </ClientOnly>
 </template>

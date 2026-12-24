@@ -397,7 +397,8 @@ function onDownloadCv() {
       <!-- Skills -->
       <section
         v-if="filteredSkillsDocs.length"
-        class="cv-section flex flex-col gap-3"
+        id="skills"
+        class="cv-section flex scroll-mt-24 flex-col gap-3"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.skills') }}
@@ -414,7 +415,8 @@ function onDownloadCv() {
       <!-- Education -->
       <section
         v-if="educationDocs.length"
-        class="cv-section flex flex-col gap-3"
+        id="education"
+        class="cv-section flex scroll-mt-24 flex-col gap-3"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.education') }}
@@ -433,7 +435,8 @@ function onDownloadCv() {
       <!-- Certifications -->
       <section
         v-if="certificationDocs.length"
-        class="cv-section flex flex-col gap-3"
+        id="certifications"
+        class="cv-section flex scroll-mt-24 flex-col gap-3"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.certifications') }}
