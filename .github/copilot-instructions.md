@@ -8,8 +8,9 @@ repository root (`package.json`, `nuxt.config.ts`, `app/`, `content/`,
 
 - The root application is a Nuxt 4 portfolio derived from the Canvas template
   (Nuxt UI, Nuxt Content, Nuxt i18n with `en`/`de`, Nuxt Image, Nuxt SEO, and
-  a Resend contact form). It is deployed as a static `nuxt generate` build to
-  Vercel with Root Directory `.` (repository root / empty).
+  a Resend contact form). CI builds it with `nuxt build` using Root Directory
+  `.` (repository root / empty) and deploys archived Vercel output; CI also
+  runs `nuxt generate` for static validation.
 - `notion-export/` at the repository root contains the offline Notion export
   source of truth. Keep it untouched.
 - `my-canvas/` is an untouched local upstream reference copy of the Canvas
@@ -50,7 +51,8 @@ pnpm preview
 ```
 
 CI (`.github/workflows/deploy.yml`) runs `pnpm lint`, `pnpm typecheck`,
-`pnpm test`, `pnpm generate`, `pnpm test:e2e`, and deploys to Vercel.
+`pnpm test`, and `pnpm generate`, then deploys to Vercel according to the
+branch/tag trigger rules.
 
 ## Portfolio architecture
 

@@ -244,15 +244,19 @@ Copy `.env.example` to `.env` for local development. All variables are optional 
 
 This repository supports two parallel deployment targets: **Vercel** (production full-stack hosting provisioned via Pulumi) and **GitHub Pages** (zero-cost static mirror).
 
-### 1. Pulumi + Vercel (Production — `.github/workflows/deploy.yml`)
+### 1. Pulumi + Vercel (Dev/Preview and Production — `.github/workflows/deploy.yml`)
 
 1. **`pulumi` job:** Caches and installs scoped dependencies from root `pnpm-lock.yaml` (`pnpm install --frozen-lockfile --filter infrastructure... --ignore-scripts`), runs `pnpm --filter infrastructure typecheck` and `pnpm --filter infrastructure test:unit`, runs `pulumi preview` (commenting on same-repo PRs) and `pulumi up` on `main`, and exports `vercel-org-id` (`vercelTeamId`) and `vercel-project-id` (`projectId`) as job outputs.
-2. **`verify-and-deploy` job** *(depends on `pulumi`)*: Installs root dependencies (`pnpm install --frozen-lockfile && pnpm rebuild better-sqlite3`), runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm generate`, and `pnpm test:e2e`, decrypts `vercel:apiToken` securely from Pulumi stack config (masked via `::add-mask::`), and deploys a Vercel Preview on same-repo PRs or Production on `main` using the Pulumi-exported `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
+2. **`verify-and-deploy` job** *(depends on `pulumi`)*: Installs root dependencies (`pnpm install --frozen-lockfile && pnpm rebuild better-sqlite3`), runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm generate`, decrypts `vercel:apiToken` securely from Pulumi stack config (masked via `::add-mask::`), and deploys using the Pulumi-exported `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`:
+   - Pushes to `main` and same-repo PRs → Vercel Preview/dev.
+   - `v*` tags (for example `v1.0.0`) → Vercel Production.
+
+   `vercel.json` disables automatic Git deployments, so a `main` push cannot promote production. Deployments use Node 26 and archived prebuilt output to include the complete Nuxt/Nitro function.
 
 - **Root Directory:** `.` (repository root)
 - **Install Command:** `pnpm install && pnpm rebuild better-sqlite3`
-- **Build Command:** `pnpm generate`
-- **Output Directory:** `.output/public`
+- **Build Command:** `pnpm build` (`nuxt build`)
+- **Output Directory:** `None` (Vercel Nuxt/Nitro build output)
 - **GitHub Actions secrets:** `PULUMI_ACCESS_TOKEN` *(sole required secret — Vercel Org ID, Project ID, and encrypted API token are sourced from Pulumi)*
 - **Optional Vercel runtime env vars:** Set `NUXT_PRIVATE_RESEND_API_KEY` (and optional `NUXT_CONTACT_TO` / `NUXT_CONTACT_FROM`) and `NUXT_PRIVATE_AI_API_KEY` (and optional `NUXT_PRIVATE_AI_PROVIDER` / `NUXT_PRIVATE_AI_MODEL`) in the Vercel project environment to activate `/api/emails/send` and `/api/assistant`.
 
