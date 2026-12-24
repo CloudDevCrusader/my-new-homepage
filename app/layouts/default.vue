@@ -14,7 +14,7 @@ useHead(() => ({
     <div class="fixed left-3 top-2.5 z-[60] flex items-center gap-2 print:hidden">
       <SettingsThemePicker />
       <LayoutContentSearch />
-      <CommandPalette />
+      <LayoutCommandPalette />
       <ClientOnly>
         <TourTrigger v-if="flags['discovery-tour']" />
       </ClientOnly>

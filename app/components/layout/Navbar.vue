@@ -57,7 +57,7 @@ function isActive(to: string) {
 <template>
   <div class="my-2 flex w-max max-w-full items-center justify-center px-2 pb-[env(safe-area-inset-bottom)] sm:px-3 sm:pb-0">
     <header
-      class="nav-shell group/nav relative max-w-full rounded-full border transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none"
+      class="nav-shell group/nav relative flex max-w-full items-center rounded-full border transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none"
       :class="isScrolled
         ? 'border-accented/90 bg-default/90 shadow-xl shadow-black/25 backdrop-blur-xl'
         : 'border-default/80 bg-default/75 shadow-lg shadow-black/15 backdrop-blur-xl'"
@@ -140,7 +140,7 @@ function isActive(to: string) {
             :class="isActive(item.to) ? 'nav-icon-active text-primary' : undefined"
             aria-hidden="true"
           />
-          <span class="hidden text-xs font-medium md:inline">
+          <span class="hidden text-xs font-medium lg:inline">
             {{ t(`navigation.${item.key}`) }}
           </span>
           <span
