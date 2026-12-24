@@ -67,12 +67,12 @@ test.describe('Client error toasts, fatal reload recovery, and page transitions'
     diagnostics.assertClean('404 error page')
   })
 
-  test('SPA route navigation between /en and /en/works completes smoothly without runtime errors', async ({ page }) => {
+  test('SPA route navigation between /en and /en/experience completes smoothly without runtime errors', async ({ page }) => {
     const diagnostics = attachPageDiagnostics(page)
 
     await page.goto('/en', { waitUntil: 'networkidle' })
-    await page.locator('nav[aria-label="Primary"] a#works').click()
-    await expect(page).toHaveURL(/\/en\/works\/?$/)
+    await page.locator('nav[aria-label="Primary"] a#experience').click()
+    await expect(page).toHaveURL(/\/en\/experience\/?$/)
     await expect(page.locator('h1')).toBeVisible()
 
     diagnostics.assertClean('page transition navigation')

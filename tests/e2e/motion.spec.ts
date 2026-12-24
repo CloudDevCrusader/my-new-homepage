@@ -132,7 +132,7 @@ test.describe('accessible interactive states (ANIM-02)', () => {
     // Prime keyboard modality so the subsequent programmatic focus matches :focus-visible.
     await page.keyboard.press('Tab')
 
-    const navLink = page.locator('nav[aria-label="Primary"] a#works')
+    const navLink = page.locator('nav[aria-label="Primary"] a#experience')
     await navLink.focus()
     const navRing = await outlineOf(navLink)
     expect(navRing.width, 'nav link outline width').toBe('2px')
@@ -214,7 +214,9 @@ test.describe('accessible interactive states (ANIM-02)', () => {
     test.skip(testInfo.project.name === 'mobile', 'hover utilities are gated behind (hover: hover); the mobile project emulates touch')
 
     await page.goto('/en/works', { waitUntil: 'networkidle' })
-    const link = page.locator('nav[aria-label="Primary"] a#writing')
+    // On /en/works the Experience item is the active section; hover an inactive
+    // item (About) so the hover colour/background utilities actually apply.
+    const link = page.locator('nav[aria-label="Primary"] a#about')
 
     const geometry = () => link.evaluate((el) => {
       const rect = el.getBoundingClientRect()
@@ -407,7 +409,9 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     test.skip(testInfo.project.name === 'no-js', 'requires JavaScript')
 
     await page.goto('/en/works', { waitUntil: 'networkidle' })
-    const link = page.locator('nav[aria-label="Primary"] a#works')
+    // On /en/works the Experience item is the active section; hover an inactive
+    // item (About) so the hover utilities are exercised.
+    const link = page.locator('nav[aria-label="Primary"] a#about')
 
     const geometry = () => link.evaluate((el) => {
       const rect = el.getBoundingClientRect()
@@ -520,8 +524,8 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
       await page.goto('/en/works')
     }
     else {
-      await page.locator('nav[aria-label="Primary"] a#works').click()
-      await expect(page).toHaveURL(/\/en\/works$/)
+      await page.locator('nav[aria-label="Primary"] a#experience').click()
+      await expect(page).toHaveURL(/\/en\/experience$/)
     }
     await expect(page.locator('h1')).toBeVisible()
     await expect(mask).toHaveCSS('opacity', '0')
@@ -572,10 +576,10 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     )
     expect(slowMaskShows, 'slow navigation must toggle the route mask visible at least once').toBeGreaterThanOrEqual(1)
 
-    // Warm/prefetch /en/works before measuring so the fast navigation check does
+    // Warm/prefetch /en/contact before measuring so the fast navigation check does
     // not flake on cold payload/chunk fetches under CI load.
-    const worksLink = page.locator('nav a[href="/en/works"]').first()
-    await worksLink.hover()
+    const contactLink = page.locator('nav a[href="/en/contact"]').first()
+    await contactLink.hover()
     await page.waitForLoadState('networkidle')
 
     // A fast subsequent navigation must not flash the route mask at all.
@@ -583,8 +587,8 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
       const anyWindow = window as unknown as { __maskShowCount?: number }
       anyWindow.__maskShowCount = 0
     })
-    await worksLink.click()
-    await page.waitForURL(/\/en\/works\/?$/, { timeout: 5_000 })
+    await contactLink.click()
+    await page.waitForURL(/\/en\/contact\/?$/, { timeout: 5_000 })
     await page.waitForTimeout(250)
     const fastMaskShows = await page.evaluate(
       () => (window as unknown as { __maskShowCount?: number }).__maskShowCount ?? 0,

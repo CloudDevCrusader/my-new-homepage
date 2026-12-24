@@ -19,10 +19,10 @@ test.describe('Root redirect, primary SPA navigation & responsive chrome', () =>
       ;(window as unknown as { __spaSession?: string }).__spaSession = 'alive'
     })
 
+    // The primary navbar currently exposes five items (home, experience, about,
+    // cv, contact); works/writing catalogs live under the Experience section.
     const steps: Array<{ id: string, urlRe: RegExp, headingRe: RegExp }> = [
       { id: 'experience', urlRe: /\/en\/experience\/?$/, headingRe: /Experience/i },
-      { id: 'works', urlRe: /\/en\/works\/?$/, headingRe: /Works/i },
-      { id: 'writing', urlRe: /\/en\/writing\/?$/, headingRe: /Writing/i },
       { id: 'about', urlRe: /\/en\/about\/?$/, headingRe: /About/i },
       { id: 'cv', urlRe: /\/en\/cv\/?$/, headingRe: /Markus Wagner/i },
       { id: 'contact', urlRe: /\/en\/contact\/?$/, headingRe: /Contact/i },
@@ -49,15 +49,17 @@ test.describe('Root redirect, primary SPA navigation & responsive chrome', () =>
   })
 
   test('nested project and writing detail pages keep parent navbar section highlighted', async ({ page }) => {
+    // Navbar.vue marks the Experience item active for /works/* and /writing/*
+    // routes (the catalogs live under the Experience section).
     await page.goto('/en/works/apollo-kpi-dashboard', { waitUntil: 'networkidle' })
-    await expect(page.locator('nav[aria-label="Primary"] a#works')).toHaveAttribute('aria-current', 'page')
-    await expect(page.locator('nav[aria-label="Primary"] a#works')).toHaveClass(/text-highlighted/)
-    await expect(page.locator('nav[aria-label="Primary"] a#writing')).not.toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav[aria-label="Primary"] a#experience')).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav[aria-label="Primary"] a#experience')).toHaveClass(/text-highlighted/)
+    await expect(page.locator('nav[aria-label="Primary"] a#about')).not.toHaveAttribute('aria-current', 'page')
 
     await page.goto('/en/writing/riddle-rush', { waitUntil: 'networkidle' })
-    await expect(page.locator('nav[aria-label="Primary"] a#writing')).toHaveAttribute('aria-current', 'page')
-    await expect(page.locator('nav[aria-label="Primary"] a#writing')).toHaveClass(/text-highlighted/)
-    await expect(page.locator('nav[aria-label="Primary"] a#works')).not.toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav[aria-label="Primary"] a#experience')).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('nav[aria-label="Primary"] a#experience')).toHaveClass(/text-highlighted/)
+    await expect(page.locator('nav[aria-label="Primary"] a#about')).not.toHaveAttribute('aria-current', 'page')
   })
 
   test('navbar placement adapts to viewport and never blocks top-right language toggle clicks', async ({ page }, testInfo) => {

@@ -18,9 +18,11 @@ test.describe('Portfolio tag filtering and per-page SEO metadata', () => {
     await expect(b2bButton).toHaveAttribute('aria-pressed', 'true')
     await expect(allButton).toHaveAttribute('aria-pressed', 'false')
 
+    // The list-fade leave transition keeps leaving cards in the DOM for ~220ms;
+    // poll until the filtered count settles instead of reading it immediately.
+    await expect.poll(() => cards.count()).toBeLessThan(initialCount)
     const filteredCount = await cards.count()
     expect(filteredCount).toBeGreaterThan(0)
-    expect(filteredCount).toBeLessThan(initialCount)
 
     // Clicking the active tag again toggles back to All.
     await b2bButton.click()
@@ -66,29 +68,31 @@ test.describe('Portfolio tag filtering and per-page SEO metadata', () => {
     await expect(avatar.locator('img')).toBeVisible()
 
     const homeLink = page.locator('nav[aria-label="Primary"] a#home')
-    const worksLink = page.locator('nav[aria-label="Primary"] a#works')
+    const experienceLink = page.locator('nav[aria-label="Primary"] a#experience')
 
     await expect(homeLink).toHaveAttribute('aria-current', 'page')
+    // Tailwind v4's motion-safe:scale-[1.07] sets the standalone `scale` CSS
+    // property, not `transform`.
     const homeStyle = await homeLink.evaluate((el) => {
       const s = getComputedStyle(el)
-      return { transform: s.transform, boxShadow: s.boxShadow }
+      return { scale: s.scale, boxShadow: s.boxShadow }
     })
     expect(homeStyle.boxShadow).not.toBe('none')
-    expect(homeStyle.transform).not.toBe('none')
+    expect(homeStyle.scale).not.toBe('none')
 
-    const inactiveStyle = await worksLink.evaluate(el => getComputedStyle(el).transform)
+    const inactiveStyle = await experienceLink.evaluate(el => getComputedStyle(el).scale)
     expect(inactiveStyle).toBe('none')
 
     // Navigating shifts glow and zoom to the new active route while keeping the avatar visible.
-    await worksLink.click()
-    await expect(page).toHaveURL(/\/en\/works\/?$/)
+    await experienceLink.click()
+    await expect(page).toHaveURL(/\/en\/experience\/?$/)
     await expect(avatar).toBeVisible()
-    await expect(worksLink).toHaveAttribute('aria-current', 'page')
-    const activeWorksStyle = await worksLink.evaluate((el) => {
+    await expect(experienceLink).toHaveAttribute('aria-current', 'page')
+    const activeExperienceStyle = await experienceLink.evaluate((el) => {
       const s = getComputedStyle(el)
-      return { transform: s.transform, boxShadow: s.boxShadow }
+      return { scale: s.scale, boxShadow: s.boxShadow }
     })
-    expect(activeWorksStyle.boxShadow).not.toBe('none')
-    expect(activeWorksStyle.transform).not.toBe('none')
+    expect(activeExperienceStyle.boxShadow).not.toBe('none')
+    expect(activeExperienceStyle.scale).not.toBe('none')
   })
 })

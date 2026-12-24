@@ -91,9 +91,9 @@ test.describe('Image lightbox & thumbnail optimization', () => {
   test('home and about profile pictures serve small thumbnails and open full-resolution original', async ({ page }) => {
     const diagnostics = attachPageDiagnostics(page)
 
-    // Home hero avatar
+    // Home hero avatar: the page's only zoomable-image trigger wraps it.
     await page.goto('/en', { waitUntil: 'networkidle' })
-    const homeAvatar = page.locator('img[alt="Markus Wagner Profile Picture"]')
+    const homeAvatar = page.getByTestId('zoomable-image-trigger').locator('img')
     await expect(homeAvatar).toBeVisible()
     await waitForImgLoaded(homeAvatar)
 

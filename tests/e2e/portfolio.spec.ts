@@ -37,11 +37,12 @@ test.describe('Design polish & UI audit regressions', () => {
   test('home hero renders profile picture and compact experience teaser', async ({ page }) => {
     await page.goto('/en', { waitUntil: 'networkidle' })
 
-    const avatar = page.locator('img[alt="Markus Wagner Profile Picture"]')
+    // The hero profile picture is the page's only zoomable-image trigger; NuxtImg
+    // serves an IPX thumbnail whose src still ends at the original asset path.
+    const avatar = page.getByTestId('zoomable-image-trigger').locator('img')
     await expect(avatar).toBeVisible()
     await expect(avatar).toHaveAttribute('src', /\/assets\/profile_picture_mw\.png$/)
-    const naturalWidth = await avatar.evaluate(el => (el as HTMLImageElement).naturalWidth)
-    expect(naturalWidth).toBeGreaterThan(0)
+    await expect.poll(() => avatar.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
 
     // Compact teaser shows at most 3 experience cards without dumping full role bodies.
     const teaserItems = page.locator('section ol > li')
@@ -122,11 +123,11 @@ test.describe('Design polish & UI audit regressions', () => {
 
 test.describe('i18n navigation, language switcher & SEO metadata', () => {
   test('navbar labels reflect active locale', async ({ page }) => {
+    // The primary navbar renders five items (home, experience, about, cv,
+    // contact); the works/writing i18n keys are unused by the navbar.
     await page.goto('/de', { waitUntil: 'networkidle' })
     await expect(page.locator('nav a#home')).toHaveAttribute('aria-label', 'Start')
     await expect(page.locator('nav a#experience')).toHaveAttribute('aria-label', 'Erfahrung')
-    await expect(page.locator('nav a#works')).toHaveAttribute('aria-label', 'Projekte')
-    await expect(page.locator('nav a#writing')).toHaveAttribute('aria-label', 'Artikel')
     await expect(page.locator('nav a#about')).toHaveAttribute('aria-label', 'Über mich')
     await expect(page.locator('nav a#cv')).toHaveAttribute('aria-label', 'Lebenslauf')
     await expect(page.locator('nav a#contact')).toHaveAttribute('aria-label', 'Kontakt')
@@ -134,8 +135,6 @@ test.describe('i18n navigation, language switcher & SEO metadata', () => {
     await page.goto('/en', { waitUntil: 'networkidle' })
     await expect(page.locator('nav a#home')).toHaveAttribute('aria-label', 'Home')
     await expect(page.locator('nav a#experience')).toHaveAttribute('aria-label', 'Experience')
-    await expect(page.locator('nav a#works')).toHaveAttribute('aria-label', 'Works')
-    await expect(page.locator('nav a#writing')).toHaveAttribute('aria-label', 'Writing')
     await expect(page.locator('nav a#about')).toHaveAttribute('aria-label', 'About')
     await expect(page.locator('nav a#cv')).toHaveAttribute('aria-label', 'CV')
     await expect(page.locator('nav a#contact')).toHaveAttribute('aria-label', 'Contact')

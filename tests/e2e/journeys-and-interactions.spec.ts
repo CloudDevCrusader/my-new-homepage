@@ -31,6 +31,9 @@ test.describe('End-to-end user content journeys', () => {
     await expect(page).toHaveURL(/\/en\/experience\/?$/)
 
     const fullTimelineItems = page.locator('section.portfolio-shell ol > li')
+    // SPA navigation renders asynchronously after the URL changes; wait for the
+    // timeline to appear before counting (plain .count() does not auto-retry).
+    await expect(fullTimelineItems.first()).toBeVisible()
     const roleCount = await fullTimelineItems.count()
     expect(roleCount, 'Full experience timeline has more roles than 3-item home teaser').toBeGreaterThan(3)
     await expect(fullTimelineItems.first().locator('.portfolio-prose')).toBeVisible()
@@ -70,7 +73,8 @@ test.describe('End-to-end user content journeys', () => {
     await expect(externalLink).toHaveAttribute('target', '_blank')
     await expect(externalLink).toHaveAttribute('rel', /noopener/)
 
-    const backToWorks = page.locator('article a[href="/en/works"]')
+    // The breadcrumb and the back button both link to /en/works; take the first.
+    const backToWorks = page.locator('article a[href="/en/works"]').first()
     await expect(backToWorks).toBeVisible()
     await backToWorks.click()
     await expect(page).toHaveURL(/\/en\/works\/?$/)
@@ -98,7 +102,8 @@ test.describe('End-to-end user content journeys', () => {
     await expect(page).toHaveURL(new RegExp(`/en/writing/${target.slug}/?$`))
     await expect(page.locator('h1')).toContainText(target.title)
 
-    const backToWriting = page.locator('article a[href="/en/writing"]')
+    // The breadcrumb and the back button both link to /en/writing; take the first.
+    const backToWriting = page.locator('article a[href="/en/writing"]').first()
     await expect(backToWriting).toBeVisible()
     await backToWriting.click()
     await expect(page).toHaveURL(/\/en\/writing\/?$/)
