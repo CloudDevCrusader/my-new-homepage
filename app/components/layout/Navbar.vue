@@ -8,6 +8,8 @@ const { profile, global: globalConfig } = useAppConfig()
 
 const rawPictureSrc = computed(() => profile.picture?.trim() || '')
 
+const commandPaletteOpen = useState<boolean>('command-palette-open')
+
 const initials = computed(() =>
   (profile.name || 'MW')
     .split(/\s+/)
@@ -148,6 +150,20 @@ function isActive(to: string) {
           />
         </NuxtLink>
       </nav>
+
+      <UButton
+        data-testid="navbar-command-palette"
+        type="button"
+        color="neutral"
+        variant="subtle"
+        size="sm"
+        square
+        icon="lucide:search"
+        :aria-label="t('global.command')"
+        :title="t('global.command')"
+        class="backdrop-blur-xl transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none"
+        @click="commandPaletteOpen = true"
+      />
     </header>
   </div>
 </template>

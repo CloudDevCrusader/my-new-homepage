@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import type { LocaleObject } from 'vue-i18n'
+import type { ContentSearchSection } from '~/composables/useContentSearchIndex'
 import type { PortfolioTheme } from '~/utils/themes'
-import { computed, nextTick, onMounted, onUnmounted, ref, unref } from 'vue'
+import Fuse from 'fuse.js'
+import { computed, nextTick, onMounted, onUnmounted, ref, unref, watch } from 'vue'
 
 const { t, locale: currentLocale, locales: rawLocales, setLocaleCookie } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const { startTour } = useDiscoveryTour()
 const { themes, activeTheme, setTheme } = usePortfolioTheme()
+const toast = useToast()
 
 const flags = await useFeatureFlags()
+const { files: pageFiles } = useContentSearchIndex()
 
 const locales = computed(() => unref(rawLocales))
 
-const open = ref(false)
+// Shared open state so the navbar trigger and the top-left trigger control
+// the same palette modal.
+const open = useState<boolean>('command-palette-open', () => false)
 const query = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
 
@@ -27,6 +33,14 @@ function closePalette() {
   open.value = false
   query.value = ''
 }
+
+watch(open, (isOpen) => {
+  if (isOpen) {
+    nextTick(() => {
+      inputRef.value?.focus()
+    })
+  }
+})
 
 function onKeydown(event: KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -53,6 +67,24 @@ interface Command {
   disabled?: boolean
   active?: boolean
   run: () => void
+}
+
+function buildHelpCommand(alias: string): Command {
+  return {
+    id: `help-${alias}`,
+    label: `/${alias}`,
+    hint: t('command_palette.help_hint'),
+    icon: 'lucide:help-circle',
+    run: () => {
+      toast.add({
+        title: t('command_palette.help_title'),
+        description: t('command_palette.help_description'),
+        timeout: 5000,
+        icon: 'lucide:help-circle',
+      })
+      closePalette()
+    },
+  }
 }
 
 function buildTourCommand(): Command {
@@ -104,22 +136,70 @@ function buildLocaleCommand(locale: LocaleObject): Command {
   }
 }
 
-const commands = computed<Command[]>(() => [
+function pageIcon(id: string): string {
+  if (id.includes('/cv')) return 'lucide:file-text'
+  if (id.includes('/works/')) return 'lucide:briefcase'
+  if (id.includes('/writing/')) return 'lucide:pen-line'
+  if (id.includes('/experience')) return 'lucide:history'
+  return 'lucide:file-text'
+}
+
+function buildPageCommand(page: ContentSearchSection): Command {
+  return {
+    id: `page-${page.id}`,
+    label: page.title,
+    hint: page.titles.length ? page.titles.join(' › ') : page.id,
+    icon: pageIcon(page.id),
+    run: () => {
+      navigateTo(page.id)
+      closePalette()
+    },
+  }
+}
+
+const staticCommands = computed<Command[]>(() => [
+  buildHelpCommand('help'),
+  buildHelpCommand('?'),
   buildTourCommand(),
   ...themes.map(buildThemeCommand),
   ...locales.value.map(buildLocaleCommand),
 ])
 
-const filteredCommands = computed(() => {
+const fuseInstance = computed(() =>
+  new Fuse(pageFiles.value, {
+    keys: ['title', 'content'],
+    includeScore: true,
+    ignoreLocation: true,
+    threshold: 0.25,
+  }),
+)
+
+const pageCommands = computed<Command[]>(() => {
+  const q = query.value.trim()
+  if (!q) {
+    return []
+  }
+  return fuseInstance.value.search(q).map(result => buildPageCommand(result.item))
+})
+
+const filteredStatic = computed(() => {
   const q = query.value.trim().toLowerCase()
   if (!q) {
-    return commands.value
+    return staticCommands.value
   }
-  return commands.value.filter(
+  return staticCommands.value.filter(
     command =>
       command.label.toLowerCase().includes(q)
       || command.hint?.toLowerCase().includes(q),
   )
+})
+
+const filteredCommands = computed<Command[]>(() => {
+  const q = query.value.trim()
+  if (!q) {
+    return filteredStatic.value
+  }
+  return [...filteredStatic.value, ...pageCommands.value]
 })
 </script>
 

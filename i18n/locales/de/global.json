@@ -54,6 +54,7 @@
   "lightbox_description": "Bild in voller Auflösung. Escape drücken oder Schließen klicken zum Beenden.",
   "theme_open": "Design wechseln",
   "theme_label": "Design",
+  "pages_group": "Seiten",
   "themes": {
     "dracula": "Dracula",
     "catppuccin-mocha": "Catppuccin Mocha",
@@ -69,7 +70,10 @@
     "theme_active": "Aktives Design",
     "language": "Sprache wechseln",
     "language_hint": "Webseiten-Sprache wechseln",
-    "language_active": "Aktive Sprache"
+    "language_active": "Aktive Sprache",
+    "help_hint": "Tastenkürzel und Nutzung",
+    "help_title": "Befehlspalette",
+    "help_description": "Drücken Sie Cmd/Ctrl+K zum Öffnen. Tippen Sie, um Befehle und Seiten zu durchsuchen. Klicken Sie auf ein Ergebnis, um es auszuführen."
   },
   "errors": {
     "title": "Etwas ist schiefgelaufen",

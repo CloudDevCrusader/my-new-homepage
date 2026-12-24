@@ -54,6 +54,7 @@
   "lightbox_description": "Viewing full-resolution image. Press Escape or click the close button to exit.",
   "theme_open": "Switch theme",
   "theme_label": "Theme",
+  "pages_group": "Pages",
   "themes": {
     "dracula": "Dracula",
     "catppuccin-mocha": "Catppuccin Mocha",
@@ -69,7 +70,10 @@
     "theme_active": "Active theme",
     "language": "Change language",
     "language_hint": "Switch the site language",
-    "language_active": "Active language"
+    "language_active": "Active language",
+    "help_hint": "Keyboard shortcuts and usage",
+    "help_title": "Command palette",
+    "help_description": "Press Cmd/Ctrl+K to open. Type to search commands and pages. Click a result to run it."
   },
   "errors": {
     "title": "Something went wrong",
