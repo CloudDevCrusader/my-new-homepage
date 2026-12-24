@@ -176,9 +176,8 @@ jobs:
           VERCEL_PROJECT_ID: ${{ needs.pulumi.outputs.vercel-project-id }}
         run: |
           vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
-          # Build with Node 26 and upload the complete Nuxt output.
-          vercel build --yes
-          url="$(vercel deploy --prebuilt --archive=tgz --yes --token="$VERCEL_TOKEN")"
+          # Let Vercel use its Nuxt builder so the server function is included.
+          url="$(vercel deploy --yes --token="$VERCEL_TOKEN")"
           echo "url=${url}" >> "$GITHUB_OUTPUT"
           echo "### Vercel Preview" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL: ${url}" >> "$GITHUB_STEP_SUMMARY"
@@ -223,9 +222,8 @@ jobs:
           VERCEL_PROJECT_ID: ${{ needs.pulumi.outputs.vercel-project-id }}
         run: |
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          # Build with Node 26 and upload the complete Nuxt output.
-          vercel build --prod --yes
-          url="$(vercel deploy --prebuilt --archive=tgz --prod --yes --token="$VERCEL_TOKEN")"
+          # Let Vercel use its Nuxt builder so the server function is included.
+          url="$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")"
           echo "url=${url}" >> "$GITHUB_OUTPUT"
           echo "### Vercel Production" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL: ${url}" >> "$GITHUB_STEP_SUMMARY"

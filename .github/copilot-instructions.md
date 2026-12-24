@@ -8,9 +8,9 @@ repository root (`package.json`, `nuxt.config.ts`, `app/`, `content/`,
 
 - The root application is a Nuxt 4 portfolio derived from the Canvas template
   (Nuxt UI, Nuxt Content, Nuxt i18n with `en`/`de`, Nuxt Image, Nuxt SEO, and
-  a Resend contact form). CI builds it with `nuxt build` using Root Directory
-  `.` (repository root / empty) and deploys archived Vercel output; CI also
-  runs `nuxt generate` for static validation.
+  a Resend contact form). CI deploys through Vercel’s Nuxt build using Root
+  Directory `.` (repository root / empty); CI also runs `nuxt generate` for
+  static validation.
 - `notion-export/` at the repository root contains the offline Notion export
   source of truth. Keep it untouched.
 - `my-canvas/` is an untouched local upstream reference copy of the Canvas

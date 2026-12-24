@@ -251,7 +251,7 @@ This repository supports two parallel deployment targets: **Vercel** (production
    - Pushes to `main` and same-repo PRs → Vercel Preview/dev.
    - `v*` tags (for example `v1.0.0`) → Vercel Production.
 
-   `vercel.json` disables automatic Git deployments, so a `main` push cannot promote production. Deployments use Node 26 and archived prebuilt output to include the complete Nuxt/Nitro function.
+   `vercel.json` disables automatic Git deployments, so a `main` push cannot promote production. Deployments use Node 26 and Vercel’s Nuxt build to include the complete Nuxt/Nitro function.
 
 - **Root Directory:** `.` (repository root)
 - **Install Command:** `pnpm install && pnpm rebuild better-sqlite3`
