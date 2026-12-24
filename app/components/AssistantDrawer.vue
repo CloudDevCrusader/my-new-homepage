@@ -14,7 +14,7 @@ function openDrawer() {
 
 <template>
   <div class="print:hidden">
-    <div class="fixed bottom-20 right-6 z-[60] flex flex-col items-end gap-1 sm:bottom-6">
+    <div class="flex flex-col items-end gap-1">
       <UBadge
         color="primary"
         variant="subtle"

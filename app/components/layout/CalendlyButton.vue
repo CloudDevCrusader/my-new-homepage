@@ -1,10 +1,4 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
-  offsetForAssistant?: boolean
-}>(), {
-  offsetForAssistant: false,
-})
-
 const { t } = useI18n()
 const { showPopupWidget } = useCalendly()
 
@@ -17,10 +11,7 @@ function openCalendly() {
 </script>
 
 <template>
-  <div
-    class="fixed bottom-20 z-[60] sm:bottom-6 print:hidden"
-    :class="props.offsetForAssistant ? 'right-20' : 'right-6'"
-  >
+  <div class="print:hidden">
     <UButton
       data-testid="calendly-fab"
       color="primary"

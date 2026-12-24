@@ -20,10 +20,14 @@ useHead(() => ({
     <SettingsLanguageToggle class="fixed right-3 top-2.5 z-[60] print:hidden" />
     <LayoutNavbar class="fixed bottom-0 left-1/2 z-50 -translate-x-1/2 sm:bottom-auto sm:top-0 print:hidden" />
     <ClientOnly>
-      <AssistantDrawer v-if="flags['assistant-beta']" />
       <TourOverlay v-if="flags['discovery-tour']" />
     </ClientOnly>
-    <LayoutCalendlyButton :offset-for-assistant="Boolean(flags['assistant-beta'])" />
+    <div class="fixed bottom-20 right-6 z-[60] flex flex-col items-end gap-2 sm:bottom-6 print:hidden">
+      <ClientOnly>
+        <AssistantDrawer v-if="flags['assistant-beta']" />
+      </ClientOnly>
+      <LayoutCalendlyButton />
+    </div>
     <main class="portfolio-main flex-1 sm:mt-12 print:mt-0">
       <slot />
     </main>
