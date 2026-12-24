@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import * as z from 'zod'
 import type { FormSubmitEvent } from '#ui/types'
+import { createContactSchema, type ContactRequest } from '~~/schemas/contact'
 
 const { profile } = useAppConfig()
 const { t } = useI18n()
@@ -18,23 +18,25 @@ const state = ref({
   subject: '',
 })
 
-const schema = computed(() => z.object({
-  email: z.string().email(t('contact.validation.email')),
-  message: z.string().min(10, t('contact.validation.message')),
-  subject: z.string().min(5, t('contact.validation.subject')),
-  fullname: z.string().min(3, t('contact.validation.fullname')),
+const schema = computed(() => createContactSchema({
+  email: t('contact.validation.email'),
+  message: t('contact.validation.message'),
+  subject: t('contact.validation.subject'),
+  fullname: t('contact.validation.fullname'),
 }))
-type Schema = {
-  email: string
-  message: string
-  subject: string
-  fullname: string
-}
 
 const loading = ref(false)
 const copied = ref(false)
+let copyResetTimer: ReturnType<typeof setTimeout> | null = null
 
-async function onSubmit(event: FormSubmitEvent<Schema>) {
+onBeforeUnmount(() => {
+  if (copyResetTimer !== null) {
+    clearTimeout(copyResetTimer)
+    copyResetTimer = null
+  }
+})
+
+async function onSubmit(event: FormSubmitEvent<ContactRequest>) {
   loading.value = true
   try {
     await $fetch('/api/emails/send', {
@@ -55,7 +57,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     toast.add({ title: t('contact.error'), color: 'error' })
     trackEvent('contact_submit', { status: 'error' })
   }
-  loading.value = false
+  finally {
+    loading.value = false
+  }
 }
 
 async function copyEmail() {
@@ -65,8 +69,11 @@ async function copyEmail() {
     await copy(profile.email)
     copied.value = true
     toast.add({ title: t('global.email_copied'), color: 'success' })
-    setTimeout(() => {
+    if (copyResetTimer !== null)
+      clearTimeout(copyResetTimer)
+    copyResetTimer = setTimeout(() => {
       copied.value = false
+      copyResetTimer = null
     }, 2000)
   }
   catch {
@@ -86,13 +93,13 @@ function openCalendly() {
       <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted">
         <slot
           name="title"
-          mdc-unwrap="p"
+          unwrap="p"
         />
       </h1>
       <p class="text-base italic text-muted sm:text-lg">
         <slot
           name="subtitle"
-          mdc-unwrap="p"
+          unwrap="p"
         />
       </p>
     </header>

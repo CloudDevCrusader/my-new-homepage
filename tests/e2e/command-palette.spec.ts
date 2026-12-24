@@ -104,6 +104,12 @@ test.describe('Command palette — help commands', () => {
     await expect(commandButton(page, 'help-help')).toBeVisible()
     await commandButton(page, 'help-help').click()
     await expectPaletteClosed(page)
+    await expect(page.getByText('Command palette', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('[data-slot="description"]').filter({
+        hasText: 'Press Cmd/Ctrl+K to open. Type to search commands and pages. Click a result to run it.',
+      }),
+    ).toBeVisible()
 
     diagnostics.assertClean('help command runs without error')
   })
@@ -120,8 +126,34 @@ test.describe('Command palette — help commands', () => {
     await expect(commandButton(page, 'help-?')).toBeVisible()
     await commandButton(page, 'help-?').click()
     await expectPaletteClosed(page)
+    await expect(page.getByText('Command palette', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('[data-slot="description"]').filter({
+        hasText: 'Press Cmd/Ctrl+K to open. Type to search commands and pages. Click a result to run it.',
+      }),
+    ).toBeVisible()
 
     diagnostics.assertClean('help command runs without error')
+  })
+
+  test('/help shows the German help toast', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for the palette')
+
+    await page.goto('/de', { waitUntil: 'networkidle' })
+
+    await openWithShortcut(page)
+    await expectPaletteOpen(page)
+
+    await expect(commandButton(page, 'lang-en')).toContainText('Englisch')
+    await expect(commandButton(page, 'lang-de')).toContainText('Deutsch')
+    await commandButton(page, 'help-help').click()
+    await expectPaletteClosed(page)
+    await expect(page.getByText('Befehlspalette', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('[data-slot="description"]').filter({
+        hasText: 'Drücken Sie Cmd/Ctrl+K zum Öffnen. Tippen Sie, um Befehle und Seiten zu durchsuchen. Klicken Sie auf ein Ergebnis, um es auszuführen.',
+      }),
+    ).toBeVisible()
   })
 })
 

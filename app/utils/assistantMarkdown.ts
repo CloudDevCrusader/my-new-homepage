@@ -1,4 +1,4 @@
-import type { MDCElement, MDCNode, MDCRoot } from '@nuxtjs/mdc'
+import type { ComarkParseFn, ComarkPlugin, MarkdownDocument, Node } from 'comark'
 
 const FORBIDDEN_TAGS = new Set([
   'script',
@@ -62,13 +62,10 @@ const ALLOWED_PROPS_BY_TAG: Record<string, Set<string>> = {
   td: new Set(['align']),
 }
 
-const SAFE_SHIKI_STYLE_RE = /^(?:--shiki-[a-z0-9-]+:\s*[^;{}()<>]+;?\s*)+$/i
+const SAFE_SHIKI_STYLE_RE = /^(?:(?:--shiki-[a-z0-9-]+|color|background-color|font-style|font-weight|text-decoration):\s*(?!.*(?:url|expression|javascript))[^;{}()<>]+;?\s*)+$/i
 
-type CreateMarkdownParser = typeof import('@nuxtjs/mdc/runtime')['createMarkdownParser']
-type MarkdownParser = Awaited<ReturnType<CreateMarkdownParser>>
-
-let plainParserPromise: Promise<MarkdownParser> | null = null
-let highlightedParserPromise: Promise<MarkdownParser> | null = null
+let plainParserPromise: Promise<ComarkParseFn> | null = null
+let highlightedParserPromise: Promise<ComarkParseFn> | null = null
 
 function hasControlChars(value: string): boolean {
   for (let i = 0; i < value.length; i++) {
@@ -129,33 +126,29 @@ function sanitizeProps(tag: string, props: Record<string, unknown> | undefined):
   return clean
 }
 
-function sanitizeNodes(nodes: MDCNode[], allowedRoutes: Set<string>): MDCNode[] {
-  const out: MDCNode[] = []
+function sanitizeNodes(nodes: Node[], allowedRoutes: Set<string>): Node[] {
+  const out: Node[] = []
 
   for (const node of nodes) {
-    if (node.type === 'text') {
+    if (typeof node === 'string') {
       out.push(node)
       continue
     }
-    if (node.type !== 'element')
+    if (!Array.isArray(node) || typeof node[0] !== 'string')
       continue
 
-    const tag = node.tag.toLowerCase()
+    const [rawTag, rawProps, ...rawChildren] = node
+    const tag = rawTag.toLowerCase()
     if (FORBIDDEN_TAGS.has(tag))
       continue
 
-    const sanitizedChildren = sanitizeNodes(node.children ?? [], allowedRoutes) as MDCElement['children']
+    const sanitizedChildren = sanitizeNodes(rawChildren, allowedRoutes)
 
     if (tag === 'a') {
-      const rawHref = typeof node.props?.href === 'string' ? node.props.href : ''
+      const rawHref = typeof rawProps?.href === 'string' ? rawProps.href : ''
       const path = normalizeAssistantRoute(rawHref)
       if (path && allowedRoutes.has(path)) {
-        out.push({
-          type: 'element',
-          tag: 'a',
-          props: { href: path },
-          children: sanitizedChildren,
-        })
+        out.push(['a', { href: path }, ...sanitizedChildren])
       }
       else {
         out.push(...sanitizedChildren)
@@ -164,12 +157,7 @@ function sanitizeNodes(nodes: MDCNode[], allowedRoutes: Set<string>): MDCNode[] 
     }
 
     if (ALLOWED_TAGS.has(tag)) {
-      out.push({
-        type: 'element',
-        tag,
-        props: sanitizeProps(tag, node.props),
-        children: sanitizedChildren,
-      })
+      out.push([tag, sanitizeProps(tag, rawProps), ...sanitizedChildren])
       continue
     }
 
@@ -181,65 +169,124 @@ function sanitizeNodes(nodes: MDCNode[], allowedRoutes: Set<string>): MDCNode[] 
 }
 
 /**
- * Walk a parsed MDC AST from untrusted model output, enforcing the route
+ * Walk a parsed Comark AST from untrusted model output, enforcing the route
  * allowlist on links and dropping raw HTML, media, and component tags.
  */
-export function sanitizeAssistantAst(root: MDCRoot, allowedRoutes: Set<string>): MDCRoot {
+export function sanitizeAssistantAst(doc: MarkdownDocument, allowedRoutes: Set<string>): MarkdownDocument {
   return {
-    type: 'root',
-    children: sanitizeNodes(root?.children ?? [], allowedRoutes),
+    nodes: sanitizeNodes(doc?.nodes ?? [], allowedRoutes),
+    frontmatter: {},
+    meta: {},
   }
 }
 
-async function getParser(highlight: boolean): Promise<MarkdownParser> {
-  const { createMarkdownParser } = await import('@nuxtjs/mdc/runtime')
-  const baseOptions = {
-    remark: {
-      plugins: {
-        'remark-mdc': false as const,
-      },
+const allowLinksForSanitizer: ComarkPlugin = {
+  name: 'allow-links-for-sanitizer',
+  markdownItPlugins: [
+    (md: { validateLink: () => boolean }) => {
+      // Let markdown-exit tokenize unsafe schemes (e.g. javascript:) as <a> nodes
+      // so security() and sanitizeAssistantAst() downgrade them to plain text
+      // without leaking raw URL text.
+      md.validateLink = () => true
     },
-    rehype: {
-      options: {
-        allowDangerousHtml: false,
-      },
-      plugins: {
-        'rehype-raw': false as const,
-        'rehype-external-links': false as const,
-      },
-    },
-    toc: false as const,
-    contentHeading: false as const,
-  }
+  ],
+}
+
+async function createParser(highlight: boolean): Promise<ComarkParseFn> {
+  const [{ createMarkdownParser }, { default: html }, { default: security }] = await Promise.all([
+    import('comark'),
+    import('comark/plugins/html'),
+    import('comark/plugins/security'),
+  ])
+
+  const plugins: ComarkPlugin[] = [
+    allowLinksForSanitizer,
+    html({ markdown: false }),
+  ]
 
   if (highlight) {
-    highlightedParserPromise ??= createMarkdownParser(baseOptions)
+    const [
+      { default: shiki },
+      { default: githubLight },
+      { default: githubDark },
+      { default: typescript },
+      { default: tsx },
+      { default: javascript },
+      { default: jsx },
+      { default: vue },
+      { default: json },
+      { default: bash },
+      { default: yaml },
+      { default: css },
+      { default: htmlLang },
+      { default: sql },
+      { default: dockerfile },
+    ] = await Promise.all([
+      import('@comark/plugin-shiki/core'),
+      import('@shikijs/themes/github-light'),
+      import('@shikijs/themes/github-dark'),
+      import('@shikijs/langs/typescript'),
+      import('@shikijs/langs/tsx'),
+      import('@shikijs/langs/javascript'),
+      import('@shikijs/langs/jsx'),
+      import('@shikijs/langs/vue'),
+      import('@shikijs/langs/json'),
+      import('@shikijs/langs/bash'),
+      import('@shikijs/langs/yaml'),
+      import('@shikijs/langs/css'),
+      import('@shikijs/langs/html'),
+      import('@shikijs/langs/sql'),
+      import('@shikijs/langs/dockerfile'),
+    ])
+
+    plugins.push(shiki({
+      themes: { light: githubLight, dark: githubDark },
+      languages: [typescript, tsx, javascript, jsx, vue, json, bash, yaml, css, htmlLang, sql, dockerfile],
+      inlineCode: false,
+    }))
+  }
+
+  plugins.push(security({
+    blockedTags: [...FORBIDDEN_TAGS],
+    allowDataImages: false,
+  }))
+
+  return createMarkdownParser({
+    registerDefaultPlugins: false,
+    autoClose: true,
+    autoUnwrap: false,
+    headingIds: true,
+    plugins,
+  })
+}
+
+async function getParser(highlight: boolean): Promise<ComarkParseFn> {
+  if (highlight) {
+    highlightedParserPromise ??= createParser(true)
     return highlightedParserPromise
   }
 
-  plainParserPromise ??= createMarkdownParser({
-    ...baseOptions,
-    highlight: false,
-  })
+  plainParserPromise ??= createParser(false)
   return plainParserPromise
 }
 
 /**
- * Parse untrusted assistant Markdown via `@nuxtjs/mdc` with MDC components and
- * raw HTML disabled, then sanitize the resulting AST against `allowedRoutes`.
+ * Parse untrusted assistant Markdown via Comark with components disabled,
+ * raw HTML routed through the sanitizer, and the resulting AST enforced
+ * against `allowedRoutes`.
  */
 export async function parseAssistantMarkdown(
   markdown: string,
   allowedRoutes: Set<string>,
-  options: { highlight?: boolean } = {},
-): Promise<MDCRoot> {
+  options: { highlight?: boolean, streaming?: boolean } = {},
+): Promise<MarkdownDocument> {
   const input = markdown ?? ''
   if (!input.trim())
-    return { type: 'root', children: [] }
+    return { nodes: [], frontmatter: {}, meta: {} }
 
   const parser = await getParser(Boolean(options.highlight))
-  const parsed = await parser(input.replace(/\r\n/g, '\n'))
-  return sanitizeAssistantAst(parsed.body, allowedRoutes)
+  const parsed = await parser(input.replace(/\r\n/g, '\n'), { streaming: Boolean(options.streaming) })
+  return sanitizeAssistantAst(parsed, allowedRoutes)
 }
 
 /**

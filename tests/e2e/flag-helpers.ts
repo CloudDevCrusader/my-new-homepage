@@ -16,6 +16,44 @@ const DEFAULT_FLAG_BODY = {
   'discovery-tour': false,
 }
 
+const FLAG_KEYS = ['new-hero', 'banner-copy', 'assistant-beta', 'discovery-tour'] as const
+
+function findFlagContainer(value: unknown): Record<string, unknown> | undefined {
+  if (!value || typeof value !== 'object')
+    return undefined
+
+  if (!Array.isArray(value)) {
+    const record = value as Record<string, unknown>
+    if (FLAG_KEYS.every(key => key in record))
+      return record
+  }
+
+  for (const child of Object.values(value)) {
+    const found = findFlagContainer(child)
+    if (found)
+      return found
+  }
+  return undefined
+}
+
+function patchFlagPayload(payload: unknown, overrides: Array<[string, boolean | string]>): boolean {
+  const flags = findFlagContainer(payload)
+  if (!flags)
+    return false
+
+  let patched = false
+  for (const [key, value] of overrides) {
+    if (!(key in flags))
+      continue
+    // Flattened devalue payloads store object properties as indices into the
+    // payload array. Append a fresh literal so deduplicated booleans elsewhere
+    // in the payload remain untouched. Plain JSON payloads can be patched directly.
+    flags[key] = Array.isArray(payload) ? payload.push(value) - 1 : value
+    patched = true
+  }
+  return patched
+}
+
 /**
  * Overrides feature flags for a Playwright test page.
  *
@@ -42,46 +80,22 @@ export async function enableFeatureFlags(page: Page, overrides: FeatureFlagOverr
     try {
       const response = await route.fetch()
       const body = await response.text()
-      try {
-        const payload = JSON.parse(body) as unknown[]
-        const root = payload[0] as { data?: number } | undefined
-        const dataWrapper = typeof root?.data === 'number' ? payload[root.data] : undefined
-        const dataMapIdx = Array.isArray(dataWrapper) ? (dataWrapper[1] as number) : undefined
-        const dataMap = typeof dataMapIdx === 'number'
-          ? (payload[dataMapIdx] as Record<string, number> | undefined)
-          : undefined
-        const flagsIdx = dataMap?.['feature-flags']
-        const flagsObj = typeof flagsIdx === 'number'
-          ? (payload[flagsIdx] as Record<string, number> | undefined)
-          : undefined
-
-        if (flagsObj) {
-          let patched = false
-          for (const [key, value] of overrideEntries) {
-            if (!(key in flagsObj)) {
-              continue
-            }
-            // Append a fresh literal index per overridden key so deduplicated
-            // booleans elsewhere in the payload stay untouched.
-            flagsObj[key] = payload.push(value) - 1
-            patched = true
-          }
-          if (patched) {
-            await route.fulfill({
-              response,
-              body: JSON.stringify(payload),
-            })
-            return
-          }
-        }
-      }
-      catch {
-        // Fall through with original response if payload format differs.
+      const payload = JSON.parse(body) as unknown
+      if (patchFlagPayload(payload, overrideEntries)) {
+        await route.fulfill({
+          response,
+          body: JSON.stringify(payload),
+        })
+        return
       }
       await route.fulfill({ response, body })
     }
-    catch {
-      // Ignore disposed/aborted prefetch requests during page navigation or teardown.
+    catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      // Playwright can abort an in-flight fetch while tearing down a test.
+      if (/disposed|aborted|closed|test ended/i.test(message))
+        return
+      throw error
     }
   })
 }

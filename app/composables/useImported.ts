@@ -25,15 +25,20 @@ function pageId(page: ImportedPage) {
   return raw.replace(/^\/(en|de)\//, '/').replace(/(_en|_de)\//, '/')
 }
 
-export async function queryImportedListWithSource(type: ImportedType, locale: string): Promise<ImportedListResult> {
+export async function queryImportedListWithSource(
+  type: ImportedType,
+  locale: string,
+  filter?: (page: ImportedPage) => boolean,
+): Promise<ImportedListResult> {
   const safeLocale = resolveLocale(locale)
+  const applyFilter = (items: ImportedPage[]) => (filter ? items.filter(filter) : items)
   if (safeLocale === 'en') {
-    const english = await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>)
+    const english = applyFilter(await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>))
     return { rows: sortRows(english), hasFallback: false }
   }
 
   const localized = await (queryCollection(collectionName(type, safeLocale)).all() as unknown as Promise<ImportedPage[]>)
-  const english = await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>)
+  const english = applyFilter(await (queryCollection(collectionName(type, 'en')).all() as unknown as Promise<ImportedPage[]>))
   const localizedById = new Map(localized.map(page => [pageId(page), page]))
   const rows = english.map(page => localizedById.get(pageId(page)) ?? page)
   return { rows: sortRows(rows), hasFallback: rows.some((page, index) => page === english[index]) }
@@ -80,6 +85,5 @@ export async function queryImportedProjects(locale: string, kind: ProjectKind) {
 }
 
 export async function queryImportedProjectsWithSource(locale: string, kind: ProjectKind) {
-  const result = await queryImportedListWithSource('project', locale)
-  return { ...result, rows: result.rows.filter(p => p.kind === kind) }
+  return queryImportedListWithSource('project', locale, p => p.kind === kind)
 }

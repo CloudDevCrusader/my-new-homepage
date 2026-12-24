@@ -36,6 +36,36 @@ describe('citation allowlist filtering', () => {
     expect(out).toBe('Read [Apollo](/en/works/apollo-kpi-dashboard) and bad.')
   })
 
+  it('holds back split disallowed links without leaking URL fragments or corrupting trailing text', () => {
+    const filter = createCitationFilter(EN)
+    const first = filter.push('m2', 'Read [Evil](https://evil.test/')
+    expect(first).toBe('Read ')
+    expect(first).not.toContain('evil.test')
+
+    const second = filter.push('m2', 'steal) and keep reading after.')
+    expect(second).toBe('Evil and keep reading after.')
+    expect(filter.flush('m2')).toBe('')
+  })
+
+  it('downgrades truncated unclosed links on flush and preserves literal bracket tails', () => {
+    const filter = createCitationFilter(EN)
+    expect(filter.push('m3', 'Check [Evil](https://evil.test/steal')).toBe('Check ')
+    expect(filter.flush('m3')).toBe('Evil')
+
+    expect(filter.push('m4', 'Note [unclosed')).toBe('Note ')
+    expect(filter.flush('m4')).toBe('[unclosed')
+  })
+
+  it('allows localized contact routes in both EN and DE allowlists', () => {
+    expect(isAllowedCitationPath('/en/contact', allowedRoutesFor('en'))).toBe(true)
+    expect(isAllowedCitationPath('/de/contact', allowedRoutesFor('de'))).toBe(true)
+  })
+
+  it('rejects non-HTTP schemes even when matching the portfolio hostname', () => {
+    expect(isAllowedCitationPath('ftp://markuswagner.cloud/en/cv', EN)).toBe(false)
+    expect(isAllowedCitationPath('javascript://markuswagner.cloud/en/cv', EN)).toBe(false)
+  })
+
   it('rejects malformed URLs', () => {
     expect(isAllowedCitationPath('not a url', EN)).toBe(false)
     expect(isAllowedCitationPath('', EN)).toBe(false)

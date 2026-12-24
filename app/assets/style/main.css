@@ -345,11 +345,7 @@ html, body, #__nuxt, #__layout {
 }
 
 html.dark .shiki span {
-  color: var(--shiki-dark);
-}
-
-html:not(.dark) .shiki span {
-  color: var(--shiki-light);
+  color: var(--shiki-dark) !important;
 }
 
 .portfolio-prose--compact p,

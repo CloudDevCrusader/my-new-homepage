@@ -409,7 +409,7 @@ Through the creation of a new design system, content strategy, and technology fr
 
 ## Press
 
-[THE NEW SILVER OAK CELLARS WEBSITE RAISES A GLASS TO TASTE AND TECHNOLOGYDIGITAL COMMERCE](https://www.digitalcommerce360.com/2020/07/01/the-new-silver-oak-cellars-website-raises-a-glass-to-taste-and-technology/)
+[THE NEW SILVER OAK CELLARS WEBSITE RAISES A GLASS TO TASTE AND TECHNOLOGYDIGITAL COMMERCE 360 07.01.20](https://www.digitalcommerce360.com/2020/07/01/the-new-silver-oak-cellars-website-raises-a-glass-to-taste-and-technology/)
 
 [BREAKING DOWN A WINNING ECOMMERCE STRATEGY WITH SILVER OAKFORBES 07.23.20](https://www.entrepreneur.com/article/353669)
 
@@ -462,8 +462,16 @@ Increased customer retention
     - SCRUM
     - KanBan
 - **(6y+)**  Testing (TDD/BDD)
-    - E2E TestsCypressSeleniumNightwatch.JSCocumber
-    - Unit Testsmocha / chaijasminejUnitnUnit / .NET Core
+    - E2E Tests
+        - Cypress
+        - Selenium
+        - Nightwatch.JS
+        - Cocumber
+    - Unit Tests
+        - mocha / chai
+        - jasmine
+        - jUnit
+        - nUnit / .NET Core
     - Testing coverage
     - Integration Tests
 - **(8y+)** Databases (SQL, NoSQL, MSSQL etc.)
@@ -487,7 +495,10 @@ Increased customer retention
     - **(8y+)** JavaScript / TypeScript / Node.js
     - **(4y+)**  Nuxt.js (SSR)
     - **(2y)** Electron
-    - **(8y+)** HTML5 / CSS3/SCSSChrome, Edge, Firefox and Safari proofMaterial DesignBootstrap
+    - **(8y+)** HTML5 / CSS3/SCSS
+        - Chrome, Edge, Firefox and Safari proof
+        - Material Design
+        - Bootstrap
     - PWA
 - **(8y+)** Backend
     - **(8y+)** C#

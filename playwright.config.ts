@@ -40,7 +40,7 @@ export default defineConfig({
       // The reduced-motion/no-js profiles run the motion tracer and the
       // discovery-tour suite; both specs gate their JS-dependent tests per
       // project so desktop-layout assumptions never leak into these profiles.
-      testMatch: /(?:motion|discovery-tour)\.spec\.ts/,
+      testMatch: /(?:motion|discovery-tour|command-palette)\.spec\.ts/,
     },
     {
       name: 'no-js',
@@ -49,7 +49,7 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
         javaScriptEnabled: false,
       },
-      testMatch: /(?:motion|discovery-tour)\.spec\.ts/,
+      testMatch: /(?:motion|discovery-tour|command-palette)\.spec\.ts/,
     },
   ],
   webServer: {

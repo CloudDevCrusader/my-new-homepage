@@ -7,46 +7,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { PageOut } from './write'
+import { routeForPage, screenForPublic, STATIC_ALLOWED_ROUTES } from './public-text'
+
+export type { PageOut } from './write'
 
 const GREEN_BUDGET_KB = 40
 const WARN_BUDGET_KB = 100
-const ALLOWLISTED_EMAIL = 'jobsearch@markuswagner.cloud'
-
-function routeForPage(page: PageOut, locale: 'en' | 'de' = 'en'): string {
-  const id = String(page.data.id ?? '')
-  const kind = String(page.data.kind ?? '')
-  const type = page.type
-
-  if (type === 'project') {
-    return kind === 'personal' ? `/${locale}/writing/${id}` : `/${locale}/works/${id}`
-  }
-  if (type === 'experience') return `/${locale}/experience`
-  return `/${locale}/cv`
-}
-
-// PII and placeholder screening for public-facing corpus.
-function screenForPublic(text: string): string {
-  let result = text
-  result = result.replace(/tel:[^\s)\]]+/gi, '')
-  result = result.replace(/mailto:[^\s)\]]+/gi, (match) => {
-    if (match.includes(ALLOWLISTED_EMAIL)) return match
-    return ''
-  })
-  result = result.replace(/\b\+?[\d\s\-().]{10,}\b/g, '')
-  result = result.replace(/Google Hardware team/g, '')
-  result = result.replace(/store\.google\.com/g, '')
-  // Remove goo.gl/maps links (with or without label)
-  result = result.replace(/\[View on Google Maps\]\(https?:\/\/goo\.gl\/maps\/[^)]*\)/g, '')
-  result = result.replace(/\[View on Google Maps\]/g, '')
-  result = result.replace(/\(https?:\/\/goo\.gl\/maps\/[^)]*\)/g, '')
-  // Remove Google Store links with empty URL (store.google.com was stripped)
-  result = result.replace(/\[Google Store\]\(https?:\/\/\/\)/g, '')
-  result = result.replace(/^#{1,3}\s+(Untitled|Project Title)\s*$/gm, '')
-  result = result.replace(/!\[\]\([^)]*untitled[^)]*\)/g, '')
-  result = result.replace(/!\[Untitled\]\([^)]*\)/g, '')
-  result = result.replace(/\n{3,}/g, '\n\n')
-  return result.trim()
-}
 
 function renderCorpusSection(locale: 'en' | 'de', pages: PageOut[]): string {
   const lines: string[] = []
@@ -114,11 +80,13 @@ export function writeCorpusManifest(
     const title = String(page.data.title ?? id)
     knownRoutes.en.push({ path: routeForPage(page, 'en'), title })
   }
+  knownRoutes.en.push(...STATIC_ALLOWED_ROUTES.en)
   for (const page of dePages) {
     const id = String(page.data.id ?? '')
     const title = String(page.data.title ?? id)
     knownRoutes.de.push({ path: routeForPage(page, 'de'), title })
   }
+  knownRoutes.de.push(...STATIC_ALLOWED_ROUTES.de)
 
   // Corpus byte size
   const corpusBytes = Buffer.byteLength(PORTFOLIO_CORPUS_MD, 'utf8')

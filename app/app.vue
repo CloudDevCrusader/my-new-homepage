@@ -1,15 +1,7 @@
 <script setup lang="ts">
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { activeTheme } = usePortfolioTheme()
 const routeLoading = useState<boolean>('route-loading', () => false)
-
-// Local component strings only: this plan adds no i18n keys (08-02 owns the en/de inventory).
-const t = (key: string) => {
-  const strings: Record<string, Record<string, string>> = {
-    routeLoading: { en: 'Loading page', de: 'Seite wird geladen' },
-  }
-  return strings[key]?.[locale.value] ?? strings[key]?.en ?? key
-}
 </script>
 
 <template>
@@ -83,7 +75,7 @@ const t = (key: string) => {
               />
             </div>
             <p class="mt-6 text-center text-xs font-medium text-default">
-              {{ t('routeLoading') }}
+              {{ t('global.route_loading') }}
             </p>
           </div>
         </div>
@@ -92,7 +84,7 @@ const t = (key: string) => {
           aria-live="polite"
           class="sr-only"
         >
-          {{ routeLoading ? t('routeLoading') : '' }}
+          {{ routeLoading ? t('global.route_loading') : '' }}
         </div>
       </UApp>
     </Body>

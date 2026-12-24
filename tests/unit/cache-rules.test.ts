@@ -2,11 +2,17 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 interface RouteRule {
   headers?: Record<string, string>
+  redirect?: string
 }
 
 interface NuxtConfigShape {
   modules?: unknown[]
   routeRules?: Record<string, RouteRule>
+  runtimeConfig?: {
+    public?: {
+      assistantRoutes?: unknown
+    }
+  }
 }
 
 const EXPECTED_CACHE_RULES: Record<string, string> = {
@@ -22,6 +28,7 @@ const EXPECTED_CACHE_RULES: Record<string, string> = {
 
 describe('nuxt.config.ts Nitro routeRules caching', () => {
   let routeRules: Record<string, RouteRule> | undefined
+  let assistantRoutes: unknown
   let previousDefineNuxtConfig: unknown
 
   beforeAll(async () => {
@@ -29,7 +36,9 @@ describe('nuxt.config.ts Nitro routeRules caching', () => {
     previousDefineNuxtConfig = g.defineNuxtConfig
     g.defineNuxtConfig = (config: unknown) => config
     const mod = await import('../../nuxt.config')
-    routeRules = (mod.default as NuxtConfigShape).routeRules
+    const cfg = mod.default as NuxtConfigShape
+    routeRules = cfg.routeRules
+    assistantRoutes = cfg.runtimeConfig?.public?.assistantRoutes
   })
 
   afterAll(() => {
@@ -84,6 +93,23 @@ describe('nuxt.config.ts Nitro routeRules caching', () => {
     }
   })
 
+  it('does not redirect standalone /works and /writing list routes to missing anchors', () => {
+    const listRoutes = ['/works', '/writing', '/en/works', '/en/writing', '/de/works', '/de/writing']
+    for (const pattern of listRoutes) {
+      expect(routeRules?.[pattern]?.redirect, pattern).toBeUndefined()
+    }
+  })
+
+  it('serializes runtimeConfig.public.assistantRoutes as flat route strings including contact', () => {
+    expect(Array.isArray(assistantRoutes)).toBe(true)
+    const routes = assistantRoutes as unknown[]
+    expect(routes.length).toBeGreaterThan(0)
+    expect(routes.every(entry => typeof entry === 'string')).toBe(true)
+    expect(routes).toContain('/en/contact')
+    expect(routes).toContain('/de/contact')
+    expect(routes).toContain('/en/works/apollo-kpi-dashboard')
+  })
+
   it('includes Vercel analytics and speed-insights on Vercel builds and omits them on GitHub Pages', async () => {
     const previousPreset = process.env.NITRO_PRESET
     try {
@@ -93,6 +119,7 @@ describe('nuxt.config.ts Nitro routeRules caching', () => {
       const vercelModules = (vercelMod.default as NuxtConfigShape).modules ?? []
       expect(vercelModules).toContain('@vercel/analytics')
       expect(vercelModules).toContain('@vercel/speed-insights')
+      expect(vercelModules).toContain('nuxt-studio')
 
       process.env.NITRO_PRESET = 'github_pages'
       vi.resetModules()
@@ -100,6 +127,7 @@ describe('nuxt.config.ts Nitro routeRules caching', () => {
       const pagesModules = (pagesMod.default as NuxtConfigShape).modules ?? []
       expect(pagesModules).not.toContain('@vercel/analytics')
       expect(pagesModules).not.toContain('@vercel/speed-insights')
+      expect(pagesModules).not.toContain('nuxt-studio')
     }
     finally {
       if (previousPreset === undefined) {

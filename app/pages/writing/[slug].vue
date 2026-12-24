@@ -1,10 +1,12 @@
 <script setup lang="ts">
 const route = useRoute()
 const { locale } = useI18n()
-const slug = String(route.params.slug)
+const slug = computed(() => String(route.params.slug ?? ''))
 
-const { data: result } = await useAsyncData(`writing-${locale.value}-${slug}`, () =>
-  queryImportedProjectWithSource(locale.value, slug, 'personal'),
+const { data: result } = await useAsyncData(
+  () => `writing-${locale.value}-${slug.value}`,
+  () => queryImportedProjectWithSource(locale.value, slug.value, 'personal'),
+  { watch: [locale, slug] },
 )
 
 if (!result.value)

@@ -20,12 +20,14 @@ const locales = computed(() => unref(rawLocales))
 // the same palette modal.
 const open = useState<boolean>('command-palette-open', () => false)
 const query = ref('')
-const inputRef = ref<HTMLInputElement | null>(null)
+// `ref="inputRef"` on <UInput> binds to the component instance, which exposes
+// its inner native <input> as `instance.inputRef`.
+const inputRef = ref<{ inputRef?: HTMLInputElement | null } | null>(null)
 
 function openPalette() {
   open.value = true
   nextTick(() => {
-    inputRef.value?.focus()
+    inputRef.value?.inputRef?.focus()
   })
 }
 
@@ -37,7 +39,7 @@ function closePalette() {
 watch(open, (isOpen) => {
   if (isOpen) {
     nextTick(() => {
-      inputRef.value?.focus()
+      inputRef.value?.inputRef?.focus()
     })
   }
 })
@@ -73,12 +75,12 @@ function buildHelpCommand(alias: string): Command {
   return {
     id: `help-${alias}`,
     label: `/${alias}`,
-    hint: t('command_palette.help_hint'),
+    hint: t('global.command_palette.help_hint'),
     icon: 'lucide:help-circle',
     run: () => {
       toast.add({
-        title: t('command_palette.help_title'),
-        description: t('command_palette.help_description'),
+        title: t('global.command_palette.help_title'),
+        description: t('global.command_palette.help_description'),
         timeout: 5000,
         icon: 'lucide:help-circle',
       })
@@ -90,8 +92,8 @@ function buildHelpCommand(alias: string): Command {
 function buildTourCommand(): Command {
   return {
     id: 'tour',
-    label: t('command_palette.tour'),
-    hint: t('command_palette.tour_hint'),
+    label: t('global.command_palette.tour'),
+    hint: t('global.command_palette.tour_hint'),
     icon: 'lucide:compass',
     disabled: tourDisabled.value,
     run: () => {
@@ -107,8 +109,8 @@ function buildThemeCommand(theme: PortfolioTheme): Command {
     id: `theme-${theme.id}`,
     label: t(`global.themes.${theme.id}`),
     hint: active
-      ? t('command_palette.theme_active')
-      : t('command_palette.theme_hint'),
+      ? t('global.command_palette.theme_active')
+      : t('global.command_palette.theme_hint'),
     icon: theme.colorMode === 'light' ? 'lucide:sun' : 'lucide:moon',
     active,
     run: () => {
@@ -122,10 +124,10 @@ function buildLocaleCommand(locale: LocaleObject): Command {
   const active = locale.code === currentLocale.value
   return {
     id: `lang-${locale.code}`,
-    label: t(`global.language_${locale.code}`),
+    label: t(locale.code === 'en' ? 'global.language_english' : 'global.language_german'),
     hint: active
-      ? t('command_palette.language_active')
-      : t('command_palette.language_hint'),
+      ? t('global.command_palette.language_active')
+      : t('global.command_palette.language_hint'),
     icon: 'lucide:globe',
     active,
     run: () => {
@@ -213,7 +215,7 @@ const filteredCommands = computed<Command[]>(() => {
         variant="subtle"
         size="sm"
         square
-        icon="lucide:search"
+        icon="lucide:command"
         :aria-label="t('global.command')"
         :title="t('global.command')"
         class="backdrop-blur-xl transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none"
@@ -224,7 +226,7 @@ const filteredCommands = computed<Command[]>(() => {
     <template #header>
       <div class="flex w-full items-center gap-2">
         <UIcon
-          name="lucide:search"
+          name="lucide:command"
           class="size-4 shrink-0 text-muted"
           aria-hidden="true"
         />

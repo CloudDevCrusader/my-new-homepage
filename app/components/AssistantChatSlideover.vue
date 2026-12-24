@@ -7,7 +7,7 @@ const isOpen = defineModel<boolean>('open', { default: false })
 const { locale } = useI18n()
 const localePath = useLocalePath()
 const toast = useToast()
-const { input, submitQuestion, stop, regenerate, messages, status, error } = usePortfolioAssistant()
+const { input, submitQuestion, stop, regenerate, clearError, messages, status, error } = usePortfolioAssistant()
 const isBusy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
 const showError = ref(false)
@@ -43,7 +43,9 @@ function handlePrimaryAction() {
 }
 
 function handleRetry() {
+  if (!messages.value.length) return
   showError.value = false
+  clearError()
   regenerate()
 }
 
@@ -94,7 +96,7 @@ watch(error, () => {
         <div class="max-h-[55vh] space-y-4 overflow-y-auto">
           <div
             v-for="(msg, idx) in messages"
-            :key="idx"
+            :key="msg.id ?? idx"
             :class="msg.role === 'user' ? 'ml-auto' : 'mr-auto'"
           >
             <div
@@ -184,12 +186,12 @@ watch(error, () => {
           v-model="input"
           :placeholder="t('placeholder')"
           class="flex-1"
-          :disabled="status !== 'ready'"
+          :disabled="isBusy"
           @keydown.enter="handleSubmit"
         />
         <UButton
           color="primary"
-          :disabled="!isBusy && (status !== 'ready' || !input.trim())"
+          :disabled="!isBusy && !input.trim()"
           size="sm"
           :label="isBusy ? t('stop') : t('send')"
           @click="handlePrimaryAction"

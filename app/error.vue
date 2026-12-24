@@ -8,6 +8,7 @@ const props = defineProps<{
 const route = useRoute()
 const router = useRouter()
 const toast = useToast()
+const { t } = useI18n()
 
 onMounted(() => {
   // The default layout can briefly mount before a page-level createError(404)
@@ -29,30 +30,25 @@ useHead(() => ({
 
 const statusMessage = computed(() => {
   if (isNotFound.value && (!props.error?.statusMessage || props.error.statusMessage === 'Page not found'))
-    return isGerman.value ? 'Seite nicht gefunden' : 'Page not found'
+    return t('global.errors.not_found_title')
   if (props.error?.statusMessage)
     return props.error.statusMessage
   if (props.error?.message)
     return props.error.message
   if (isNotFound.value)
-    return isGerman.value ? 'Seite nicht gefunden' : 'Page not found'
-  return isGerman.value ? 'Etwas ist schiefgelaufen' : 'Something went wrong'
+    return t('global.errors.not_found_title')
+  return t('global.errors.unexpected_title')
 })
 
 const errorDescription = computed(() => {
-  if (isNotFound.value) {
-    return isGerman.value
-      ? 'Die gesuchte Seite konnte leider nicht gefunden werden.'
-      : 'Sorry, we couldn’t find the page you’re looking for.'
-  }
-  return isGerman.value
-    ? 'Ein unerwarteter Fehler hat das Laden dieser Seite verhindert.'
-    : 'An unexpected error prevented this page from rendering properly.'
+  if (isNotFound.value)
+    return t('global.errors.page_not_found')
+  return t('global.errors.unexpected_message')
 })
 
-const reloadLabel = computed(() => (isGerman.value ? 'Seite neu laden' : 'Reload page'))
-const homeLabel = computed(() => (isGerman.value ? 'Zurück zur Startseite' : 'Go back home'))
-const backLabel = computed(() => (isGerman.value ? 'Zurück' : 'Go back'))
+const reloadLabel = computed(() => t('global.errors.reload'))
+const homeLabel = computed(() => t('global.errors.go_back_home'))
+const backLabel = computed(() => t('global.errors.go_back'))
 
 function reloadPage() {
   if (import.meta.client)

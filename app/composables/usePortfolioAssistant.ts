@@ -7,7 +7,7 @@ import { DefaultChatTransport } from 'ai'
 export function usePortfolioAssistant() {
   const { locale } = useI18n()
   const runtimeConfig = useRuntimeConfig()
-  const enabled = Boolean(runtimeConfig.public.assistantEnabled)
+  const enabled = String(runtimeConfig.public.assistantEnabled) === 'true'
   const input = ref('')
 
   const chat = useChat({
@@ -19,7 +19,9 @@ export function usePortfolioAssistant() {
 
   function submitQuestion(question?: string) {
     const text = (question ?? input.value).trim()
-    if (!enabled || !text || chat.status.value !== 'ready') return
+    const isBusy = chat.status.value === 'submitted' || chat.status.value === 'streaming'
+    if (!enabled || !text || isBusy) return
+    if (chat.status.value === 'error') chat.clearError()
     chat.sendMessage({ text: text.slice(0, 500) })
     input.value = ''
   }

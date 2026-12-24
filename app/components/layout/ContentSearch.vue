@@ -5,22 +5,15 @@ import { useContentSearchIndex } from '~/composables/useContentSearchIndex'
 const RESULT_LIMIT = 42
 const FUSE_THRESHOLD = 0.2
 
-const { locale } = useI18n()
+const { t } = useI18n()
 const searchTerm = ref('')
 
-const copy = computed(() => {
-  const isDe = locale.value === 'de'
-  return {
-    searchLabel: isDe ? 'Suchen' : 'Search',
-    placeholder: isDe
-      ? 'Seiten, Projekte, Erfahrung durchsuchen...'
-      : 'Search pages, projects, experience...',
-    description: isDe
-      ? 'Durchsuche Portfolio-Seiten, Projekte, Artikel, Erfahrung und Lebenslauf.'
-      : 'Search across portfolio pages, projects, writing, experience, and CV.',
-    pagesGroup: isDe ? 'Seiten' : 'Pages',
-  }
-})
+const copy = computed(() => ({
+  searchLabel: t('global.content_search.search_label'),
+  placeholder: t('global.content_search.placeholder'),
+  description: t('global.content_search.description'),
+  pagesGroup: t('global.pages_group'),
+}))
 
 const { navigation, files } = useContentSearchIndex()
 
@@ -77,24 +70,17 @@ const searchStats = computed(() => {
 
 const statsLabel = computed(() => {
   const { isSearching, hitCount, totalCount, hitSharePercent } = searchStats.value
-  const isDe = locale.value === 'de'
   if (isSearching) {
-    return isDe
-      ? `${hitCount} / ${totalCount} Treffer (${hitSharePercent}%)`
-      : `${hitCount} / ${totalCount} results (${hitSharePercent}%)`
+    return t('global.content_search.results', { hitCount, totalCount, hitSharePercent })
   }
-  return isDe
-    ? `${totalCount} durchsuchbare Abschnitte`
-    : `${totalCount} indexed sections`
+  return t('global.content_search.indexed_sections', { totalCount })
 })
 
 const bestMatchLabel = computed(() => {
   const top = searchStats.value.topMatchPercent
   if (top === null)
     return ''
-  return locale.value === 'de'
-    ? `Bester Treffer: ${top}%`
-    : `Best match: ${top}%`
+  return t('global.content_search.best_match', { percent: top })
 })
 </script>
 

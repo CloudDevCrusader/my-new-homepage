@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const assistantEnabled = Boolean(useRuntimeConfig().public.assistantEnabled)
+const { t } = useI18n()
+const assistantEnabled = String(useRuntimeConfig().public.assistantEnabled) === 'true'
 const isOpen = ref(false)
 const hasOpened = ref(false)
 
@@ -19,9 +20,9 @@ function openDrawer() {
         color="primary"
         variant="subtle"
         size="sm"
-        aria-label="AI assistant"
+        :aria-label="t('global.assistant.badge_aria')"
         data-testid="ai-art50-badge"
-        label="AI"
+        :label="t('global.assistant.badge_label')"
       />
       <UButton
         data-testid="assistant-trigger"
@@ -30,7 +31,7 @@ function openDrawer() {
         size="md"
         square
         icon="lucide:bot"
-        aria-label="Open AI assistant"
+        :aria-label="t('global.assistant.open_aria')"
         class="rounded-full shadow-lg backdrop-blur-xl transition-[transform,box-shadow,background-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-xl motion-safe:active:scale-95 motion-reduce:transition-none"
         @click="openDrawer"
       />

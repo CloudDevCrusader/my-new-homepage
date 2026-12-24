@@ -34,9 +34,17 @@ function filterCitationStream(
             const delta = filter.push(value.id, value.delta)
             if (delta) controller.enqueue({ ...value, delta })
           }
+          else if (value.type === 'text-end') {
+            const tail = filter.flush(value.id)
+            if (tail) controller.enqueue({ type: 'text-delta', id: value.id, delta: tail })
+            controller.enqueue(value)
+          }
           else {
             controller.enqueue(value)
           }
+        }
+        for (const { id, delta } of filter.flushAll()) {
+          controller.enqueue({ type: 'text-delta', id, delta })
         }
         controller.close()
       }
@@ -63,11 +71,17 @@ export default defineEventHandler(async (event: H3Event) => {
   // 3. Check if assistant is configured
   const config = getAssistantRuntimeConfig(event)
   if (!config.aiApiKey) {
-    return createError({ statusCode: 503, statusMessage: 'Assistant not configured' })
+    throw createError({ statusCode: 503, statusMessage: 'Assistant not configured' })
   }
 
-  // 3. Validate request body
-  const body = await readBody(event)
+  // 4. Validate request body
+  let body: unknown
+  try {
+    body = await readBody(event)
+  }
+  catch {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid assistant request' })
+  }
   const parsed = assistantRequestSchema.safeParse(body)
   if (!parsed.success) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid assistant request' })

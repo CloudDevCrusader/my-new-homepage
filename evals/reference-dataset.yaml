@@ -28,7 +28,7 @@
   vars:
     question: "Bei welcher Firma arbeitete Markus von 2018 bis 2023 und was war dort?"
     locale: de
-    expected_facts: ["zoi TechCon", "2018-07", "2023-03", "Beratung"]
+    expected_facts: ["zoi TechCon", "2018-09", "2023-03", "Beratung"]
     allowed_citations: ["/de/experience"]
 
 - name: de-fact-compoundio
@@ -65,7 +65,7 @@
   vars:
     question: "Von wann bis wann arbeitete Markus bei zoi TechCon GmbH?"
     locale: de
-    expected_facts: ["2018-07", "2023-03", "zoi TechCon"]
+    expected_facts: ["2018-09", "2023-03", "zoi TechCon"]
     allowed_citations: ["/de/experience"]
 
 # 3. Commercial /works vs personal /writing (3: 2 EN, 1 DE)

@@ -127,6 +127,8 @@ function measureCurrentTarget(shouldScroll: boolean) {
 
   const el = document.querySelector(currentStep.value.selector)
   if (!el) {
+    cancelRaf()
+    targetRect.value = null
     return
   }
 

@@ -13,13 +13,13 @@ const { data: profile } = await useAsyncData(`about-profile-${locale.value}`, as
       <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted">
         <slot
           name="title"
-          mdc-unwrap="p"
+          unwrap="p"
         />
       </h1>
       <p class="text-base italic text-muted sm:text-lg">
         <slot
           name="subtitle"
-          mdc-unwrap="p"
+          unwrap="p"
         />
       </p>
     </header>

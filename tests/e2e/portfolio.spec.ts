@@ -94,14 +94,14 @@ test.describe('Design polish & UI audit regressions', () => {
   test('404 page shows styled recovery buttons and returns to active EN or DE locale root', async ({ page }) => {
     const diagnostics = attachPageDiagnostics(page, { allow404Document: true })
 
-    for (const { missingUrl, expectedHome } of [
-      { missingUrl: '/en/this-page-does-not-exist', expectedHome: /\/en\/?$/ },
-      { missingUrl: '/de/diese-seite-existiert-nicht', expectedHome: /\/de\/?$/ },
+    for (const { missingUrl, expectedHome, expectedHomeLabel } of [
+      { missingUrl: '/en/this-page-does-not-exist', expectedHome: /\/en\/?$/, expectedHomeLabel: 'Go back home' },
+      { missingUrl: '/de/diese-seite-existiert-nicht', expectedHome: /\/de\/?$/, expectedHomeLabel: 'Zurück zur Startseite' },
     ]) {
       const response = await page.goto(missingUrl, { waitUntil: 'networkidle' })
       expect(response?.status()).toBe(404)
 
-      const homeLink = page.getByRole('link', { name: 'Go back home' })
+      const homeLink = page.getByRole('link', { name: expectedHomeLabel })
       await expect(homeLink).toBeVisible()
       const bgColor = await homeLink.evaluate(el => getComputedStyle(el).backgroundColor)
       expect(bgColor).not.toBe('rgba(0, 0, 0, 0)')

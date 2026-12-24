@@ -19,6 +19,7 @@
   "unavailable": "Currently working on other awesome projects",
   "all_rights_reserved": "All rights reserved",
   "scroll_to_top": "Scroll to top",
+  "route_loading": "Loading page",
   "language_open": "Open language menu",
   "language_close": "Close language menu",
   "language_english": "English",
@@ -55,6 +56,19 @@
   "theme_open": "Switch theme",
   "theme_label": "Theme",
   "pages_group": "Pages",
+  "content_search": {
+    "search_label": "Search",
+    "placeholder": "Search pages, projects, experience...",
+    "description": "Search across portfolio pages, projects, writing, experience, and CV.",
+    "results": "{hitCount} / {totalCount} results ({hitSharePercent}%)",
+    "indexed_sections": "{totalCount} indexed sections",
+    "best_match": "Best match: {percent}%"
+  },
+  "assistant": {
+    "badge_label": "AI",
+    "badge_aria": "AI assistant",
+    "open_aria": "Open AI assistant"
+  },
   "themes": {
     "dracula": "Dracula",
     "catppuccin-mocha": "Catppuccin Mocha",
@@ -85,6 +99,9 @@
     "reload": "Reload page",
     "copy_failed": "Could not copy email to clipboard",
     "page_not_found": "Sorry, we couldn’t find the page you’re looking for.",
+    "not_found_title": "Page not found",
+    "go_back_home": "Go back home",
+    "go_back": "Go back",
     "unexpected_title": "Something went wrong",
     "unexpected_message": "An unexpected error prevented this page from rendering properly."
   }

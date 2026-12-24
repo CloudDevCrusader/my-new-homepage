@@ -18,6 +18,7 @@ interface Row { path: string, title: string, kind?: string, order?: number }
 interface ImportedModule {
   queryImportedList: (type: string, locale: string) => Promise<Row[]>
   queryImportedProjects: (locale: string, kind: 'company' | 'personal') => Promise<Row[]>
+  queryImportedProjectsWithSource: (locale: string, kind: 'company' | 'personal') => Promise<{ rows: Row[], hasFallback: boolean }>
   queryImportedProject: (locale: string, slug: string, kind: 'company' | 'personal') => Promise<Row | null>
 }
 
@@ -143,6 +144,27 @@ describe('DE falls back to EN data (D-08)', () => {
   it('returns an empty list when neither locale has data', async () => {
     calls.length = 0
     expect(await mod.queryImportedList('skills', 'de')).toEqual([])
+  })
+
+  it('scopes hasFallback in queryImportedProjectsWithSource strictly to the requested project kind', async () => {
+    const previousDe = tables.project_de
+    try {
+      // Translate all company projects to DE, leaving the personal project untranslated.
+      tables.project_de = [
+        { path: '/project/aws-success-story-scalenc', title: 'AWS DE', kind: 'company', order: 0 },
+        { path: '/project/apollo-kpi-dashboard', title: 'Apollo DE', kind: 'company', order: 1 },
+      ]
+      const company = await mod.queryImportedProjectsWithSource('de', 'company')
+      const personal = await mod.queryImportedProjectsWithSource('de', 'personal')
+
+      expect(company.rows.map(r => r.title)).toEqual(['AWS DE', 'Apollo DE'])
+      expect(company.hasFallback).toBe(false)
+      expect(personal.rows.map(r => r.title)).toEqual(['Riddle'])
+      expect(personal.hasFallback).toBe(true)
+    }
+    finally {
+      tables.project_de = previousDe
+    }
   })
 })
 

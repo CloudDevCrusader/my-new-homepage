@@ -19,6 +19,7 @@
   "unavailable": "Arbeitet derzeit an anderen spannenden Projekten",
   "all_rights_reserved": "Alle Rechte vorbehalten",
   "scroll_to_top": "Nach oben scrollen",
+  "route_loading": "Seite wird geladen",
   "language_open": "Sprachmenü öffnen",
   "language_close": "Sprachmenü schließen",
   "language_english": "Englisch",
@@ -55,6 +56,19 @@
   "theme_open": "Design wechseln",
   "theme_label": "Design",
   "pages_group": "Seiten",
+  "content_search": {
+    "search_label": "Suchen",
+    "placeholder": "Seiten, Projekte, Erfahrung durchsuchen...",
+    "description": "Durchsuche Portfolio-Seiten, Projekte, Artikel, Erfahrung und Lebenslauf.",
+    "results": "{hitCount} / {totalCount} Treffer ({hitSharePercent}%)",
+    "indexed_sections": "{totalCount} durchsuchbare Abschnitte",
+    "best_match": "Bester Treffer: {percent}%"
+  },
+  "assistant": {
+    "badge_label": "KI",
+    "badge_aria": "KI-Assistent",
+    "open_aria": "KI-Assistenten öffnen"
+  },
   "themes": {
     "dracula": "Dracula",
     "catppuccin-mocha": "Catppuccin Mocha",
@@ -85,6 +99,9 @@
     "reload": "Seite neu laden",
     "copy_failed": "E-Mail konnte nicht in die Zwischenablage kopiert werden",
     "page_not_found": "Die gesuchte Seite konnte leider nicht gefunden werden.",
+    "not_found_title": "Seite nicht gefunden",
+    "go_back_home": "Zurück zur Startseite",
+    "go_back": "Zurück",
     "unexpected_title": "Etwas ist schiefgelaufen",
     "unexpected_message": "Ein unerwarteter Fehler hat das Laden dieser Seite verhindert."
   }

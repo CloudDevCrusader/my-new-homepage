@@ -89,13 +89,12 @@ describe('server/assistant/chat feature flag gate', () => {
     })
 
     const { default: handler } = await import('../../server/assistant/chat')
-    const result = await handler(makeEvent('10.0.0.3'))
-
-    expect(evaluateFlagMock).toHaveBeenCalledWith('assistant-beta', false)
-    expect(getAssistantRuntimeConfigMock).toHaveBeenCalledOnce()
-    expect(result).toMatchObject({
+    await expect(handler(makeEvent('10.0.0.3'))).rejects.toMatchObject({
       statusCode: 503,
       statusMessage: 'Assistant not configured',
     })
+
+    expect(evaluateFlagMock).toHaveBeenCalledWith('assistant-beta', false)
+    expect(getAssistantRuntimeConfigMock).toHaveBeenCalledOnce()
   })
 })

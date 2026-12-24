@@ -95,7 +95,7 @@ flowchart LR
   - Lazy-loaded Q&A slideover drawer (`AssistantDrawer.vue` -> `AssistantChatSlideover.vue` / `AssistantFallbackSlideover.vue`) backed by `server/assistant/` with strict internal citation allowlisting, prompt-injection & PII/NDA guardrails, EU AI Act Art. 50 disclosure badge, and a Promptfoo evaluation suite (`evals/`).
   - Static `/llms.txt` and `/llms-full.txt` artifacts for external LLM/agent discovery.
 - **Optimized Vite 8 / Rolldown Client Bundling**
-  - Explicit `vite.$client.build.rolldownOptions.output.codeSplitting` vendor/parser chunking (`vue-vendor`, `i18n-vendor`, `ui-vendor`, `mdc-parse5`, `mdc-yaml`, `mdc-markdown`, `ai-vendor`) keeping all emitted client chunks under 260 KiB minified.
+  - Explicit `vite.$client.build.rolldownOptions.output.codeSplitting` vendor/parser chunking (`vue-vendor`, `i18n-vendor`, `ui-vendor`, `comark-markdown`, `comark-shiki`, `ai-vendor`) keeping all emitted client chunks under 260 KiB minified.
 - **Infrastructure as Code (Pulumi + Vercel)**
   - Declarative Vercel project, runtime (`nodeVersion`, fluid compute, region), and domain redirect (`markuswagner.cloud` -> `www.markuswagner.cloud`) managed via `infrastructure/vercel.ts` with Vitest unit & integration policy tests.
 - **Legal, Contact & Interactive UX**

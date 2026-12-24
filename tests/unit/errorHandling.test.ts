@@ -146,6 +146,9 @@ describe('global error i18n parity', () => {
     'reload',
     'copy_failed',
     'page_not_found',
+    'not_found_title',
+    'go_back_home',
+    'go_back',
     'unexpected_title',
     'unexpected_message',
   ]

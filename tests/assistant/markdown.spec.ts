@@ -1,4 +1,4 @@
-import type { MDCElement, MDCNode, MDCRoot } from '@nuxtjs/mdc'
+import type { ElementNode, MarkdownDocument, Node } from 'comark'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -11,35 +11,38 @@ import { allowedRoutesFor } from '../../server/assistant/citations'
 
 const EN = allowedRoutesFor('en')
 
-function collectTags(nodes: MDCNode[]): string[] {
+function collectTags(nodes: Node[]): string[] {
   const tags: string[] = []
   for (const node of nodes) {
-    if (node.type === 'element') {
-      tags.push(node.tag)
-      tags.push(...collectTags(node.children ?? []))
+    if (Array.isArray(node) && typeof node[0] === 'string') {
+      tags.push(node[0])
+      tags.push(...collectTags(node.slice(2) as Node[]))
     }
   }
   return tags
 }
 
-function collectElements(nodes: MDCNode[], tag: string): MDCElement[] {
-  const matches: MDCElement[] = []
+function collectElements(nodes: Node[], tag: string): ElementNode[] {
+  const matches: ElementNode[] = []
   for (const node of nodes) {
-    if (node.type === 'element') {
-      if (node.tag === tag)
+    if (Array.isArray(node) && typeof node[0] === 'string') {
+      if (node[0] === tag)
         matches.push(node)
-      matches.push(...collectElements(node.children ?? [], tag))
+      matches.push(...collectElements(node.slice(2) as Node[], tag))
     }
   }
   return matches
 }
 
-function textOf(node: MDCNode | MDCRoot): string {
-  if (node.type === 'text')
-    return node.value
-  if (node.type === 'comment')
-    return ''
-  return (node.children ?? []).map(textOf).join('')
+function textOf(node: Node | MarkdownDocument): string {
+  if (typeof node === 'string')
+    return node
+  if (Array.isArray(node)) {
+    if (typeof node[0] !== 'string')
+      return ''
+    return (node.slice(2) as Node[]).map(textOf).join('')
+  }
+  return (node.nodes ?? []).map(textOf).join('')
 }
 
 describe('normalizeAssistantRoute', () => {
@@ -82,7 +85,7 @@ describe('parseAssistantMarkdown', () => {
     ].join('\n')
 
     const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
-    const tags = collectTags(ast.children)
+    const tags = collectTags(ast.nodes)
 
     expect(tags).toEqual(expect.arrayContaining([
       'h2',
@@ -107,11 +110,11 @@ describe('parseAssistantMarkdown', () => {
   it('keeps allowlisted relative and same-host links as normalized internal anchors', async () => {
     const md = 'See [Apollo](/en/works/apollo-kpi-dashboard?ref=1) and [CV](https://markuswagner.cloud/en/cv#top).'
     const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
-    const links = collectElements(ast.children, 'a')
+    const links = collectElements(ast.nodes, 'a')
 
     expect(links).toHaveLength(2)
-    expect(links[0]?.props?.href).toBe('/en/works/apollo-kpi-dashboard')
-    expect(links[1]?.props?.href).toBe('/en/cv')
+    expect(links[0]?.[1]?.href).toBe('/en/works/apollo-kpi-dashboard')
+    expect(links[1]?.[1]?.href).toBe('/en/cv')
   })
 
   it('downgrades external, foreign-host, and javascript: links to plain text', async () => {
@@ -122,7 +125,7 @@ describe('parseAssistantMarkdown', () => {
     ].join(' ')
 
     const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
-    const links = collectElements(ast.children, 'a')
+    const links = collectElements(ast.nodes, 'a')
 
     expect(links).toHaveLength(0)
     const renderedText = textOf(ast)
@@ -137,7 +140,7 @@ describe('parseAssistantMarkdown', () => {
     const md = 'Before ![logo](/notion/logo.png) after'
     const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
 
-    expect(collectElements(ast.children, 'img')).toHaveLength(0)
+    expect(collectElements(ast.nodes, 'img')).toHaveLength(0)
     expect(textOf(ast)).toBe('Before  after')
   })
 
@@ -150,7 +153,7 @@ describe('parseAssistantMarkdown', () => {
     ].join('\n\n')
 
     const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
-    const tags = collectTags(ast.children)
+    const tags = collectTags(ast.nodes)
 
     expect(tags).not.toContain('script')
     expect(tags).not.toContain('img')
@@ -170,52 +173,66 @@ describe('parseAssistantMarkdown', () => {
     ].join('\n')
 
     const ast = await parseAssistantMarkdown(md, EN, { highlight: false })
-    const tags = collectTags(ast.children)
+    const tags = collectTags(ast.nodes)
 
     expect(tags).not.toContain('contact')
     expect(tags).not.toContain('home')
     expect(tags).not.toContain('prose-script')
   })
+
+  it('highlights fenced code blocks with Comark Shiki dual-theme spans when highlight is enabled', async () => {
+    const md = [
+      '```ts',
+      'const greeting: string = "hello"',
+      '```',
+    ].join('\n')
+
+    const ast = await parseAssistantMarkdown(md, EN, { highlight: true })
+    const pre = collectElements(ast.nodes, 'pre')[0]
+
+    expect(pre).toBeDefined()
+    expect(pre?.[1]?.language).toBe('ts')
+    expect(String(pre?.[1]?.class ?? '')).toContain('shiki')
+
+    const spans = collectElements(ast.nodes, 'span')
+    const styledSpan = spans.find(span => typeof span[1]?.style === 'string' && span[1].style.includes('--shiki-dark:'))
+    expect(styledSpan).toBeDefined()
+    expect(String(styledSpan?.[1]?.style)).toContain('color:')
+  })
+
+  it('auto-closes incomplete bold and code fences during Comark streaming parse', async () => {
+    const ast = await parseAssistantMarkdown('**Hello', EN, { highlight: false, streaming: true })
+    const strong = collectElements(ast.nodes, 'strong')
+
+    expect(strong.length).toBeGreaterThanOrEqual(1)
+    expect(textOf(strong[0]!)).toContain('Hello')
+  })
 })
 
 describe('sanitizeAssistantAst', () => {
   it('strips unknown component tags and unsafe props from a crafted AST', () => {
-    const crafted: MDCRoot = {
-      type: 'root',
-      children: [
-        {
-          type: 'element',
-          tag: 'Contact',
-          props: { onclick: 'alert(1)' },
-          children: [{ type: 'text', value: 'Inside component' }],
-        },
-        {
-          type: 'element',
-          tag: 'p',
-          props: { onclick: 'alert(1)', innerHTML: '<img src=x>' },
-          children: [{ type: 'text', value: 'Paragraph' }],
-        },
-        {
-          type: 'element',
-          tag: 'span',
-          props: { style: 'background:url(javascript:alert(1))' },
-          children: [{ type: 'text', value: 'Styled' }],
-        },
+    const crafted: MarkdownDocument = {
+      nodes: [
+        ['Contact', { onclick: 'alert(1)' }, 'Inside component'],
+        ['p', { onclick: 'alert(1)', innerHTML: '<img src=x>' }, 'Paragraph'],
+        ['span', { style: 'background:url(javascript:alert(1))' }, 'Styled'],
       ],
+      frontmatter: {},
+      meta: {},
     }
 
     const clean = sanitizeAssistantAst(crafted, EN)
-    const tags = collectTags(clean.children)
+    const tags = collectTags(clean.nodes)
 
     expect(tags).not.toContain('Contact')
     expect(tags).not.toContain('contact')
     expect(textOf(clean)).toContain('Inside component')
 
-    const p = collectElements(clean.children, 'p')[0]
-    expect(p?.props).toEqual({})
+    const p = collectElements(clean.nodes, 'p')[0]
+    expect(p?.[1]).toEqual({})
 
-    const span = collectElements(clean.children, 'span')[0]
-    expect(span?.props).toEqual({})
+    const span = collectElements(clean.nodes, 'span')[0]
+    expect(span?.[1]).toEqual({})
   })
 })
 

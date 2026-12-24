@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineComponent, h } from 'vue'
-import type { MDCRoot } from '@nuxtjs/mdc'
+import type { MarkdownDocument } from 'comark'
 import { NuxtLink } from '#components'
 import { parseAssistantMarkdown } from '~/utils/assistantMarkdown'
 
@@ -40,7 +40,7 @@ const assistantComponents = {
   a: AssistantLink,
 }
 
-const parsedBody = ref<MDCRoot | null>(null)
+const parsedDoc = ref<MarkdownDocument | null>(null)
 let parseSeq = 0
 
 watch(
@@ -49,19 +49,19 @@ watch(
     const seq = ++parseSeq
     const source = text ?? ''
     if (!source.trim()) {
-      parsedBody.value = null
+      parsedDoc.value = null
       return
     }
 
     try {
       const highlight = !streaming && source.includes('```')
-      const body = await parseAssistantMarkdown(source, allowedSet, { highlight })
+      const doc = await parseAssistantMarkdown(source, allowedSet, { highlight, streaming: Boolean(streaming) })
       if (seq === parseSeq)
-        parsedBody.value = body
+        parsedDoc.value = doc
     }
     catch {
       if (seq === parseSeq)
-        parsedBody.value = null
+        parsedDoc.value = null
     }
   },
   { immediate: true },
@@ -69,15 +69,17 @@ watch(
 </script>
 
 <template>
-  <MDCRenderer
-    v-if="parsedBody"
-    :body="parsedBody"
-    :data="{}"
-    :prose="true"
-    :components="assistantComponents"
-    tag="div"
-    class="assistant-prose"
-  />
+  <Suspense v-if="parsedDoc">
+    <MarkdownDocument
+      :value="parsedDoc"
+      :components="assistantComponents"
+      :streaming="Boolean(streaming)"
+      class="assistant-prose"
+    />
+    <template #fallback>
+      <span class="assistant-text">{{ text }}</span>
+    </template>
+  </Suspense>
   <span
     v-else
     class="assistant-text"

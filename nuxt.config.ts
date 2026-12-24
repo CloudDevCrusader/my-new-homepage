@@ -14,9 +14,9 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     '@nuxt/content',
     '@nuxt/image',
-    ...(!isGithubPages ? ['@vercel/analytics', '@vercel/speed-insights'] : []),
+    ...(!isGithubPages ? ['@vercel/analytics', '@vercel/speed-insights', 'nuxt-studio'] : []),
     '@nuxt/eslint',
-    '@nuxtjs/mdc',
+    '@comark/vue',
     'nuxt-calendly',
     'nuxt-aos',
   ],
@@ -43,27 +43,11 @@ export default defineNuxtConfig({
     fallback: 'dark',
   },
 
-  mdc: {
-    components: {
-      prose: true,
-    },
-    headings: {
-      anchorLinks: false,
-    },
-    highlight: {
-      theme: {
-        dark: 'github-dark',
-        default: 'github-dark',
-        light: 'github-light',
-      },
-      langs: ['ts', 'tsx', 'js', 'jsx', 'vue', 'json', 'bash', 'sh', 'yaml', 'yml', 'css', 'html', 'md', 'mdc', 'sql', 'dockerfile'],
-    },
-  },
-
   runtimeConfig: {
-    // Override via NUXT_CONTACT_TO / NUXT_CONTACT_FROM
+    // Override via NUXT_CONTACT_TO / NUXT_CONTACT_FROM / NUXT_PRIVATE_RESEND_API_KEY
     contactTo: 'jobsearch@markuswagner.cloud',
     contactFrom: 'Markus Wagner <jobsearch@markuswagner.cloud>',
+    resendApiKey: process.env.NUXT_PRIVATE_RESEND_API_KEY ?? '',
     // Server-only AI credentials (override via NUXT_PRIVATE_AI_API_KEY / NUXT_PRIVATE_AI_PROVIDER / NUXT_PRIVATE_AI_MODEL)
     aiApiKey: process.env.NUXT_PRIVATE_AI_API_KEY ?? '',
     aiProvider: process.env.NUXT_PRIVATE_AI_PROVIDER ?? 'google',
@@ -71,8 +55,10 @@ export default defineNuxtConfig({
     public: {
       resend: !!process.env.NUXT_PRIVATE_RESEND_API_KEY,
       assistantEnabled: !!process.env.NUXT_PRIVATE_AI_API_KEY,
+      studioEnabled: !isGithubPages,
+      studioRoute: '/_studio',
       // Client-side citation allowlist (mirrors KNOWN_ROUTE_PATHS; public routes only).
-      assistantRoutes: [...new Set(Object.values(KNOWN_ROUTE_PATHS).flat())],
+      assistantRoutes: [...new Set(Object.values(KNOWN_ROUTE_PATHS).flatMap(routes => [...routes]))],
     },
   },
 
@@ -117,12 +103,6 @@ export default defineNuxtConfig({
         'cache-control': 'no-store',
       },
     },
-    '/works': { redirect: '/en/experience#example-projects' },
-    '/writing': { redirect: '/en/experience#example-projects' },
-    '/en/works': { redirect: '/en/experience#example-projects' },
-    '/en/writing': { redirect: '/en/experience#example-projects' },
-    '/de/works': { redirect: '/de/experience#example-projects' },
-    '/de/writing': { redirect: '/de/experience#example-projects' },
   },
 
   compatibilityDate: '2025-01-05',
@@ -177,18 +157,13 @@ export default defineNuxtConfig({
                   priority: 25,
                 },
                 {
-                  name: 'mdc-parse5',
-                  test: /node_modules[\\/]parse5[\\/]/,
+                  name: 'comark-markdown',
+                  test: /node_modules[\\/](?:comark|@comark[\\/]vue|markdown-exit|linkify-it|mdurl|uc\.micro|entities)/,
                   priority: 20,
                 },
                 {
-                  name: 'mdc-yaml',
-                  test: /node_modules[\\/]yaml[\\/]/,
-                  priority: 20,
-                },
-                {
-                  name: 'mdc-markdown',
-                  test: /node_modules[\\/](?:@nuxtjs[\\/]mdc[\\/]dist[\\/]runtime[\\/]parser|remark-|rehype-|micromark|mdast-|hast-|unist-|unified|vfile|entities)/,
+                  name: 'comark-shiki',
+                  test: /node_modules[\\/](?:@comark[\\/]plugin-shiki|shiki|@shikijs)[\\/]/,
                   priority: 20,
                 },
                 {
@@ -295,5 +270,24 @@ export default defineNuxtConfig({
   schemaOrg: {
     enabled: false,
   },
+
+  ...(!isGithubPages
+    ? {
+        studio: {
+          route: '/_studio',
+          repository: {
+            provider: 'github' as const,
+            owner: 'CloudDevCrusader',
+            repo: 'my-new-homepage',
+            branch: 'main',
+          },
+          git: {
+            commit: {
+              messagePrefix: 'content: ',
+            },
+          },
+        },
+      }
+    : {}),
 
 })

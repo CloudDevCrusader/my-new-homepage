@@ -3,7 +3,7 @@
 import { z } from 'zod'
 
 export const assistantRequestSchema = z.object({
-  messages: z.array(z.custom()).min(1).max(20),
+  messages: z.array(z.unknown()).min(1).max(20),
   locale: z.enum(['en', 'de']).default('en'),
 })
 

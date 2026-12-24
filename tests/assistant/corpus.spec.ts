@@ -53,18 +53,26 @@ describe('assistant corpus budget and coverage', () => {
     expect(CORPUS_SIZE_KB).toBeLessThan(40)
   })
 
-  it('covers every imported page path for both locales', () => {
-    expect(KNOWN_ROUTES.en).toHaveLength(contentEntries('en'))
+  it('covers every imported page path plus static contact route for both locales', () => {
+    expect(KNOWN_ROUTES.en).toHaveLength(contentEntries('en') + 1)
     // DE pages without an override are served through the EN fallback, so the
     // DE allowlist must mirror the EN route set exactly.
     expect(KNOWN_ROUTES.de).toHaveLength(KNOWN_ROUTES.en.length)
+    expect(KNOWN_ROUTE_PATHS.en.has('/en/contact')).toBe(true)
+    expect(KNOWN_ROUTE_PATHS.de.has('/de/contact')).toBe(true)
 
     for (const route of KNOWN_ROUTES.en) {
       expect(KNOWN_ROUTE_PATHS.en.has(route.path)).toBe(true)
-      expect(route.path).toMatch(/^\/en\/(cv|experience|works|writing)/)
+      expect(route.path).toMatch(/^\/en\/(contact|cv|experience|works|writing)/)
       const dePath = `/de${route.path.slice(3)}`
       expect(KNOWN_ROUTE_PATHS.de.has(dePath), `missing DE counterpart: ${dePath}`).toBe(true)
     }
+  })
+
+  it('preserves indented Markdown sub-bullets in PORTFOLIO_CORPUS_MD without phone-regex corruption', () => {
+    expect(PORTFOLIO_CORPUS_MD).not.toContain('E2E TestsCypress')
+    expect(PORTFOLIO_CORPUS_MD).not.toContain('Unit Testsmocha')
+    expect(PORTFOLIO_CORPUS_MD).toContain('- Cypress')
   })
 
   it('surfaces experience date ranges for timeline questions', () => {
