@@ -257,7 +257,7 @@ const filteredCommands = computed<Command[]>(() => {
           class="w-full justify-between text-left text-sm"
           @click="command.run"
         >
-          <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-2 min-w-0">
             <UIcon
               :name="command.icon"
               class="size-4 shrink-0 text-muted"

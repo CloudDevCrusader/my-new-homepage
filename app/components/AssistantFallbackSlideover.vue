@@ -37,7 +37,7 @@ const t = (key: string) => {
     <template #body>
       <div
         data-testid="assistant-fallback"
-        class="flex flex-col gap-3"
+        class="flex flex-col gap-4"
       >
         <UAlert
           color="warning"

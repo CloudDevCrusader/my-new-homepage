@@ -31,6 +31,16 @@ export default defineAppConfig({
         position: 'bottom-left',
       },
     },
+    toast: {
+      slots: {
+        title: 'text-base font-semibold text-highlighted',
+      },
+    },
+    tooltip: {
+      slots: {
+        content: 'font-semibold',
+      },
+    },
     modal: {
       slots: {
         overlay: 'z-[70]',
@@ -50,7 +60,7 @@ export default defineAppConfig({
     },
     button: {
       slots: {
-        base: 'cursor-pointer',
+        base: 'cursor-pointer font-normal',
       },
       defaultVariants: {
         color: 'neutral',

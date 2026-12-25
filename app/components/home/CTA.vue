@@ -9,7 +9,7 @@ const pdfHref = computed(() => withBase(`/cv/markus-wagner-cv-${pdfLocale.value}
 
 <template>
   <div class="flex flex-col items-center justify-center gap-4 sm:gap-2">
-    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-3">
+    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-4">
       <UButton
         :to="localePath('/contact')"
         color="primary"

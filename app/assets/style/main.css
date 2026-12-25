@@ -408,7 +408,7 @@ html, body, #__nuxt, #__layout {
   width: 100%;
   max-width: 56rem;
   margin-inline: auto;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   padding: 1.5rem;
 }
 
@@ -447,7 +447,7 @@ html, body, #__nuxt, #__layout {
 }
 
 .portfolio-prose aside {
-  margin-block: 0.75rem;
+  margin-block: 1rem;
   border-radius: 0.5rem;
   border: 1px solid var(--ui-border);
   background-color: var(--ui-bg-elevated);
@@ -480,7 +480,7 @@ html.dark .shiki span {
 }
 
 .portfolio-prose--compact h3 {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   margin-bottom: 0.25rem;
 }
 
@@ -502,7 +502,7 @@ html.dark .shiki span {
 }
 
 .portfolio-prose--cv h3 {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   margin-bottom: 0.25rem;
   font-size: 0.875rem;
 }

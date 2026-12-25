@@ -195,7 +195,7 @@ function onDownloadCv() {
       variant="subtle"
       data-print-hide
       class="print:hidden"
-      :ui="{ body: 'flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-4 sm:py-3' }"
+      :ui="{ body: 'flex flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-4 sm:py-2' }"
     >
       <p class="text-xs text-muted">
         {{ hasFallback ? t('cv.fallback_notice') : t('cv.subtitle') }}
@@ -229,7 +229,7 @@ function onDownloadCv() {
     <!-- Printable CV sheet -->
     <article class="cv-sheet flex flex-col gap-8 print:gap-5">
       <!-- Header -->
-      <header class="cv-section flex flex-col gap-3 border-b border-default pb-6 print:pb-4">
+      <header class="cv-section flex flex-col gap-4 border-b border-default pb-6 print:pb-4">
         <div class="flex flex-col gap-1">
           <p class="cv-muted font-mono text-xs uppercase tracking-widest text-muted">
             {{ t('cv.subtitle') }}
@@ -270,7 +270,7 @@ function onDownloadCv() {
       <!-- Profile summary -->
       <section
         v-if="profileDoc"
-        class="cv-section flex flex-col gap-3"
+        class="cv-section flex flex-col gap-4"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.summary') }}
@@ -288,7 +288,7 @@ function onDownloadCv() {
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.experience') }}
         </h2>
-        <ol class="flex flex-col gap-4 print:gap-3">
+        <ol class="flex flex-col gap-4 print:gap-2">
           <li
             v-for="role in experienceRoles"
             :key="role.path"
@@ -398,7 +398,7 @@ function onDownloadCv() {
       <section
         v-if="filteredSkillsDocs.length"
         id="skills"
-        class="cv-section flex scroll-mt-24 flex-col gap-3"
+        class="cv-section flex scroll-mt-24 flex-col gap-4"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.skills') }}
@@ -416,7 +416,7 @@ function onDownloadCv() {
       <section
         v-if="educationDocs.length"
         id="education"
-        class="cv-section flex scroll-mt-24 flex-col gap-3"
+        class="cv-section flex scroll-mt-24 flex-col gap-4"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.education') }}
@@ -436,7 +436,7 @@ function onDownloadCv() {
       <section
         v-if="certificationDocs.length"
         id="certifications"
-        class="cv-section flex scroll-mt-24 flex-col gap-3"
+        class="cv-section flex scroll-mt-24 flex-col gap-4"
       >
         <h2 class="font-newsreader text-2xl italic text-white-shadow text-highlighted">
           {{ t('cv.sections.certifications') }}

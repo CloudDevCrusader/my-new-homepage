@@ -44,7 +44,7 @@ const breadcrumbItems = computed(() => {
 
 <template>
   <article class="portfolio-shell">
-    <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <UBreadcrumb :items="breadcrumbItems" />
       <UButton
         v-if="backTo"
@@ -58,7 +58,7 @@ const breadcrumbItems = computed(() => {
       />
     </div>
 
-    <header class="flex flex-col gap-3">
+    <header class="flex flex-col gap-4">
       <h1 class="font-newsreader italic text-white-shadow text-4xl text-highlighted">
         {{ page.title }}
       </h1>

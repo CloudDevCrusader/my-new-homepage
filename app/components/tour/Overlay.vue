@@ -460,7 +460,7 @@ onUnmounted(() => {
         <UCard
           variant="outline"
           class="shadow-2xl"
-          :ui="{ body: 'p-4 sm:p-4 space-y-4' }"
+          :ui="{ body: 'p-4 space-y-4' }"
         >
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 space-y-1">
@@ -506,7 +506,7 @@ onUnmounted(() => {
           </p>
 
           <!-- Keyboard shortcut hints (desktop only) -->
-          <div class="hidden sm:flex items-center gap-3 text-xs font-semibold leading-snug text-muted">
+          <div class="hidden sm:flex items-center gap-4 text-xs font-semibold leading-snug text-muted">
             <span class="flex items-center gap-1">
               <UKbd
                 value="arrowleft"

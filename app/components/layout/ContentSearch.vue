@@ -121,7 +121,7 @@ const bestMatchLabel = computed(() => {
       <template #footer>
         <div
           data-testid="search-results-summary"
-          class="flex w-full items-center justify-between gap-3 px-2 py-1 text-xs text-muted"
+          class="flex w-full items-center justify-between gap-4 px-2 py-1 text-xs text-muted"
         >
           <div class="flex flex-wrap items-center gap-2">
             <UBadge
