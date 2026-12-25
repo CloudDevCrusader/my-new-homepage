@@ -203,5 +203,6 @@ function firstImage(p: { images?: string[] }) {
     v-else
     icon="lucide:folder-open"
     :title="t('global.entries_empty')"
+    :description="t('global.entries_empty_body')"
   />
 </template>

@@ -48,5 +48,6 @@ const { data: roles } = await useAsyncData(
     v-else
     icon="lucide:briefcase"
     :title="t('global.experience_empty')"
+    :description="t('global.entries_empty_body')"
   />
 </template>

@@ -4,7 +4,7 @@ const FALLBACK_COPY = {
   title: 'Something went wrong',
   fatal_title: 'A critical error occurred',
   chunk_title: 'App update available',
-  default_message: 'An unexpected error occurred. Please try again.',
+  default_message: 'Reload the page or contact us by email.',
   fatal_message: 'The page encountered a fatal issue and may not work properly until reloaded.',
   chunk_message: 'A required resource failed to load. Reload the page to get the latest version.',
   reload: 'Reload page',
