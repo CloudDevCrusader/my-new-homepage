@@ -41,6 +41,7 @@
   "filter_empty": "Keine Einträge für diesen Filter.",
   "filter_reset": "Alle Einträge anzeigen",
   "entries_empty": "Noch keine Einträge vorhanden.",
+  "entries_empty_body": "Passen Sie Ihre Filter an oder schauen Sie bald wieder vorbei.",
   "experience_empty": "Noch keine Stationen vorhanden.",
   "open_on_host": "Auf {host} öffnen",
   "open_external": "Externen Link öffnen",
@@ -96,7 +97,7 @@
     "title": "Etwas ist schiefgelaufen",
     "fatal_title": "Ein kritischer Fehler ist aufgetreten",
     "chunk_title": "App-Update verfügbar",
-    "default_message": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "default_message": "Laden Sie die Seite neu oder kontaktieren Sie uns per E-Mail.",
     "fatal_message": "Auf der Seite ist ein schwerwiegender Fehler aufgetreten. Bitte laden Sie die Seite neu.",
     "chunk_message": "Eine benötigte Ressource konnte nicht geladen werden. Laden Sie die Seite neu, um die aktuelle Version zu erhalten.",
     "reload": "Seite neu laden",
@@ -106,6 +107,6 @@
     "go_back_home": "Zurück zur Startseite",
     "go_back": "Zurück",
     "unexpected_title": "Etwas ist schiefgelaufen",
-    "unexpected_message": "Ein unerwarteter Fehler hat das Laden dieser Seite verhindert."
+    "unexpected_message": "Laden Sie die Seite neu oder kontaktieren Sie uns per E-Mail."
   }
 }
