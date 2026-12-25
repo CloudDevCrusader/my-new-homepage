@@ -94,6 +94,18 @@
   --color-ctp-latte-800: #4b1891;
   --color-ctp-latte-900: #3a1470;
   --color-ctp-latte-950: #250b4a;
+
+  --color-neo-primary-50: #faf5ff;
+  --color-neo-primary-100: #f3e8ff;
+  --color-neo-primary-200: #e9d5ff;
+  --color-neo-primary-300: #d8b4fe;
+  --color-neo-primary-400: #c084fc;
+  --color-neo-primary-500: #a855f7;
+  --color-neo-primary-600: #9333ea;
+  --color-neo-primary-700: #7e22ce;
+  --color-neo-primary-800: #6b21a8;
+  --color-neo-primary-900: #581c87;
+  --color-neo-primary-950: #3b0764;
 }
 
 @theme {
@@ -227,6 +239,34 @@ html[data-theme="catppuccin-frappe"] {
   --bg-card: #292c3c;
   --font-muted: #a5adce;
   --font-placeholder: #a5adce;
+}
+
+html[data-theme="neo"] {
+  --ui-bg: #0f172a;
+  --ui-bg-muted: #1e293b;
+  --ui-bg-elevated: #1e293b;
+  --ui-bg-accented: #334155;
+  --ui-border: #475569;
+  --ui-border-muted: #334155;
+  --ui-border-accented: #64748b;
+  --ui-text-dimmed: #64748b;
+  --ui-text-muted: #94a3b8;
+  --ui-text-toned: #cbd5e1;
+  --ui-text: #f8fafc;
+  --ui-text-highlighted: #ffffff;
+  --ui-text-inverted: #0f172a;
+
+  --theme-spotlight: rgb(168 85 247 / 0.22);
+  --theme-spotlight-highlight: rgb(168 85 247 / 0.55);
+  --theme-spotlight-glow: rgb(168 85 247 / 0.16);
+  --theme-dot-fill: rgb(168 85 247 / 0.05);
+  --theme-hero-from: rgb(248 250 252 / 0.95);
+  --theme-hero-to: rgb(168 85 247 / 0.65);
+  --theme-heading-shadow: 0 4px 12px rgb(168 85 247 / 0.25), 0 -4px 10px rgb(236 72 153 / 0.16), 0 0 28px rgb(248 250 252 / 0.14);
+
+  --bg-card: #1e293b;
+  --font-muted: #94a3b8;
+  --font-placeholder: #cbd5e1;
 }
 
 html.light,

@@ -79,11 +79,11 @@ async function querySectionsWithFallback<T extends ContentSearchSection>(
  * command palette. Returns navigation groups plus a flat list of searchable
  * sections (headline + content), keyed by their navigable id/path.
  */
-export function useContentSearchIndex() {
+export async function useContentSearchIndex() {
   const { locale, t } = useI18n()
   const localePath = useLocalePath()
 
-  const { data } = useAsyncData(
+  const { data } = await useAsyncData(
     () => `content-search-index-${locale.value}`,
     async () => {
       const safeLocale = locale.value === 'de' ? 'de' : 'en'

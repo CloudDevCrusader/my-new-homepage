@@ -47,6 +47,7 @@ describe('portfolio themes registry', () => {
       'catppuccin-macchiato',
       'catppuccin-frappe',
       'catppuccin-latte',
+      'neo',
     ])
   })
 
@@ -65,6 +66,7 @@ describe('portfolio themes registry', () => {
       'ctp-macchiato',
       'ctp-frappe',
       'ctp-latte',
+      'neo-primary',
     ])
   })
 

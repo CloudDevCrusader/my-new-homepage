@@ -55,6 +55,13 @@ html[data-theme="catppuccin-frappe"] {
   --theme-aurora-opacity: 0.55;
 }
 
+html[data-theme="neo"] {
+  --theme-aurora-1: rgb(168 85 247 / 0.45);
+  --theme-aurora-2: rgb(236 72 153 / 0.38);
+  --theme-aurora-3: rgb(56 189 248 / 0.35);
+  --theme-aurora-opacity: 0.55;
+}
+
 html.light,
 html[data-theme="catppuccin-latte"] {
   --theme-aurora-1: rgb(136 57 239 / 0.2);
