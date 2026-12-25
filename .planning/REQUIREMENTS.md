@@ -53,6 +53,12 @@
 - [x] **TOUR-03**: Full bilingual EN/DE localization, keyboard navigation (Escape/ArrowLeft/ArrowRight), focus management, `prefers-reduced-motion` support, print hiding, and safe no-JS/SSR degradation
 - [x] **TOUR-04**: Automated unit and Playwright E2E test coverage verifying first-visit toast persistence, button replay, step progression, keyboard dismissal, and zero regressions on existing routes
 
+### Design refresh & content
+- [ ] **DSGN-01**: Improve existing designs on home/hero, section lists, detail pages, CV/print and navigation/footer/command palette, resolving open UI-review findings
+- [ ] **DSGN-02**: Adjust content via the Notion source (re-import) and i18n overrides with EN/DE parity
+- [ ] **DSGN-03**: Add new homepage sections (e.g. stats, timeline, testimonials) and richer components (cards, galleries, case-study layouts) driven by imported data
+- [ ] **DSGN-04**: Add alternative visual variants/themes without regressing accessibility, motion, print or the static build
+
 ## v2 (deferred)
 - DE translation content (translation workflow undecided)
 - Tag filtering from skill to project
@@ -77,5 +83,6 @@
 | ANIM-01, ANIM-03, ANIM-04 | Phase 8: Motion & design polish | Complete |
 | ANIM-02 | Phase 8: Motion & design polish | Complete |
 | TOUR-01, TOUR-02, TOUR-03, TOUR-04 | Phase 9: Discovery Tour | Planned |
+| DSGN-01, DSGN-02, DSGN-03, DSGN-04 | Phase 10: Design Refresh & Content | Pending |
 
-Coverage: 33/33 requirements mapped, no orphans.
+Coverage: 37/37 requirements mapped, no orphans.
