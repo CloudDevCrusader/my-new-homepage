@@ -665,13 +665,16 @@ test.describe('section-level reveal applications (ANIM-01)', () => {
 
       await expect(section).toBeAttached()
 
-      // Fit the viewport so the section starts below the fold. Measure the
-      // untransformed document position (the AOS pending transform would
-      // otherwise skew the bounding box) and re-fit after reloads.
+      // Fit the viewport so the section starts comfortably below the fold (with
+      // margin for webfont layout shifts before AOS.init runs). Measure the
+      // untransformed document position and re-fit only when needed.
+      const foldMargin = 120
       for (let attempt = 0; attempt < 3; attempt += 1) {
         const doc = await section.evaluate(measureSection)
-        const height = Math.max(240, Math.round(doc.top) - 2)
-        if (height === 800) break
+        const currentHeight = (await page.viewportSize())!.height
+        if (doc.top - currentHeight >= foldMargin) break
+        const height = Math.max(240, Math.floor(doc.top) - foldMargin)
+        if (height === currentHeight) break
         await page.setViewportSize({ width: 1280, height })
         await page.reload({ waitUntil: 'networkidle' })
         await page.evaluate(() => window.scrollTo(0, 0))

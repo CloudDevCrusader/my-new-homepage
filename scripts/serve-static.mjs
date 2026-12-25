@@ -12,6 +12,13 @@ const PORT = Number(process.env.PORT ?? 4173)
 const NITRO_PORT = PORT + 1
 const NITRO_ENTRY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.output/server/index.mjs')
 
+const DEFAULT_FLAGS = {
+  'new-hero': true,
+  'banner-copy': 'control',
+  'assistant-beta': false,
+  'discovery-tour': false,
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -176,6 +183,11 @@ const server = http.createServer(async (req, res) => {
       proxyToNitro(req, res)
       return
     }
+  }
+  if (urlPath === '/api/flags') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
+    res.end(JSON.stringify(DEFAULT_FLAGS))
+    return
   }
   servePlainNotFound(res)
 })

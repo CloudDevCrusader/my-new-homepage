@@ -17,6 +17,7 @@ const pageSEO = computed(() => ({
 }))
 
 const pageUrl = computed(() => joinURL(seo.url, route.path))
+const ogImageUrl = joinURL(seo.url, '/og.png')
 
 const getTitleTemplate = (title: string | undefined) => {
   if (route.path === '/' || route.path === '/en' || route.path === '/de') return seo.title
@@ -30,12 +31,19 @@ useSeoMeta({
   ogDescription: () => pageSEO.value.description,
   ogType: () => (isWriting ? 'article' : 'website'),
   ogUrl: () => pageUrl.value,
+  ogImage: ogImageUrl,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: 'image/png',
+  ogImageAlt: () => pageSEO.value.title || seo.title,
   author: profile.name,
   title: () => pageSEO.value.title,
   description: () => pageSEO.value.description,
   twitterTitle: () => pageSEO.value.title,
   twitterDescription: () => pageSEO.value.description,
   twitterCard: 'summary_large_image',
+  twitterImage: ogImageUrl,
+  twitterImageAlt: () => pageSEO.value.title || seo.title,
 })
 
 const personSchema = computed(() => ({
@@ -67,13 +75,6 @@ useHead(() => ({
     },
   ],
 }))
-
-defineOgImage({
-  url: joinURL(seo.url, '/og.png'),
-  width: 1200,
-  height: 630,
-  alt: pageSEO.value.title || seo.title,
-})
 </script>
 
 <template>

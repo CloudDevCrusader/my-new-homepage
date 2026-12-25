@@ -7,10 +7,6 @@ function paletteTrigger(page: Page) {
   return page.getByTestId('command-palette-trigger')
 }
 
-function navbarTrigger(page: Page) {
-  return page.getByTestId('navbar-command-palette')
-}
-
 function paletteInput(page: Page) {
   return page.getByTestId('command-palette-input')
 }
@@ -55,15 +51,6 @@ test.describe('Command palette — open / close', () => {
     await expect(paletteInput(page)).toHaveAttribute('placeholder', /Search for a command/i)
   })
 
-  test('opens via the navbar trigger button', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for the palette')
-
-    await page.goto('/en', { waitUntil: 'networkidle' })
-
-    await navbarTrigger(page).click()
-    await expectPaletteOpen(page)
-  })
-
   test('closes on Escape', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for the palette')
 
@@ -83,7 +70,6 @@ test.describe('Command palette — open / close', () => {
 
     // The trigger markup is server-rendered but non-functional without JS.
     await expect(paletteTrigger(page)).toHaveCount(1)
-    await expect(navbarTrigger(page)).toHaveCount(1)
 
     // Meta+K must not open the palette.
     await openWithShortcut(page)

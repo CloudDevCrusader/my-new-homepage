@@ -1,9 +1,12 @@
 import { KNOWN_ROUTE_PATHS } from './server/assistant/corpus.generated'
+import { isNuxtStudioEnabled } from './shared/featureFlags'
 
 const isGithubPages = process.env.NITRO_PRESET === 'github_pages' || process.env.NITRO_PRESET === 'github-pages'
 const appBaseUrl = process.env.NUXT_APP_BASE_URL || '/'
 const hasSubpathBase = appBaseUrl !== '/'
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://markuswagner.cloud'
+// Feature flag: Nuxt Studio is built in on dev, completely excluded from prod (override: FEATURE_NUXT_STUDIO).
+const studioEnabled = isNuxtStudioEnabled()
 
 export default defineNuxtConfig({
 
@@ -14,11 +17,13 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     '@nuxt/content',
     '@nuxt/image',
-    ...(!isGithubPages ? ['@vercel/analytics', '@vercel/speed-insights', 'nuxt-studio'] : []),
+    ...(!isGithubPages ? ['@vercel/analytics', '@vercel/speed-insights'] : []),
+    ...(studioEnabled ? ['nuxt-studio'] : []),
     '@nuxt/eslint',
     '@comark/vue',
     'nuxt-calendly',
     'nuxt-aos',
+    'nuxt-prepare',
   ],
 
   devtools: {
@@ -55,7 +60,7 @@ export default defineNuxtConfig({
     public: {
       resend: !!process.env.NUXT_PRIVATE_RESEND_API_KEY,
       assistantEnabled: !!process.env.NUXT_PRIVATE_AI_API_KEY,
-      studioEnabled: !isGithubPages,
+      studioEnabled,
       studioRoute: '/_studio',
       // Client-side citation allowlist (mirrors KNOWN_ROUTE_PATHS; public routes only).
       assistantRoutes: [...new Set(Object.values(KNOWN_ROUTE_PATHS).flatMap(routes => [...routes]))],
@@ -271,7 +276,7 @@ export default defineNuxtConfig({
     enabled: false,
   },
 
-  ...(!isGithubPages
+  ...(studioEnabled
     ? {
         studio: {
           route: '/_studio',
