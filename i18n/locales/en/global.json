@@ -75,7 +75,9 @@
     "catppuccin-macchiato": "Catppuccin Macchiato",
     "catppuccin-frappe": "Catppuccin Frappé",
     "catppuccin-latte": "Catppuccin Latte",
-    "neo": "Neo"
+    "neo": "Neo",
+    "light": "Light",
+    "dark": "Dark"
   },
   "command_palette": {
     "tour": "Start tour",

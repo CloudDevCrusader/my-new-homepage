@@ -5,6 +5,8 @@ export type ThemeId
     | 'catppuccin-frappe'
     | 'catppuccin-latte'
     | 'neo'
+    | 'light'
+    | 'dark'
 
 export interface PortfolioThemeColors {
   primary: string
@@ -114,6 +116,34 @@ export const PORTFOLIO_THEMES: readonly PortfolioTheme[] = [
       neutral: 'slate',
     },
     swatches: ['#8b5cf6', '#ec4899'],
+  },
+  {
+    id: 'light',
+    colorMode: 'light',
+    colors: {
+      primary: 'light-primary',
+      secondary: 'blue',
+      success: 'green',
+      info: 'cyan',
+      warning: 'amber',
+      error: 'rose',
+      neutral: 'slate',
+    },
+    swatches: ['#2563eb', '#3b82f6'],
+  },
+  {
+    id: 'dark',
+    colorMode: 'dark',
+    colors: {
+      primary: 'dark-primary',
+      secondary: 'violet',
+      success: 'green',
+      info: 'cyan',
+      warning: 'amber',
+      error: 'rose',
+      neutral: 'slate',
+    },
+    swatches: ['#6366f1', '#a855f7'],
   },
 ] as const
 

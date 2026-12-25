@@ -106,6 +106,30 @@
   --color-neo-primary-800: #6b21a8;
   --color-neo-primary-900: #581c87;
   --color-neo-primary-950: #3b0764;
+
+  --color-light-primary-50: #eff6ff;
+  --color-light-primary-100: #dbeafe;
+  --color-light-primary-200: #bfdbfe;
+  --color-light-primary-300: #93c5fd;
+  --color-light-primary-400: #60a5fa;
+  --color-light-primary-500: #2563eb;
+  --color-light-primary-600: #1d4ed8;
+  --color-light-primary-700: #1e40af;
+  --color-light-primary-800: #1e3a8a;
+  --color-light-primary-900: #172554;
+  --color-light-primary-950: #0e1430;
+
+  --color-dark-primary-50: #eef2ff;
+  --color-dark-primary-100: #e0e7ff;
+  --color-dark-primary-200: #c7d2fe;
+  --color-dark-primary-300: #a5b4fc;
+  --color-dark-primary-400: #818cf8;
+  --color-dark-primary-500: #6366f1;
+  --color-dark-primary-600: #4f46e5;
+  --color-dark-primary-700: #4338ca;
+  --color-dark-primary-800: #3730a3;
+  --color-dark-primary-900: #312e81;
+  --color-dark-primary-950: #1e1b4b;
 }
 
 @theme {
@@ -297,6 +321,62 @@ html[data-theme="catppuccin-latte"] {
   --bg-card: #e6e9ef;
   --font-muted: #555873;
   --font-placeholder: #555873;
+}
+
+html[data-theme="light"] {
+  --ui-bg: #ffffff;
+  --ui-bg-muted: #f8fafc;
+  --ui-bg-elevated: #f8fafc;
+  --ui-bg-accented: #f1f5f9;
+  --ui-border: #e2e8f0;
+  --ui-border-muted: #f1f5f9;
+  --ui-border-accented: #cbd5e1;
+  --ui-text-dimmed: #64748b;
+  --ui-text-muted: #64748b;
+  --ui-text-toned: #475569;
+  --ui-text: #0f172a;
+  --ui-text-highlighted: #0f172a;
+  --ui-text-inverted: #ffffff;
+
+  --theme-spotlight: rgb(37 99 235 / 0.16);
+  --theme-spotlight-highlight: rgb(37 99 235 / 0.45);
+  --theme-spotlight-glow: rgb(37 99 235 / 0.14);
+  --theme-dot-fill: rgb(37 99 235 / 0.08);
+  --theme-hero-from: #0f172a;
+  --theme-hero-to: #2563eb;
+  --theme-heading-shadow: none;
+
+  --bg-card: #ffffff;
+  --font-muted: #64748b;
+  --font-placeholder: #475569;
+}
+
+html[data-theme="dark"] {
+  --ui-bg: #020617;
+  --ui-bg-muted: #0f172a;
+  --ui-bg-elevated: #0f172a;
+  --ui-bg-accented: #1e293b;
+  --ui-border: #1e293b;
+  --ui-border-muted: #0f172a;
+  --ui-border-accented: #334155;
+  --ui-text-dimmed: #64748b;
+  --ui-text-muted: #94a3b8;
+  --ui-text-toned: #cbd5e1;
+  --ui-text: #f8fafc;
+  --ui-text-highlighted: #ffffff;
+  --ui-text-inverted: #020617;
+
+  --theme-spotlight: rgb(99 102 241 / 0.22);
+  --theme-spotlight-highlight: rgb(99 102 241 / 0.55);
+  --theme-spotlight-glow: rgb(99 102 241 / 0.16);
+  --theme-dot-fill: rgb(99 102 241 / 0.05);
+  --theme-hero-from: rgb(248 250 252 / 0.95);
+  --theme-hero-to: rgb(99 102 241 / 0.65);
+  --theme-heading-shadow: 0 4px 12px rgb(99 102 241 / 0.25), 0 -4px 10px rgb(168 85 247 / 0.16), 0 0 28px rgb(248 250 252 / 0.14);
+
+  --bg-card: #0f172a;
+  --font-muted: #94a3b8;
+  --font-placeholder: #cbd5e1;
 }
 
 html, body, #__nuxt, #__layout {

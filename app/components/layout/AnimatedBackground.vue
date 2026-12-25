@@ -62,6 +62,20 @@ html[data-theme="neo"] {
   --theme-aurora-opacity: 0.55;
 }
 
+html[data-theme="light"] {
+  --theme-aurora-1: rgb(37 99 235 / 0.2);
+  --theme-aurora-2: rgb(59 130 246 / 0.22);
+  --theme-aurora-3: rgb(239 68 68 / 0.18);
+  --theme-aurora-opacity: 0.6;
+}
+
+html[data-theme="dark"] {
+  --theme-aurora-1: rgb(99 102 241 / 0.3);
+  --theme-aurora-2: rgb(168 85 247 / 0.32);
+  --theme-aurora-3: rgb(236 72 153 / 0.28);
+  --theme-aurora-opacity: 0.55;
+}
+
 html.light,
 html[data-theme="catppuccin-latte"] {
   --theme-aurora-1: rgb(136 57 239 / 0.2);

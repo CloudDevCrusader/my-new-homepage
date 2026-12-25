@@ -48,6 +48,8 @@ describe('portfolio themes registry', () => {
       'catppuccin-frappe',
       'catppuccin-latte',
       'neo',
+      'light',
+      'dark',
     ])
   })
 
@@ -67,6 +69,8 @@ describe('portfolio themes registry', () => {
       'ctp-frappe',
       'ctp-latte',
       'neo-primary',
+      'light-primary',
+      'dark-primary',
     ])
   })
 
