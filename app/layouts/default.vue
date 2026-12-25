@@ -13,8 +13,11 @@ useHead(() => ({
   <div class="flex min-h-screen flex-col print:min-h-0">
     <div class="fixed left-3 top-2.5 z-[60] flex items-center gap-2 print:hidden">
       <SettingsThemePicker />
-      <LayoutContentSearch />
-      <LayoutCommandPalette />
+      <!-- Collapse search + palette triggers below lg so chrome-right ≤ navbar-left at 768px /de (DSGN-01, D-05). TourTrigger stays (gated by discovery-tour flag). -->
+      <div class="hidden lg:flex items-center gap-2">
+        <LayoutContentSearch />
+        <LayoutCommandPalette />
+      </div>
       <ClientOnly>
         <TourTrigger v-if="flags['discovery-tour']" />
       </ClientOnly>
