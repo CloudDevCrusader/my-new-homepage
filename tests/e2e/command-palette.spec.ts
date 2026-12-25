@@ -43,6 +43,7 @@ test.describe('Command palette — open / close', () => {
 
   test('opens via the top-left trigger button', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'no-js', 'requires JavaScript for the palette')
+    test.skip(testInfo.project.name === 'mobile', 'top-left trigger is hidden below lg (Plan 10-02 D-05)')
 
     await page.goto('/en', { waitUntil: 'networkidle' })
 

@@ -15,7 +15,7 @@ const copy = computed(() => ({
   pagesGroup: t('global.pages_group'),
 }))
 
-const { navigation, files } = useContentSearchIndex()
+const { navigation, files } = await useContentSearchIndex()
 
 const searchData = computed(() => ({
   navigation: navigation.value,
