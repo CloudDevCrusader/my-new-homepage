@@ -81,10 +81,13 @@ function buildInviteToastPayload() {
         color: 'primary' as const,
         variant: 'solid' as const,
         icon: 'lucide:play',
-        onClick: () => {
+        onClick: async () => {
           markDismissed()
           inviteToastOpen.value = false
           toast.remove(TOUR_INVITE_TOAST_ID)
+          // Await toast teardown before opening the tour dialog so the toaster
+          // (z-100) never paints behind the opening dialog (z-85) on mobile.
+          await nextTick()
           startTour()
         },
       },
