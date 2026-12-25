@@ -199,11 +199,11 @@ Plans:
   2. Content is adjusted through the Notion export (re-imported) and i18n override files, never hand-edited generated content; importer and PII allowlist checks stay green
   3. New homepage sections (e.g. stats, timeline, testimonials), alternative visual variants/themes and richer components (cards, galleries, case-study layouts) render from imported data with EN/DE parity
   4. Motion/reduced-motion, accessibility, print, static build, `pnpm test:e2e`, `pnpm lint` and `pnpm typecheck` stay green with no layout shift
-**Plans**: 4 plans
+**Plans**: 2/4 plans executed
 
 Plans:
-- [ ] 10-01-PLAN.md — Tracer: build fix (`useContentSearchIndex` async) + neo variant theme end-to-end (DSGN-04) (wave 1)
-- [ ] 10-02-PLAN.md — Chrome↔navbar collision at 768px /de + mobile toast↔dialog overlap on tour Start (DSGN-01) (wave 1)
+- [x] 10-01-PLAN.md — Tracer: build fix (`useContentSearchIndex` async) + neo variant theme end-to-end (DSGN-04) (wave 1)
+- [x] 10-02-PLAN.md — Chrome↔navbar collision at 768px /de + mobile toast↔dialog overlap on tour Start (DSGN-01) (wave 1)
 - [ ] 10-03-PLAN.md — Typography/spacing deviations (gap-3, toast title, tooltip, button scales) + command palette visual redesign (DSGN-01) (wave 2)
 - [ ] 10-04-PLAN.md — Notion re-import + EN/DE content adjustment + PII re-review (DSGN-02; DSGN-03 deferred) (wave 2)
 **UI hint**: yes
@@ -222,4 +222,4 @@ Plans:
 | 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
 | 9. Discovery Tour | 4/4 | In Progress | — |
-| 10. Design Refresh & Content | 0/0 | Not started | — |
+| 10. Design Refresh & Content | 2/4 | In Progress | — |

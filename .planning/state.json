@@ -52,12 +52,17 @@
       "number": "9",
       "name": "Discovery Tour",
       "status": "in_progress"
+    },
+    {
+      "number": "10",
+      "name": "Design Refresh & Content",
+      "status": "in_progress"
     }
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 10 of 10 · 90% · executing"
+    "label": "Advance to the next step (verify)",
+    "reason": "Phase 10 of 11 · 82% · ready to verify"
   },
-  "updated_at": "2026-12-23T23:24:18.082Z"
+  "updated_at": "2026-12-25T23:05:34.147Z"
 }
