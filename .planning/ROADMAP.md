@@ -15,6 +15,7 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [x] **Phase 6: CV, legal, publish gate** - Print CV and PDF, Impressum/Datenschutz, publish checklist (completed 2026-12-14)
 - [ ] **Phase 7: AI Portfolio Assistant & `/llms.txt`** - Interactive grounded Q&A assistant ("Ask AI about Markus's portfolio/CV") + `/llms.txt` machine-readable profile
 - [ ] **Phase 9: Discovery Tour** - Interactive bilingual portfolio discovery tour built with Nuxt UI v4 primitives, triggered via a hybrid first-visit toast invite and a subtle replay button
+- [ ] **Phase 10: Design Refresh & Content** - Improve existing designs across all page types, adjust content (Notion source + i18n overrides), and add new homepage sections, visual variants and richer components
 
 ## Phase Details
 
@@ -189,6 +190,24 @@ Plans:
 - [x] 09-04-PLAN.md — Playwright flag helpers, `reduced-motion`/`no-js` config, 4-profile flag-off/flag-on E2E suite & full zero-regression CI gate (wave 4)
 **UI hint**: yes
 
+### Phase 10: Design Refresh & Content
+**Goal**: Raise the visual quality of every existing surface (home/hero, section lists, detail pages, CV/print, navigation/footer/command palette) based on the latest UI reviews, adjust content via the Notion source and i18n overrides, and add new designs: new homepage sections, alternative visual variants/themes and richer components
+**Depends on**: Phase 9
+**Requirements**: DSGN-01, DSGN-02, DSGN-03, DSGN-04
+**Success Criteria** (what must be TRUE):
+  1. Open findings from the latest UI reviews (04/08/09-UI-REVIEW.md) are resolved across home/hero, section lists, detail pages, CV/print and navigation/footer/command palette in EN and DE
+  2. Content is adjusted through the Notion export (re-imported) and i18n override files, never hand-edited generated content; importer and PII allowlist checks stay green
+  3. New homepage sections (e.g. stats, timeline, testimonials), alternative visual variants/themes and richer components (cards, galleries, case-study layouts) render from imported data with EN/DE parity
+  4. Motion/reduced-motion, accessibility, print, static build, `pnpm test:e2e`, `pnpm lint` and `pnpm typecheck` stay green with no layout shift
+**Plans**: 4 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Tracer: build fix (`useContentSearchIndex` async) + neo variant theme end-to-end (DSGN-04) (wave 1)
+- [ ] 10-02-PLAN.md — Chrome↔navbar collision at 768px /de + mobile toast↔dialog overlap on tour Start (DSGN-01) (wave 1)
+- [ ] 10-03-PLAN.md — Typography/spacing deviations (gap-3, toast title, tooltip, button scales) + command palette visual redesign (DSGN-01) (wave 2)
+- [ ] 10-04-PLAN.md — Notion re-import + EN/DE content adjustment + PII re-review (DSGN-02; DSGN-03 deferred) (wave 2)
+**UI hint**: yes
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -203,3 +222,4 @@ Plans:
 | 7. AI Portfolio Assistant & /llms.txt | 1/1 | Complete    | 2026-12-18 |
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
 | 9. Discovery Tour | 4/4 | In Progress | — |
+| 10. Design Refresh & Content | 0/0 | Not started | — |
