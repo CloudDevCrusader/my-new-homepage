@@ -16,6 +16,8 @@ Turn the Canvas template copy in `markuswagner.cloud/` into a bilingual (EN/DE) 
 - [ ] **Phase 7: AI Portfolio Assistant & `/llms.txt`** - Interactive grounded Q&A assistant ("Ask AI about Markus's portfolio/CV") + `/llms.txt` machine-readable profile
 - [ ] **Phase 9: Discovery Tour** - Interactive bilingual portfolio discovery tour built with Nuxt UI v4 primitives, triggered via a hybrid first-visit toast invite and a subtle replay button
 - [ ] **Phase 10: Design Refresh & Content** - Improve existing designs across all page types, adjust content (Notion source + i18n overrides), and add new homepage sections, visual variants and richer components
+- [ ] **Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons** - Extract 8 Notion Key Client logos + My Sound (SoundCloud & Mixcloud) click-to-load embeds and replace fixed route skeleton overlay with per-element `USkeleton` loaders
+- [ ] **Phase 12: Posts & Real-Time Comments** - Bilingual Nuxt Content posts + Vercel Serverless-compatible real-time comments (SSE/managed realtime) with static fallback
 
 ## Phase Details
 
@@ -223,3 +225,34 @@ Plans:
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
 | 9. Discovery Tour | 4/4 | In Progress | — |
 | 10. Design Refresh & Content | 2/4 | In Progress | — |
+| 11. Key Client Logos, Live Sets & Per-Element Skeletons | 0/0 | Not started | - |
+| 12. Posts & Real-Time Comments | 0/0 | Not started | - |
+
+### Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons
+**Goal**: Extract and render the 8 Key Client logos (`# Key Clients: Our Success Stories`) and Live Sets / My Sound (SoundCloud playlist + Mixcloud player) deterministically from `notion-export/` via `importer/` with GDPR-safe click-to-load embeds and EN/DE parity, and replace the fixed full-screen route skeleton overlay (`data-route-mask`) with contextual per-element `USkeleton` loaders matching each rendered surface
+**Depends on**: Phase 10
+**Requirements**: CLNT-01, SOUND-01, SKEL-01
+**Success Criteria** (what must be TRUE):
+  1. `pnpm import:notion` deterministically extracts all 8 Key Client logos and the SoundCloud + Mixcloud embeds from `notion-export/` into `public/notion/` and structured imported content, passing idempotency and PII checks with zero diff on re-run
+  2. All 8 Key Client logos render cleanly in a responsive, accessible, print-safe grid across dark, light, and neo themes with EN/DE copy
+  3. SoundCloud playlist and Mixcloud live set render via privacy/GDPR-safe click-to-load facades (`<iframe>` mounted only after user click) with external fallback links and EN/DE disclosure copy (zero third-party requests on initial load)
+  4. The fixed full-screen `[data-route-mask]` skeleton overlay is replaced with contextual per-element `<USkeleton>` loaders matching rendered geometry, preserving zero CLS, `prefers-reduced-motion`, print hiding, accessibility, and green Vitest, Playwright, lint, typecheck, and static generate checks
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 11 to break down)
+**UI hint**: yes
+
+### Phase 12: Posts & Real-Time Comments
+**Goal**: Add a bilingual Posts section backed by Nuxt Content (`content/{en,de}/posts/`) and a real-time Comments section compatible with Vercel Serverless (persistent store + SSE/realtime updates, degrading gracefully on static GitHub Pages builds) with input validation, anti-spam guardrails, and EN/DE parity
+**Depends on**: Phase 11
+**Requirements**: POST-01, COMM-01, COMM-02
+**Success Criteria** (what must be TRUE):
+  1. Bilingual Posts list and detail routes render from `content/{en,de}/posts/` with tags, SEO/`hreflang`, and EN/DE fallback parity (`noindex, follow` on fallback DE pages)
+  2. Real-time Comments work end-to-end on Vercel Serverless (persistent store + SSE or managed realtime) and degrade gracefully to a clear unavailable/read-only state on static GitHub Pages builds with zero console errors
+  3. Comment endpoints and forms enforce Zod validation, XSS-safe plain-text rendering, server-side rate limiting, anti-spam controls, and automated unit + E2E test coverage
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 12 to break down)
+**UI hint**: yes

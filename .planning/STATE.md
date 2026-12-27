@@ -77,6 +77,11 @@ Also planned: Phase 09 (Discovery Tour) — 4 plans
 
 Decisions are logged in PROJECT.md Key Decisions table.
 
+### Roadmap Evolution
+
+- Phase 11 added: Key Client Logos, Live Sets & Per-Element Skeletons
+- Phase 12 added: Posts & Real-Time Comments
+
 - [Roadmap]: 6 phases following REQUIREMENTS.md traceability; EN slice before DE
 - [Roadmap]: Importer is offline with committed output, not a Nuxt build hook
 - [Phase 4]: Timeline orders via queryImportedList (order ASC = newest first); limit prop reserved for the home teaser

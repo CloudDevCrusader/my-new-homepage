@@ -59,6 +59,16 @@
 - [ ] **DSGN-03**: Add new homepage sections (e.g. stats, timeline, testimonials) and richer components (cards, galleries, case-study layouts) driven by imported data
 - [ ] **DSGN-04**: Add alternative visual variants/themes without regressing accessibility, motion, print or the static build
 
+### Key client logos, live sets & per-element skeletons
+- [ ] **CLNT-01**: Extract the 8 Key Client logos from notion-export/ deterministically into public/notion/ and imported content, rendering a responsive, theme-aware, accessible client logo section in EN and DE
+- [ ] **SOUND-01**: Extract My Sound / Live Sets embeds (SoundCloud playlist + Mixcloud player) from notion-export/ deterministically and render privacy/GDPR-safe click-to-load audio embed cards with external fallback links in EN and DE
+- [ ] **SKEL-01**: Replace the fixed full-screen route skeleton overlay (data-route-mask) with contextual per-element USkeleton loaders matching each section/component being rendered, preserving reduced-motion, print hiding, accessibility, and zero layout shift
+
+### Posts & real-time comments
+- [ ] **POST-01**: Bilingual Posts section backed by Nuxt Content (content/{en,de}/posts/) with list and detail routes, tags, SEO/hreflang, and EN/DE fallback parity
+- [ ] **COMM-01**: Real-time Comments section per post using a Vercel Serverless-compatible persistent store + realtime update channel (SSE or managed realtime), degrading gracefully on static GitHub Pages builds
+- [ ] **COMM-02**: Comment submission enforces Zod validation, plain-text/XSS-safe rendering, rate limiting, anti-spam controls, and EN/DE UI feedback
+
 ## v2 (deferred)
 - DE translation content (translation workflow undecided)
 - Tag filtering from skill to project
@@ -84,5 +94,7 @@
 | ANIM-02 | Phase 8: Motion & design polish | Complete |
 | TOUR-01, TOUR-02, TOUR-03, TOUR-04 | Phase 9: Discovery Tour | Planned |
 | DSGN-01, DSGN-02, DSGN-03, DSGN-04 | Phase 10: Design Refresh & Content | Pending |
+| CLNT-01, SOUND-01, SKEL-01 | Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons | Pending |
+| POST-01, COMM-01, COMM-02 | Phase 12: Posts & Real-Time Comments | Pending |
 
-Coverage: 37/37 requirements mapped, no orphans.
+Coverage: 43/43 requirements mapped, no orphans.
