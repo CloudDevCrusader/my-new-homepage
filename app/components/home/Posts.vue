@@ -77,7 +77,7 @@ function slugOf(path: string) {
           class="min-w-0"
         >
           <NuxtLinkLocale
-            :to="`/posts/${slugOf(post)}`"
+            :to="`/posts/${slugOf(post.path)}`"
             class="group flex flex-col gap-2 rounded-lg border border-transparent px-4 py-2.5 transition-[background-color,border-color,color] duration-200 motion-reduce:transition-none hover:border-default hover:bg-elevated focus-inset-ring"
           >
             <span class="min-w-0 break-words font-medium text-highlighted transition-colors duration-200 motion-reduce:transition-none group-hover:text-primary">
