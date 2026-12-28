@@ -225,7 +225,7 @@ Plans:
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
 | 9. Discovery Tour | 4/4 | In Progress | — |
 | 10. Design Refresh & Content | 2/4 | In Progress | — |
-| 11. Key Client Logos, Live Sets & Per-Element Skeletons | 1/6 | In Progress | - |
+| 11. Key Client Logos, Live Sets & Per-Element Skeletons | 2/6 | In Progress | - |
 | 12. Posts & Real-Time Comments | 0/0 | Not started | - |
 
 ### Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons
@@ -237,11 +237,11 @@ Plans:
   2. All 8 Key Client logos render cleanly in a responsive, accessible, print-safe grid across dark, light, and neo themes with EN/DE copy
   3. SoundCloud playlist and Mixcloud live set render via privacy/GDPR-safe click-to-load facades (`<iframe>` mounted only after user click) with external fallback links and EN/DE disclosure copy (zero third-party requests on initial load)
   4. The fixed full-screen `[data-route-mask]` skeleton overlay is replaced with contextual per-element `<USkeleton>` loaders matching rendered geometry, preserving zero CLS, `prefers-reduced-motion`, print hiding, accessibility, and green Vitest, Playwright, lint, typecheck, and static generate checks
-**Plans**: 1/6 plans executed
+**Plans**: 2/6 plans executed
 
 Plans:
 - [x] 11-01-PLAN.md — Tracer: Zod schema extension, pure audio embed allowlist, fail-closed importer extraction & asset pruning (wave 1)
-- [ ] 11-02-PLAN.md — EN/DE i18n copywriting for Key Clients, Live Sets, section loading & Datenschutz (wave 1)
+- [x] 11-02-PLAN.md — EN/DE i18n copywriting for Key Clients, Live Sets, section loading & Datenschutz (wave 1)
 - [ ] 11-03-PLAN.md — HomeKeyClients & HomeLiveSets components wired into Home.vue (wave 2)
 - [ ] 11-04-PLAN.md — Remove `[data-route-mask]` overlay & add inline skeletons to HomeIntro/HomeSkills/HomeProjects (wave 2)
 - [ ] 11-05-PLAN.md — Inline skeletons for ImportedList, ExperienceTimeline, ProjectDetail, cv.vue, About & Certifications (wave 2)
