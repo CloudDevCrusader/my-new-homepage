@@ -19,6 +19,11 @@ import de_legal from './de/legal.json'
 import en_tour from './en/tour.json'
 import de_tour from './de/tour.json'
 
+import en_posts from './en/posts.json'
+import de_posts from './de/posts.json'
+import en_comments from './en/comments.json'
+import de_comments from './de/comments.json'
+
 const messages = {
   en: {
     navigation: en_navigation,
@@ -28,6 +33,8 @@ const messages = {
     cv: en_cv,
     legal: en_legal,
     tour: en_tour,
+    posts: en_posts,
+    comments: en_comments,
   },
   de: {
     navigation: de_navigation,
@@ -37,6 +44,8 @@ const messages = {
     cv: de_cv,
     legal: de_legal,
     tour: de_tour,
+    posts: de_posts,
+    comments: de_comments,
   },
 }
 

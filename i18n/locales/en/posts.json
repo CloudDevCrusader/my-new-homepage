@@ -1,0 +1,14 @@
+{
+  "title": "Posts",
+  "description": "Thoughts, notes, and updates from my work.",
+  "empty": "No posts yet.",
+  "no_tag_matches": "No posts match this tag.",
+  "fallback_notice": "This post is shown in English (no German translation available).",
+  "back_to_posts": "Back to posts",
+  "published_on": "Published on {date}",
+  "home_heading": "Latest Posts",
+  "home_description": "A selection of recent posts.",
+  "see_all": "See all posts",
+  "tags_label": "Tags",
+  "read_more": "Read more"
+}

@@ -1,0 +1,41 @@
+{
+  "heading": "Comments",
+  "count": "{count} comments",
+  "empty": "No comments yet. Be the first to share your thoughts.",
+  "loading": "Loading comments…",
+  "unavailable_title": "Comments unavailable",
+  "unavailable_description": "Comments require the live server deployment and are read-only/unavailable on static GitHub Pages builds.",
+  "auth": {
+    "sign_in": "Sign in",
+    "sign_out": "Sign out",
+    "signed_in_as": "Signed in as {name}",
+    "prompt": "Anyone can read comments. Posting requires an Auth0 sign-in.",
+    "unavailable": "Sign-in is unavailable on static builds."
+  },
+  "form": {
+    "body_label": "Comment",
+    "body_placeholder": "Write your comment here…",
+    "submit": "Post comment",
+    "submitting": "Posting…",
+    "success": "Comment posted.",
+    "char_count": "{count}/{max}"
+  },
+  "stream": {
+    "live": "Live",
+    "paused": "Paused",
+    "reconnecting": "Reconnecting…"
+  },
+  "errors": {
+    "validation_body": "Please enter a valid comment.",
+    "unauthorized": "Please sign in to post.",
+    "rate_limited": "Too many comments. Try again in {seconds}s.",
+    "moderation_profanity": "Comment contains prohibited language.",
+    "moderation_links": "Too many links in comment.",
+    "moderation_scheme": "Comment contains disallowed content.",
+    "too_fast": "Please slow down before posting again.",
+    "origin_rejected": "Request origin not allowed.",
+    "network": "Network error. Please try again.",
+    "generic": "Something went wrong. Please try again later.",
+    "service_unavailable": "Comments service is currently unavailable."
+  }
+}

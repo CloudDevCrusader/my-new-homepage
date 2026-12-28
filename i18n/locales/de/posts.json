@@ -1,0 +1,14 @@
+{
+  "title": "Beiträge",
+  "description": "Gedanken, Notizen und Updates aus meiner Arbeit.",
+  "empty": "Noch keine Beiträge.",
+  "no_tag_matches": "Keine Beiträge zu diesem Stichwort gefunden.",
+  "fallback_notice": "Dieser Beitrag wird auf Englisch angezeigt (keine deutsche Übersetzung verfügbar).",
+  "back_to_posts": "Zurück zu den Beiträgen",
+  "published_on": "Veröffentlicht am {date}",
+  "home_heading": "Neueste Beiträge",
+  "home_description": "Eine Auswahl aktueller Beiträge.",
+  "see_all": "Alle Beiträge anzeigen",
+  "tags_label": "Stichworte",
+  "read_more": "Weiterlesen"
+}

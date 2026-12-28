@@ -1,0 +1,41 @@
+{
+  "heading": "Kommentare",
+  "count": "{count} Kommentare",
+  "empty": "Noch keine Kommentare. Seien Sie der Erste, der etwas teilt.",
+  "loading": "Kommentare werden geladen…",
+  "unavailable_title": "Kommentare nicht verfügbar",
+  "unavailable_description": "Kommentare erfordern die Live-Server-Bereitstellung und sind auf statischen GitHub Pages-Builds nicht verfügbar bzw. schreibgeschützt.",
+  "auth": {
+    "sign_in": "Anmelden",
+    "sign_out": "Abmelden",
+    "signed_in_as": "Angemeldet als {name}",
+    "prompt": "Jeder kann Kommentare lesen. Zum Posten ist eine Auth0-Anmeldung erforderlich.",
+    "unavailable": "Anmeldung auf statischen Builds nicht verfügbar."
+  },
+  "form": {
+    "body_label": "Kommentar",
+    "body_placeholder": "Schreiben Sie Ihren Kommentar hier…",
+    "submit": "Kommentar veröffentlichen",
+    "submitting": "Wird veröffentlicht…",
+    "success": "Kommentar veröffentlicht.",
+    "char_count": "{count}/{max}"
+  },
+  "stream": {
+    "live": "Live",
+    "paused": "Pausiert",
+    "reconnecting": "Wieder verbinden…"
+  },
+  "errors": {
+    "validation_body": "Bitte geben Sie einen gültigen Kommentar ein.",
+    "unauthorized": "Bitte melden Sie sich an, um zu posten.",
+    "rate_limited": "Zu viele Kommentare. Bitte versuchen Sie es erneut in {seconds}s.",
+    "moderation_profanity": "Kommentar enthält nicht erlaubte Sprache.",
+    "moderation_links": "Zu viele Links im Kommentar.",
+    "moderation_scheme": "Kommentar enthält nicht erlaubte Inhalte.",
+    "too_fast": "Bitte verlangsamen Sie sich, bevor Sie erneut posten.",
+    "origin_rejected": "Ursprung der Anfrage nicht zulässig.",
+    "network": "Netzwerkfehler. Bitte versuchen Sie es erneut.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
+    "service_unavailable": "Der Kommentardienst ist derzeit nicht verfügbar."
+  }
+}
