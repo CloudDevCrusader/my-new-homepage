@@ -13,6 +13,4 @@ images: []
 order: 1
 ---
 
-# Bilingual Static Portfolios with Nuxt Content
-
 Building a portfolio that works in English and German without a heavy client-side i18n runtime. Nuxt Content v3 compiles `content/en/` and `content/de/` Markdown into queryable collections, so each language is its own build-time source of truth with EN→DE fallback for missing translations.

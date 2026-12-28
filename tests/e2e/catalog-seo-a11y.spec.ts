@@ -117,7 +117,7 @@ test.describe('Accessibility landmarks, interactive semantics & PII/security DOM
       await expect(page.locator('main h1').first()).toBeVisible()
       // Top-level and legal pages render a single h1; Markdown detail articles render a single header h1.
       if (route.includes('/works/') || route.includes('/writing/')) {
-        await expect(page.locator('article > header > h1')).toHaveCount(1)
+        await expect(page.locator('article header > h1')).toHaveCount(1)
       }
       else {
         await expect(page.locator('h1')).toHaveCount(1)

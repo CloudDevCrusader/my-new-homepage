@@ -12,6 +12,4 @@ images: []
 order: 2
 ---
 
-# Building Reliable Serverless Comments
-
 How to add real-time comments to a static-first site without a database or persistent WebSocket connections. Upstash Redis provides the HTTP/REST store, Nitro Server-Sent Events push live updates, and Zod v4 validation guards every submission — with graceful read-only degradation when no server endpoints are available.
