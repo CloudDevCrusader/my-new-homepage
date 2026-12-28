@@ -1,20 +1,20 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 09
-current_phase_name: Discovery Tour
-current_plan: 4
-status: verifying
-stopped_at: Phase 10 UI-SPEC approved
-last_updated: "2026-12-28T00:29:09.622Z"
-last_activity: 2026-12-23
-last_activity_desc: Phase 09 execution resumed (wave continue)
-state_head: cd5cc50e1e7d2cb1813d1849fc90ef5fca45c3e8
+current_phase: 12
+current_phase_name: Posts & Real-Time Comments
+current_plan: 7
+status: blocked
+stopped_at: Phase 12 UI-SPEC approved
+last_updated: "2026-12-28T03:23:14.883Z"
+last_activity: 2026-12-28
+last_activity_desc: Owner selected stop-requirements at Phase 11 Plan 11-07 Task 2
+state_head: 551e28b8c8d5c2a66626d4fe82f70069a7497688
 progress:
   total_phases: 13
   completed_phases: 9
-  total_plans: 43
-  completed_plans: 35
-  percent: 69
+  total_plans: 61
+  completed_plans: 41
+  percent: 67
 ---
 
 # Project State
@@ -24,18 +24,18 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-06)
 
 **Core value:** The Notion export is the single source of truth: running the import produces a complete, correctly structured portfolio/CV without hand-copying content.
-**Current focus:** Phase 09 — Discovery Tour
+**Current focus:** Phase 11 — Key Client Logos, Live Sets & Per-Element Skeletons
 
 ## Current Position
 
-Phase: 09 (Discovery Tour) — EXECUTING
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Phase complete — ready for verification
-Last activity: 2026-12-28 — Completed quick task 261228-222: fix index.html default en without the anchor link
+Phase: 12 (Posts & Real-Time Comments) — READY TO EXECUTE
+Current Plan: 7
+Total Plans in Phase: 7
+Status: blocked
+Last activity: 2026-12-28 — Owner selected stop-requirements at Phase 11 Plan 11-07 Task 2
 
-Progress: [███████░░░] 69% (7/7 v1 phases complete)
-Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos, Live Sets & Per-Element Skeletons) — 6 plans
+Progress: [█████████░] 88% (7/7 v1 phases complete)
+Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos, Live Sets & Per-Element Skeletons) — 9 plans
 
 ## Performance Metrics
 
@@ -141,6 +141,7 @@ None yet.
 - [Phase 5]: DE translation source undecided (DE text is v2)
 - [Phase 6]: Owner decisions: phone removal, email policy, `notion-export/` tracking, client logos/NDA
 - [Phase 7]: PrimeVue removed due to license issues — AssistantDrawer uses Nuxt UI only; revert quick task `20261214-primevue-scss-layout` PrimeVue SCSS/layout partials
+- Owner/legal clearance was not granted: stop-requirements selected for the exact all-eight logo inventory. Return to requirements planning; do not filter, prune, anonymize, or continue Plan 11-08.
 
 ## Deferred Items
 
@@ -150,6 +151,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-25T22:20:21.740Z
-Stopped at: Phase 10 UI-SPEC approved
-Resume file: .planning/phases/10-design-refresh-content/10-UI-SPEC.md
+Last session: 2026-12-28T03:13:37.125Z
+Stopped at: Phase 12 UI-SPEC approved
+Resume file: /Users/cloudcrusader/projects/my-new-homepage/.planning/phases/12-posts-real-time-comments/12-UI-SPEC.md

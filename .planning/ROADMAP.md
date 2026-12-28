@@ -225,8 +225,8 @@ Plans:
 | 8. Motion & Design Polish | 3/3 | Complete | 2026-12-18 |
 | 9. Discovery Tour | 4/4 | In Progress | — |
 | 10. Design Refresh & Content | 2/4 | In Progress | — |
-| 11. Key Client Logos, Live Sets & Per-Element Skeletons | 4/6 | In Progress | - |
-| 12. Posts & Real-Time Comments | 0/0 | Not started | - |
+| 11. Key Client Logos, Live Sets & Per-Element Skeletons | 6/9 | Blocked | - |
+| 12. Posts & Real-Time Comments | 7/7 | Planned | - |
 
 ### Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons
 **Goal**: Extract and render the 8 Key Client logos (`# Key Clients: Our Success Stories`) and Live Sets / My Sound (SoundCloud playlist + Mixcloud player) deterministically from `notion-export/` via `importer/` with GDPR-safe click-to-load embeds and EN/DE parity, and replace the fixed full-screen route skeleton overlay (`data-route-mask`) with contextual per-element `USkeleton` loaders matching each rendered surface
@@ -237,17 +237,30 @@ Plans:
   2. All 8 Key Client logos render cleanly in a responsive, accessible, print-safe grid across dark, light, and neo themes with EN/DE copy
   3. SoundCloud playlist and Mixcloud live set render via privacy/GDPR-safe click-to-load facades (`<iframe>` mounted only after user click) with external fallback links and EN/DE disclosure copy (zero third-party requests on initial load)
   4. The fixed full-screen `[data-route-mask]` skeleton overlay is replaced with contextual per-element `<USkeleton>` loaders matching rendered geometry, preserving zero CLS, `prefers-reduced-motion`, print hiding, accessibility, and green Vitest, Playwright, lint, typecheck, and static generate checks
-**Plans**: 6/6 plans executed
+**Plans**: 6/9 plans executed
 
 Plans:
+**Wave 1**
 - [x] 11-01-PLAN.md — Tracer: Zod schema extension, pure audio embed allowlist, fail-closed importer extraction & asset pruning (wave 1)
 - [x] 11-02-PLAN.md — EN/DE i18n copywriting for Key Clients, Live Sets, section loading & Datenschutz (wave 1)
+- [ ] 11-07-PLAN.md — Eight-logo inventory, fail-closed Phase 6 gate, and owner/legal checkpoints (wave 1; blocked at Task 2)
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [x] 11-03-PLAN.md — HomeKeyClients & HomeLiveSets components wired into Home.vue (wave 2)
 - [x] 11-04-PLAN.md — Remove `[data-route-mask]` overlay & add inline skeletons to HomeIntro/HomeSkills/HomeProjects (wave 2)
 - [x] 11-05-PLAN.md — Inline skeletons for ImportedList, ExperienceTimeline, ProjectDetail, cv.vue, About & Certifications (wave 2)
+- [ ] 11-08-PLAN.md — Title-less audio metadata and provider fallback verification (wave 2; depends on 11-07)
+- [ ] 11-09-PLAN.md — Read-only requirements/clearance tracer and owner/legal checkpoint (wave 2; depends on 11-07)
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [x] 11-06-PLAN.md — Unit/importer tests, Playwright E2E migration & Phase 11 verification gate (wave 3)
 
-**Cross-cutting constraints:** <!-- gsd-generated -->
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Client logo plates reserve h-24 geometry before lazy images decode so CLS remains 0
+- All 8 Key Client <img> elements load with naturalWidth > 0 across EN and DE routes
+- German disclosure and button labels fit inside the 180px mobile Mixcloud facade without clipping or overlapping controls
+- Embed card falls back cleanly to provider display name when optional title is omitted
+- With JavaScript disabled, no iframe or stuck skeleton renders and external links remain usable
 - Every skeleton uses as='span' role='presentation' aria-hidden='true' bg-accented animate-pulse motion-reduce:animate-none print:hidden inside a container with aria-busy='true' and polite sr-only t('global.section_loading') text (reduced-motion, print, loading coverage, SKEL-01, D-05)
 - Per-element skeleton widths are fluid (w-full, fractional w-3/4, max-w-xl) matching owning containers with zero horizontal overflow at 375px mobile (overflow coverage)
 
@@ -261,8 +274,23 @@ Plans:
   1. Bilingual Posts list and detail routes render from `content/{en,de}/posts/` with tags, SEO/`hreflang`, and EN/DE fallback parity (`noindex, follow` on fallback DE pages)
   2. Real-time Comments work end-to-end on Vercel Serverless (persistent store + SSE or managed realtime) and degrade gracefully to a clear unavailable/read-only state on static GitHub Pages builds with zero console errors
   3. Comment endpoints and forms enforce Zod validation, XSS-safe plain-text rendering, server-side rate limiting, anti-spam controls, and automated unit + E2E test coverage
-**Plans**: 0 plans
+**Plans**: 7/7 plans planned across 5 waves
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 12 to break down)
+**Wave 1**
+- [ ] 12-01-PLAN.md — Tracer: shared Zod v4 schemas, posts_en/posts_de collections, seed EN/DE posts, usePosts, search, FolioMeta, PostList, /posts routes, @upstash/redis (gated by T-12-SC), nuxt.config.ts hooks, .env.example
+- [ ] 12-02-PLAN.md — EN/DE i18n copy for Posts, Comments, Auth0, navigation, legal disclosures; messages.ts registration
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 12-03-PLAN.md — Auth0 OIDC PKCE handlers + useAuth composable gated by authEnabled
+- [ ] 12-04-PLAN.md — Site-wide PageBreadcrumb, Posts Navbar/Footer/Home links, datenschutz legal section
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 12-05-PLAN.md — Upstash Redis store, atomic Lua dual rate limiter, moderation, conditional server/comments/* SSE handlers
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 12-06-PLAN.md — Client Comments (useComments, AuthBar, Item, Form, Section), wire breadcrumb + comments into posts/[slug].vue
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 12-07-PLAN.md — Vitest unit/server tests, Playwright E2E phase12.spec.ts, full CI/build/GitHub Pages gate
 **UI hint**: yes
