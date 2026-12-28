@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "ritter-sport",
+      "name": "Ritter Sport",
+      "logo": "/notion/ritter-sport.webp",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "zermatt",
+      "name": "Zermatt",
+      "logo": "/notion/zermatt.jpeg",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "daimler",
+      "name": "Daimler",
+      "logo": "/notion/daimler.jpeg",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "porsche",
+      "name": "Porsche",
+      "logo": "/notion/porsche.webp",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "landeshauptstadt-stuttgart-logo",
+      "name": "Landeshauptstadt Stuttgart",
+      "logo": "/notion/landeshauptstadt-stuttgart-logo.jpeg",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "kornwestheim",
+      "name": "Stadt Kornwestheim",
+      "logo": "/notion/kornwestheim.jpg",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "kaercher",
+      "name": "Kärcher",
+      "logo": "/notion/kaercher.webp",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    },
+    {
+      "id": "dnb",
+      "name": "Deutsche Nationalbibliothek",
+      "logo": "/notion/dnb.webp",
+      "decision": "pending",
+      "evidence": null,
+      "decisionDate": null,
+      "ownerInitials": null
+    }
+  ]
+}

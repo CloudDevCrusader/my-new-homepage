@@ -340,8 +340,20 @@ else
   fi
 fi
 
+# Criterion 4 also requires the complete owner/legal sign-off scope and the
+# additional Phase 11 eight-logo inventory. Run both validators even when one
+# fails so no clearance failure is hidden; neither command can modify sign-off.
+if ! node scripts/check-client-logo-clearance.mjs; then
+  fail "criterion 4: client logo clearance validation failed"
+  c4_fail=1
+fi
+if ! node scripts/check-publish-signoff.mjs; then
+  fail "criterion 4: publish sign-off validation failed"
+  c4_fail=1
+fi
+
 if [ "$c4_fail" -eq 0 ]; then
-  pass "criterion 4: PUBLISH-CHECKLIST.md present with PII, NDA/logo, legal TODO, and notion-export/ sections"
+  pass "criterion 4: PUBLISH-CHECKLIST.md present with PII, NDA/logo, legal TODO, notion-export/ sections, complete sign-off, and eight-logo clearance"
 fi
 
 if [ "$FAIL" -ne 0 ]; then

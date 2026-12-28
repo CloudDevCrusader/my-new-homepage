@@ -184,6 +184,8 @@ async function main() {
         if (document.fonts?.ready)
           await document.fonts.ready
         const images = Array.from(document.querySelectorAll('img'))
+        // Below-the-fold lazy images otherwise never emit load/error before PDF generation.
+        for (const img of images) img.loading = 'eager'
         await Promise.all(images.map((img) => {
           if (img.complete)
             return Promise.resolve()

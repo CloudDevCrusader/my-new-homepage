@@ -43,6 +43,21 @@ Review every employer role (`markuswagner.cloud/content/en/experience/*.md`), pr
 
 > **Remediation if an item must be removed or anonymized:** Update the source entry in `notion-export/` (or add a curated override / remove the image reference), then re-run `pnpm --dir markuswagner.cloud import:notion && pnpm --dir markuswagner.cloud generate && pnpm --dir markuswagner.cloud generate:cv && pnpm --dir markuswagner.cloud generate`.
 
+### 2.0 Key Client Logo Public-Display Clearance (Phase 11)
+
+Tracking inventory only. Tracking is not permission. Each row remains unchecked until the site owner and legal owner explicitly record an approve-public-advertising decision with evidence, decision date, and owner/legal initials in `importer/client-clearance.json`. A Remove or Anonymize response stops execution and returns to requirements planning; it is not an implementation branch.
+
+| ID | Display name | Generated logo | EN profile entry | DE profile entry | Owner Decision |
+|----|--------------|----------------|------------------|------------------|----------------|
+| ritter-sport | Ritter Sport | /notion/ritter-sport.webp | content/en/profile/profile.md (clients: ritter-sport) | content/de/profile/profile.md (clients: ritter-sport) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| zermatt | Zermatt | /notion/zermatt.jpeg | content/en/profile/profile.md (clients: zermatt) | content/de/profile/profile.md (clients: zermatt) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| daimler | Daimler | /notion/daimler.jpeg | content/en/profile/profile.md (clients: daimler) | content/de/profile/profile.md (clients: daimler) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| porsche | Porsche | /notion/porsche.webp | content/en/profile/profile.md (clients: porsche) | content/de/profile/profile.md (clients: porsche) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| landeshauptstadt-stuttgart-logo | Landeshauptstadt Stuttgart | /notion/landeshauptstadt-stuttgart-logo.jpeg | content/en/profile/profile.md (clients: landeshauptstadt-stuttgart-logo) | content/de/profile/profile.md (clients: landeshauptstadt-stuttgart-logo) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| kornwestheim | Stadt Kornwestheim | /notion/kornwestheim.jpg | content/en/profile/profile.md (clients: kornwestheim) | content/de/profile/profile.md (clients: kornwestheim) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| kaercher | Kärcher | /notion/kaercher.webp | content/en/profile/profile.md (clients: kaercher) | content/de/profile/profile.md (clients: kaercher) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+| dnb | Deutsche Nationalbibliothek | /notion/dnb.webp | content/en/profile/profile.md (clients: dnb) | content/de/profile/profile.md (clients: dnb) | [ ] Approve  [ ] Remove  [ ] Anonymize |
+
 ### 2.1 Employers & Experience Roles (`content/en/experience/*.md`)
 
 | Order | File | Employer & Period | Notable Clients / Products Mentioned | Logo & Body Media under `public/notion/` | Owner Decision |
