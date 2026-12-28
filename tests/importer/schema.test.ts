@@ -28,6 +28,51 @@ describe('frontmatterSchema', () => {
   it('collectionSchema accepts the same minimal record', () => {
     expect(collectionSchema.safeParse({ id: 'a', title: 'T' }).success).toBe(true)
   })
+
+  it('accepts optional clients and audioEmbeds including omitted embed title', () => {
+    const valid = frontmatterSchema.safeParse({
+      id: 'profile',
+      title: 'Profile',
+      clients: [
+        { id: 'porsche', name: 'Porsche', logo: '/notion/porsche.webp' },
+      ],
+      audioEmbeds: [
+        {
+          id: 'soundcloud-playlist',
+          provider: 'soundcloud',
+          title: 'SoundCloud Playlist',
+          embedUrl: 'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1631144494&visual=true',
+          externalUrl: 'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1631144494&visual=true',
+        },
+        {
+          id: 'mixcloud-diox-dj',
+          provider: 'mixcloud',
+          embedUrl: 'https://player-widget.mixcloud.com/widget/iframe/?feed=%2Fdiox_dj%2F',
+          externalUrl: 'https://www.mixcloud.com/diox_dj/',
+        },
+      ],
+    })
+    expect(valid.success).toBe(true)
+  })
+
+  it('rejects malformed clients (missing logo) and audioEmbeds (invalid provider)', () => {
+    expect(frontmatterSchema.safeParse({
+      id: 'profile',
+      title: 'Profile',
+      clients: [{ id: 'porsche', name: 'Porsche' }],
+    }).success).toBe(false)
+
+    expect(frontmatterSchema.safeParse({
+      id: 'profile',
+      title: 'Profile',
+      audioEmbeds: [{
+        id: 'bad',
+        provider: 'indify',
+        embedUrl: 'https://indify.co/widgets/live/progressBar/abc',
+        externalUrl: 'https://indify.co/widgets/live/progressBar/abc',
+      }],
+    }).success).toBe(false)
+  })
 })
 
 describe('constants', () => {
