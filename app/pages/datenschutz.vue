@@ -23,6 +23,7 @@ useSeoMeta({
 
 <template>
   <section class="portfolio-shell">
+    <LayoutPageBreadcrumb :items="[{ label: t('legal.datenschutz_title') }]" />
     <header class="flex flex-col gap-2">
       <p class="font-mono text-xs uppercase tracking-widest text-muted">
         {{ t('legal.datenschutz.subtitle') }}
@@ -106,6 +107,21 @@ useSeoMeta({
         </p>
         <p class="text-sm leading-relaxed text-warning">
           {{ t('legal.datenschutz.contact_processing.resend_todo') }}
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <h2 class="text-lg font-semibold text-highlighted">
+          {{ t('legal.datenschutz.comments_auth.heading') }}
+        </h2>
+        <p class="text-sm leading-relaxed text-toned">
+          {{ t('legal.datenschutz.comments_auth.auth0_body') }}
+        </p>
+        <p class="text-sm leading-relaxed text-toned">
+          {{ t('legal.datenschutz.comments_auth.redis_body') }}
+        </p>
+        <p class="text-sm leading-relaxed text-warning">
+          {{ t('legal.datenschutz.comments_auth.todo') }}
         </p>
       </section>
 

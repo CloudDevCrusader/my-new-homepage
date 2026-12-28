@@ -89,6 +89,7 @@ function openCalendly() {
 
 <template>
   <section class="portfolio-shell">
+    <LayoutPageBreadcrumb :items="[{ label: t('navigation.contact') }]" />
     <header class="flex flex-col gap-2 text-center">
       <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted">
         <slot

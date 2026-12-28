@@ -13,6 +13,7 @@ useSeoMeta({
 
 <template>
   <section class="portfolio-shell">
+    <LayoutPageBreadcrumb :items="[{ label: t('navigation.experience') }]" />
     <header class="flex flex-wrap items-baseline gap-2">
       <h1 class="font-newsreader italic text-white-shadow text-4xl text-highlighted">
         {{ t('navigation.experience') }}

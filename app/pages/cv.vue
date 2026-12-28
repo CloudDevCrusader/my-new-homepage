@@ -235,6 +235,10 @@ function onDownloadCv() {
       v-show="!showSkeleton"
       class="flex flex-col gap-6 print:gap-5"
     >
+      <LayoutPageBreadcrumb
+        :items="[{ label: t('navigation.cv') }]"
+        :hide-on-print="true"
+      />
       <!-- Screen-only CV toolbar (hidden in print/PDF) -->
       <UCard
         variant="subtle"

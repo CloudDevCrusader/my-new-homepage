@@ -13,6 +13,7 @@ useSeoMeta({
 
 <template>
   <section class="portfolio-shell">
+    <LayoutPageBreadcrumb :items="[{ label: t('legal.impressum_title') }]" />
     <header class="flex flex-col gap-2">
       <p class="font-mono text-xs uppercase tracking-widest text-muted">
         {{ t('legal.impressum.subtitle') }}

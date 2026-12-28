@@ -17,6 +17,7 @@ const showSkeleton = computed(() => status.value === 'pending' || (hydrated.valu
 
 <template>
   <section class="portfolio-shell text-toned">
+    <LayoutPageBreadcrumb :items="[{ label: t('navigation.about') }]" />
     <header class="flex flex-col gap-2 text-center">
       <h1 class="font-newsreader text-4xl italic text-white-shadow text-highlighted">
         <slot
