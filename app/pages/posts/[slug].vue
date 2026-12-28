@@ -32,6 +32,7 @@ const isFallback = computed(() => locale.value !== 'en' && sourceLocale.value ==
     >
       <div class="flex flex-col gap-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
+          <LayoutPageBreadcrumb :items="[{ label: t('navigation.posts'), to: localePath('/posts') }, { label: page.title }]" />
           <UButton
             :to="localePath('/posts')"
             variant="link"
@@ -91,11 +92,8 @@ const isFallback = computed(() => locale.value !== 'en' && sourceLocale.value ==
           <ContentRenderer :value="page" />
         </div>
 
-        <!-- Comment slot anchor for 12-06: <CommentsSection :post-slug="slug" /> mounts here -->
-        <div
-          id="comments"
-          class="print:hidden"
-        />
+        <USeparator class="print:hidden" />
+        <CommentsSection :post-slug="slug" />
       </div>
     </article>
   </div>
