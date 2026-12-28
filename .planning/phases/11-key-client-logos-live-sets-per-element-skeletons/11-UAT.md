@@ -1,9 +1,9 @@
 ---
-status: complete
+status: diagnosed
 phase: 11-key-client-logos-live-sets-per-element-skeletons
 source: [11-VERIFICATION.md]
 started: 2026-12-28T01:02:30Z
-updated: 2026-12-28T01:34:37.419Z
+updated: 2026-12-28T01:37:01.662Z
 ---
 
 ## Current Test
@@ -53,8 +53,20 @@ blocked: 0
   reason: "User reported: wrong how can we use them just as advertisement?"
   severity: major
   test: 2
-  artifacts: []
-  missing: []
+  root_cause: "Authorization/process failure: Phase 11 publicly renders all 8 imported logos, but Phase 6 owner/legal clearance is unrecorded. The publish checklist has unchecked NDA/trademark sign-offs and lacks the eight-logo inventory; tracking was incorrectly treated as resolution."
+  artifacts:
+    - path: ".planning/phases/06-cv-legal-publish-gate/PUBLISH-CHECKLIST.md"
+      issue: "NDA/trademark sign-off boxes remain unchecked and the eight new logo assets are absent from the clearance inventory."
+    - path: "app/components/home/KeyClients.vue"
+      issue: "Publicly renders all imported logos without a clearance gate."
+    - path: "scripts/check-phase6.sh"
+      issue: "Verifies checklist presence only, not actual per-logo approval."
+    - path: ".planning/phases/11-key-client-logos-live-sets-per-element-skeletons/11-RESEARCH.md"
+      issue: "Marks clearance resolved through tracking rather than owner confirmation."
+  missing:
+    - "Owner/legal per-logo approval for public advertising use, or removal/anonymization of unapproved logos."
+    - "Reconcile all eight logo assets and EN/DE client entries with the Phase 6 publish gate."
+  debug_session: .planning/debug/owner-logo-display-clearance.md
 
 - gap_id: G-11-4
   truth: "When an `audioEmbeds` entry omits `title`, `HomeLiveSets.vue` header renders `SoundCloud` or `Mixcloud` with no blank label."
@@ -62,5 +74,19 @@ blocked: 0
   reason: "User reported: when does it omit? it doesnt show"
   severity: major
   test: 4
-  artifacts: []
-  missing: []
+  root_cause: "The normal import pipeline makes title effectively mandatory: parseAudioEmbed assigns explicit provider titles, so production data never exercises the optional-title fallback. Schema and runtime guard permit omission, but no component/E2E test supplies a title-less entry."
+  artifacts:
+    - path: "app/utils/audioEmbeds.ts"
+      issue: "parseAudioEmbed unconditionally assigns SoundCloud Playlist and Mixcloud Live Sets titles."
+    - path: "content/en/profile/profile.md"
+      issue: "Generated profile contains explicit embed titles."
+    - path: "content/de/profile/profile.md"
+      issue: "Generated profile contains explicit embed titles."
+    - path: "app/components/home/LiveSets.vue"
+      issue: "Provider-label fallback exists but normal imported data never reaches it."
+    - path: "tests/e2e/phase11.spec.ts"
+      issue: "No component/E2E case supplies an audioEmbeds entry without title."
+  missing:
+    - "Align import or fixture semantics with the optional-title contract."
+    - "Verify the provider-label fallback using a genuinely title-less rendered entry."
+  debug_session: .planning/debug/audio-embed-title-fallback.md
