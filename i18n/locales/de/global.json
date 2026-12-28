@@ -20,6 +20,7 @@
   "all_rights_reserved": "Alle Rechte vorbehalten",
   "scroll_to_top": "Nach oben scrollen",
   "route_loading": "Seite wird geladen",
+  "section_loading": "Abschnitt wird geladen",
   "language_open": "Sprachmenü öffnen",
   "language_close": "Sprachmenü schließen",
   "language_english": "Englisch",
@@ -57,6 +58,23 @@
   "theme_open": "Design wechseln",
   "theme_label": "Design",
   "pages_group": "Seiten",
+  "clients": {
+    "heading": "Ausgewählte Kunden",
+    "subtitle": "Organisationen und Marken aus Kundenprojekten.",
+    "empty": "Noch keine Einträge vorhanden.",
+    "empty_body": "Schauen Sie bald wieder vorbei."
+  },
+  "sound": {
+    "heading": "Mein Sound",
+    "load_player": "{provider}-Player laden",
+    "unload_player": "Player entladen",
+    "open_external": "Auf {provider} öffnen",
+    "privacy_notice": "Externe Audioinhalte von {provider} werden erst nach Ihrem Klick geladen. Beim Laden werden Daten an {provider} übertragen.",
+    "print_fallback": "Auf {provider} anhören (externer Link)",
+    "load_error": "{provider}-Player konnte nicht geladen werden. Direkt auf {provider} öffnen.",
+    "empty": "Noch keine Einträge vorhanden.",
+    "empty_body": "Schauen Sie bald wieder vorbei."
+  },
   "content_search": {
     "search_label": "Suchen",
     "placeholder": "Seiten, Projekte, Erfahrung durchsuchen...",

@@ -20,6 +20,7 @@
   "all_rights_reserved": "All rights reserved",
   "scroll_to_top": "Scroll to top",
   "route_loading": "Loading page",
+  "section_loading": "Loading section",
   "language_open": "Open language menu",
   "language_close": "Close language menu",
   "language_english": "English",
@@ -57,6 +58,23 @@
   "theme_open": "Switch theme",
   "theme_label": "Theme",
   "pages_group": "Pages",
+  "clients": {
+    "heading": "Key Clients",
+    "subtitle": "Organizations and brands supported across client engagements.",
+    "empty": "No entries available yet.",
+    "empty_body": "Check back soon."
+  },
+  "sound": {
+    "heading": "My Sound",
+    "load_player": "Load {provider} player",
+    "unload_player": "Unload player",
+    "open_external": "Open on {provider}",
+    "privacy_notice": "External audio from {provider} loads only after you click to load. Loading transfers data to {provider}.",
+    "print_fallback": "Listen on {provider} (external link)",
+    "load_error": "Could not load {provider} player. Open it directly on {provider}.",
+    "empty": "No entries available yet.",
+    "empty_body": "Check back soon."
+  },
   "content_search": {
     "search_label": "Search",
     "placeholder": "Search pages, projects, experience...",
