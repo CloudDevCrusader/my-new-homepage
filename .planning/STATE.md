@@ -2,19 +2,19 @@
 gsd_state_version: "1.0"
 current_phase: 12
 current_phase_name: Posts & Real-Time Comments
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Completed 12-03-PLAN.md
-last_updated: "2026-12-28T03:54:07.271Z"
+stopped_at: Completed 12-04-PLAN.md
+last_updated: "2026-12-28T03:58:47.374Z"
 last_activity: 2026-12-28
 last_activity_desc: Phase 12 execution resumed (wave continue)
-state_head: 3143a93f75657ec35606275aea14e68911d10cae
+state_head: 3fc89e034b389bff6f70de199dfe97acb71d4d44
 progress:
   total_phases: 13
   completed_phases: 9
   total_plans: 54
-  completed_plans: 44
-  percent: 92
+  completed_plans: 45
+  percent: 93
 ---
 
 # Project State
@@ -29,12 +29,12 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 12 (Posts & Real-Time Comments) — EXECUTING
-Current Plan: 3
+Current Plan: 4
 Total Plans in Phase: 7
 Status: In progress
 Last activity: 2026-12-28 — Phase 12 execution resumed (wave continue)
 
-Progress: [█████████░] 92% (7/7 v1 phases complete)
+Progress: [█████████░] 93% (7/7 v1 phases complete)
 Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos, Live Sets & Per-Element Skeletons) — 9 plans
 
 ## Performance Metrics
@@ -72,6 +72,7 @@ Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos,
 | Phase 09 P04 | 22 min | 2 tasks | 6 files |
 | Phase 12 P01 | 1min | 3 tasks | 16 files |
 | Phase 12 P03 | 4min | 3 tasks | 6 files |
+| Phase 12 P04 | 3 min | 3 tasks | 15 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,10 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 12]: Auth handlers remain under server/auth/ and are registered conditionally so static GitHub Pages builds omit them.
 - [Phase 12]: useAuth shares auth-user/auth-loaded/auth-loading state and deduplicates in-flight /api/auth/me refreshes.
 - [Phase 12]: Federated logout navigation is restricted to the configured Auth0 host or *.auth0.com; local state is cleared on failure.
+- [Phase 12]: PageBreadcrumb prepends the localized Home root and lucide:home item; callers pass only parent/current segments.
+- [Phase 12]: HomePosts uses queryPosts(locale.value), limits the teaser to three rows, uses a ul list, and follows the Phase 11 skeleton contract.
+- [Phase 12]: Navbar.vue required no edit because its default isActive branch already handles /posts and labels remain hidden below lg.
+- [Phase 12]: Datenschutz renders the existing comments_auth keys as section 5 between contact_processing and external_links.
 
 ### Roadmap Evolution
 
@@ -157,6 +162,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-28T03:54:06.940Z
-Stopped at: Completed 12-03-PLAN.md
+Last session: 2026-12-28T03:58:47.033Z
+Stopped at: Completed 12-04-PLAN.md
 Resume file: None

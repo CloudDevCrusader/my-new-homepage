@@ -226,7 +226,7 @@ Plans:
 | 9. Discovery Tour | 4/4 | In Progress | — |
 | 10. Design Refresh & Content | 2/4 | In Progress | — |
 | 11. Key Client Logos, Live Sets & Per-Element Skeletons | 6/9 | Blocked | - |
-| 12. Posts & Real-Time Comments | 3/7 | In Progress | - |
+| 12. Posts & Real-Time Comments | 4/7 | In Progress | - |
 
 ### Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons
 **Goal**: Extract and render the 8 Key Client logos (`# Key Clients: Our Success Stories`) and Live Sets / My Sound (SoundCloud playlist + Mixcloud player) deterministically from `notion-export/` via `importer/` with GDPR-safe click-to-load embeds and EN/DE parity, and replace the fixed full-screen route skeleton overlay (`data-route-mask`) with contextual per-element `USkeleton` loaders matching each rendered surface
@@ -274,7 +274,7 @@ Plans:
   1. Bilingual Posts list and detail routes render from `content/{en,de}/posts/` with tags, SEO/`hreflang`, and EN/DE fallback parity (`noindex, follow` on fallback DE pages)
   2. Real-time Comments work end-to-end on Vercel Serverless (persistent store + SSE or managed realtime) and degrade gracefully to a clear unavailable/read-only state on static GitHub Pages builds with zero console errors
   3. Comment endpoints and forms enforce Zod validation, XSS-safe plain-text rendering, server-side rate limiting, anti-spam controls, and automated unit + E2E test coverage
-**Plans**: 3/7 plans executed planned across 5 waves
+**Plans**: 4/7 plans executed planned across 5 waves
 
 Plans:
 **Wave 1**
@@ -283,7 +283,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 12-03-PLAN.md — Auth0 OIDC PKCE handlers + useAuth composable gated by authEnabled
-- [ ] 12-04-PLAN.md — Site-wide PageBreadcrumb, Posts Navbar/Footer/Home links, datenschutz legal section
+- [x] 12-04-PLAN.md — Site-wide PageBreadcrumb, Posts Navbar/Footer/Home links, datenschutz legal section
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 12-05-PLAN.md — Upstash Redis store, atomic Lua dual rate limiter, moderation, conditional server/comments/* SSE handlers
