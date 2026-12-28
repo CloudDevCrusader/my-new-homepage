@@ -1,18 +1,14 @@
 ---
-status: testing
+status: complete
 phase: 10-design-refresh-content
 source: [10-VERIFICATION.md]
 started: 2026-12-25T23:26:30Z
-updated: 2026-12-27T23:59:35Z
+updated: 2026-12-28T01:43:55.635Z
 ---
 
 ## Current Test
 
-number: 4
-name: Command Palette & Typography / CV Print Review
-expected: |
-  Open Cmd/Ctrl+K to inspect the redesigned grouped palette across themes (note H-02 duplicate Cmd/Ctrl+K shortcut with `UContentSearch`); spot-check computed typography (`UToast` title 16px/600, `UTooltip` 12px/600, `UButton` 400 weight); inspect `/en/cv` and `/de/cv` on screen and in print preview.
-awaiting: user response
+[testing complete]
 
 ## Tests
 
@@ -30,19 +26,30 @@ result: pass
 
 ### 4. Command Palette & Typography / CV Print Review
 expected: Open Cmd/Ctrl+K to inspect the redesigned grouped palette across themes (note H-02 duplicate Cmd/Ctrl+K shortcut with `UContentSearch`); spot-check computed typography (`UToast` title 16px/600, `UTooltip` 12px/600, `UButton` 400 weight); inspect `/en/cv` and `/de/cv` on screen and in print preview.
-result: [pending]
+result: issue
+reported: "when using the discovery-tour the search and the command palette needs to be prevented from shown. only show when the discovery tour shows it."
+severity: major
 
 ### 5. UI-SPEC Backstop States
 expected: Acknowledge or verify the 13 `verification: backstop` edge-state items carried from `10-UI-SPEC.md`.
-result: [pending]
+result: pass
 
 ## Summary
 
 total: 5
-passed: 3
-issues: 0
-pending: 2
+passed: 4
+issues: 1
+pending: 0
 skipped: 0
 blocked: 0
 
 ## Gaps
+
+- gap_id: G-10-4
+  truth: "Open Cmd/Ctrl+K to inspect the redesigned grouped palette across themes (note H-02 duplicate Cmd/Ctrl+K shortcut with `UContentSearch`); spot-check computed typography (`UToast` title 16px/600, `UTooltip` 12px/600, `UButton` 400 weight); inspect `/en/cv` and `/de/cv` on screen and in print preview."
+  status: failed
+  reason: "User reported: when using the discovery-tour the search and the command palette needs to be prevented from shown. only show when the discovery tour shows it. Additionally, when toggling the search or command palette the navigation moves."
+  severity: major
+  test: 4
+  artifacts: []
+  missing: []
