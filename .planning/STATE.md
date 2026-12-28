@@ -5,10 +5,10 @@ current_phase_name: Discovery Tour
 current_plan: 4
 status: verifying
 stopped_at: Phase 10 UI-SPEC approved
-last_updated: "2026-12-28T00:23:00.470Z"
+last_updated: "2026-12-28T00:29:09.622Z"
 last_activity: 2026-12-23
 last_activity_desc: Phase 09 execution resumed (wave continue)
-state_head: d18eb91608c811ec5c36195d18c1f6b5f9655dbe
+state_head: cd5cc50e1e7d2cb1813d1849fc90ef5fca45c3e8
 progress:
   total_phases: 13
   completed_phases: 9
@@ -32,7 +32,7 @@ Phase: 09 (Discovery Tour) — EXECUTING
 Current Plan: 4
 Total Plans in Phase: 4
 Status: Phase complete — ready for verification
-Last activity: 2026-12-23 — Phase 09 execution resumed (wave continue)
+Last activity: 2026-12-28 — Completed quick task 261228-222: fix index.html default en without the anchor link
 
 Progress: [███████░░░] 69% (7/7 v1 phases complete)
 Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos, Live Sets & Per-Element Skeletons) — 6 plans
@@ -129,6 +129,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | 261223-7l3 | Remove unused auto-skeleton-vue dependency and dead root SkeletonAsyncLoader in favor of Nuxt UI USkeleton | 2026-12-23 | a4a0848 | complete | [261223-7l3-remove-unused-auto-skeleton-vue-dependen](./quick/261223-7l3-remove-unused-auto-skeleton-vue-dependen/) |
 | 20261224-add-command-palette | Add commands to command palette: onboarding tour, theme switcher, language switcher (Cmd/Ctrl+K) | 2026-12-24 | f23d486 | complete ✓ | [20261224-add-command-palette](./quick/20261224-add-command-palette/) |
 | 20261224-command-palette-help-pages-navbar | Extend palette: /help and /? commands, portfolio pages findable (headline + content), navbar toggle, own modal + Playwright E2E suite (command-palette.spec.ts, 40 tests) | 2026-12-24 | 2a4b769 | complete ✓ | [20261224-command-palette-help-pages-navbar](./quick/20261224-command-palette-help-pages-navbar/) |
+| 261228-222 | fix index.html default en without the anchor link | 2026-12-28 | cd5cc50 | complete | [261228-222-fix-index-html-default-en-without-the-an](./quick/261228-222-fix-index-html-default-en-without-the-an/) |
 
 ### Pending Todos
 
