@@ -10,7 +10,7 @@ import { parseCsv } from './csv'
 import { discoverCsvs, discoverProjects, discoverRoot } from './discover'
 import { mergeProject, normTitle, parseHeaderLines } from './merge'
 import { nfc, slug, stripNotionId } from './slug'
-import { extractProfile, type ContactEntry } from './profile'
+import { extractClientsAndSound, extractProfile, type ContactEntry } from './profile'
 import { splitRoot } from './split'
 import { splitExperience } from './experience'
 import { CONTENT_TYPES } from '../schemas/content-frontmatter'
@@ -66,6 +66,9 @@ export function runImport(opts: RunOptions): RunResult {
   const rootText = matter(fs.readFileSync(root.file, 'utf8')).content
   const allowlist = JSON.parse(fs.readFileSync(opts.allowlistFile ?? DEFAULT_ALLOWLIST, 'utf8')) as ContactEntry[]
   const profile = extractProfile(rootText, allowlist)
+  const { clients, audioEmbeds } = extractClientsAndSound(rootText, root.exportDir, ctx)
+  profile.data.clients = clients
+  profile.data.audioEmbeds = audioEmbeds
   pages.push({ type: profile.type, data: profile.data, body: clean(profile.body) })
   const { chunks, skipped: splitSkipped } = splitRoot(rootText)
   const dropped: Dropped[] = splitSkipped.map((t) => {
@@ -187,6 +190,19 @@ export function runImport(opts: RunOptions): RunResult {
       for (const img of page.data.images) {
         if (typeof img === 'string' && img.startsWith('/notion/')) {
           referenced.add(img.slice('/notion/'.length))
+        }
+      }
+    }
+    if (Array.isArray(page.data.clients)) {
+      for (const client of page.data.clients) {
+        if (
+          client
+          && typeof client === 'object'
+          && 'logo' in client
+          && typeof client.logo === 'string'
+          && client.logo.startsWith('/notion/')
+        ) {
+          referenced.add(client.logo.slice('/notion/'.length))
         }
       }
     }

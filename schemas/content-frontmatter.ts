@@ -36,6 +36,20 @@ export const frontmatterSchema = z.looseObject({
     value: z.string(),
     href: z.string(),
   })).optional(),
+  // Key Client logos extracted from the root Notion export (CLNT-01).
+  clients: z.array(z.object({
+    id: z.string().nonempty(),
+    name: z.string().nonempty(),
+    logo: z.string().nonempty(),
+  })).optional(),
+  // Allowlisted audio embeds extracted from My Sound (SOUND-01).
+  audioEmbeds: z.array(z.object({
+    id: z.string().nonempty(),
+    provider: z.enum(['soundcloud', 'mixcloud']),
+    title: z.string().nonempty().optional(),
+    embedUrl: z.string().nonempty(),
+    externalUrl: z.string().nonempty(),
+  })).optional(),
 })
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>
