@@ -237,14 +237,14 @@ Plans:
   2. All 8 Key Client logos render cleanly in a responsive, accessible, print-safe grid across dark, light, and neo themes with EN/DE copy
   3. SoundCloud playlist and Mixcloud live set render via privacy/GDPR-safe click-to-load facades (`<iframe>` mounted only after user click) with external fallback links and EN/DE disclosure copy (zero third-party requests on initial load)
   4. The fixed full-screen `[data-route-mask]` skeleton overlay is replaced with contextual per-element `<USkeleton>` loaders matching rendered geometry, preserving zero CLS, `prefers-reduced-motion`, print hiding, accessibility, and green Vitest, Playwright, lint, typecheck, and static generate checks
-**Plans**: 4/6 plans executed
+**Plans**: 5/6 plans executed
 
 Plans:
 - [x] 11-01-PLAN.md — Tracer: Zod schema extension, pure audio embed allowlist, fail-closed importer extraction & asset pruning (wave 1)
 - [x] 11-02-PLAN.md — EN/DE i18n copywriting for Key Clients, Live Sets, section loading & Datenschutz (wave 1)
 - [x] 11-03-PLAN.md — HomeKeyClients & HomeLiveSets components wired into Home.vue (wave 2)
 - [x] 11-04-PLAN.md — Remove `[data-route-mask]` overlay & add inline skeletons to HomeIntro/HomeSkills/HomeProjects (wave 2)
-- [ ] 11-05-PLAN.md — Inline skeletons for ImportedList, ExperienceTimeline, ProjectDetail, cv.vue, About & Certifications (wave 2)
+- [x] 11-05-PLAN.md — Inline skeletons for ImportedList, ExperienceTimeline, ProjectDetail, cv.vue, About & Certifications (wave 2)
 - [ ] 11-06-PLAN.md — Unit/importer tests, Playwright E2E migration & Phase 11 verification gate (wave 3)
 
 **Cross-cutting constraints:** <!-- gsd-generated -->
