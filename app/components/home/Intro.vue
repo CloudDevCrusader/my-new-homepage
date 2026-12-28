@@ -1,14 +1,22 @@
 <script setup lang="ts">
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const appConfig = useAppConfig()
+const routeLoading = useState<boolean>('route-loading', () => false)
+const hydrated = ref(false)
+
+onMounted(() => {
+  hydrated.value = true
+})
 
 type MinimarkElement = [string, Record<string, unknown>, ...unknown[]]
 type ProfilePage = ImportedPage & { body?: { type: string, value: unknown[] } }
 
-const { data: profile } = await useAsyncData(`home-profile-${locale.value}`, async () => {
+const { data: profile, status } = await useAsyncData(`home-profile-${locale.value}`, async () => {
   const rows = await queryImportedList('profile', locale.value)
   return (rows[0] as ProfilePage | undefined) ?? null
 })
+
+const showSkeleton = computed(() => status.value === 'pending' || (hydrated.value && routeLoading.value))
 
 const contacts = computed(() => profile.value?.contact ?? [])
 
@@ -36,25 +44,83 @@ const heroPage = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center">
-    <h1 class="mx-auto font-medium text-center text-pretty bg-gradient-to-b from-[var(--theme-hero-from)] to-[var(--theme-hero-to)] bg-clip-text text-3xl text-transparent lg:max-w-3xl lg:text-4xl">
-      {{ appConfig.profile.name }}
-    </h1>
-
+  <div class="w-full">
     <div
-      v-if="heroPage"
-      class="portfolio-prose mt-4 max-w-xl text-center [&_p]:my-0"
+      v-if="showSkeleton"
+      data-testid="section-skeleton-intro"
+      aria-busy="true"
+      class="flex w-full flex-col items-center gap-4 print:hidden"
     >
-      <ContentRenderer :value="heroPage" />
+      <span
+        role="status"
+        aria-live="polite"
+        class="sr-only"
+      >{{ t('global.section_loading') }}</span>
+      <USkeleton
+        as="span"
+        role="presentation"
+        aria-hidden="true"
+        class="block h-9 w-64 max-w-full animate-pulse rounded-md bg-accented motion-reduce:animate-none print:hidden"
+      />
+      <div class="flex w-full max-w-xl flex-col items-center gap-2">
+        <USkeleton
+          as="span"
+          role="presentation"
+          aria-hidden="true"
+          class="block h-4 w-full max-w-xl animate-pulse rounded-md bg-accented motion-reduce:animate-none print:hidden"
+        />
+        <USkeleton
+          as="span"
+          role="presentation"
+          aria-hidden="true"
+          class="block h-4 w-4/5 max-w-xl animate-pulse rounded-md bg-accented motion-reduce:animate-none print:hidden"
+        />
+      </div>
+      <USkeleton
+        as="span"
+        role="presentation"
+        aria-hidden="true"
+        class="block h-6 w-48 max-w-full animate-pulse rounded-full bg-accented motion-reduce:animate-none print:hidden"
+      />
+      <div class="flex flex-wrap justify-center gap-4">
+        <USkeleton
+          as="span"
+          role="presentation"
+          aria-hidden="true"
+          class="block h-9 w-32 animate-pulse rounded-md bg-accented motion-reduce:animate-none print:hidden"
+        />
+        <USkeleton
+          as="span"
+          role="presentation"
+          aria-hidden="true"
+          class="block h-9 w-32 animate-pulse rounded-md bg-accented motion-reduce:animate-none print:hidden"
+        />
+      </div>
     </div>
 
-    <SettingsAvailability
-      background
-      class="mt-4"
-    />
+    <div
+      v-show="!showSkeleton"
+      class="flex flex-col items-center justify-center"
+    >
+      <h1 class="mx-auto font-medium text-center text-pretty bg-gradient-to-b from-[var(--theme-hero-from)] to-[var(--theme-hero-to)] bg-clip-text text-3xl text-transparent lg:max-w-3xl lg:text-4xl">
+        {{ appConfig.profile.name }}
+      </h1>
 
-    <HomeSocial :contacts="contacts" />
+      <div
+        v-if="heroPage"
+        class="portfolio-prose mt-4 max-w-xl text-center [&_p]:my-0"
+      >
+        <ContentRenderer :value="heroPage" />
+      </div>
 
-    <HomeCTA />
+      <SettingsAvailability
+        background
+        class="mt-4"
+      />
+
+      <HomeSocial :contacts="contacts" />
+
+      <HomeCTA />
+    </div>
   </div>
 </template>
