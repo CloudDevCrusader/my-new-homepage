@@ -2,6 +2,7 @@ import { defineCollection } from '@nuxt/content'
 import { asSeoCollection } from '@nuxtjs/seo/content'
 import { z } from 'zod'
 import { collectionSchema, CONTENT_TYPES, LOCALES } from './schemas/content-frontmatter'
+import { postFrontmatterSchema } from './schemas/post'
 
 const commonContentSchema = z.object({
   title: z.string().nonempty(),
@@ -28,10 +29,31 @@ const importedCollections = Object.fromEntries(
   ),
 )
 
-const importedExcludes = (locale: string) => CONTENT_TYPES.map(type => `${locale}/${type}/**`)
+// Hand-authored bilingual posts (POST-01) live outside CONTENT_TYPES so the
+// Notion importer never wipes them and importer schema/fallback tests stay
+// untouched. `content_en` / `content_de` exclude these dirs via importedExcludes.
+const postsCollections = Object.fromEntries(
+  LOCALES.map(locale => [
+    `posts_${locale}`,
+    defineCollection({
+      type: 'page',
+      source: {
+        include: `${locale}/posts/*.md`,
+        prefix: '/posts',
+      },
+      schema: postFrontmatterSchema,
+    }),
+  ]),
+)
+
+const importedExcludes = (locale: string) => [
+  ...CONTENT_TYPES.map(type => `${locale}/${type}/**`),
+  `${locale}/posts/**`,
+]
 
 export const collections = {
   ...importedCollections,
+  ...postsCollections,
   content_en: defineCollection(
     asSeoCollection({
       type: 'page',

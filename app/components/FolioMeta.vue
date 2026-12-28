@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { ContentDeCollectionItem, ContentEnCollectionItem } from '@nuxt/content'
+import type { PostPage } from '~~/app/composables/usePosts'
 import { joinURL } from 'ufo'
 
 const { page, isWriting, noindex } = defineProps<{
-  page: ContentEnCollectionItem | ContentDeCollectionItem | ImportedPage
+  page: ContentEnCollectionItem | ContentDeCollectionItem | ImportedPage | PostPage
   isWriting: boolean
   noindex?: boolean
 }>()

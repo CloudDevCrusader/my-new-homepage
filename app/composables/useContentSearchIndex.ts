@@ -1,6 +1,6 @@
 import type { Collections, ContentNavigationItem } from '@nuxt/content'
 
-export type ImportedSearchType = 'project' | 'experience' | 'skills' | 'education' | 'certifications'
+export type ImportedSearchType = 'project' | 'experience' | 'skills' | 'education' | 'certifications' | 'posts'
 
 export interface ContentSearchSection {
   id: string
@@ -90,6 +90,7 @@ export async function useContentSearchIndex() {
       const contentCollection = (safeLocale === 'de' ? 'content_de' : 'content_en') as 'content_en' | 'content_de'
       const worksBase = localePath('/works')
       const writingBase = localePath('/writing')
+      const postsBase = localePath('/posts')
       const experiencePath = localePath('/experience')
       const cvPath = localePath('/cv')
       const cvLabel = t('navigation.cv')
@@ -97,6 +98,7 @@ export async function useContentSearchIndex() {
       const companyGroupTitle = t('global.category_company')
       const personalGroupTitle = t('global.category_personal')
       const experienceGroupTitle = t('navigation.experience')
+      const postsGroupTitle = t('navigation.posts')
 
       const [
         contentNav,
@@ -106,6 +108,7 @@ export async function useContentSearchIndex() {
         skillsSections,
         educationSections,
         certificationsSections,
+        postsSections,
       ] = await Promise.all([
         queryCollectionNavigation(contentCollection),
         queryCollectionSearchSections(contentCollection) as unknown as Promise<ContentSearchSection[]>,
@@ -114,6 +117,7 @@ export async function useContentSearchIndex() {
         querySectionsWithFallback<ContentSearchSection>('skills', safeLocale),
         querySectionsWithFallback<ContentSearchSection>('education', safeLocale),
         querySectionsWithFallback<ContentSearchSection>('certifications', safeLocale),
+        querySectionsWithFallback<ContentSearchSection>('posts', safeLocale),
       ])
 
       const contentBasePaths = new Set(contentSections.map(section => basePathOf(section.id)))
@@ -204,6 +208,28 @@ export async function useContentSearchIndex() {
         }
       })
 
+      const postsNav: ContentNavigationItem[] = []
+      const postsSeen = new Set<string>()
+
+      const mappedPosts: ContentSearchSection[] = postsSections.map((section) => {
+        const [rawPath, hash] = section.id.split('#')
+        const slug = (rawPath ?? '').replace(/^\/posts\//, '')
+        const targetPath = `${postsBase}/${slug}`
+
+        if (section.level === 1 && !postsSeen.has(targetPath)) {
+          postsSeen.add(targetPath)
+          postsNav.push({ title: section.title, path: targetPath })
+        }
+
+        return {
+          id: withHashbang(targetPath, hash),
+          title: section.title,
+          titles: section.titles,
+          level: section.level,
+          content: section.content,
+        }
+      })
+
       const navigation: ContentNavigationItem[] = []
       if (pagesNav.length) {
         navigation.push({
@@ -241,12 +267,21 @@ export async function useContentSearchIndex() {
           }],
         })
       }
+      if (mappedPosts.length) {
+        navigation.push({
+          title: postsGroupTitle,
+          path: '/search-posts',
+          icon: 'lucide:notebook-pen',
+          children: postsNav,
+        })
+      }
 
       const files: ContentSearchSection[] = [
         ...mappedContentSections,
         ...cvSections,
         ...mappedProjects,
         ...mappedExperience,
+        ...mappedPosts,
       ]
 
       return { navigation, files }
