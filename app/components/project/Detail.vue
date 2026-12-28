@@ -42,9 +42,7 @@ const backLabel = computed(() =>
   props.backTo === '/writing' ? t('navigation.writing') : t('navigation.works'),
 )
 const breadcrumbItems = computed(() => {
-  const items: Array<{ label: string, to?: string, icon?: string }> = [
-    { label: t('navigation.home'), to: localePath('/'), icon: 'lucide:home' },
-  ]
+  const items: Array<{ label: string, to?: string, icon?: string }> = []
   if (props.backTo) {
     items.push({ label: backLabel.value, to: localePath(props.backTo) })
   }
@@ -145,7 +143,7 @@ const breadcrumbItems = computed(() => {
       class="flex flex-col gap-6"
     >
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <UBreadcrumb :items="breadcrumbItems" />
+        <LayoutPageBreadcrumb :items="breadcrumbItems" />
         <UButton
           v-if="backTo"
           :to="localePath(backTo)"
