@@ -2,19 +2,19 @@
 gsd_state_version: "1.0"
 current_phase: 12
 current_phase_name: Posts & Real-Time Comments
-current_plan: 5
+current_plan: 6
 status: executing
-stopped_at: Completed 12-05-PLAN.md
-last_updated: "2026-12-28T04:05:21.269Z"
+stopped_at: Completed 12-06-PLAN.md
+last_updated: "2026-12-28T04:12:07.535Z"
 last_activity: 2026-12-28
 last_activity_desc: Phase 12 execution resumed (wave continue)
-state_head: 677f0b2dcbd05fb639d343e4202bd2a46b214eee
+state_head: 8c816240cc9acb6937221c9ed234ddec654a08f3
 progress:
   total_phases: 13
   completed_phases: 9
   total_plans: 54
-  completed_plans: 46
-  percent: 94
+  completed_plans: 47
+  percent: 95
 ---
 
 # Project State
@@ -29,12 +29,12 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 12 (Posts & Real-Time Comments) — EXECUTING
-Current Plan: 5
+Current Plan: 6
 Total Plans in Phase: 7
 Status: In progress
 Last activity: 2026-12-28 — Phase 12 execution resumed (wave continue)
 
-Progress: [█████████░] 94% (7/7 v1 phases complete)
+Progress: [█████████░] 95% (7/7 v1 phases complete)
 Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos, Live Sets & Per-Element Skeletons) — 9 plans
 
 ## Performance Metrics
@@ -74,6 +74,7 @@ Also planned: Phase 09 (Discovery Tour) — 4 plans; Phase 11 (Key Client Logos,
 | Phase 12 P03 | 4min | 3 tasks | 6 files |
 | Phase 12 P04 | 3 min | 3 tasks | 15 files |
 | Phase 12 P05 | 3 min | 3 tasks | 5 files |
+| Phase 12 P06 | 6 min | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -92,6 +93,10 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 12]: Use monotonic INCR sequence scores in a 200-comment ZSET and atomic Lua INCR+EXPIRE rate-limit windows for both user-sub and daily-salted IP hashes.
 - [Phase 12]: Construct public CommentRecord objects explicitly so authorSub and future internal fields cannot leak; store trimmed plain text rather than HTML-escaped content.
 - [Phase 12]: Keep handlers under server/comments/ and use only the h3@1.15.11/h3@2.x-compatible createEventStream, object push, and eventStream.send() subset with 8s poll, 20s heartbeat, and 50s lifetime.
+- [Phase 12]: Single useComments instance lives in Section.vue; Form.vue receives the submit function and error state as props so there is never a duplicate composable instance, duplicate load, or second EventSource. — Keeps one reactive comments state and one SSE lifecycle for the whole section.
+- [Phase 12]: Section.vue invokes useAuth() only when commentsEnabled is true (build-time-static flag), guaranteeing ZERO API/auth/SSE calls in the unavailable branch even in mixed configurations where auth is enabled but comments are not. — Static GitHub Pages and unconfigured deployments must produce zero network calls.
+- [Phase 12]: SSE reconnects are manual (close + timed reopen with after=lastSeq) rather than relying on EventSource auto-reconnect, so a bounded reconnect cap (5) can stop a failing stream from burning Upstash/Fluid Compute quota. — Free-tier quota protection requires executor control over reconnection.
+- [Phase 12]: submit() uses ofetch retry: 0 explicitly; h3 error codes are read from the nested response body data.data.code and Retry-After from response headers. — A comment POST must never be auto-retried, and h3 nests custom error data under data.data.
 
 ### Roadmap Evolution
 
@@ -167,6 +172,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-28T04:05:20.920Z
-Stopped at: Completed 12-05-PLAN.md
+Last session: 2026-12-28T04:12:01.608Z
+Stopped at: Completed 12-06-PLAN.md
 Resume file: None

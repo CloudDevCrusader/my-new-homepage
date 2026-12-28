@@ -226,7 +226,7 @@ Plans:
 | 9. Discovery Tour | 4/4 | In Progress | — |
 | 10. Design Refresh & Content | 2/4 | In Progress | — |
 | 11. Key Client Logos, Live Sets & Per-Element Skeletons | 6/9 | Blocked | - |
-| 12. Posts & Real-Time Comments | 5/7 | In Progress | - |
+| 12. Posts & Real-Time Comments | 6/7 | In Progress | - |
 
 ### Phase 11: Key Client Logos, Live Sets & Per-Element Skeletons
 **Goal**: Extract and render the 8 Key Client logos (`# Key Clients: Our Success Stories`) and Live Sets / My Sound (SoundCloud playlist + Mixcloud player) deterministically from `notion-export/` via `importer/` with GDPR-safe click-to-load embeds and EN/DE parity, and replace the fixed full-screen route skeleton overlay (`data-route-mask`) with contextual per-element `USkeleton` loaders matching each rendered surface
@@ -274,7 +274,7 @@ Plans:
   1. Bilingual Posts list and detail routes render from `content/{en,de}/posts/` with tags, SEO/`hreflang`, and EN/DE fallback parity (`noindex, follow` on fallback DE pages)
   2. Real-time Comments work end-to-end on Vercel Serverless (persistent store + SSE or managed realtime) and degrade gracefully to a clear unavailable/read-only state on static GitHub Pages builds with zero console errors
   3. Comment endpoints and forms enforce Zod validation, XSS-safe plain-text rendering, server-side rate limiting, anti-spam controls, and automated unit + E2E test coverage
-**Plans**: 5/7 plans executed planned across 5 waves
+**Plans**: 6/7 plans executed planned across 5 waves
 
 Plans:
 **Wave 1**
@@ -289,7 +289,7 @@ Plans:
 - [x] 12-05-PLAN.md — Upstash Redis store, atomic Lua dual rate limiter, moderation, conditional server/comments/* SSE handlers
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 12-06-PLAN.md — Client Comments (useComments, AuthBar, Item, Form, Section), wire breadcrumb + comments into posts/[slug].vue
+- [x] 12-06-PLAN.md — Client Comments (useComments, AuthBar, Item, Form, Section), wire breadcrumb + comments into posts/[slug].vue
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 12-07-PLAN.md — Vitest unit/server tests, Playwright E2E phase12.spec.ts, full CI/build/GitHub Pages gate
