@@ -74,12 +74,18 @@
       "form_body": "Sofern das optionale Kontaktformular im Produktivbetrieb aktiviert ist, werden die eingegebenen Felder (Name, E-Mail-Adresse und Nachricht) über den Versanddienstleister Resend übermittelt, um Ihre Anfrage an das oben genannte Postfach weiterzuleiten.",
       "resend_todo": "[OWNER TODO: Produktivstatus des optionalen Resend-Kontaktformulars, abgeschlossenen Auftragsverarbeitungsvertrag (AVV / DPA) inklusive Drittlandtransfergarantien sowie die Speicherdauer für Anfragen bestätigen]"
     },
+    "comments_auth": {
+      "heading": "5. Optionale Blog-Kommentare & Anmeldung (Auth0 / Upstash Redis)",
+      "auth0_body": "Das Lesen von Kommentaren erfordert kein Konto. Das Veröffentlichen eines Kommentars erfordert eine optionale Auth0 (Okta) OAuth 2.0 / OIDC PKCE-Anmeldung, die Ihre Subjekt-ID (sub), den Anzeigenamen und optional die Avatar-URL verarbeitet. Die Authentifizierung verwendet ein strikt notwendiges HttpOnly; SameSite=Lax; Secure Session-Cookie; Passwörter werden nicht gespeichert.",
+      "redis_body": "Eingereichter Kommentartext, Anzeigename, Zeitstempel und täglich gesalzene HMAC-SHA256-IP-Hashes (keine rohen IP-Adressen gespeichert) werden in Upstash Redis ausschließlich zur Anzeige und zum Missbrauchs-/Rate-Limit-Schutz gespeichert.",
+      "todo": "[OWNER TODO: Auth0 (Okta)- und Upstash Redis-Produktionsregionen, unterzeichnete AVV/DPAs, EU-US-Transfergarantien (DPF / SCC) sowie Kommentaraufbewahrungs- und Löschrichtlinie vor dem Livegang bestätigen.]"
+    },
     "external_links": {
-      "heading": "5. Externe Links",
+      "heading": "6. Externe Links",
       "body": "Diese Website enthält Verlinkungen zu externen Plattformen Dritter (z. B. LinkedIn oder GitHub). Externe Audio-Player von SoundCloud und Mixcloud sind standardmäßig blockiert und werden erst nach Ihrem ausdrücklichen Klick geladen; erst dabei werden Daten an den jeweiligen Anbieter übertragen. Es werden keine Social-Media-Tracking-Plugins automatisch eingebunden. Beim Aufruf eines externen Links oder Aktivieren eines Players gelten die Datenschutzbestimmungen des jeweiligen Anbieters."
     },
     "rights": {
-      "heading": "6. Ihre Rechte als betroffene Person",
+      "heading": "7. Ihre Rechte als betroffene Person",
       "intro": "Nach der DSGVO stehen Ihnen hinsichtlich Ihrer personenbezogenen Daten folgende Rechte zu:",
       "items": {
         "access": "Auskunftsrecht (Art. 15 DSGVO): Auskunft über die zu Ihrer Person verarbeiteten Daten und deren Verarbeitungszwecke.",

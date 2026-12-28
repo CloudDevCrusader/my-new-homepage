@@ -74,12 +74,18 @@
       "form_body": "When the optional contact form is enabled in production, submitted form fields (name, email address, and message) are transmitted via the email delivery service Resend to forward your inquiry to the inbox listed above.",
       "resend_todo": "[OWNER TODO: Confirm whether the Resend contact form is enabled in production, verify the signed Resend Data Processing Agreement (AVV / DPA) and transfer safeguards, and specify the retention period for inquiries]"
     },
+    "comments_auth": {
+      "heading": "5. Optional Blog Comments & Sign-In (Auth0 / Upstash Redis)",
+      "auth0_body": "Reading comments requires no account. Posting a comment requires an optional Auth0 (Okta) OAuth 2.0 / OIDC PKCE sign-in that processes your subject ID (sub), display name, and optional avatar URL. Authentication uses a strictly necessary HttpOnly; SameSite=Lax; Secure session cookie; no passwords are stored.",
+      "redis_body": "Submitted comment text, display name, timestamp, and daily-salted HMAC-SHA256 IP hashes (no raw IP addresses persisted) are stored in Upstash Redis solely for display and abuse/rate-limit protection.",
+      "todo": "[OWNER TODO: Confirm Auth0 (Okta) and Upstash Redis production regions, signed DPAs (AVV), EU-US transfer safeguards (DPF / SCC), and comment retention/deletion policy before live launch.]"
+    },
     "external_links": {
-      "heading": "5. External Links",
+      "heading": "6. External Links",
       "body": "This website links to external third-party platforms (such as LinkedIn or GitHub). External audio players from SoundCloud and Mixcloud are blocked by default and load only after you explicitly click to load them, at which point data is transferred to the respective provider. No social-media tracking plugins are loaded automatically. When you follow an external link or activate an embed, the privacy policy of the respective destination provider applies."
     },
     "rights": {
-      "heading": "6. Your Rights as a Data Subject",
+      "heading": "7. Your Rights as a Data Subject",
       "intro": "Under the GDPR, you have the following rights regarding personal data concerning you:",
       "items": {
         "access": "Right of access (Art. 15 GDPR): Obtain confirmation as to whether personal data concerning you is processed and request information about that data.",
