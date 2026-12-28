@@ -30,6 +30,11 @@ const flags = await useFeatureFlags()
 
           <USeparator />
 
+          <!-- key clients -->
+          <HomeKeyClients />
+
+          <USeparator />
+
           <!-- experience teaser -->
           <HomeExperienceTeaser />
 
@@ -37,6 +42,11 @@ const flags = await useFeatureFlags()
 
           <!-- featured projects -->
           <HomeProjects />
+
+          <USeparator />
+
+          <!-- live sets -->
+          <HomeLiveSets />
         </div>
       </div>
     </div>
