@@ -249,6 +249,7 @@ snapshots:
 					"specifier": "^4.7.0",
 					"version": "4.7.0",
 				},
+				"@upstash/redis": "1.41.1",
 				"@vercel/analytics": {
 					"specifier": "^2.0.1",
 					"version": "2.0.1",
@@ -338,6 +339,10 @@ snapshots:
 
 		"infrastructure": {
 			"dependencies": {
+				"@pulumi/auth0": {
+					"specifier": "^3.61.0",
+					"version": "3.61.0",
+				},
 				"@pulumi/pulumi": {
 					"specifier": "^3.113.0",
 					"version": "3.282.0",
@@ -4262,6 +4267,10 @@ snapshots:
 					"specifier": "*",
 					"optional": true,
 				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
+				},
 				"@vercel/functions": {
 					"version": "3.13.0",
 					"below": true,
@@ -4618,6 +4627,10 @@ snapshots:
 				"@types/subset-font": {
 					"specifier": "*",
 					"optional": true,
+				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
 				},
 				"@vercel/functions": {
 					"version": "3.13.0",
@@ -5272,6 +5285,10 @@ snapshots:
 					"specifier": "*",
 					"optional": true,
 				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
+				},
 				"@vercel/functions": {
 					"version": "3.13.0",
 					"below": true,
@@ -5844,6 +5861,10 @@ snapshots:
 				"@types/zod": {
 					"specifier": "*",
 					"optional": true,
+				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
 				},
 				"@vercel/functions": {
 					"version": "3.13.0",
@@ -6645,6 +6666,10 @@ snapshots:
 				},
 				"@unhead/vue": {
 					"version": "3.5.5",
+					"below": true,
+				},
+				"@upstash/redis": {
+					"version": "1.41.1",
 					"below": true,
 				},
 				"@vercel/functions": {
@@ -8314,6 +8339,23 @@ snapshots:
 
 		"@protobufjs/utf8@1.1.2": {
 			"integrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==",
+		},
+
+		"@pulumi/auth0@3.61.0": {
+			"integrity": "sha512-XSr9RlAutTVAIKpSR7UPs7ceKZ1QKqjno2+JQRm4QYrBmeKQYNyYroyCC+M1lEUdxSwd1E31xu2x4GdREQAsyA==",
+			"peerDependencies": {
+				"supports-color": {
+					"version": "10.2.2",
+					"below": true,
+				},
+				"typescript": {
+					"version": "5.9.3",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"@pulumi/pulumi": "3.282.0",
+			},
 		},
 
 		"@pulumi/pulumi@3.282.0": {
@@ -11306,6 +11348,13 @@ snapshots:
 			"optional": true,
 		},
 
+		"@upstash/redis@1.41.1": {
+			"integrity": "sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==",
+			"dependencies": {
+				"uncrypto": "0.1.3",
+			},
+		},
+
 		"@vercel/analytics@2.0.1": {
 			"integrity": "sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==",
 			"peerDependencies": {
@@ -14247,6 +14296,7 @@ snapshots:
 				},
 				"@upstash/redis": {
 					"specifier": ">=1.34.7",
+					"version": "1.41.1",
 					"optional": true,
 				},
 				"@vercel/postgres": {
@@ -16598,6 +16648,10 @@ snapshots:
 					"version": "25.9.13",
 					"below": true,
 				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
+				},
 				"@vercel/functions": {
 					"version": "3.13.0",
 					"below": true,
@@ -18580,6 +18634,10 @@ snapshots:
 					"specifier": "*",
 					"optional": true,
 				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
+				},
 				"@vercel/functions": {
 					"version": "3.13.0",
 					"below": true,
@@ -18982,6 +19040,10 @@ snapshots:
 				},
 				"@nuxt/schema": {
 					"version": "4.7.1",
+					"below": true,
+				},
+				"@upstash/redis": {
+					"version": "1.41.1",
 					"below": true,
 				},
 				"@vercel/functions": {
@@ -19952,6 +20014,10 @@ snapshots:
 					"version": "25.9.13",
 					"below": true,
 				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
+				},
 				"@vercel/functions": {
 					"version": "3.13.0",
 					"below": true,
@@ -20073,6 +20139,10 @@ snapshots:
 				"@types/rolldown": {
 					"specifier": "*",
 					"optional": true,
+				},
+				"@upstash/redis": {
+					"version": "1.41.1",
+					"below": true,
 				},
 				"@vercel/functions": {
 					"version": "3.13.0",
@@ -21395,6 +21465,10 @@ snapshots:
 				},
 				"@types/ws": {
 					"version": "8.18.2",
+					"below": true,
+				},
+				"@upstash/redis": {
+					"version": "1.41.1",
 					"below": true,
 				},
 				"better-sqlite3": {
@@ -24532,6 +24606,7 @@ snapshots:
 				},
 				"@upstash/redis": {
 					"specifier": "^1.34.3",
+					"version": "1.41.1",
 					"optional": true,
 				},
 				"@vercel/blob": {
