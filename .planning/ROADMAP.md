@@ -241,6 +241,11 @@ Plans:
 
 Plans:
 - [ ] TBD (run /gsd-plan-phase 11 to break down)
+
+**Cross-cutting constraints:** <!-- gsd-generated -->
+- Every skeleton uses as='span' role='presentation' aria-hidden='true' bg-accented animate-pulse motion-reduce:animate-none print:hidden inside a container with aria-busy='true' and polite sr-only t('global.section_loading') text (reduced-motion, print, loading coverage, SKEL-01, D-05)
+- Per-element skeleton widths are fluid (w-full, fractional w-3/4, max-w-xl) matching owning containers with zero horizontal overflow at 375px mobile (overflow coverage)
+
 **UI hint**: yes
 
 ### Phase 12: Posts & Real-Time Comments
