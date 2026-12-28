@@ -45,6 +45,11 @@ const flags = await useFeatureFlags()
 
           <USeparator />
 
+          <!-- latest posts -->
+          <HomePosts />
+
+          <USeparator />
+
           <!-- live sets -->
           <HomeLiveSets />
         </div>

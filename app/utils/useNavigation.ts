@@ -1,7 +1,7 @@
 type Where = 'home' | 'app'
 
 export type Navigation = {
-  key: 'home' | 'experience' | 'about' | 'cv' | 'contact'
+  key: 'home' | 'experience' | 'posts' | 'about' | 'cv' | 'contact'
   name: string
   to: string
   icon: string
@@ -22,6 +22,12 @@ export function getNavigation(where: Where): Record<string, Navigation> | [] {
           name: 'Experience',
           to: '/experience',
           icon: 'lucide:briefcase',
+        },
+        posts: {
+          key: 'posts',
+          name: 'Posts',
+          to: '/posts',
+          icon: 'lucide:notebook-pen',
         },
         about: {
           key: 'about',

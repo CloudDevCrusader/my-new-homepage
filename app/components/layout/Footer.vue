@@ -18,6 +18,12 @@ const { profile } = useAppConfig()
           {{ $t('navigation.cv') }}
         </NuxtLinkLocale>
         <NuxtLinkLocale
+          to="/posts"
+          class="transition-colors duration-200 hover:text-primary"
+        >
+          {{ $t('navigation.posts') }}
+        </NuxtLinkLocale>
+        <NuxtLinkLocale
           to="/impressum"
           class="transition-colors duration-200 hover:text-primary"
         >
