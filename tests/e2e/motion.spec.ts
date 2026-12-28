@@ -454,8 +454,9 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
       const reveals = [...document.querySelectorAll('[data-aos]')]
       const hidden = reveals.filter(el => Number(getComputedStyle(el).opacity) < 1)
       const transitioning = reveals.filter(el => Number.parseFloat(getComputedStyle(el).transitionDuration) > 0)
-      const mask = document.querySelector('[data-route-mask]') as HTMLElement | null
-      const spinner = mask?.querySelector('span') as HTMLElement | null
+      const masks = document.querySelectorAll('[data-route-mask]').length
+      const skeletons = [...document.querySelectorAll('[data-testid^="section-skeleton-"]')]
+      const visibleSkeletons = skeletons.filter(el => getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden').length
       const nav = document.querySelector('nav[aria-label="Primary"]')
       return {
         aosCount: reveals.length,
@@ -463,8 +464,8 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
         transitioningCount: transitioning.length,
         bodyBg: getComputedStyle(document.body).backgroundColor,
         navDisplay: nav ? getComputedStyle(nav).display : 'none',
-        maskDisplay: mask ? getComputedStyle(mask).display : 'none',
-        spinnerAnimation: spinner ? getComputedStyle(spinner).animationName : 'none',
+        maskCount: masks,
+        visibleSkeletonCount: visibleSkeletons,
       }
     })
 
@@ -475,8 +476,8 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     expect(result.transitioningCount, 'print must disable AOS transitions').toBe(0)
     expect(result.bodyBg).toBe('rgb(255, 255, 255)')
     expect(result.navDisplay).toBe('none')
-    expect(result.maskDisplay).toBe('none')
-    expect(result.spinnerAnimation).toBe('none')
+    expect(result.maskCount, '[data-route-mask] must be removed').toBe(0)
+    expect(result.visibleSkeletonCount, 'print must hide inline skeletons').toBe(0)
   })
 
   test('with the assistant unconfigured it shows the fallback and no streaming mask', async ({ page }, testInfo) => {
@@ -491,34 +492,21 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     await expect(page.locator('[data-streaming-mask]')).toHaveCount(0)
   })
 
-  test('route mask is a decorative aria-hidden layer with a separate polite live region and is non-blocking when idle', async ({ page }, testInfo) => {
+  test('removes route mask and exposes a standalone polite live region outside aria-hidden containers', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'no-js', 'requires the client shell and router')
 
     await page.goto('/en', { waitUntil: 'networkidle' })
 
-    const mask = page.locator('[data-route-mask]')
-    await expect(mask).toBeAttached()
-    await expect(mask).toHaveAttribute('aria-hidden', 'true')
-    await expect(mask).toHaveCSS('pointer-events', 'none')
-    await expect(mask).toHaveCSS('opacity', '0')
-
-    const spinner = mask.locator('span').first()
-    await expect(spinner).toBeAttached()
-    const spinnerName = await spinner.evaluate(el => getComputedStyle(el).animationName)
-    if (testInfo.project.name === 'reduced-motion') {
-      expect(spinnerName, 'route mask spinner must not animate under prefers-reduced-motion').toBe('none')
-    }
-    else {
-      expect(spinnerName).not.toBe('none')
-    }
+    await expect(page.locator('[data-route-mask]')).toHaveCount(0)
+    await expect(page.getByTestId('route-loading-skeleton')).toHaveCount(0)
 
     const live = page.locator('[role="status"][aria-live="polite"]')
-    await expect(live).toBeAttached()
-    const outside = await mask.evaluate((el) => {
-      const status = document.querySelector('[role="status"][aria-live="polite"]')
-      return status ? !el.contains(status) : false
+    await expect(live.first()).toBeAttached()
+    const hasAccessibleLiveRegion = await page.evaluate(() => {
+      const regions = [...document.querySelectorAll('[role="status"][aria-live="polite"]')]
+      return regions.some(el => !el.closest('[aria-hidden="true"]'))
     })
-    expect(outside, 'live region must sit outside the aria-hidden mask').toBe(true)
+    expect(hasAccessibleLiveRegion, 'polite live region must sit outside aria-hidden containers').toBe(true)
 
     if (testInfo.project.name === 'mobile') {
       await page.goto('/en/works')
@@ -528,81 +516,135 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
       await expect(page).toHaveURL(/\/en\/experience$/)
     }
     await expect(page.locator('h1')).toBeVisible()
-    await expect(mask).toHaveCSS('opacity', '0')
+    await expect(page.locator('[data-testid^="section-skeleton-"]')).toHaveCount(0)
   })
 
-  test('route mask is visible while a navigation is in flight and hidden after it resolves', async ({ page }, testInfo) => {
+  test('inline section skeletons appear on slow nav, stay hidden on fast nav, and preserve AOS on aborted nav', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'no-js', 'requires the client router')
     test.skip(testInfo.project.name === 'mobile', 'uses the desktop navbar')
 
-    // Hold the route payload so the in-flight window is observable.
+    let shouldAbortAbout = false
     await page.route('**/en/about/**', async (route) => {
       await new Promise(resolve => setTimeout(resolve, 1200))
-      await route.continue()
+      if (shouldAbortAbout)
+        await route.abort()
+      else
+        await route.continue()
     })
     await page.route('**/en/about', async (route) => {
       await new Promise(resolve => setTimeout(resolve, 1200))
-      await route.continue()
+      if (shouldAbortAbout)
+        await route.abort()
+      else
+        await route.continue()
     })
 
     await page.goto('/en', { waitUntil: 'networkidle' })
 
-    // Observe opacity-100 class toggles directly so the check works under both
-    // desktop and reduced-motion (where duration-0 never fires transitionstart).
+    // Scroll through home sections first so AOS reveals them before an aborted nav.
+    const aosIds = ['key-clients', 'skills', 'projects', 'live-sets']
+    for (const id of aosIds) {
+      const section = page.locator(`[data-aos-id="${id}"]`)
+      await section.scrollIntoViewIfNeeded()
+      await expect.poll(
+        () => section.evaluate(el => Number.parseFloat(getComputedStyle(el).opacity)),
+        { timeout: 5_000 },
+      ).toBe(1)
+    }
+
+    // Observe inline skeleton insertions across slow, aborted, and fast navigations.
     await page.evaluate(() => {
-      const anyWindow = window as unknown as { __maskShowCount?: number }
-      const mask = document.querySelector('[data-route-mask]')
-      if (!mask)
-        throw new Error('[data-route-mask] not found')
-      let wasVisible = mask.classList.contains('opacity-100')
-      const observer = new MutationObserver(() => {
-        const isVisible = mask.classList.contains('opacity-100')
-        if (isVisible && !wasVisible) {
-          anyWindow.__maskShowCount = (anyWindow.__maskShowCount ?? 0) + 1
+      const w = window as unknown as { __skeletonShowCount?: number, __skeletonAnimNames?: string[] }
+      w.__skeletonShowCount = 0
+      w.__skeletonAnimNames = []
+      const record = (el: Element) => {
+        w.__skeletonShowCount = (w.__skeletonShowCount ?? 0) + 1
+        const pulse = el.querySelector('span[role="presentation"]')
+        if (pulse) {
+          w.__skeletonAnimNames!.push(getComputedStyle(pulse).animationName)
         }
-        wasVisible = isVisible
+      }
+      const observer = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          for (const node of mutation.addedNodes) {
+            if (!(node instanceof Element))
+              continue
+            if (node.matches('[data-testid^="section-skeleton-"][aria-busy="true"]')) {
+              record(node)
+            }
+            for (const nested of node.querySelectorAll('[data-testid^="section-skeleton-"][aria-busy="true"]')) {
+              record(nested)
+            }
+          }
+        }
       })
-      observer.observe(mask, { attributes: true, attributeFilter: ['class'] })
+      observer.observe(document.body, { childList: true, subtree: true })
     })
 
+    // 1) Aborted slow navigation must clean up skeletons and never strand [data-aos] sections at opacity: 0.
+    shouldAbortAbout = true
     await page.locator('nav a[href="/en/about"]').first().click()
+    await expect(page.locator('[data-testid^="section-skeleton-"][aria-busy="true"]').first()).toBeVisible({ timeout: 3_000 })
+    await expect(page.locator('[data-testid^="section-skeleton-"]')).toHaveCount(0, { timeout: 5_000 })
+    await expect(page).toHaveURL(/\/en\/?$/)
 
-    await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '1', { timeout: 3_000 })
-    await page.waitForURL(/en\/about/, { timeout: 5_000 })
-    await expect(page.locator('[data-route-mask]')).toHaveCSS('opacity', '0', { timeout: 3_000 })
+    for (const id of aosIds) {
+      const section = page.locator(`[data-aos-id="${id}"]`)
+      await expect(section, `[data-aos-id="${id}"] must remain visible after aborted nav`).toBeVisible()
+      await expect(section, `[data-aos-id="${id}"] must keep opacity 1 after aborted nav`).toHaveCSS('opacity', '1')
+    }
 
-    const slowMaskShows = await page.evaluate(
-      () => (window as unknown as { __maskShowCount?: number }).__maskShowCount ?? 0,
+    const abortSkeletonData = await page.evaluate(() => {
+      const w = window as unknown as { __skeletonShowCount?: number, __skeletonAnimNames?: string[] }
+      return { count: w.__skeletonShowCount ?? 0, anims: w.__skeletonAnimNames ?? [] }
+    })
+    expect(abortSkeletonData.count, 'slow navigation must render inline section skeletons').toBeGreaterThanOrEqual(1)
+    if (testInfo.project.name === 'reduced-motion') {
+      expect(abortSkeletonData.anims.length).toBeGreaterThan(0)
+      for (const anim of abortSkeletonData.anims) {
+        expect(anim, 'skeleton pulse must be disabled under reduced motion').toBe('none')
+      }
+    }
+
+    // 2) Successful slow navigation renders skeletons and clears them after resolving.
+    shouldAbortAbout = false
+    await page.evaluate(() => {
+      const w = window as unknown as { __skeletonShowCount?: number }
+      w.__skeletonShowCount = 0
+    })
+    await page.locator('nav a[href="/en/about"]').first().click()
+    await expect(page.locator('[data-testid^="section-skeleton-"][aria-busy="true"]').first()).toBeVisible({ timeout: 3_000 })
+    await page.waitForURL(/\/en\/about\/?$/, { timeout: 5_000 })
+    await expect(page.locator('[data-testid^="section-skeleton-"]')).toHaveCount(0, { timeout: 3_000 })
+
+    const slowSkeletonShows = await page.evaluate(
+      () => (window as unknown as { __skeletonShowCount?: number }).__skeletonShowCount ?? 0,
     )
-    expect(slowMaskShows, 'slow navigation must toggle the route mask visible at least once').toBeGreaterThanOrEqual(1)
+    expect(slowSkeletonShows, 'slow navigation to /en/about must show inline section skeletons').toBeGreaterThanOrEqual(1)
 
-    // Warm/prefetch /en/contact before measuring so the fast navigation check does
-    // not flake on cold payload/chunk fetches under CI load.
+    // 3) Warm/prefetch /en/contact and confirm fast navigation produces zero skeleton flashes.
     const contactLink = page.locator('nav a[href="/en/contact"]').first()
     await contactLink.hover()
     await page.waitForLoadState('networkidle')
 
-    // A fast subsequent navigation must not flash the route mask at all.
     await page.evaluate(() => {
-      const anyWindow = window as unknown as { __maskShowCount?: number }
-      anyWindow.__maskShowCount = 0
+      const w = window as unknown as { __skeletonShowCount?: number }
+      w.__skeletonShowCount = 0
     })
     await contactLink.click()
     await page.waitForURL(/\/en\/contact\/?$/, { timeout: 5_000 })
     await page.waitForTimeout(250)
-    const fastMaskShows = await page.evaluate(
-      () => (window as unknown as { __maskShowCount?: number }).__maskShowCount ?? 0,
+    const fastSkeletonShows = await page.evaluate(
+      () => (window as unknown as { __skeletonShowCount?: number }).__skeletonShowCount ?? 0,
     )
-    expect(fastMaskShows, 'fast navigation must not flash the route mask on top of the page transition').toBe(0)
+    expect(fastSkeletonShows, 'fast navigation must not flash inline section skeletons').toBe(0)
   })
 
-  test('route mask and page/layout transitions are static under reduced motion', async ({ page }, testInfo) => {
+  test('page/layout transitions are static and route mask is absent under reduced motion', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'reduced-motion', 'requires the reduced-motion emulation')
 
     await page.goto('/en', { waitUntil: 'networkidle' })
-    const mask = page.locator('[data-route-mask]')
-    await expect(mask).toHaveCSS('transition-duration', '0s')
-    await expect(mask.locator('span').first()).toHaveCSS('animation-name', 'none')
+    await expect(page.locator('[data-route-mask]')).toHaveCount(0)
 
     const transitionDurations = await page.evaluate(() => {
       const probe = (cls: string) => {
@@ -620,6 +662,16 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
     })
     expect(transitionDurations.page).toBe('0s')
     expect(transitionDurations.layout).toBe('0s')
+  })
+
+  test('initial /en HTML contains real portfolio content and zero section skeletons', async ({ request }) => {
+    const res = await request.get('/en')
+    expect(res.status()).toBe(200)
+    const html = await res.text()
+    expect(html).not.toContain('data-route-mask')
+    expect(html).not.toContain('section-skeleton-')
+    expect(html).toContain('Markus Wagner')
+    expect(html).toContain('Key Clients')
   })
 })
 
