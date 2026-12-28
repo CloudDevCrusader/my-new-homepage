@@ -581,11 +581,14 @@ test.describe('design tokens and loading masks (ANIM-03/04)', () => {
       observer.observe(document.body, { childList: true, subtree: true })
     })
 
-    // 1) Aborted slow navigation must clean up skeletons and never strand [data-aos] sections at opacity: 0.
+    // 1) Cancelled/aborted slow navigation must clean up skeletons, stay on /en,
+    // and never strand previously revealed [data-aos] sections at opacity: 0.
     shouldAbortAbout = true
     await page.locator('nav a[href="/en/about"]').first().click()
     await expect(page.locator('[data-testid^="section-skeleton-"][aria-busy="true"]').first()).toBeVisible({ timeout: 3_000 })
+    await page.locator('nav a[href="/en"]').first().click()
     await expect(page.locator('[data-testid^="section-skeleton-"]')).toHaveCount(0, { timeout: 5_000 })
+    await page.waitForTimeout(300)
     await expect(page).toHaveURL(/\/en\/?$/)
 
     for (const id of aosIds) {

@@ -195,6 +195,12 @@ test.describe('Live Sets / My Sound (SOUND-01)', () => {
 
     await page.getByTestId('audio-embed-load-mixcloud').click()
 
+    // Browsers do not fire native DOM `error` events on cross-origin or aborted <iframe> navigations;
+    // keep route.abort() active for zero external calls and dispatch `error` to verify the @error handler UI.
+    const iframe = mixcloudCard.locator('iframe')
+    await expect(iframe).toBeAttached()
+    await iframe.dispatchEvent('error')
+
     const alert = mixcloudCard.locator('[role="alert"]')
     await expect(alert).toBeVisible({ timeout: 5_000 })
 

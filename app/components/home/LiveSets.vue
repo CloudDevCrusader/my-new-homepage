@@ -230,6 +230,7 @@ const showSkeleton = computed(() => status.value === 'pending' || (hydrated.valu
                 class="flex size-full items-center justify-center print:hidden"
               >
                 <UAlert
+                  role="alert"
                   color="error"
                   variant="subtle"
                   :description="t('global.sound.load_error', { provider: audioProviderLabel(embed.provider) })"
