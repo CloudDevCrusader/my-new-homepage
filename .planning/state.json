@@ -57,12 +57,22 @@
       "number": "10",
       "name": "Design Refresh & Content",
       "status": "in_progress"
+    },
+    {
+      "number": "11",
+      "name": "Key Client Logos, Live Sets & Per-Element Skeletons",
+      "status": "pending"
+    },
+    {
+      "number": "12",
+      "name": "Posts & Real-Time Comments",
+      "status": "pending"
     }
   ],
   "next": {
     "command": "/gsd-progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Phase 10 of 11 · 82% · ready to verify"
+    "reason": "Phase 10 of 13 · 69% · ready to verify"
   },
-  "updated_at": "2026-12-25T23:05:34.147Z"
+  "updated_at": "2026-12-28T00:23:00.486Z"
 }

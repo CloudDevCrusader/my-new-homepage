@@ -36,6 +36,7 @@ const previousActiveElement = ref<HTMLElement | null>(null)
 const resizeObserver = ref<ResizeObserver | null>(null)
 const settleTimers = ref<ReturnType<typeof setTimeout>[]>([])
 const rafId = ref<number | null>(null)
+const scrollRafId = ref<number | null>(null)
 let activeTargetEl: Element | null = null
 
 const isReducedMotion = computed(() => prefersReducedMotion.value === 'reduce')
@@ -123,6 +124,79 @@ function cancelRaf() {
   }
 }
 
+function isFixedElement(el: Element): boolean {
+  let node: Element | null = el
+  while (node && node !== document.documentElement) {
+    if (getComputedStyle(node).position === 'fixed') {
+      return true
+    }
+    node = node.parentElement
+  }
+  return false
+}
+
+function onUserScrollAbort() {
+  cancelScrollAnimation()
+}
+
+function cancelScrollAnimation() {
+  if (scrollRafId.value !== null) {
+    cancelAnimationFrame(scrollRafId.value)
+    scrollRafId.value = null
+  }
+  if (import.meta.client) {
+    window.removeEventListener('wheel', onUserScrollAbort)
+    window.removeEventListener('touchstart', onUserScrollAbort)
+  }
+}
+
+function scrollTargetIntoView(el: Element) {
+  cancelScrollAnimation()
+  if (isFixedElement(el)) {
+    return
+  }
+
+  const startY = window.scrollY
+  const rect = el.getBoundingClientRect()
+  const targetY = computeTourScrollTargetY(
+    rect,
+    startY,
+    window.innerHeight,
+    document.documentElement.scrollHeight,
+  )
+  const delta = targetY - startY
+  const duration = computeTourScrollDuration(delta)
+  if (duration === 0) {
+    return
+  }
+
+  if (isReducedMotion.value) {
+    window.scrollTo({ top: targetY, behavior: 'instant' })
+    return
+  }
+
+  window.addEventListener('wheel', onUserScrollAbort, { passive: true, once: true })
+  window.addEventListener('touchstart', onUserScrollAbort, { passive: true, once: true })
+
+  const startTime = performance.now()
+  const step = (now: number) => {
+    const progress = Math.min(1, (now - startTime) / duration)
+    window.scrollTo({
+      top: startY + delta * easeInOutCubic(progress),
+      behavior: 'instant',
+    })
+    if (progress < 1) {
+      scrollRafId.value = requestAnimationFrame(step)
+    }
+    else {
+      cancelScrollAnimation()
+      measureCurrentTarget(false)
+      scheduleSettleMeasures()
+    }
+  }
+  scrollRafId.value = requestAnimationFrame(step)
+}
+
 function measureCurrentTarget(shouldScroll: boolean) {
   if (!import.meta.client || !isOpen.value || !currentStep.value) {
     return
@@ -138,11 +212,7 @@ function measureCurrentTarget(shouldScroll: boolean) {
   activeTargetEl = el
 
   if (shouldScroll) {
-    el.scrollIntoView({
-      block: 'center',
-      inline: 'nearest',
-      behavior: isReducedMotion.value ? 'auto' : 'smooth',
-    })
+    scrollTargetIntoView(el)
   }
 
   // Measure inside requestAnimationFrame for accuracy after scroll
@@ -221,6 +291,7 @@ function cleanupTracking() {
     resizeObserver.value = null
   }
   cancelRaf()
+  cancelScrollAnimation()
   clearSettleTimers()
   if (import.meta.client) {
     window.removeEventListener('scroll', onViewportChange, { capture: true })

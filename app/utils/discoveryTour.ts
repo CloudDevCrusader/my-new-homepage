@@ -4,6 +4,10 @@ export const TOUR_VERSION = 1
 export const TOUR_SPOTLIGHT_PADDING = 8
 export const TOUR_CARD_GAP = 16
 export const TOUR_VIEWPORT_MARGIN = 16
+export const TOUR_SCROLL_MIN_DURATION_MS = 500
+export const TOUR_SCROLL_MAX_DURATION_MS = 1000
+export const TOUR_SCROLL_MS_PER_PX = 0.8
+export const TOUR_SCROLL_TALL_TOP_OFFSET = 96
 
 export type TourPersistedStatus = 'dismissed' | 'completed'
 
@@ -167,6 +171,38 @@ export function resolveMountedSteps(
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), Math.max(min, max))
+}
+
+export function easeInOutCubic(t: number): number {
+  const clamped = clamp(t, 0, 1)
+  return clamped < 0.5
+    ? 4 * clamped * clamped * clamped
+    : 1 - ((-2 * clamped + 2) ** 3) / 2
+}
+
+export function computeTourScrollDuration(distancePx: number): number {
+  const absDistance = Math.abs(distancePx)
+  if (absDistance < 2) {
+    return 0
+  }
+  return Math.round(clamp(
+    absDistance * TOUR_SCROLL_MS_PER_PX,
+    TOUR_SCROLL_MIN_DURATION_MS,
+    TOUR_SCROLL_MAX_DURATION_MS,
+  ))
+}
+
+export function computeTourScrollTargetY(
+  rect: Pick<TourRect, 'top' | 'height'>,
+  currentScrollY: number,
+  viewportHeight: number,
+  documentHeight: number,
+): number {
+  const desired = rect.height >= viewportHeight - 128
+    ? currentScrollY + rect.top - TOUR_SCROLL_TALL_TOP_OFFSET
+    : currentScrollY + rect.top - (viewportHeight - rect.height) / 2
+  const maxScrollY = Math.max(0, documentHeight - viewportHeight)
+  return clamp(desired, 0, maxScrollY)
 }
 
 export function computeTourCardPosition(

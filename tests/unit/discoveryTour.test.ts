@@ -3,13 +3,20 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   computeTourCardPosition,
+  computeTourScrollDuration,
+  computeTourScrollTargetY,
   DISCOVERY_TOUR_STEPS,
+  easeInOutCubic,
   parseTourState,
   resolveMountedSteps,
   serializeTourState,
   shouldShowTourInvite,
   TOUR_CARD_GAP,
   TOUR_INVITE_TOAST_ID,
+  TOUR_SCROLL_MAX_DURATION_MS,
+  TOUR_SCROLL_MIN_DURATION_MS,
+  TOUR_SCROLL_MS_PER_PX,
+  TOUR_SCROLL_TALL_TOP_OFFSET,
   TOUR_SPOTLIGHT_PADDING,
   TOUR_STORAGE_KEY,
   TOUR_VERSION,
@@ -335,5 +342,42 @@ describe('discovery tour i18n EN/DE parity', () => {
   it('registers the tour namespace in i18n/locales/messages.ts for en and de', () => {
     expect((messages.en as Record<string, unknown>).tour).toBeDefined()
     expect((messages.de as Record<string, unknown>).tour).toBeDefined()
+  })
+})
+
+describe('discovery tour smooth scroll helpers', () => {
+  it('computes symmetric clamped easeInOutCubic values', () => {
+    expect(easeInOutCubic(-0.5)).toBe(0)
+    expect(easeInOutCubic(0)).toBe(0)
+    expect(easeInOutCubic(0.5)).toBe(0.5)
+    expect(easeInOutCubic(1)).toBe(1)
+    expect(easeInOutCubic(1.5)).toBe(1)
+    expect(easeInOutCubic(0.25) + easeInOutCubic(0.75)).toBeCloseTo(1, 10)
+    expect(easeInOutCubic(0.25)).toBeLessThan(0.25)
+    expect(easeInOutCubic(0.75)).toBeGreaterThan(0.75)
+  })
+
+  it('scales scroll duration proportionally and clamps within min/max bounds', () => {
+    expect(computeTourScrollDuration(0)).toBe(0)
+    expect(computeTourScrollDuration(1.5)).toBe(0)
+    expect(computeTourScrollDuration(-1.9)).toBe(0)
+    expect(computeTourScrollDuration(100)).toBe(TOUR_SCROLL_MIN_DURATION_MS)
+    expect(computeTourScrollDuration(-100)).toBe(TOUR_SCROLL_MIN_DURATION_MS)
+    expect(computeTourScrollDuration(800)).toBe(Math.round(800 * TOUR_SCROLL_MS_PER_PX))
+    expect(computeTourScrollDuration(5000)).toBe(TOUR_SCROLL_MAX_DURATION_MS)
+    expect(computeTourScrollDuration(-5000)).toBe(TOUR_SCROLL_MAX_DURATION_MS)
+  })
+
+  it('centers normal targets, top-aligns tall targets, and clamps to document bounds', () => {
+    // Normal target centered in viewport
+    expect(computeTourScrollTargetY({ top: 1000, height: 200 }, 0, 800, 3000)).toBe(700)
+    // Tall target (>= viewportHeight - 128) top-aligned with offset
+    expect(computeTourScrollTargetY({ top: 1000, height: 700 }, 0, 800, 3000)).toBe(1000 - TOUR_SCROLL_TALL_TOP_OFFSET)
+    // Clamp at top bound (0)
+    expect(computeTourScrollTargetY({ top: 20, height: 100 }, 0, 800, 3000)).toBe(0)
+    // Clamp at bottom bound (documentHeight - viewportHeight)
+    expect(computeTourScrollTargetY({ top: 2600, height: 100 }, 200, 800, 2000)).toBe(1200)
+    // Document shorter than viewport clamps to 0
+    expect(computeTourScrollTargetY({ top: 300, height: 100 }, 0, 800, 600)).toBe(0)
   })
 })

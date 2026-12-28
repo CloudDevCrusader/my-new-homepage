@@ -11,7 +11,7 @@ const defaults: FeatureFlags = {
   'new-hero': true,
   'banner-copy': 'control',
   'assistant-beta': false,
-  'discovery-tour': false,
+  'discovery-tour': true,
 }
 
 /**
