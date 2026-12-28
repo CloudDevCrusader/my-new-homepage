@@ -76,7 +76,7 @@
     },
     "external_links": {
       "heading": "5. Externe Links",
-      "body": "Diese Website enthält Verlinkungen zu externen Plattformen Dritter (z. B. LinkedIn oder GitHub). Es werden keine Social-Media-Tracking-Plugins eingebunden. Beim Aufruf eines externen Links gelten die Datenschutzbestimmungen des jeweiligen Anbieters."
+      "body": "Diese Website enthält Verlinkungen zu externen Plattformen Dritter (z. B. LinkedIn oder GitHub). Externe Audio-Player von SoundCloud und Mixcloud sind standardmäßig blockiert und werden erst nach Ihrem ausdrücklichen Klick geladen; erst dabei werden Daten an den jeweiligen Anbieter übertragen. Es werden keine Social-Media-Tracking-Plugins automatisch eingebunden. Beim Aufruf eines externen Links oder Aktivieren eines Players gelten die Datenschutzbestimmungen des jeweiligen Anbieters."
     },
     "rights": {
       "heading": "6. Ihre Rechte als betroffene Person",

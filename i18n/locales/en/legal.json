@@ -76,7 +76,7 @@
     },
     "external_links": {
       "heading": "5. External Links",
-      "body": "This website links to external third-party platforms (such as LinkedIn or GitHub). No embedded social-media tracking plugins are loaded on this website. When you follow an external link, the privacy policy of the respective destination provider applies."
+      "body": "This website links to external third-party platforms (such as LinkedIn or GitHub). External audio players from SoundCloud and Mixcloud are blocked by default and load only after you explicitly click to load them, at which point data is transferred to the respective provider. No social-media tracking plugins are loaded automatically. When you follow an external link or activate an embed, the privacy policy of the respective destination provider applies."
     },
     "rights": {
       "heading": "6. Your Rights as a Data Subject",
