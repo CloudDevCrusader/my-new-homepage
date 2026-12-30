@@ -505,14 +505,14 @@ if (Array.isArray(page.data.clients)) {
 | A2 | Using `routeLoading` (`useState('route-loading')`) on client-side slow navigations alongside `status === 'pending'` satisfies SKEL-01 without switching SSG `useAsyncData` to `lazy: true` | Architecture Patterns Pattern 4 | Medium — planner should confirm the exact slow-nav visual UX (showing inline skeletons on the mounted page sections during the 150ms+ route-payload wait vs skeleton fallback wrapper inside `NuxtPage`) |
 | A3 | `ZoomableImage` (`:zoomable="false"`) renders all 8 client logo formats (`.webp`, `.jpeg`, `.jpg`) cleanly via IPX on both Vercel and GitHub Pages subpath builds | Architecture Patterns Pattern 5 | Low — matches `ExperienceTimelineItem.vue` pattern already verified in `tests/e2e/portfolio.spec.ts` |
 
-## Open Questions (RESOLVED)
+## Open Questions
 
 1. **SoundCloud `externalUrl` permalink — RESOLVED (Plan `11-01`, `11-02`):**
    - What we know: `notion-export/` only provides `https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1631144494&...`. For Mixcloud, `https://www.mixcloud.com/diox_dj/` is deterministically derived from `feed=%2Fdiox_dj%2F`.
    - Resolution: Use the validated Notion SoundCloud URL deterministically as `externalUrl` in the importer (no fabricated user handle); owner can optionally supply a vanity permalink via override later.
-2. **Client logo legal clearance (pre-existing Phase 6 item) — RESOLVED (tracked in Phase 6):**
-   - What we know: `scripts/check-phase6.sh:330` and `STATE.md` note owner sign-off for client/employer/logo NDA clearance in `PUBLISH-CHECKLIST.md`.
-   - Resolution: Implement CLNT-01 per D-01/D-02; owner public-display sign-off remains tracked in Phase 6 `PUBLISH-CHECKLIST.md` and `11-VALIDATION.md` Manual-Only Verifications.
+2. **Client logo legal clearance (pre-existing Phase 6 item) — PENDING (owner/legal per-logo decision required):**
+   - What we know: `scripts/check-phase6.sh:330` and `STATE.md` note owner sign-off for client/employer/logo NDA clearance in `PUBLISH-CHECKLIST.md`, but tracking is not confirmation: UAT gap G-11-2 is failed/major, `.planning/debug/owner-logo-display-clearance.md` names this note a root cause, and `STATE.md` records that owner/legal clearance was not granted with `stop-requirements` selected at Plan 11-07 Task 2.
+   - Resolution: Pending. Clearance remains unresolved until the site owner and legal owner record an explicit per-logo `approve-public-advertising` decision (with evidence reference, decision date, and owner/legal initials) for each of the eight logos; any remove or anonymize response returns the scope to requirements planning. Implement CLNT-01 per D-01/D-02 without treating Phase 6 tracking, checklist presence, or this research note as approval; owner public-display sign-off remains tracked in Phase 6 `PUBLISH-CHECKLIST.md` and `11-VALIDATION.md` Manual-Only Verifications.
 3. **`import-report.md` dropped heading expectation — RESOLVED (Plan `11-01`):**
    - What we know: After extracting `# Key Clients: Our Success Stories` and `### My Sound`, asset count rises from `26` to `34`. `# Projects` still contains `## Life Progress` (`indify.co`) and CSV links.
    - Resolution: Keep `importer/split.ts` `MAP` unchanged so `tests/importer/importer.test.ts:74` remains green; let `formatReport` deterministically report `34 asset(s)` and verify idempotency.

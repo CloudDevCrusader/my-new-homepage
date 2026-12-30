@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Sync Vercel deployment variables (VERCEL_ORG_ID, VERCEL_PROJECT_ID, and
- * optionally VERCEL_TOKEN) from the Pulumi stack (`infrastructure/`) into a
- * local `.env` file.
+ * optionally VERCEL_TOKEN) and Auth0 variables (NUXT_PUBLIC_AUTH0_DOMAIN,
+ * NUXT_PUBLIC_AUTH0_CLIENT_ID, NUXT_PUBLIC_AUTH0_AUDIENCE) from the Pulumi
+ * stack (`infrastructure/`) into a local `.env` file.
  *
  * Usage:
  *   pnpm env:sync
@@ -126,6 +127,19 @@ function main() {
     VERCEL_PROJECT_ID: projectId,
   }
 
+  // Auth0 outputs (optional - only if the Auth0 stack is deployed)
+  try {
+    const auth0Domain = runPulumi(['stack', 'output', 'auth0Domain', '--stack', stack])
+    const auth0ClientId = runPulumi(['stack', 'output', 'auth0ClientId', '--stack', stack])
+    const auth0Audience = runPulumi(['stack', 'output', 'auth0Audience', '--stack', stack])
+    updates.NUXT_PUBLIC_AUTH0_DOMAIN = auth0Domain
+    updates.NUXT_PUBLIC_AUTH0_CLIENT_ID = auth0ClientId
+    updates.NUXT_PUBLIC_AUTH0_AUDIENCE = auth0Audience
+  }
+  catch {
+    // Auth0 stack may not be deployed yet - skip silently
+  }
+
   if (includeToken) {
     updates.VERCEL_TOKEN = runPulumi(['config', 'get', 'vercel:apiToken', '--show-secrets', '--stack', stack])
   }
@@ -144,6 +158,11 @@ function main() {
   console.log(`Synced Pulumi stack "${stack}" into ${relPath}:`)
   console.log(`  - VERCEL_ORG_ID=${orgId}`)
   console.log(`  - VERCEL_PROJECT_ID=${projectId}`)
+  if (updates.NUXT_PUBLIC_AUTH0_DOMAIN) {
+    console.log(`  - NUXT_PUBLIC_AUTH0_DOMAIN=${updates.NUXT_PUBLIC_AUTH0_DOMAIN}`)
+    console.log(`  - NUXT_PUBLIC_AUTH0_CLIENT_ID=${updates.NUXT_PUBLIC_AUTH0_CLIENT_ID}`)
+    console.log(`  - NUXT_PUBLIC_AUTH0_AUDIENCE=${updates.NUXT_PUBLIC_AUTH0_AUDIENCE}`)
+  }
   if (includeToken) {
     console.log('  - VERCEL_TOKEN=<redacted>')
   }

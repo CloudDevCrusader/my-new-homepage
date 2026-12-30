@@ -3,5 +3,6 @@ config:
   infrastructure:vercelProjectId: prj_kasZEVrIaWq8lVarGBlMympwwXAo
   infrastructure:vercelProjectName: markuswagner-cloud
   infrastructure:vercelTeamSlug: cloudcrusaders-projects
+  auth0:domain: markuswagner.eu.auth0.com
   vercel:apiToken:
     secure: AAABALGNVa7hjBUfXln0ov7NVQScxzwuDO0WRxAqHg8CrevaUzseILtrKZHtIU2yeJiN5ocJVwM=

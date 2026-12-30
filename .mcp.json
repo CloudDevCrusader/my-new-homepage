@@ -1,0 +1,13 @@
+// Add this configuration to your MCP client
+{
+  "mcpServers": {
+    "auth0": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@auth0/auth0-mcp-server",
+        "run"
+      ]
+    }
+  }
+}

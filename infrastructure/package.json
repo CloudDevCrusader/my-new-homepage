@@ -15,6 +15,7 @@
     },
     "dependencies": {
         "@pulumi/pulumi": "^3.113.0",
+        "@pulumi/auth0": "^3.61.0",
         "@pulumiverse/vercel": "^5.33.3"
     }
 }

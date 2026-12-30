@@ -170,7 +170,7 @@ I'm actively seeking new job opportunities! I'm open to nearly any working model
     - using mostly Shell (CMD or Bash)
 - IDE
     - Visual Studio / Visual Studio Code
-    - Atom/
+    - Atom
     - JetBrains WebStorm
         
         
